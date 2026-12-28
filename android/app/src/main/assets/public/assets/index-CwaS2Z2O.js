@@ -11280,6 +11280,19 @@ var ArrowLeft = createLucideIcon("arrow-left", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowRight = createLucideIcon("arrow-right", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "m12 5 7 7-7 7",
+	key: "xquz4c"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Bell = createLucideIcon("bell", [["path", {
 	d: "M10.268 21a2 2 0 0 0 3.464 0",
 	key: "vwvbt9"
@@ -51619,7 +51632,7 @@ function formatPhoneToE164(raw) {
 function mapPhoneAuthErrorToArabic(err) {
 	switch (typeof err === "object" && err !== null && "code" in err ? String(err.code) : "") {
 		case "auth/invalid-phone-number": return "رقم الهاتف غير صحيح. أدخل رقماً مصرياً مثل 01012345678 أو بصيغة دولية +201012345678.";
-		case "auth/invalid-verification-code": return "كود التحقق غير صحيح. تأكد من إدخال الأرقام الستة كما وصلتك في رسالة SMS.";
+		case "auth/invalid-verification-code": return "الكود غلط حاول تاني";
 		case "auth/code-expired": return "انتهت صلاحية كود التحقق. اضغط \"تغيير الرقم أو إعادة الإرسال\" لطلب كود جديد.";
 		case "auth/missing-verification-code": return "يرجى إدخال كود التحقق المكون من 6 أرقام.";
 		case "auth/too-many-requests": return "تم إرسال محاولات كثيرة مؤقتاً. انتظر قليلاً ثم أعد المحاولة.";
@@ -52358,17 +52371,177 @@ var ALL_ROLES = [
 	"courier"
 ];
 var AccountPage = ({ userName, user, authLoading, authError, otpSent, pendingPhone, cloudConnected, cloudSyncing, cloudSyncedStats, onSendOtp, onVerifyOtp, onResetPhoneAuth, onSignOut, onClearAuthError, onRefreshCloud, onMigrateLocalProfile, migratingProfile, showDemoFallbackInCloud, onToggleDemoFallback, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onToggleRole, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
-	const [phoneInput, setPhoneInput] = import_react.useState("");
+	const [showPhoneFlow, setShowPhoneFlow] = import_react.useState(false);
+	const [localDigits, setLocalDigits] = import_react.useState("");
 	const [otpInput, setOtpInput] = import_react.useState("");
+	import_react.useEffect(() => {
+		if (user) {
+			setShowPhoneFlow(false);
+			setOtpInput("");
+		}
+	}, [user]);
 	const displayTitle = user ? userName || "مستخدم فرصة" : userName;
+	const handleOpenPhoneFlow = () => {
+		onClearAuthError();
+		setShowPhoneFlow(true);
+	};
+	const handleBackFromPhoneFlow = () => {
+		setOtpInput("");
+		onResetPhoneAuth();
+		setShowPhoneFlow(false);
+	};
 	const handleSendSubmit = (e) => {
 		e.preventDefault();
-		onSendOtp(phoneInput, RECAPTCHA_CONTAINER_ID);
+		const cleaned = localDigits.replace(/\D/g, "").replace(/^0+/, "");
+		onSendOtp(cleaned ? `+20${cleaned}` : "", RECAPTCHA_CONTAINER_ID);
 	};
 	const handleVerifySubmit = (e) => {
 		e.preventDefault();
 		onVerifyOtp(otpInput);
 	};
+	if (!user && showPhoneFlow) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "max-w-lg mx-auto py-4 space-y-5 animate-forsa-fade-up",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+			type: "button",
+			onClick: handleBackFromPhoneFlow,
+			className: "inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2545] hover:text-[#0284C7] cursor-pointer",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رجوع إلى حسابي" })]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+			className: "bg-white rounded-2xl border border-slate-200 p-6 space-y-5 shadow-sm",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-start gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-12 h-12 rounded-2xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0",
+						children: otpSent ? /* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, { className: "w-6 h-6" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-6 h-6" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+						className: "font-display text-xl font-extrabold text-[#0B2545]",
+						children: otpSent ? "تأكيد كود التحقق" : "الدخول برقم التليفون"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-slate-600 mt-1 leading-relaxed",
+						children: otpSent ? "أدخل الكود المكون من 6 أرقام الذي وصلك في رسالة SMS." : "أدخل رقم تليفونك بمفتاح مصر (+20) وسنرسل لك كود تأكيد عبر SMS."
+					})] })]
+				}),
+				!otpSent ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: handleSendSubmit,
+					className: "space-y-4",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "forsa-phone-input",
+							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							children: "رقم التليفون"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							dir: "ltr",
+							className: "flex items-stretch rounded-xl border border-slate-300 focus-within:border-[#0EA5E9] overflow-hidden bg-slate-50/50",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "inline-flex items-center justify-center px-3.5 bg-slate-100 border-r border-slate-300 text-sm font-bold text-[#0B2545] tabular-nums select-none",
+								children: "+20"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "forsa-phone-input",
+								type: "tel",
+								inputMode: "tel",
+								dir: "ltr",
+								required: true,
+								value: localDigits,
+								onChange: (e) => setLocalDigits(e.target.value.replace(/[^\d\s-]/g, "")),
+								placeholder: "1012345678",
+								className: "flex-1 min-h-[48px] px-3.5 bg-transparent focus:outline-none text-sm font-medium text-slate-900 tabular-nums text-left"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-[11px] text-slate-500 mt-1.5",
+							children: [
+								"مثال: ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									dir: "ltr",
+									className: "inline-block font-semibold",
+									children: "1012345678"
+								}),
+								" أو ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									dir: "ltr",
+									className: "inline-block font-semibold",
+									children: "01012345678"
+								})
+							]
+						})
+					] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "submit",
+						disabled: authLoading,
+						className: "w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري إرسال الكود..." : "إرسال" })]
+					})]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: handleVerifySubmit,
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-slate-700 text-center",
+							children: [
+								"تم إرسال كود SMS إلى",
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									dir: "ltr",
+									className: "inline-block font-bold text-[#0B2545] tabular-nums",
+									children: pendingPhone
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "forsa-otp-input",
+							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							children: "كود التحقق (6 أرقام)"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							id: "forsa-otp-input",
+							type: "text",
+							inputMode: "numeric",
+							autoComplete: "one-time-code",
+							maxLength: 6,
+							dir: "ltr",
+							required: true,
+							value: otpInput,
+							onChange: (e) => setOtpInput(e.target.value.replace(/\D/g, "").slice(0, 6)),
+							placeholder: "123456",
+							className: "w-full min-h-[52px] px-4 rounded-xl border border-slate-300 focus:border-[#16A34A] focus:outline-none text-xl font-extrabold tracking-[0.35em] text-slate-900 bg-slate-50/50 tabular-nums text-center"
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "submit",
+							disabled: authLoading || otpInput.length !== 6,
+							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري التأكيد..." : "تأكيد الكود" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							disabled: authLoading,
+							onClick: () => {
+								setOtpInput("");
+								onResetPhoneAuth();
+							},
+							className: "w-full text-xs font-semibold text-[#0284C7] hover:underline py-1 cursor-pointer disabled:opacity-60",
+							children: "تغيير الرقم أو إعادة الإرسال"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", { id: RECAPTCHA_CONTAINER_ID }),
+				authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-semibold",
+							children: authError
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: onClearAuthError,
+						className: "font-bold underline shrink-0 cursor-pointer",
+						children: "إغلاق"
+					})]
+				})
+			]
+		})]
+	});
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "space-y-6 animate-forsa-fade-up",
 		children: [
@@ -52395,12 +52568,17 @@ var AccountPage = ({ userName, user, authLoading, authError, otpSent, pendingPho
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center gap-2 shrink-0",
-					children: [user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					children: [user ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						disabled: authLoading,
 						onClick: onSignOut,
 						className: "min-h-[42px] px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل الخروج" })]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل خروج" })]
+					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: handleOpenPhoneFlow,
+						className: "min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الدخول برقم التليفون" })]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: onReplaySplash,
@@ -52408,148 +52586,6 @@ var AccountPage = ({ userName, user, authLoading, authError, otpSent, pendingPho
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "شاشة البداية" })]
 					})]
 				})]
-			}),
-			!user && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "bg-white rounded-2xl border border-sky-200 p-5 sm:p-6 space-y-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-start gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-11 h-11 rounded-xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-5 h-5" })
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-lg font-bold text-[#0B2545]",
-							children: "تسجيل الدخول برقم الهاتف"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
-							children: "أدخل رقم هاتفك ليصلك كود تحقق عبر رسالة SMS وتدخل إلى حسابك على Firebase."
-						})] })]
-					}),
-					!otpSent ? /* @__PURE__ */ import_jsx_runtime.jsx("form", {
-						onSubmit: handleSendSubmit,
-						className: "space-y-3",
-						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-								htmlFor: "forsa-phone-input",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
-								children: "رقم الهاتف (مصر)"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-col sm:flex-row gap-2.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "forsa-phone-input",
-									type: "tel",
-									inputMode: "tel",
-									dir: "ltr",
-									required: true,
-									value: phoneInput,
-									onChange: (e) => setPhoneInput(e.target.value),
-									placeholder: "01012345678",
-									className: "flex-1 min-h-[44px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 tabular-nums text-left"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "submit",
-									disabled: authLoading,
-									className: "min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري إرسال الكود..." : "إرسال كود SMS" })]
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-[11px] text-slate-500 mt-1.5",
-								children: [
-									"يُقبل الرقم المصري مثل ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										dir: "ltr",
-										className: "inline-block font-semibold",
-										children: "01012345678"
-									}),
-									" أو بالصيغة الدولية ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										dir: "ltr",
-										className: "inline-block font-semibold",
-										children: "+201012345678"
-									}),
-									"."
-								]
-							})
-						] })
-					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-						onSubmit: handleVerifySubmit,
-						className: "space-y-3",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-slate-700",
-								children: [
-									"تم إرسال كود تحقق مكون من 6 أرقام إلى الرقم",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										dir: "ltr",
-										className: "inline-block font-bold text-[#0B2545] tabular-nums",
-										children: pendingPhone
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-								htmlFor: "forsa-otp-input",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
-								children: "كود التحقق (6 أرقام)"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-col sm:flex-row gap-2.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "forsa-otp-input",
-									type: "text",
-									inputMode: "numeric",
-									autoComplete: "one-time-code",
-									maxLength: 6,
-									dir: "ltr",
-									required: true,
-									value: otpInput,
-									onChange: (e) => setOtpInput(e.target.value.replace(/\D/g, "").slice(0, 6)),
-									placeholder: "123456",
-									className: "flex-1 min-h-[44px] px-4 rounded-xl border border-slate-300 focus:border-[#16A34A] focus:outline-none text-base font-bold tracking-[0.25em] text-slate-900 bg-slate-50/50 tabular-nums text-center"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "submit",
-									disabled: authLoading || otpInput.length !== 6,
-									className: "min-h-[44px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري التأكيد..." : "تأكيد الكود والدخول" })]
-								})]
-							})] }),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								disabled: authLoading,
-								onClick: () => {
-									setOtpInput("");
-									onResetPhoneAuth();
-								},
-								className: "text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer disabled:opacity-60",
-								children: "تغيير الرقم أو إعادة الإرسال"
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", { id: RECAPTCHA_CONTAINER_ID }),
-					authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-start gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authError })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: onClearAuthError,
-							className: "font-bold underline shrink-0 cursor-pointer",
-							children: "إغلاق"
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "text-[11px] text-slate-500 border-t border-slate-100 pt-3 leading-relaxed",
-						children: [
-							"ملاحظة تشغيلية: لاستلام رسائل SMS الفعلية يجب تفعيل خيار ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Phone" }),
-							" داخل",
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Firebase Console → Authentication → Sign-in method" }),
-							" (ويمكن إضافة أرقام اختبار مجانية أثناء التطوير)."
-						]
-					})
-				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
@@ -52566,7 +52602,7 @@ var AccountPage = ({ userName, user, authLoading, authError, otpSent, pendingPho
 								children: "حالة ربط Firebase وقاعدة البيانات"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
-								children: user ? `متصل بـ Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}` : "أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول برقم هاتفك لحفظ ملفك ومنشوراتك على Cloud Firestore بشكل حقيقي وآمن."
+								children: user ? `متصل بـ Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}` : "أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. اضغط \"الدخول برقم التليفون\" لحفظ ملفك ومنشوراتك على Cloud Firestore."
 							})] })]
 						}), user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -52576,7 +52612,7 @@ var AccountPage = ({ userName, user, authLoading, authError, otpSent, pendingPho
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${cloudSyncing ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: cloudSyncing ? "جاري التحديث..." : "تحديث من السحابة" })]
 						})]
 					}),
-					user && authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-start gap-2",
@@ -52693,8 +52729,8 @@ var AccountPage = ({ userName, user, authLoading, authError, otpSent, pendingPho
 								/* @__PURE__ */ import_jsx_runtime.jsxs("ul", {
 									className: "space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5",
 									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تم تفعيل تسجيل الدخول برقم الهاتف فقط عبر Firebase Phone Auth (رسالة SMS)، مع ربط قاعدة بيانات Cloud Firestore وقواعد الحماية التي تفصل البيانات الخاصة والسير الذاتية وبيانات التراخيص والفيش الجنائي للمالك والإدارة فقط." }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تخزين الملفات الفعلية (Firebase Storage للصور وملفات PDF والسير الذاتية والرخص) يحتاج تفعيل خدمة Storage يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage." }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تم تفعيل تسجيل الدخول برقم التليفون فقط عبر Firebase Phone Auth (رسالة SMS بمفتاح مصر +20)، مع ربط Cloud Firestore وقواعد الحماية." }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تخزين الملفات الفعلية (Firebase Storage) يحتاج تفعيل الخدمة يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage." }),
 										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "المحادثات الفورية، ولوحة الإدارة المستقلة، وبوابة الدفع (20 ج.م للباحث و20 ج.م لكل إعلان وظيفة) غير مفعلة بعد." })
 									]
 								}),

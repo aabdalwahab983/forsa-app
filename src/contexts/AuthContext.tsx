@@ -57,7 +57,7 @@ function mapPhoneAuthErrorToArabic(err: unknown): string {
     case 'auth/invalid-phone-number':
       return 'رقم الهاتف غير صحيح. أدخل رقماً مصرياً مثل 01012345678 أو بصيغة دولية +201012345678.';
     case 'auth/invalid-verification-code':
-      return 'كود التحقق غير صحيح. تأكد من إدخال الأرقام الستة كما وصلتك في رسالة SMS.';
+      return 'الكود غلط حاول تاني';
     case 'auth/code-expired':
       return 'انتهت صلاحية كود التحقق. اضغط "تغيير الرقم أو إعادة الإرسال" لطلب كود جديد.';
     case 'auth/missing-verification-code':
