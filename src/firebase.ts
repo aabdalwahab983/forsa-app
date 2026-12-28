@@ -12,7 +12,7 @@ const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 auth.languageCode = 'ar';
 
-// Critical: Always pass the named Firestore Enterprise database ID.
+// Critical: Always pass the named/configured Firestore database ID.
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const firestoreDatabaseId = firebaseConfig.firestoreDatabaseId;
 export const firebaseProjectId = firebaseConfig.projectId;
@@ -33,13 +33,14 @@ export interface FirestoreErrorInfo {
   path: string | null;
   authInfo: {
     userId?: string;
-    phoneNumber?: string | null;
+    email?: string | null;
+    emailVerified?: boolean;
     isAnonymous?: boolean;
     tenantId?: string | null;
     providerInfo: {
       providerId: string;
       displayName: string | null;
-      phoneNumber: string | null;
+      email: string | null;
     }[];
   };
 }
@@ -53,14 +54,15 @@ export function handleFirestoreError(
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
       userId: auth.currentUser?.uid,
-      phoneNumber: auth.currentUser?.phoneNumber,
+      email: auth.currentUser?.email,
+      emailVerified: auth.currentUser?.emailVerified,
       isAnonymous: auth.currentUser?.isAnonymous,
       tenantId: auth.currentUser?.tenantId,
       providerInfo:
         auth.currentUser?.providerData.map((provider) => ({
           providerId: provider.providerId,
           displayName: provider.displayName,
-          phoneNumber: provider.phoneNumber,
+          email: provider.email,
         })) ?? [],
     },
     operationType,

@@ -18,10 +18,7 @@ service firebase.storage {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && (
-        request.auth.token.email_verified == true ||
-        (request.auth.token.phone_number is string && request.auth.token.phone_number.size() >= 8)
-      );
+      return isSignedIn();
     }
 
     function isOwner(uid) {

@@ -3,7 +3,7 @@ import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import { SplashScreen } from './components/SplashScreen';
 import { Toast, type ToastMessage } from './components/Toast';
-import { useAuth } from './contexts/AuthContext';
+import { useAuth, type AccountType } from './contexts/AuthContext';
 import {
   DEMO_COURIERS,
   DEMO_DELIVERIES,
@@ -80,7 +80,7 @@ function extractSafeErrorMessage(err: unknown, fallback: string): string {
     try {
       const parsed = JSON.parse(err.message) as { error?: string };
       if (parsed?.error?.includes('permission')) {
-        return 'تم رفض العملية بسبب الصلاحيات الأمنية. تأكد من تسجيل الدخول برقم هاتفك عبر كود SMS.';
+        return 'تم رفض العملية بسبب الصلاحيات الأمنية. تأكد من تسجيل الدخول بحسابك أولاً.';
       }
       if (parsed?.error) return fallback;
     } catch {
@@ -97,11 +97,9 @@ export default function App() {
     authReady,
     authLoading,
     authError,
-    otpSent,
-    pendingPhone,
-    sendPhoneOtp,
-    verifyPhoneOtp,
-    resetPhoneAuth,
+    signInWithEmail,
+    signUpWithEmail,
+    resetPasswordByEmail,
     signOutUser,
     clearAuthError,
   } = useAuth();
@@ -147,7 +145,11 @@ export default function App() {
     loadFromStorage(STORAGE_KEYS.notifications, INITIAL_NOTIFICATIONS)
   );
 
-  // Real Cloud Firestore state (loaded ONLY when authenticated via Phone Auth SMS)
+  const [accountType, setAccountType] = useState<AccountType | null>(() =>
+    loadFromStorage<AccountType | null>('forsa_account_type_v1', null)
+  );
+
+  // Real Cloud Firestore state (loaded ONLY when authenticated via Email/Password)
   const [cloudConnected, setCloudConnected] = useState<boolean | null>(null);
   const [cloudSyncing, setCloudSyncing] = useState(false);
   const [migratingProfile, setMigratingProfile] = useState(false);
@@ -171,6 +173,7 @@ export default function App() {
   useEffect(() => saveToStorage(STORAGE_KEYS.likedPosts, likedPostIds), [likedPostIds]);
   useEffect(() => saveToStorage(STORAGE_KEYS.roles, activeRoles), [activeRoles]);
   useEffect(() => saveToStorage(STORAGE_KEYS.notifications, localNotifications), [localNotifications]);
+  useEffect(() => saveToStorage('forsa_account_type_v1', accountType), [accountType]);
 
   const showToast = useCallback((text: string, tone: 'success' | 'info' = 'success') => {
     setToast({ id: createId('toast'), text, tone });
@@ -763,8 +766,7 @@ export default function App() {
             user={user}
             authLoading={authLoading}
             authError={authError}
-            otpSent={otpSent}
-            pendingPhone={pendingPhone}
+            accountType={accountType}
             cloudConnected={cloudConnected}
             cloudSyncing={cloudSyncing}
             cloudSyncedStats={{
@@ -772,21 +774,43 @@ export default function App() {
               products: cloudProducts.length,
               deliveries: cloudDeliveries.length,
             }}
-            onSendOtp={(phone, containerId) => {
-              void sendPhoneOtp(phone, containerId).then((sent) => {
-                if (sent) {
-                  showToast('تم إرسال كود التحقق عبر رسالة SMS');
-                }
-              });
-            }}
-            onVerifyOtp={(code) => {
-              void verifyPhoneOtp(code).then((signedIn) => {
+            onSignInEmail={(email, password) => {
+              void signInWithEmail(email, password).then((signedIn) => {
                 if (signedIn) {
-                  showToast('تم تأكيد رقم الهاتف وتسجيل الدخول بنجاح');
+                  showToast('تم تسجيل الدخول بنجاح');
+                  handleNavigate('home');
                 }
               });
             }}
-            onResetPhoneAuth={resetPhoneAuth}
+            onSignUpEmail={(name, email, password, chosenType) => {
+              void signUpWithEmail(name, email, password, chosenType).then((createdUser) => {
+                if (createdUser) {
+                  const mappedRoles: UserRole[] =
+                    chosenType === 'worker' ? ['job_seeker', 'seller'] : ['buyer'];
+                  setAccountType(chosenType);
+                  setActiveRoles(mappedRoles);
+                  setSeekerProfile((prev) => ({ ...prev, fullName: name.trim() || prev.fullName }));
+                  void saveUserPublicDoc(
+                    createdUser,
+                    name.trim(),
+                    mappedRoles,
+                    seekerProfile.governorate,
+                    seekerProfile.city
+                  ).catch(() => {
+                    // Non-blocking: user can still use the app while rules sync in console.
+                  });
+                  showToast('تم إنشاء حسابك وتسجيل الدخول بنجاح');
+                  handleNavigate('home');
+                }
+              });
+            }}
+            onResetPassword={async (email) => {
+              const sent = await resetPasswordByEmail(email);
+              if (sent) {
+                showToast('تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك', 'info');
+              }
+              return sent;
+            }}
             onSignOut={() => {
               void signOutUser().then(() => {
                 showToast('تم تسجيل الخروج والعودة للمعاينة المحلية', 'info');
@@ -821,7 +845,7 @@ export default function App() {
               ? showDemoFallbackInCloud
                 ? 'متصل بـ Cloud Firestore مع عرض بيانات معاينة إضافية'
                 : 'متصل بـ Cloud Firestore — بيانات حقيقية فقط'
-              : 'وضع المعاينة المحلية — سجّل الدخول برقم هاتفك للحفظ في Firebase'}
+              : 'وضع المعاينة المحلية — سجّل الدخول بالإيميل للحفظ في Firebase'}
           </span>
         </div>
       </footer>

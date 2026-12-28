@@ -7,15 +7,18 @@ import {
   Cloud,
   CloudOff,
   KeyRound,
+  LogIn,
   LogOut,
-  Phone,
+  Mail,
   RefreshCw,
   RotateCcw,
   Shield,
   Upload,
   UserCheck,
+  UserPlus,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import type { AccountType } from '../contexts/AuthContext';
 import { ROLE_LABELS } from '../data/demoData';
 import type {
   AppNotification,
@@ -25,15 +28,14 @@ import type {
   UserRole,
 } from '../types/forsa';
 
-const RECAPTCHA_CONTAINER_ID = 'forsa-recaptcha-container';
+type AuthScreenMode = 'closed' | 'login' | 'signup' | 'reset';
 
 interface AccountPageProps {
   userName: string;
   user: User | null;
   authLoading: boolean;
   authError: string | null;
-  otpSent: boolean;
-  pendingPhone: string | null;
+  accountType: AccountType | null;
   cloudConnected: boolean | null;
   cloudSyncing: boolean;
   cloudSyncedStats: {
@@ -41,9 +43,9 @@ interface AccountPageProps {
     products: number;
     deliveries: number;
   };
-  onSendOtp: (phone: string, containerId: string) => void;
-  onVerifyOtp: (code: string) => void;
-  onResetPhoneAuth: () => void;
+  onSignInEmail: (email: string, password: string) => void;
+  onSignUpEmail: (name: string, email: string, password: string, accountType: AccountType) => void;
+  onResetPassword: (email: string) => Promise<boolean>;
   onSignOut: () => void;
   onClearAuthError: () => void;
   onRefreshCloud: () => void;
@@ -74,14 +76,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   user,
   authLoading,
   authError,
-  otpSent,
-  pendingPhone,
+  accountType,
   cloudConnected,
   cloudSyncing,
   cloudSyncedStats,
-  onSendOtp,
-  onVerifyOtp,
-  onResetPhoneAuth,
+  onSignInEmail,
+  onSignUpEmail,
+  onResetPassword,
   onSignOut,
   onClearAuthError,
   onRefreshCloud,
@@ -101,49 +102,55 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   onNavigate,
   onReplaySplash,
 }) => {
-  const [showPhoneFlow, setShowPhoneFlow] = useState(false);
-  const [localDigits, setLocalDigits] = useState('');
-  const [otpInput, setOtpInput] = useState('');
+  const [authMode, setAuthMode] = useState<AuthScreenMode>('closed');
+  const [nameInput, setNameInput] = useState('');
+  const [emailInput, setEmailInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [selectedType, setSelectedType] = useState<AccountType>('client');
+  const [resetSent, setResetSent] = useState(false);
 
   useEffect(() => {
     if (user) {
-      setShowPhoneFlow(false);
-      setOtpInput('');
+      setAuthMode('closed');
+      setPasswordInput('');
+      setResetSent(false);
     }
   }, [user]);
 
-  const displayTitle = user ? userName || 'مستخدم فرصة' : userName;
+  const displayTitle = user ? user.displayName || userName || 'مستخدم فرصة' : userName;
 
-  const handleOpenPhoneFlow = () => {
+  const openMode = (mode: AuthScreenMode) => {
     onClearAuthError();
-    setShowPhoneFlow(true);
+    setResetSent(false);
+    setAuthMode(mode);
   };
 
-  const handleBackFromPhoneFlow = () => {
-    setOtpInput('');
-    onResetPhoneAuth();
-    setShowPhoneFlow(false);
-  };
-
-  const handleSendSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = localDigits.replace(/\D/g, '').replace(/^0+/, '');
-    const fullPhone = cleaned ? `+20${cleaned}` : '';
-    onSendOtp(fullPhone, RECAPTCHA_CONTAINER_ID);
+    onSignInEmail(emailInput, passwordInput);
   };
 
-  const handleVerifySubmit = (e: React.FormEvent) => {
+  const handleSignupSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onVerifyOtp(otpInput);
+    onSignUpEmail(nameInput, emailInput, passwordInput, selectedType);
   };
 
-  // Dedicated Phone Number (+20) and 6-Digit SMS Verification Screens
-  if (!user && showPhoneFlow) {
+  const handleResetSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setResetSent(false);
+    const ok = await onResetPassword(emailInput);
+    if (ok) {
+      setResetSent(true);
+    }
+  };
+
+  // Dedicated Email/Password Login, Sign Up, and Password Reset views
+  if (!user && authMode !== 'closed') {
     return (
       <div className="max-w-lg mx-auto py-4 space-y-5 animate-forsa-fade-up">
         <button
           type="button"
-          onClick={handleBackFromPhoneFlow}
+          onClick={() => openMode('closed')}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2545] hover:text-[#0284C7] cursor-pointer"
         >
           <ArrowRight className="w-4 h-4" />
@@ -153,51 +160,72 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         <section className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5 shadow-sm">
           <div className="flex items-start gap-3">
             <div className="w-12 h-12 rounded-2xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0">
-              {otpSent ? <KeyRound className="w-6 h-6" /> : <Phone className="w-6 h-6" />}
+              {authMode === 'signup' ? (
+                <UserPlus className="w-6 h-6" />
+              ) : authMode === 'reset' ? (
+                <KeyRound className="w-6 h-6" />
+              ) : (
+                <LogIn className="w-6 h-6" />
+              )}
             </div>
             <div>
               <h1 className="font-display text-xl font-extrabold text-[#0B2545]">
-                {otpSent ? 'تأكيد كود التحقق' : 'الدخول برقم التليفون'}
+                {authMode === 'signup'
+                  ? 'إنشاء حساب جديد'
+                  : authMode === 'reset'
+                  ? 'نسيت كلمة السر'
+                  : 'تسجيل الدخول'}
               </h1>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                {otpSent
-                  ? 'أدخل الكود المكون من 6 أرقام الذي وصلك في رسالة SMS.'
-                  : 'أدخل رقم تليفونك بمفتاح مصر (+20) وسنرسل لك كود تأكيد عبر SMS.'}
+                {authMode === 'signup'
+                  ? 'أنشئ حسابك الجديد بالإيميل وكلمة السر وحدد نوع الحساب.'
+                  : authMode === 'reset'
+                  ? 'أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة السر.'
+                  : 'أدخل بريدك الإلكتروني وكلمة السر للدخول إلى حسابك.'}
               </p>
             </div>
           </div>
 
-          {!otpSent ? (
-            <form onSubmit={handleSendSubmit} className="space-y-4">
+          {authMode === 'login' && (
+            <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
                 <label
-                  htmlFor="forsa-phone-input"
+                  htmlFor="forsa-login-email"
                   className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  رقم التليفون
+                  الإيميل
                 </label>
-                <div
+                <input
+                  id="forsa-login-email"
+                  type="email"
                   dir="ltr"
-                  className="flex items-stretch rounded-xl border border-slate-300 focus-within:border-[#0EA5E9] overflow-hidden bg-slate-50/50"
+                  autoComplete="email"
+                  required
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="forsa-login-password"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  <span className="inline-flex items-center justify-center px-3.5 bg-slate-100 border-r border-slate-300 text-sm font-bold text-[#0B2545] tabular-nums select-none">
-                    +20
-                  </span>
-                  <input
-                    id="forsa-phone-input"
-                    type="tel"
-                    inputMode="tel"
-                    dir="ltr"
-                    required
-                    value={localDigits}
-                    onChange={(e) => setLocalDigits(e.target.value.replace(/[^\d\s-]/g, ''))}
-                    placeholder="1012345678"
-                    className="flex-1 min-h-[48px] px-3.5 bg-transparent focus:outline-none text-sm font-medium text-slate-900 tabular-nums text-left"
-                  />
-                </div>
-                <p className="text-[11px] text-slate-500 mt-1.5">
-                  مثال: <span dir="ltr" className="inline-block font-semibold">1012345678</span> أو <span dir="ltr" className="inline-block font-semibold">01012345678</span>
-                </p>
+                  كلمة السر
+                </label>
+                <input
+                  id="forsa-login-password"
+                  type="password"
+                  dir="ltr"
+                  autoComplete="current-password"
+                  required
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                />
               </div>
 
               <button
@@ -205,66 +233,199 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 disabled={authLoading}
                 className="w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
-                <Phone className="w-4 h-4" />
-                <span>{authLoading ? 'جاري إرسال الكود...' : 'إرسال'}</span>
+                <LogIn className="w-4 h-4" />
+                <span>{authLoading ? 'جاري الدخول...' : 'تسجيل الدخول'}</span>
               </button>
+
+              <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => openMode('reset')}
+                  className="font-semibold text-[#0284C7] hover:underline cursor-pointer"
+                >
+                  نسيت كلمة السر؟
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openMode('signup')}
+                  className="font-semibold text-[#15803D] hover:underline cursor-pointer"
+                >
+                  إنشاء حساب جديد
+                </button>
+              </div>
             </form>
-          ) : (
-            <form onSubmit={handleVerifySubmit} className="space-y-4">
-              <div className="rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-slate-700 text-center">
-                تم إرسال كود SMS إلى{' '}
-                <span dir="ltr" className="inline-block font-bold text-[#0B2545] tabular-nums">
-                  {pendingPhone}
-                </span>
+          )}
+
+          {authMode === 'signup' && (
+            <form onSubmit={handleSignupSubmit} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="forsa-signup-name"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  الاسم
+                </label>
+                <input
+                  id="forsa-signup-name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={nameInput}
+                  onChange={(e) => setNameInput(e.target.value)}
+                  placeholder="اكتب اسمك الكامل"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50"
+                />
               </div>
 
               <div>
                 <label
-                  htmlFor="forsa-otp-input"
+                  htmlFor="forsa-signup-email"
                   className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  كود التحقق (6 أرقام)
+                  الإيميل
                 </label>
                 <input
-                  id="forsa-otp-input"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={6}
+                  id="forsa-signup-email"
+                  type="email"
                   dir="ltr"
+                  autoComplete="email"
                   required
-                  value={otpInput}
-                  onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="123456"
-                  className="w-full min-h-[52px] px-4 rounded-xl border border-slate-300 focus:border-[#16A34A] focus:outline-none text-xl font-extrabold tracking-[0.35em] text-slate-900 bg-slate-50/50 tabular-nums text-center"
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="forsa-signup-password"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  كلمة السر
+                </label>
+                <input
+                  id="forsa-signup-password"
+                  type="password"
+                  dir="ltr"
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="6 أحرف على الأقل"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                />
+              </div>
+
+              <div>
+                <span className="block text-xs font-semibold text-slate-700 mb-2">
+                  نوع الحساب
+                </span>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedType('client')}
+                    aria-pressed={selectedType === 'client'}
+                    className={`min-h-[48px] px-3 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                      selectedType === 'client'
+                        ? 'border-[#0EA5E9] bg-sky-50 text-[#0B2545]'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <CheckCircle2
+                      className={`w-4 h-4 ${selectedType === 'client' ? 'text-[#0284C7]' : 'text-slate-300'}`}
+                    />
+                    <span>عميل</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedType('worker')}
+                    aria-pressed={selectedType === 'worker'}
+                    className={`min-h-[48px] px-3 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                      selectedType === 'worker'
+                        ? 'border-[#16A34A] bg-emerald-50 text-[#0B2545]'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <CheckCircle2
+                      className={`w-4 h-4 ${selectedType === 'worker' ? 'text-[#16A34A]' : 'text-slate-300'}`}
+                    />
+                    <span>صنايعي</span>
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>{authLoading ? 'جاري إنشاء الحساب...' : 'إنشاء حساب جديد'}</span>
+              </button>
+
+              <p className="text-center text-xs text-slate-600">
+                لديك حساب بالفعل؟{' '}
+                <button
+                  type="button"
+                  onClick={() => openMode('login')}
+                  className="font-bold text-[#0284C7] hover:underline cursor-pointer"
+                >
+                  تسجيل الدخول
+                </button>
+              </p>
+            </form>
+          )}
+
+          {authMode === 'reset' && (
+            <form onSubmit={(e) => void handleResetSubmit(e)} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="forsa-reset-email"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  الإيميل المسجل
+                </label>
+                <input
+                  id="forsa-reset-email"
+                  type="email"
+                  dir="ltr"
+                  autoComplete="email"
+                  required
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
                 />
               </div>
 
               <button
                 type="submit"
-                disabled={authLoading || otpInput.length !== 6}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                disabled={authLoading}
+                className="w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
-                <KeyRound className="w-4 h-4" />
-                <span>{authLoading ? 'جاري التأكيد...' : 'تأكيد الكود'}</span>
+                <Mail className="w-4 h-4" />
+                <span>{authLoading ? 'جاري الإرسال...' : 'إرسال رابط إعادة التعيين'}</span>
               </button>
 
-              <button
-                type="button"
-                disabled={authLoading}
-                onClick={() => {
-                  setOtpInput('');
-                  onResetPhoneAuth();
-                }}
-                className="w-full text-xs font-semibold text-[#0284C7] hover:underline py-1 cursor-pointer disabled:opacity-60"
-              >
-                تغيير الرقم أو إعادة الإرسال
-              </button>
+              {resetSent && (
+                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800 font-semibold">
+                  تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك الإلكتروني.
+                </div>
+              )}
+
+              <p className="text-center text-xs">
+                <button
+                  type="button"
+                  onClick={() => openMode('login')}
+                  className="font-bold text-[#0284C7] hover:underline cursor-pointer"
+                >
+                  رجوع إلى تسجيل الدخول
+                </button>
+              </p>
             </form>
           )}
-
-          {/* Invisible reCAPTCHA mount element for Firebase Phone Auth */}
-          <div id={RECAPTCHA_CONTAINER_ID} />
 
           {authError && (
             <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800">
@@ -301,10 +462,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <p className="text-xs text-slate-500 mt-0.5 truncate">
               {user ? (
                 <>
-                  <span dir="ltr" className="inline-block font-semibold text-slate-700 tabular-nums">
-                    {user.phoneNumber ?? 'رقم هاتف'}
+                  <span dir="ltr" className="inline-block font-semibold text-slate-700">
+                    {user.email ?? 'حساب بريد إلكتروني'}
                   </span>
-                  {' · رقم موثّق عبر SMS'}
+                  {accountType
+                    ? ` · ${accountType === 'worker' ? 'صنايعي' : 'عميل'}`
+                    : ` · ${activeRoles.length} أدوار مفعلة`}
                 </>
               ) : (
                 `معاينة محلية · ${activeRoles.length} أدوار مفعلة`
@@ -324,14 +487,24 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <span>تسجيل خروج</span>
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={handleOpenPhoneFlow}
-              className="min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Phone className="w-4 h-4" />
-              <span>الدخول برقم التليفون</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => openMode('login')}
+                className="min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>تسجيل الدخول</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => openMode('signup')}
+                className="min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>إنشاء حساب</span>
+              </button>
+            </>
           )}
           <button
             type="button"
@@ -368,7 +541,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
                 {user
                   ? `متصل بـ Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}`
-                  : 'أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. اضغط "الدخول برقم التليفون" لحفظ ملفك ومنشوراتك على Cloud Firestore.'}
+                  : 'أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول بالإيميل وكلمة السر لحفظ ملفك ومنشوراتك على Cloud Firestore.'}
               </p>
             </div>
           </div>
@@ -506,7 +679,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <h2 className="font-display text-base font-bold">الخدمات المفعّلة وما يحتاج إعداداً يدوياً</h2>
             </div>
             <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5">
-              <li>تم تفعيل تسجيل الدخول برقم التليفون فقط عبر Firebase Phone Auth (رسالة SMS بمفتاح مصر +20)، مع ربط Cloud Firestore وقواعد الحماية.</li>
+              <li>تم تفعيل تسجيل الدخول وإنشاء الحساب واستعادة كلمة السر بالإيميل فقط عبر Firebase Email/Password Auth مع ربط Cloud Firestore.</li>
               <li>تخزين الملفات الفعلية (Firebase Storage) يحتاج تفعيل الخدمة يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage.</li>
               <li>المحادثات الفورية، ولوحة الإدارة المستقلة، وبوابة الدفع (20 ج.م للباحث و20 ج.م لكل إعلان وظيفة) غير مفعلة بعد.</li>
             </ul>
