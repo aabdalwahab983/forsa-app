@@ -1,12 +1,12 @@
 {
   "projectId": "forsa-app-932d9",
-  "appId": "1:144315982823:android:d6ab359dc45cdf85f3d342",
-  "apiKey": "AIzaSyBcclWip8rR9ArcwfCMRFG6ADOMgRCCyXQ",
+  "appId": "1:144315982823:web:42d1b0309b29e9baf3d342",
+  "apiKey": "AIzaSyCVqJrnBdU883feK7uPh_62_0vs2Q4GSe0",
   "authDomain": "forsa-app-932d9.firebaseapp.com",
   "firestoreDatabaseId": "(default)",
   "storageBucket": "forsa-app-932d9.firebasestorage.app",
   "messagingSenderId": "144315982823",
-  "measurementId": "",
+  "measurementId": "G-GQ48DCTN2Y",
   "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
