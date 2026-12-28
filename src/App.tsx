@@ -80,7 +80,7 @@ function extractSafeErrorMessage(err: unknown, fallback: string): string {
     try {
       const parsed = JSON.parse(err.message) as { error?: string };
       if (parsed?.error?.includes('permission')) {
-        return 'تم رفض العملية بسبب الصلاحيات الأمنية. تأكد من تسجيل الدخول بحساب Google موثّق.';
+        return 'تم رفض العملية بسبب الصلاحيات الأمنية. تأكد من تسجيل الدخول برقم هاتفك عبر كود SMS.';
       }
       if (parsed?.error) return fallback;
     } catch {
@@ -92,8 +92,19 @@ function extractSafeErrorMessage(err: unknown, fallback: string): string {
 }
 
 export default function App() {
-  const { user, authReady, authLoading, authError, signInWithGoogle, signOutUser, clearAuthError } =
-    useAuth();
+  const {
+    user,
+    authReady,
+    authLoading,
+    authError,
+    otpSent,
+    pendingPhone,
+    sendPhoneOtp,
+    verifyPhoneOtp,
+    resetPhoneAuth,
+    signOutUser,
+    clearAuthError,
+  } = useAuth();
 
   const [showSplash, setShowSplash] = useState(true);
   const [activeTab, setActiveTab] = useState<AppTab>('home');
@@ -136,7 +147,7 @@ export default function App() {
     loadFromStorage(STORAGE_KEYS.notifications, INITIAL_NOTIFICATIONS)
   );
 
-  // Real Cloud Firestore state (loaded ONLY when authenticated with Google)
+  // Real Cloud Firestore state (loaded ONLY when authenticated via Phone Auth SMS)
   const [cloudConnected, setCloudConnected] = useState<boolean | null>(null);
   const [cloudSyncing, setCloudSyncing] = useState(false);
   const [migratingProfile, setMigratingProfile] = useState(false);
@@ -752,6 +763,8 @@ export default function App() {
             user={user}
             authLoading={authLoading}
             authError={authError}
+            otpSent={otpSent}
+            pendingPhone={pendingPhone}
             cloudConnected={cloudConnected}
             cloudSyncing={cloudSyncing}
             cloudSyncedStats={{
@@ -759,13 +772,21 @@ export default function App() {
               products: cloudProducts.length,
               deliveries: cloudDeliveries.length,
             }}
-            onSignInGoogle={() => {
-              void signInWithGoogle().then((signedIn) => {
-                if (signedIn) {
-                  showToast('تم تسجيل الدخول بحساب Google بنجاح');
+            onSendOtp={(phone, containerId) => {
+              void sendPhoneOtp(phone, containerId).then((sent) => {
+                if (sent) {
+                  showToast('تم إرسال كود التحقق عبر رسالة SMS');
                 }
               });
             }}
+            onVerifyOtp={(code) => {
+              void verifyPhoneOtp(code).then((signedIn) => {
+                if (signedIn) {
+                  showToast('تم تأكيد رقم الهاتف وتسجيل الدخول بنجاح');
+                }
+              });
+            }}
+            onResetPhoneAuth={resetPhoneAuth}
             onSignOut={() => {
               void signOutUser().then(() => {
                 showToast('تم تسجيل الخروج والعودة للمعاينة المحلية', 'info');
@@ -800,7 +821,7 @@ export default function App() {
               ? showDemoFallbackInCloud
                 ? 'متصل بـ Cloud Firestore مع عرض بيانات معاينة إضافية'
                 : 'متصل بـ Cloud Firestore — بيانات حقيقية فقط'
-              : 'وضع المعاينة المحلية — سجّل الدخول بحساب Google للحفظ في Firebase'}
+              : 'وضع المعاينة المحلية — سجّل الدخول برقم هاتفك للحفظ في Firebase'}
           </span>
         </div>
       </footer>

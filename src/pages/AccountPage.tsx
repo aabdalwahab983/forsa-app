@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AlertCircle,
   Bell,
   CheckCircle2,
   Cloud,
   CloudOff,
-  LogIn,
+  KeyRound,
   LogOut,
+  Phone,
   RefreshCw,
   RotateCcw,
   Shield,
@@ -23,11 +24,15 @@ import type {
   UserRole,
 } from '../types/forsa';
 
+const RECAPTCHA_CONTAINER_ID = 'forsa-recaptcha-container';
+
 interface AccountPageProps {
   userName: string;
   user: User | null;
   authLoading: boolean;
   authError: string | null;
+  otpSent: boolean;
+  pendingPhone: string | null;
   cloudConnected: boolean | null;
   cloudSyncing: boolean;
   cloudSyncedStats: {
@@ -35,7 +40,9 @@ interface AccountPageProps {
     products: number;
     deliveries: number;
   };
-  onSignInGoogle: () => void;
+  onSendOtp: (phone: string, containerId: string) => void;
+  onVerifyOtp: (code: string) => void;
+  onResetPhoneAuth: () => void;
   onSignOut: () => void;
   onClearAuthError: () => void;
   onRefreshCloud: () => void;
@@ -66,10 +73,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   user,
   authLoading,
   authError,
+  otpSent,
+  pendingPhone,
   cloudConnected,
   cloudSyncing,
   cloudSyncedStats,
-  onSignInGoogle,
+  onSendOtp,
+  onVerifyOtp,
+  onResetPhoneAuth,
   onSignOut,
   onClearAuthError,
   onRefreshCloud,
@@ -89,38 +100,49 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   onNavigate,
   onReplaySplash,
 }) => {
-  const displayTitle = user ? user.displayName || userName : userName;
+  const [phoneInput, setPhoneInput] = useState('');
+  const [otpInput, setOtpInput] = useState('');
+
+  const displayTitle = user ? userName || 'مستخدم فرصة' : userName;
+
+  const handleSendSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSendOtp(phoneInput, RECAPTCHA_CONTAINER_ID);
+  };
+
+  const handleVerifySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onVerifyOtp(otpInput);
+  };
 
   return (
     <div className="space-y-6 animate-forsa-fade-up">
       {/* Account Hero */}
       <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          {user?.photoURL ? (
-            <img
-              src={user.photoURL}
-              alt={displayTitle}
-              referrerPolicy="no-referrer"
-              className="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0"
-            />
-          ) : (
-            <div className="w-14 h-14 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center shrink-0">
-              <UserCheck className="w-7 h-7" />
-            </div>
-          )}
+          <div className="w-14 h-14 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center shrink-0">
+            <UserCheck className="w-7 h-7" />
+          </div>
           <div className="min-w-0">
             <h1 className="font-display text-2xl font-extrabold text-[#0B2545] truncate">
               {displayTitle}
             </h1>
             <p className="text-xs text-slate-500 mt-0.5 truncate">
-              {user
-                ? `${user.email ?? 'حساب Google'} · ${user.emailVerified ? 'بريد موثّق' : 'بانتظار توثيق البريد'}`
-                : `معاينة محلية · ${activeRoles.length} أدوار مفعلة`}
+              {user ? (
+                <>
+                  <span dir="ltr" className="inline-block font-semibold text-slate-700 tabular-nums">
+                    {user.phoneNumber ?? 'رقم هاتف'}
+                  </span>
+                  {' · رقم موثّق عبر SMS'}
+                </>
+              ) : (
+                `معاينة محلية · ${activeRoles.length} أدوار مفعلة`
+              )}
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {user ? (
+          {user && (
             <button
               type="button"
               disabled={authLoading}
@@ -129,16 +151,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             >
               <LogOut className="w-4 h-4" />
               <span>تسجيل الخروج</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              disabled={authLoading}
-              onClick={onSignInGoogle}
-              className="min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-            >
-              <LogIn className="w-4 h-4" />
-              <span>{authLoading ? 'جاري الدخول...' : 'الدخول بحساب Google'}</span>
             </button>
           )}
           <button
@@ -151,6 +163,137 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           </button>
         </div>
       </section>
+
+      {/* Phone Auth (SMS OTP) Login Card — shown when signed out */}
+      {!user && (
+        <section className="bg-white rounded-2xl border border-sky-200 p-5 sm:p-6 space-y-4">
+          <div className="flex items-start gap-3">
+            <div className="w-11 h-11 rounded-xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0">
+              <Phone className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#0B2545]">
+                تسجيل الدخول برقم الهاتف
+              </h2>
+              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                أدخل رقم هاتفك ليصلك كود تحقق عبر رسالة SMS وتدخل إلى حسابك على Firebase.
+              </p>
+            </div>
+          </div>
+
+          {!otpSent ? (
+            <form onSubmit={handleSendSubmit} className="space-y-3">
+              <div>
+                <label
+                  htmlFor="forsa-phone-input"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  رقم الهاتف (مصر)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    id="forsa-phone-input"
+                    type="tel"
+                    inputMode="tel"
+                    dir="ltr"
+                    required
+                    value={phoneInput}
+                    onChange={(e) => setPhoneInput(e.target.value)}
+                    placeholder="01012345678"
+                    className="flex-1 min-h-[44px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 tabular-nums text-left"
+                  />
+                  <button
+                    type="submit"
+                    disabled={authLoading}
+                    className="min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>{authLoading ? 'جاري إرسال الكود...' : 'إرسال كود SMS'}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1.5">
+                  يُقبل الرقم المصري مثل <span dir="ltr" className="inline-block font-semibold">01012345678</span> أو بالصيغة الدولية <span dir="ltr" className="inline-block font-semibold">+201012345678</span>.
+                </p>
+              </div>
+            </form>
+          ) : (
+            <form onSubmit={handleVerifySubmit} className="space-y-3">
+              <div className="rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-slate-700">
+                تم إرسال كود تحقق مكون من 6 أرقام إلى الرقم{' '}
+                <span dir="ltr" className="inline-block font-bold text-[#0B2545] tabular-nums">
+                  {pendingPhone}
+                </span>
+              </div>
+              <div>
+                <label
+                  htmlFor="forsa-otp-input"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  كود التحقق (6 أرقام)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    id="forsa-otp-input"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    dir="ltr"
+                    required
+                    value={otpInput}
+                    onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="123456"
+                    className="flex-1 min-h-[44px] px-4 rounded-xl border border-slate-300 focus:border-[#16A34A] focus:outline-none text-base font-bold tracking-[0.25em] text-slate-900 bg-slate-50/50 tabular-nums text-center"
+                  />
+                  <button
+                    type="submit"
+                    disabled={authLoading || otpInput.length !== 6}
+                    className="min-h-[44px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
+                  >
+                    <KeyRound className="w-4 h-4" />
+                    <span>{authLoading ? 'جاري التأكيد...' : 'تأكيد الكود والدخول'}</span>
+                  </button>
+                </div>
+              </div>
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={() => {
+                  setOtpInput('');
+                  onResetPhoneAuth();
+                }}
+                className="text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer disabled:opacity-60"
+              >
+                تغيير الرقم أو إعادة الإرسال
+              </button>
+            </form>
+          )}
+
+          {/* Invisible reCAPTCHA mount element for Firebase Phone Auth */}
+          <div id={RECAPTCHA_CONTAINER_ID} />
+
+          {authError && (
+            <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{authError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={onClearAuthError}
+                className="font-bold underline shrink-0 cursor-pointer"
+              >
+                إغلاق
+              </button>
+            </div>
+          )}
+
+          <p className="text-[11px] text-slate-500 border-t border-slate-100 pt-3 leading-relaxed">
+            ملاحظة تشغيلية: لاستلام رسائل SMS الفعلية يجب تفعيل خيار <strong>Phone</strong> داخل{' '}
+            <strong>Firebase Console → Authentication → Sign-in method</strong> (ويمكن إضافة أرقام اختبار مجانية أثناء التطوير).
+          </p>
+        </section>
+      )}
 
       {/* Firebase Connection & Migration Panel */}
       <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
@@ -175,8 +318,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </h2>
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
                 {user
-                  ? `متصل بحسابك الحقيقي على Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}`
-                  : 'أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول بحساب Google لحفظ ملفك ومنشوراتك على Cloud Firestore بشكل حقيقي وآمن.'}
+                  ? `متصل بـ Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}`
+                  : 'أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول برقم هاتفك لحفظ ملفك ومنشوراتك على Cloud Firestore بشكل حقيقي وآمن.'}
               </p>
             </div>
           </div>
@@ -194,7 +337,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
         </div>
 
-        {authError && (
+        {user && authError && (
           <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800">
             <div className="flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -314,9 +457,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <h2 className="font-display text-base font-bold">الخدمات المفعّلة وما يحتاج إعداداً يدوياً</h2>
             </div>
             <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5">
-              <li>تم تفعيل تسجيل الدخول بحساب Google وربط قاعدة بيانات Cloud Firestore مع نشر قواعد حماية صارمة تفصل البيانات الخاصة والسير الذاتية وبيانات التراخيص والفيش الجنائي للمالك والإدارة فقط.</li>
-              <li>تخزين الملفات الفعلية (Firebase Storage للصور وملفات PDF والسير الذاتية والرخص) يحتاج تفعيل خدمة Storage يدوياً من لوحة Firebase Console وإضافة قواعد حماية الملفات قبل تفعيل الرفع الحقيقي.</li>
-              <li>التوثيق برقم الهاتف (OTP)، والمحادثات الفورية، ولوحة الإدارة المستقلة، وبوابة الدفع (20 ج.م للباحث و20 ج.م لكل إعلان وظيفة) غير مفعلة بعد.</li>
+              <li>تم تفعيل تسجيل الدخول برقم الهاتف فقط عبر Firebase Phone Auth (رسالة SMS)، مع ربط قاعدة بيانات Cloud Firestore وقواعد الحماية التي تفصل البيانات الخاصة والسير الذاتية وبيانات التراخيص والفيش الجنائي للمالك والإدارة فقط.</li>
+              <li>تخزين الملفات الفعلية (Firebase Storage للصور وملفات PDF والسير الذاتية والرخص) يحتاج تفعيل خدمة Storage يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage.</li>
+              <li>المحادثات الفورية، ولوحة الإدارة المستقلة، وبوابة الدفع (20 ج.م للباحث و20 ج.م لكل إعلان وظيفة) غير مفعلة بعد.</li>
             </ul>
             {applications.length > 0 && (
               <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100">

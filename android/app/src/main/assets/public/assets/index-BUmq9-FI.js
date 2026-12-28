@@ -11563,20 +11563,16 @@ var Info = createLucideIcon("info", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var LogIn = createLucideIcon("log-in", [
-	["path", {
-		d: "m10 17 5-5-5-5",
-		key: "1bsop3"
-	}],
-	["path", {
-		d: "M15 12H3",
-		key: "6jk70r"
-	}],
-	["path", {
-		d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4",
-		key: "u53s6r"
-	}]
-]);
+var KeyRound = createLucideIcon("key-round", [["path", {
+	d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z",
+	key: "1s6t7t"
+}], ["circle", {
+	cx: "16.5",
+	cy: "7.5",
+	r: ".5",
+	fill: "currentColor",
+	key: "w0ekpg"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11611,6 +11607,16 @@ var MapPin = createLucideIcon("map-pin", [["path", {
 	cy: "10",
 	r: "3",
 	key: "ilqhr7"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Phone = createLucideIcon("phone", [["path", {
+	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
+	key: "9njp5v"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -15228,13 +15234,6 @@ function _errorWithCustomMessage(auth, code, message) {
 function _serverAppCurrentUserOperationNotSupportedError(auth) {
 	return _errorWithCustomMessage(auth, "operation-not-supported-in-this-environment", "Operations that alter the current user are not supported in conjunction with FirebaseServerApp");
 }
-function _assertInstanceOf(auth, object, instance) {
-	const constructorInstance = instance;
-	if (!(object instanceof constructorInstance)) {
-		if (constructorInstance.name !== object.constructor.name) _fail(auth, "argument-error");
-		throw _errorWithCustomMessage(auth, "argument-error", `Type of ${object.constructor.name} does not match expected instance.Did you pass a reference from a different Auth SDK?`);
-	}
-}
 function createErrorInternal(authOrCode, ...rest) {
 	if (typeof authOrCode !== "string") {
 		const code = rest[0];
@@ -15648,6 +15647,9 @@ function _makeTaggedError(auth, code, response) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+function isV2(grecaptcha) {
+	return grecaptcha !== void 0 && grecaptcha.getResponse !== void 0;
+}
 function isEnterprise(grecaptcha) {
 	return grecaptcha !== void 0 && grecaptcha.enterprise !== void 0;
 }
@@ -15711,6 +15713,9 @@ var RecaptchaConfig = class {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+async function getRecaptchaParams(auth) {
+	return (await _performApiRequest(auth, "GET", "/v1/recaptchaParams")).recaptchaSiteKey || "";
+}
 async function getRecaptchaConfig(auth, request) {
 	return _performApiRequest(auth, "GET", "/v2/recaptchaConfig", _addTidIfNecessary(auth, request));
 }
@@ -17442,6 +17447,9 @@ function _setExternalJSProvider(p) {
 function _loadJS(url) {
 	return externalJSProvider.loadJS(url);
 }
+function _recaptchaV2ScriptUrl() {
+	return externalJSProvider.recaptchaV2Script;
+}
 function _recaptchaEnterpriseScriptUrl() {
 	return externalJSProvider.recaptchaEnterpriseScript;
 }
@@ -17467,6 +17475,36 @@ function _generateCallbackName(prefix) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+var _SOLVE_TIME_MS = 500;
+var _EXPIRATION_TIME_MS = 6e4;
+var _WIDGET_ID_START = 1e12;
+var MockReCaptcha = class {
+	constructor(auth) {
+		this.auth = auth;
+		this.counter = _WIDGET_ID_START;
+		this._widgets = /* @__PURE__ */ new Map();
+	}
+	render(container, parameters) {
+		const id = this.counter;
+		this._widgets.set(id, new MockWidget(container, this.auth.name, parameters || {}));
+		this.counter++;
+		return id;
+	}
+	reset(optWidgetId) {
+		const id = optWidgetId || _WIDGET_ID_START;
+		this._widgets.get(id)?.delete();
+		this._widgets.delete(id);
+	}
+	getResponse(optWidgetId) {
+		const id = optWidgetId || _WIDGET_ID_START;
+		return this._widgets.get(id)?.getResponse() || "";
+	}
+	async execute(optWidgetId) {
+		const id = optWidgetId || _WIDGET_ID_START;
+		this._widgets.get(id)?.execute();
+		return "";
+	}
+};
 var MockGreCAPTCHATopLevel = class {
 	constructor() {
 		this.enterprise = new MockGreCAPTCHA();
@@ -17492,6 +17530,64 @@ var MockGreCAPTCHA = class {
 		return "";
 	}
 };
+var MockWidget = class {
+	constructor(containerOrId, appName, params) {
+		this.params = params;
+		this.timerId = null;
+		this.deleted = false;
+		this.responseToken = null;
+		this.clickHandler = () => {
+			this.execute();
+		};
+		const container = typeof containerOrId === "string" ? document.getElementById(containerOrId) : containerOrId;
+		_assert(container, "argument-error", { appName });
+		this.container = container;
+		this.isVisible = this.params.size !== "invisible";
+		if (this.isVisible) this.execute();
+		else this.container.addEventListener("click", this.clickHandler);
+	}
+	getResponse() {
+		this.checkIfDeleted();
+		return this.responseToken;
+	}
+	delete() {
+		this.checkIfDeleted();
+		this.deleted = true;
+		if (this.timerId) {
+			clearTimeout(this.timerId);
+			this.timerId = null;
+		}
+		this.container.removeEventListener("click", this.clickHandler);
+	}
+	execute() {
+		this.checkIfDeleted();
+		if (this.timerId) return;
+		this.timerId = window.setTimeout(() => {
+			this.responseToken = generateRandomAlphaNumericString(50);
+			const { callback, "expired-callback": expiredCallback } = this.params;
+			if (callback) try {
+				callback(this.responseToken);
+			} catch (e) {}
+			this.timerId = window.setTimeout(() => {
+				this.timerId = null;
+				this.responseToken = null;
+				if (expiredCallback) try {
+					expiredCallback();
+				} catch (e) {}
+				if (this.isVisible) this.execute();
+			}, _EXPIRATION_TIME_MS);
+		}, _SOLVE_TIME_MS);
+	}
+	checkIfDeleted() {
+		if (this.deleted) throw new Error("reCAPTCHA mock was already deleted!");
+	}
+};
+function generateRandomAlphaNumericString(len) {
+	const chars = [];
+	const allowedChars = "1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	for (let i = 0; i < len; i++) chars.push(allowedChars.charAt(Math.floor(Math.random() * 62)));
+	return chars.join("");
+}
 /**
 * @license
 * Copyright 2022 Google LLC
@@ -19297,6 +19393,23 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 	return userCredential;
 }
 /**
+* Asynchronously signs in with the given credentials.
+*
+* @remarks
+* An {@link AuthProvider} can be used to generate the credential.
+*
+* This method is not supported by {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
+*
+* @param auth - The {@link Auth} instance.
+* @param credential - The auth credential.
+*
+* @public
+*/
+async function signInWithCredential(auth, credential) {
+	return _signInWithCredential(_castAuth(auth), credential);
+}
+/**
 * @license
 * Copyright 2020 Google LLC
 *
@@ -20887,8 +21000,72 @@ function finalizeSignInTotpMfa(auth, request) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-_generateCallbackName("rcb");
-new Delay(3e4, 6e4);
+var _JSLOAD_CALLBACK = _generateCallbackName("rcb");
+var NETWORK_TIMEOUT_DELAY = new Delay(3e4, 6e4);
+/**
+* Loader for the GReCaptcha library. There should only ever be one of this.
+*/
+var ReCaptchaLoaderImpl = class {
+	constructor() {
+		this.hostLanguage = "";
+		this.counter = 0;
+		/**
+		* Check for `render()` method. `window.grecaptcha` will exist if the Enterprise
+		* version of the ReCAPTCHA script was loaded by someone else (e.g. App Check) but
+		* `window.grecaptcha.render()` will not. Another load will add it.
+		*/
+		this.librarySeparatelyLoaded = !!_window().grecaptcha?.render;
+	}
+	load(auth, hl = "") {
+		_assert(isHostLanguageValid(hl), auth, "argument-error");
+		if (this.shouldResolveImmediately(hl) && isV2(_window().grecaptcha)) return Promise.resolve(_window().grecaptcha);
+		return new Promise((resolve, reject) => {
+			const networkTimeout = _window().setTimeout(() => {
+				reject(_createError(auth, "network-request-failed"));
+			}, NETWORK_TIMEOUT_DELAY.get());
+			_window()[_JSLOAD_CALLBACK] = () => {
+				_window().clearTimeout(networkTimeout);
+				delete _window()[_JSLOAD_CALLBACK];
+				const recaptcha = _window().grecaptcha;
+				if (!recaptcha || !isV2(recaptcha)) {
+					reject(_createError(auth, "internal-error"));
+					return;
+				}
+				const render = recaptcha.render;
+				recaptcha.render = (container, params) => {
+					const widgetId = render(container, params);
+					this.counter++;
+					return widgetId;
+				};
+				this.hostLanguage = hl;
+				resolve(recaptcha);
+			};
+			_loadJS(`${_recaptchaV2ScriptUrl()}?${querystring({
+				onload: _JSLOAD_CALLBACK,
+				render: "explicit",
+				hl
+			})}`).catch(() => {
+				clearTimeout(networkTimeout);
+				reject(_createError(auth, "internal-error"));
+			});
+		});
+	}
+	clearedOneInstance() {
+		this.counter--;
+	}
+	shouldResolveImmediately(hl) {
+		return !!_window().grecaptcha?.render && (hl === this.hostLanguage || this.counter > 0 || this.librarySeparatelyLoaded);
+	}
+};
+function isHostLanguageValid(hl) {
+	return hl.length <= 6 && /^\s*[a-zA-Z0-9\-]*\s*$/.test(hl);
+}
+var MockReCaptchaLoaderImpl = class {
+	async load(auth) {
+		return new MockReCaptcha(auth);
+	}
+	clearedOneInstance() {}
+};
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -20906,6 +21083,175 @@ new Delay(3e4, 6e4);
 * limitations under the License.
 */
 var RECAPTCHA_VERIFIER_TYPE = "recaptcha";
+var DEFAULT_PARAMS = {
+	theme: "light",
+	type: "image"
+};
+/**
+* An {@link https://www.google.com/recaptcha/ | reCAPTCHA}-based application verifier.
+*
+* @remarks
+* `RecaptchaVerifier` does not work in a Node.js environment.
+*
+* @public
+*/
+var RecaptchaVerifier = class {
+	/**
+	* @param authExtern - The corresponding Firebase {@link Auth} instance.
+	*
+	* @param containerOrId - The reCAPTCHA container parameter.
+	*
+	* @remarks
+	* This has different meaning depending on whether the reCAPTCHA is hidden or visible. For a
+	* visible reCAPTCHA the container must be empty. If a string is used, it has to correspond to
+	* an element ID. The corresponding element must also must be in the DOM at the time of
+	* initialization.
+	*
+	* @param parameters - The optional reCAPTCHA parameters.
+	*
+	* @remarks
+	* Check the reCAPTCHA docs for a comprehensive list. All parameters are accepted except for
+	* the sitekey. Firebase Auth backend provisions a reCAPTCHA for each project and will
+	* configure this upon rendering. For an invisible reCAPTCHA, a size key must have the value
+	* 'invisible'.
+	*/
+	constructor(authExtern, containerOrId, parameters = { ...DEFAULT_PARAMS }) {
+		this.parameters = parameters;
+		/**
+		* The application verifier type.
+		*
+		* @remarks
+		* For a reCAPTCHA verifier, this is 'recaptcha'.
+		*/
+		this.type = RECAPTCHA_VERIFIER_TYPE;
+		this.destroyed = false;
+		this.widgetId = null;
+		this.tokenChangeListeners = /* @__PURE__ */ new Set();
+		this.renderPromise = null;
+		this.recaptcha = null;
+		this.auth = _castAuth(authExtern);
+		this.isInvisible = this.parameters.size === "invisible";
+		_assert(typeof document !== "undefined", this.auth, "operation-not-supported-in-this-environment");
+		const container = typeof containerOrId === "string" ? document.getElementById(containerOrId) : containerOrId;
+		_assert(container, this.auth, "argument-error");
+		this.container = container;
+		this.parameters.callback = this.makeTokenCallback(this.parameters.callback);
+		this._recaptchaLoader = this.auth.settings.appVerificationDisabledForTesting ? new MockReCaptchaLoaderImpl() : new ReCaptchaLoaderImpl();
+		this.validateStartingState();
+	}
+	/**
+	* Waits for the user to solve the reCAPTCHA and resolves with the reCAPTCHA token.
+	*
+	* @returns A Promise for the reCAPTCHA token.
+	*/
+	async verify() {
+		this.assertNotDestroyed();
+		const id = await this.render();
+		const recaptcha = this.getAssertedRecaptcha();
+		const response = recaptcha.getResponse(id);
+		if (response) return response;
+		return new Promise((resolve) => {
+			const tokenChange = (token) => {
+				if (!token) return;
+				this.tokenChangeListeners.delete(tokenChange);
+				resolve(token);
+			};
+			this.tokenChangeListeners.add(tokenChange);
+			if (this.isInvisible) recaptcha.execute(id);
+		});
+	}
+	/**
+	* Renders the reCAPTCHA widget on the page.
+	*
+	* @returns A Promise that resolves with the reCAPTCHA widget ID.
+	*/
+	render() {
+		try {
+			this.assertNotDestroyed();
+		} catch (e) {
+			return Promise.reject(e);
+		}
+		if (this.renderPromise) return this.renderPromise;
+		this.renderPromise = this.makeRenderPromise().catch((e) => {
+			this.renderPromise = null;
+			throw e;
+		});
+		return this.renderPromise;
+	}
+	/** @internal */
+	_reset() {
+		this.assertNotDestroyed();
+		if (this.widgetId !== null) this.getAssertedRecaptcha().reset(this.widgetId);
+	}
+	/**
+	* Clears the reCAPTCHA widget from the page and destroys the instance.
+	*/
+	clear() {
+		this.assertNotDestroyed();
+		this.destroyed = true;
+		this._recaptchaLoader.clearedOneInstance();
+		if (!this.isInvisible) this.container.childNodes.forEach((node) => {
+			this.container.removeChild(node);
+		});
+	}
+	validateStartingState() {
+		_assert(!this.parameters.sitekey, this.auth, "argument-error");
+		_assert(this.isInvisible || !this.container.hasChildNodes(), this.auth, "argument-error");
+		_assert(typeof document !== "undefined", this.auth, "operation-not-supported-in-this-environment");
+	}
+	makeTokenCallback(existing) {
+		return (token) => {
+			this.tokenChangeListeners.forEach((listener) => listener(token));
+			if (typeof existing === "function") existing(token);
+			else if (typeof existing === "string") {
+				const globalFunc = _window()[existing];
+				if (typeof globalFunc === "function") globalFunc(token);
+			}
+		};
+	}
+	assertNotDestroyed() {
+		_assert(!this.destroyed, this.auth, "internal-error");
+	}
+	async makeRenderPromise() {
+		await this.init();
+		if (!this.widgetId) {
+			let container = this.container;
+			if (!this.isInvisible) {
+				const guaranteedEmpty = document.createElement("div");
+				container.appendChild(guaranteedEmpty);
+				container = guaranteedEmpty;
+			}
+			this.widgetId = this.getAssertedRecaptcha().render(container, this.parameters);
+		}
+		return this.widgetId;
+	}
+	async init() {
+		_assert(_isHttpOrHttps() && !_isWorker(), this.auth, "internal-error");
+		await domReady();
+		this.recaptcha = await this._recaptchaLoader.load(this.auth, this.auth.languageCode || void 0);
+		const siteKey = await getRecaptchaParams(this.auth);
+		_assert(siteKey, this.auth, "internal-error");
+		this.parameters.sitekey = siteKey;
+	}
+	getAssertedRecaptcha() {
+		_assert(this.recaptcha, this.auth, "internal-error");
+		return this.recaptcha;
+	}
+};
+function domReady() {
+	let resolver = null;
+	return new Promise((resolve) => {
+		if (document.readyState === "complete") {
+			resolve();
+			return;
+		}
+		resolver = () => resolve();
+		window.addEventListener("load", resolver);
+	}).catch((e) => {
+		if (resolver) window.removeEventListener("load", resolver);
+		throw e;
+	});
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -20922,6 +21268,57 @@ var RECAPTCHA_VERIFIER_TYPE = "recaptcha";
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+var ConfirmationResultImpl = class {
+	constructor(verificationId, onConfirmation) {
+		this.verificationId = verificationId;
+		this.onConfirmation = onConfirmation;
+	}
+	confirm(verificationCode) {
+		const authCredential = PhoneAuthCredential._fromVerification(this.verificationId, verificationCode);
+		return this.onConfirmation(authCredential);
+	}
+};
+/**
+* Asynchronously signs in using a phone number.
+*
+* @remarks
+* This method sends a code via SMS to the given
+* phone number, and returns a {@link ConfirmationResult}. After the user
+* provides the code sent to their phone, call {@link ConfirmationResult.confirm}
+* with the code to sign the user in.
+*
+* For abuse prevention, this method requires a {@link ApplicationVerifier}.
+* This SDK includes an implementation based on reCAPTCHA v2, {@link RecaptchaVerifier}.
+* This function can work on other platforms that do not support the
+* {@link RecaptchaVerifier} (like React Native), but you need to use a
+* third-party {@link ApplicationVerifier} implementation.
+*
+* If you've enabled project-level reCAPTCHA Enterprise bot protection in
+* Enforce mode, you can omit the {@link ApplicationVerifier}.
+*
+* This method does not work in a Node.js environment or with {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
+*
+* @example
+* ```javascript
+* // 'recaptcha-container' is the ID of an element in the DOM.
+* const applicationVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container');
+* const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, applicationVerifier);
+* // Obtain a verificationCode from the user.
+* const credential = await confirmationResult.confirm(verificationCode);
+* ```
+*
+* @param auth - The {@link Auth} instance.
+* @param phoneNumber - The user's phone number in E.164 format (e.g. +16505550101).
+* @param appVerifier - The {@link ApplicationVerifier}.
+*
+* @public
+*/
+async function signInWithPhoneNumber(auth, phoneNumber, appVerifier) {
+	if (_isFirebaseServerApp(auth.app)) return Promise.reject(_serverAppCurrentUserOperationNotSupportedError(auth));
+	const authInternal = _castAuth(auth);
+	return new ConfirmationResultImpl(await _verifyPhoneNumber(authInternal, phoneNumber, getModularInstance(appVerifier)), (cred) => signInWithCredential(authInternal, cred));
+}
 /**
 * Returns a verification ID to be used in conjunction with the SMS code that is sent.
 *
@@ -21412,43 +21809,6 @@ var AbstractPopupRedirectOperation = class {
 * limitations under the License.
 */
 var _POLL_WINDOW_CLOSE_TIMEOUT = new Delay(2e3, 1e4);
-/**
-* Authenticates a Firebase client using a popup-based OAuth authentication flow.
-*
-* @remarks
-* If succeeds, returns the signed in user along with the provider's credential. If sign in was
-* unsuccessful, returns an error object containing additional information about the error.
-*
-* This method does not work in a Node.js environment or with {@link Auth} instances created with a
-* {@link @firebase/app#FirebaseServerApp}.
-*
-* @example
-* ```javascript
-* // Sign in using a popup.
-* const provider = new FacebookAuthProvider();
-* const result = await signInWithPopup(auth, provider);
-*
-* // The signed-in user info.
-* const user = result.user;
-* // This gives you a Facebook Access Token.
-* const credential = provider.credentialFromResult(auth, result);
-* const token = credential.accessToken;
-* ```
-*
-* @param auth - The {@link Auth} instance.
-* @param provider - The provider to authenticate. The provider has to be an {@link OAuthProvider}.
-* Non-OAuth providers like {@link EmailAuthProvider} will throw an error.
-* @param resolver - An instance of {@link PopupRedirectResolver}, optional
-* if already supplied to {@link initializeAuth} or provided by {@link getAuth}.
-*
-* @public
-*/
-async function signInWithPopup(auth, provider, resolver) {
-	if (_isFirebaseServerApp(auth.app)) return Promise.reject(_createError(auth, "operation-not-supported-in-this-environment"));
-	const authInternal = _castAuth(auth);
-	_assertInstanceOf(auth, provider, FederatedAuthProvider);
-	return new PopupOperation(authInternal, "signInViaPopup", provider, _withDefaultResolver(authInternal, resolver)).executeNotNull();
-}
 /**
 * Popup event manager. Handles the popup's entire lifecycle; listens to auth
 * events
@@ -51193,8 +51553,7 @@ var firebase_applet_config_default = {
 // src/firebase.ts
 var app = getApps().length > 0 ? getApp() : initializeApp(firebase_applet_config_default);
 var auth = getAuth(app);
-var googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: "select_account" });
+auth.languageCode = "ar";
 var db = getFirestore(app, firebase_applet_config_default.firestoreDatabaseId);
 firebase_applet_config_default.firestoreDatabaseId;
 firebase_applet_config_default.projectId;
@@ -51213,15 +51572,13 @@ function handleFirestoreError(error, operationType, path) {
 		error: error instanceof Error ? error.message : String(error),
 		authInfo: {
 			userId: auth.currentUser?.uid,
-			email: auth.currentUser?.email,
-			emailVerified: auth.currentUser?.emailVerified,
+			phoneNumber: auth.currentUser?.phoneNumber,
 			isAnonymous: auth.currentUser?.isAnonymous,
 			tenantId: auth.currentUser?.tenantId,
 			providerInfo: auth.currentUser?.providerData.map((provider) => ({
 				providerId: provider.providerId,
 				displayName: provider.displayName,
-				email: provider.email,
-				photoUrl: provider.photoURL
+				phoneNumber: provider.phoneNumber
 			})) ?? []
 		},
 		operationType,
@@ -51250,52 +51607,140 @@ async function testFirestoreConnection() {
 }
 // src/contexts/AuthContext.tsx
 var AuthContext = import_react.createContext(null);
-function mapAuthErrorToArabic(err) {
-	const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
-	if (code === "auth/popup-closed-by-user") return "تم إغلاق نافذة تسجيل الدخول قبل الإتمام.";
-	if (code === "auth/popup-blocked") return "المتصفح منع نافذة تسجيل الدخول. يرجى السماح بالنوافذ المنبثقة ثم المحاولة مرة أخرى.";
-	if (code === "auth/network-request-failed") return "تعذر الاتصال بالإنترنت أثناء تسجيل الدخول. تأكد من الاتصال ثم أعد المحاولة.";
-	if (code === "auth/unauthorized-domain") return "هذا النطاق غير مصرح له بعد في إعدادات Firebase Authentication.";
-	return "تعذر إتمام تسجيل الدخول بحساب Google الآن. يرجى المحاولة مرة أخرى.";
+function formatPhoneToE164(raw) {
+	const cleaned = raw.replace(/[\s\-()]/g, "");
+	if (!cleaned) return null;
+	if (/^\+[1-9]\d{7,14}$/.test(cleaned)) return cleaned;
+	if (/^00[1-9]\d{7,14}$/.test(cleaned)) return `+${cleaned.slice(2)}`;
+	if (/^01[0125]\d{8}$/.test(cleaned)) return `+2${cleaned}`;
+	if (/^1[0125]\d{8}$/.test(cleaned)) return `+20${cleaned}`;
+	return null;
+}
+function mapPhoneAuthErrorToArabic(err) {
+	switch (typeof err === "object" && err !== null && "code" in err ? String(err.code) : "") {
+		case "auth/invalid-phone-number": return "رقم الهاتف غير صحيح. أدخل رقماً مصرياً مثل 01012345678 أو بصيغة دولية +201012345678.";
+		case "auth/invalid-verification-code": return "كود التحقق غير صحيح. تأكد من إدخال الأرقام الستة كما وصلتك في رسالة SMS.";
+		case "auth/code-expired": return "انتهت صلاحية كود التحقق. اضغط \"تغيير الرقم أو إعادة الإرسال\" لطلب كود جديد.";
+		case "auth/missing-verification-code": return "يرجى إدخال كود التحقق المكون من 6 أرقام.";
+		case "auth/too-many-requests": return "تم إرسال محاولات كثيرة مؤقتاً. انتظر قليلاً ثم أعد المحاولة.";
+		case "auth/quota-exceeded": return "تم تجاوز حصة رسائل SMS اليومية في مشروع Firebase مؤقتاً.";
+		case "auth/billing-not-enabled": return "إرسال رسائل SMS الحقيقية يتطلب تفعيل خطة Blaze في Firebase (أو إضافة أرقام اختبار داخل لوحة Authentication).";
+		case "auth/operation-not-allowed": return "تسجيل الدخول برقم الهاتف غير مفعّل بعد في Firebase Console. فعّل خيار Phone من Authentication → Sign-in method.";
+		case "auth/captcha-check-failed": return "فشل التحقق الأمني (reCAPTCHA). تأكد من إضافة النطاق في Authorized domains وأعد المحاولة.";
+		case "auth/unauthorized-domain": return "هذا النطاق غير مصرح له بعد في إعدادات Firebase Authentication.";
+		case "auth/network-request-failed": return "تعذر الاتصال بالإنترنت. تأكد من الاتصال ثم أعد المحاولة.";
+		default: return "تعذر إتمام التحقق برقم الهاتف حالياً. يرجى المحاولة مرة أخرى.";
+	}
 }
 var AuthProvider = ({ children }) => {
 	const [user, setUser] = import_react.useState(null);
 	const [authReady, setAuthReady] = import_react.useState(false);
 	const [authLoading, setAuthLoading] = import_react.useState(false);
 	const [authError, setAuthError] = import_react.useState(null);
+	const [otpSent, setOtpSent] = import_react.useState(false);
+	const [pendingPhone, setPendingPhone] = import_react.useState(null);
+	const recaptchaRef = import_react.useRef(null);
+	const confirmationRef = import_react.useRef(null);
+	const clearRecaptcha = import_react.useCallback(() => {
+		if (recaptchaRef.current) {
+			try {
+				recaptchaRef.current.clear();
+			} catch {}
+			recaptchaRef.current = null;
+		}
+	}, []);
 	import_react.useEffect(() => {
 		const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
 			setUser(nextUser);
 			setAuthReady(true);
 		});
-		return () => unsubscribe();
-	}, []);
-	const signInWithGoogle = import_react.useCallback(async () => {
+		return () => {
+			unsubscribe();
+			clearRecaptcha();
+		};
+	}, [clearRecaptcha]);
+	const sendPhoneOtp = import_react.useCallback(async (phoneInput, recaptchaContainerId) => {
+		const e164Phone = formatPhoneToE164(phoneInput);
+		if (!e164Phone) {
+			setAuthError("أدخل رقم هاتف مصري صحيح مكون من 11 رقماً (مثال: 01012345678).");
+			return false;
+		}
+		const container = document.getElementById(recaptchaContainerId);
+		if (!container) {
+			setAuthError("تعذر تجهيز أداة التحقق الأمني. أعد تحميل الصفحة وحاول مرة أخرى.");
+			return false;
+		}
 		setAuthLoading(true);
 		setAuthError(null);
 		try {
-			const result = await signInWithPopup(auth, googleProvider);
+			clearRecaptcha();
+			container.innerHTML = "";
+			const verifier = new RecaptchaVerifier(auth, container, { size: "invisible" });
+			recaptchaRef.current = verifier;
+			const confirmation = await signInWithPhoneNumber(auth, e164Phone, verifier);
+			confirmationRef.current = confirmation;
+			setPendingPhone(e164Phone);
+			setOtpSent(true);
+			return true;
+		} catch (err) {
+			clearRecaptcha();
+			setAuthError(mapPhoneAuthErrorToArabic(err));
+			return false;
+		} finally {
+			setAuthLoading(false);
+		}
+	}, [clearRecaptcha]);
+	const verifyPhoneOtp = import_react.useCallback(async (code) => {
+		const cleanCode = code.replace(/\D/g, "");
+		if (cleanCode.length !== 6) {
+			setAuthError("أدخل كود التحقق المكون من 6 أرقام بالضبط.");
+			return null;
+		}
+		if (!confirmationRef.current) {
+			setAuthError("انتهت جلسة التحقق. اطلب كود SMS جديد أولاً.");
+			setOtpSent(false);
+			return null;
+		}
+		setAuthLoading(true);
+		setAuthError(null);
+		try {
+			const result = await confirmationRef.current.confirm(cleanCode);
 			setUser(result.user);
+			confirmationRef.current = null;
+			clearRecaptcha();
+			setOtpSent(false);
+			setPendingPhone(null);
 			return result.user;
 		} catch (err) {
-			setAuthError(mapAuthErrorToArabic(err));
+			setAuthError(mapPhoneAuthErrorToArabic(err));
 			return null;
 		} finally {
 			setAuthLoading(false);
 		}
-	}, []);
+	}, [clearRecaptcha]);
+	const resetPhoneAuth = import_react.useCallback(() => {
+		confirmationRef.current = null;
+		clearRecaptcha();
+		setOtpSent(false);
+		setPendingPhone(null);
+		setAuthError(null);
+	}, [clearRecaptcha]);
 	const signOutUser = import_react.useCallback(async () => {
 		setAuthLoading(true);
 		setAuthError(null);
 		try {
 			await signOut(auth);
 			setUser(null);
+			confirmationRef.current = null;
+			clearRecaptcha();
+			setOtpSent(false);
+			setPendingPhone(null);
 		} catch {
 			setAuthError("حدث خطأ أثناء تسجيل الخروج. حاول مرة أخرى.");
 		} finally {
 			setAuthLoading(false);
 		}
-	}, []);
+	}, [clearRecaptcha]);
 	const clearAuthError = import_react.useCallback(() => setAuthError(null), []);
 	return /* @__PURE__ */ import_jsx_runtime.jsx(AuthContext.Provider, {
 		value: {
@@ -51303,7 +51748,11 @@ var AuthProvider = ({ children }) => {
 			authReady,
 			authLoading,
 			authError,
-			signInWithGoogle,
+			otpSent,
+			pendingPhone,
+			sendPhoneOtp,
+			verifyPhoneOtp,
+			resetPhoneAuth,
 			signOutUser,
 			clearAuthError
 		},
@@ -51900,6 +52349,7 @@ function createId(prefix) {
 	return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
 // src/pages/AccountPage.tsx
+var RECAPTCHA_CONTAINER_ID = "forsa-recaptcha-container";
 var ALL_ROLES = [
 	"job_seeker",
 	"employer",
@@ -51907,8 +52357,18 @@ var ALL_ROLES = [
 	"buyer",
 	"courier"
 ];
-var AccountPage = ({ userName, user, authLoading, authError, cloudConnected, cloudSyncing, cloudSyncedStats, onSignInGoogle, onSignOut, onClearAuthError, onRefreshCloud, onMigrateLocalProfile, migratingProfile, showDemoFallbackInCloud, onToggleDemoFallback, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onToggleRole, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
-	const displayTitle = user ? user.displayName || userName : userName;
+var AccountPage = ({ userName, user, authLoading, authError, otpSent, pendingPhone, cloudConnected, cloudSyncing, cloudSyncedStats, onSendOtp, onVerifyOtp, onResetPhoneAuth, onSignOut, onClearAuthError, onRefreshCloud, onMigrateLocalProfile, migratingProfile, showDemoFallbackInCloud, onToggleDemoFallback, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onToggleRole, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
+	const [phoneInput, setPhoneInput] = import_react.useState("");
+	const [otpInput, setOtpInput] = import_react.useState("");
+	const displayTitle = user ? userName || "مستخدم فرصة" : userName;
+	const handleSendSubmit = (e) => {
+		e.preventDefault();
+		onSendOtp(phoneInput, RECAPTCHA_CONTAINER_ID);
+	};
+	const handleVerifySubmit = (e) => {
+		e.preventDefault();
+		onVerifyOtp(otpInput);
+	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "space-y-6 animate-forsa-fade-up",
 		children: [
@@ -51916,12 +52376,7 @@ var AccountPage = ({ userName, user, authLoading, authError, cloudConnected, clo
 				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-4 min-w-0",
-					children: [user?.photoURL ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-						src: user.photoURL,
-						alt: displayTitle,
-						referrerPolicy: "no-referrer",
-						className: "w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0"
-					}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "w-14 h-14 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center shrink-0",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(UserCheck, { className: "w-7 h-7" })
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -51931,23 +52386,21 @@ var AccountPage = ({ userName, user, authLoading, authError, cloudConnected, clo
 							children: displayTitle
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "text-xs text-slate-500 mt-0.5 truncate",
-							children: user ? `${user.email ?? "حساب Google"} · ${user.emailVerified ? "بريد موثّق" : "بانتظار توثيق البريد"}` : `معاينة محلية · ${activeRoles.length} أدوار مفعلة`
+							children: user ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								dir: "ltr",
+								className: "inline-block font-semibold text-slate-700 tabular-nums",
+								children: user.phoneNumber ?? "رقم هاتف"
+							}), " · رقم موثّق عبر SMS"] }) : `معاينة محلية · ${activeRoles.length} أدوار مفعلة`
 						})]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center gap-2 shrink-0",
-					children: [user ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					children: [user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						disabled: authLoading,
 						onClick: onSignOut,
 						className: "min-h-[42px] px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل الخروج" })]
-					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						disabled: authLoading,
-						onClick: onSignInGoogle,
-						className: "min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogIn, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري الدخول..." : "الدخول بحساب Google" })]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: onReplaySplash,
@@ -51955,6 +52408,148 @@ var AccountPage = ({ userName, user, authLoading, authError, cloudConnected, clo
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "شاشة البداية" })]
 					})]
 				})]
+			}),
+			!user && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-2xl border border-sky-200 p-5 sm:p-6 space-y-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-11 h-11 rounded-xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-5 h-5" })
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-lg font-bold text-[#0B2545]",
+							children: "تسجيل الدخول برقم الهاتف"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
+							children: "أدخل رقم هاتفك ليصلك كود تحقق عبر رسالة SMS وتدخل إلى حسابك على Firebase."
+						})] })]
+					}),
+					!otpSent ? /* @__PURE__ */ import_jsx_runtime.jsx("form", {
+						onSubmit: handleSendSubmit,
+						className: "space-y-3",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								htmlFor: "forsa-phone-input",
+								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								children: "رقم الهاتف (مصر)"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col sm:flex-row gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									id: "forsa-phone-input",
+									type: "tel",
+									inputMode: "tel",
+									dir: "ltr",
+									required: true,
+									value: phoneInput,
+									onChange: (e) => setPhoneInput(e.target.value),
+									placeholder: "01012345678",
+									className: "flex-1 min-h-[44px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 tabular-nums text-left"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "submit",
+									disabled: authLoading,
+									className: "min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري إرسال الكود..." : "إرسال كود SMS" })]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[11px] text-slate-500 mt-1.5",
+								children: [
+									"يُقبل الرقم المصري مثل ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										dir: "ltr",
+										className: "inline-block font-semibold",
+										children: "01012345678"
+									}),
+									" أو بالصيغة الدولية ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										dir: "ltr",
+										className: "inline-block font-semibold",
+										children: "+201012345678"
+									}),
+									"."
+								]
+							})
+						] })
+					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+						onSubmit: handleVerifySubmit,
+						className: "space-y-3",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-xl bg-sky-50 border border-sky-200 p-3 text-xs text-slate-700",
+								children: [
+									"تم إرسال كود تحقق مكون من 6 أرقام إلى الرقم",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										dir: "ltr",
+										className: "inline-block font-bold text-[#0B2545] tabular-nums",
+										children: pendingPhone
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								htmlFor: "forsa-otp-input",
+								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								children: "كود التحقق (6 أرقام)"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col sm:flex-row gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									id: "forsa-otp-input",
+									type: "text",
+									inputMode: "numeric",
+									autoComplete: "one-time-code",
+									maxLength: 6,
+									dir: "ltr",
+									required: true,
+									value: otpInput,
+									onChange: (e) => setOtpInput(e.target.value.replace(/\D/g, "").slice(0, 6)),
+									placeholder: "123456",
+									className: "flex-1 min-h-[44px] px-4 rounded-xl border border-slate-300 focus:border-[#16A34A] focus:outline-none text-base font-bold tracking-[0.25em] text-slate-900 bg-slate-50/50 tabular-nums text-center"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "submit",
+									disabled: authLoading || otpInput.length !== 6,
+									className: "min-h-[44px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري التأكيد..." : "تأكيد الكود والدخول" })]
+								})]
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								disabled: authLoading,
+								onClick: () => {
+									setOtpInput("");
+									onResetPhoneAuth();
+								},
+								className: "text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer disabled:opacity-60",
+								children: "تغيير الرقم أو إعادة الإرسال"
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", { id: RECAPTCHA_CONTAINER_ID }),
+					authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authError })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onClearAuthError,
+							className: "font-bold underline shrink-0 cursor-pointer",
+							children: "إغلاق"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "text-[11px] text-slate-500 border-t border-slate-100 pt-3 leading-relaxed",
+						children: [
+							"ملاحظة تشغيلية: لاستلام رسائل SMS الفعلية يجب تفعيل خيار ",
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Phone" }),
+							" داخل",
+							" ",
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Firebase Console → Authentication → Sign-in method" }),
+							" (ويمكن إضافة أرقام اختبار مجانية أثناء التطوير)."
+						]
+					})
+				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
@@ -51971,7 +52566,7 @@ var AccountPage = ({ userName, user, authLoading, authError, cloudConnected, clo
 								children: "حالة ربط Firebase وقاعدة البيانات"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
-								children: user ? `متصل بحسابك الحقيقي على Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}` : "أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول بحساب Google لحفظ ملفك ومنشوراتك على Cloud Firestore بشكل حقيقي وآمن."
+								children: user ? `متصل بـ Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}` : "أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول برقم هاتفك لحفظ ملفك ومنشوراتك على Cloud Firestore بشكل حقيقي وآمن."
 							})] })]
 						}), user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -51981,7 +52576,7 @@ var AccountPage = ({ userName, user, authLoading, authError, cloudConnected, clo
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${cloudSyncing ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: cloudSyncing ? "جاري التحديث..." : "تحديث من السحابة" })]
 						})]
 					}),
-					authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					user && authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-start gap-2",
@@ -52098,9 +52693,9 @@ var AccountPage = ({ userName, user, authLoading, authError, cloudConnected, clo
 								/* @__PURE__ */ import_jsx_runtime.jsxs("ul", {
 									className: "space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5",
 									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تم تفعيل تسجيل الدخول بحساب Google وربط قاعدة بيانات Cloud Firestore مع نشر قواعد حماية صارمة تفصل البيانات الخاصة والسير الذاتية وبيانات التراخيص والفيش الجنائي للمالك والإدارة فقط." }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تخزين الملفات الفعلية (Firebase Storage للصور وملفات PDF والسير الذاتية والرخص) يحتاج تفعيل خدمة Storage يدوياً من لوحة Firebase Console وإضافة قواعد حماية الملفات قبل تفعيل الرفع الحقيقي." }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "التوثيق برقم الهاتف (OTP)، والمحادثات الفورية، ولوحة الإدارة المستقلة، وبوابة الدفع (20 ج.م للباحث و20 ج.م لكل إعلان وظيفة) غير مفعلة بعد." })
+										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تم تفعيل تسجيل الدخول برقم الهاتف فقط عبر Firebase Phone Auth (رسالة SMS)، مع ربط قاعدة بيانات Cloud Firestore وقواعد الحماية التي تفصل البيانات الخاصة والسير الذاتية وبيانات التراخيص والفيش الجنائي للمالك والإدارة فقط." }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تخزين الملفات الفعلية (Firebase Storage للصور وملفات PDF والسير الذاتية والرخص) يحتاج تفعيل خدمة Storage يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage." }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "المحادثات الفورية، ولوحة الإدارة المستقلة، وبوابة الدفع (20 ج.م للباحث و20 ج.م لكل إعلان وظيفة) غير مفعلة بعد." })
 									]
 								}),
 								applications.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -56071,7 +56666,7 @@ var STORAGE_KEYS = {
 function extractSafeErrorMessage(err, fallback) {
 	if (err instanceof Error) try {
 		const parsed = JSON.parse(err.message);
-		if (parsed?.error?.includes("permission")) return "تم رفض العملية بسبب الصلاحيات الأمنية. تأكد من تسجيل الدخول بحساب Google موثّق.";
+		if (parsed?.error?.includes("permission")) return "تم رفض العملية بسبب الصلاحيات الأمنية. تأكد من تسجيل الدخول برقم هاتفك عبر كود SMS.";
 		if (parsed?.error) return fallback;
 	} catch {
 		if (/[\u0600-\u06FF]/.test(err.message)) return err.message;
@@ -56079,7 +56674,7 @@ function extractSafeErrorMessage(err, fallback) {
 	return fallback;
 }
 function App() {
-	const { user, authReady, authLoading, authError, signInWithGoogle, signOutUser, clearAuthError } = useAuth();
+	const { user, authReady, authLoading, authError, otpSent, pendingPhone, sendPhoneOtp, verifyPhoneOtp, resetPhoneAuth, signOutUser, clearAuthError } = useAuth();
 	const [showSplash, setShowSplash] = import_react.useState(true);
 	const [activeTab, setActiveTab] = import_react.useState("home");
 	const [jobsInitialSubTab, setJobsInitialSubTab] = import_react.useState("browse");
@@ -56605,6 +57200,8 @@ function App() {
 						user,
 						authLoading,
 						authError,
+						otpSent,
+						pendingPhone,
 						cloudConnected,
 						cloudSyncing,
 						cloudSyncedStats: {
@@ -56612,11 +57209,17 @@ function App() {
 							products: cloudProducts.length,
 							deliveries: cloudDeliveries.length
 						},
-						onSignInGoogle: () => {
-							signInWithGoogle().then((signedIn) => {
-								if (signedIn) showToast("تم تسجيل الدخول بحساب Google بنجاح");
+						onSendOtp: (phone, containerId) => {
+							sendPhoneOtp(phone, containerId).then((sent) => {
+								if (sent) showToast("تم إرسال كود التحقق عبر رسالة SMS");
 							});
 						},
+						onVerifyOtp: (code) => {
+							verifyPhoneOtp(code).then((signedIn) => {
+								if (signedIn) showToast("تم تأكيد رقم الهاتف وتسجيل الدخول بنجاح");
+							});
+						},
+						onResetPhoneAuth: resetPhoneAuth,
 						onSignOut: () => {
 							signOutUser().then(() => {
 								showToast("تم تسجيل الخروج والعودة للمعاينة المحلية", "info");
@@ -56646,7 +57249,7 @@ function App() {
 				className: "hidden lg:block border-t border-slate-200 bg-white mt-auto",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-slate-500",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: user ? showDemoFallbackInCloud ? "متصل بـ Cloud Firestore مع عرض بيانات معاينة إضافية" : "متصل بـ Cloud Firestore — بيانات حقيقية فقط" : "وضع المعاينة المحلية — سجّل الدخول بحساب Google للحفظ في Firebase" })]
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: user ? showDemoFallbackInCloud ? "متصل بـ Cloud Firestore مع عرض بيانات معاينة إضافية" : "متصل بـ Cloud Firestore — بيانات حقيقية فقط" : "وضع المعاينة المحلية — سجّل الدخول برقم هاتفك للحفظ في Firebase" })]
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(BottomNav, {

@@ -18,7 +18,10 @@ service firebase.storage {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        (request.auth.token.phone_number is string && request.auth.token.phone_number.size() >= 8)
+      );
     }
 
     function isOwner(uid) {
@@ -28,7 +31,8 @@ service firebase.storage {
     // صلاحية الإدارة الموثّقة (لا تعتمد على قاعدة بيانات Firestore المسماة)
     // عند إضافة custom claims لاحقاً يمكنك إضافة: || request.auth.token.admin == true
     function isAdmin() {
-      return isVerifiedUser() &&
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
         request.auth.token.email == 'aabdalwahab983@gmail.com';
     }
 

@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { getAuth } from 'firebase/auth';
 import {
   doc,
   getDocFromServer,
@@ -10,8 +10,7 @@ import firebaseConfig from '../firebase-applet-config.json';
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: 'select_account' });
+auth.languageCode = 'ar';
 
 // Critical: Always pass the named Firestore Enterprise database ID.
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -34,15 +33,13 @@ export interface FirestoreErrorInfo {
   path: string | null;
   authInfo: {
     userId?: string;
-    email?: string | null;
-    emailVerified?: boolean;
+    phoneNumber?: string | null;
     isAnonymous?: boolean;
     tenantId?: string | null;
     providerInfo: {
       providerId: string;
       displayName: string | null;
-      email: string | null;
-      photoUrl: string | null;
+      phoneNumber: string | null;
     }[];
   };
 }
@@ -56,16 +53,14 @@ export function handleFirestoreError(
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
       userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
+      phoneNumber: auth.currentUser?.phoneNumber,
       isAnonymous: auth.currentUser?.isAnonymous,
       tenantId: auth.currentUser?.tenantId,
       providerInfo:
         auth.currentUser?.providerData.map((provider) => ({
           providerId: provider.providerId,
           displayName: provider.displayName,
-          email: provider.email,
-          photoUrl: provider.photoURL,
+          phoneNumber: provider.phoneNumber,
         })) ?? [],
     },
     operationType,
@@ -85,7 +80,6 @@ export async function testFirestoreConnection(): Promise<{ ok: boolean; offline?
       console.warn('Firebase client is currently offline.');
       return { ok: false, offline: true };
     }
-    // Permission denied on test/connection when signed out simply means server is reachable.
     if (message.includes('Missing or insufficient permissions')) {
       return { ok: true };
     }
