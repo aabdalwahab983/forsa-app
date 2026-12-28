@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FileText, Plus, UserCheck, X } from 'lucide-react';
-import { GOVERNORATES, PLATFORM_FEES } from '../../data/demoData';
+import { GOVERNORATES, PLATFORM_FEES } from '../../data/constants';
 import { formatEgp } from '../../lib/format';
 import type { JobSeekerProfile } from '../../types/forsa';
 
@@ -16,6 +16,10 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
   const [draft, setDraft] = useState<JobSeekerProfile>(profile);
   const [newSkill, setNewSkill] = useState('');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    setDraft(profile);
+  }, [profile]);
 
   const cvFileName = draft.cvFileName ?? null;
 
@@ -305,7 +309,7 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
                   {cvFileName ? `تم اختيار الملف: ${cvFileName}` : 'إرفاق ملف السيرة الذاتية (PDF / Word — اختياري)'}
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  معاينة محلية فقط في المرحلة الأولى؛ الرفع الفعلي المحمي يُفعّل عند ربط Firebase Storage.
+                  يُحفظ اسم الملف في بياناتك الخاصة داخل Firebase؛ رفع الملف نفسه يُفعّل عند تفعيل Firebase Storage.
                 </p>
               </div>
             </div>
@@ -396,7 +400,7 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
         )}
 
         <p className="text-[11px] text-slate-500 border-t border-slate-100 pt-3">
-          تُحفظ التعديلات محلياً في المتصفح ضمن المرحلة الأولى.
+          تُحفظ التعديلات بشكل خاص وآمن داخل حسابك على Firebase.
         </p>
       </aside>
     </div>

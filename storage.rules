@@ -1,8 +1,8 @@
 rules_version = '2';
 
 // قواعد حماية Firebase Storage لمشروع فرصة — FORSA
-// المشروع: stone-affinity-n6t0w
-// الحزمة: stone-affinity-n6t0w.firebasestorage.app
+// المشروع: forsa-app-932d9
+// الحزمة: forsa-app-932d9.firebasestorage.app
 // تنبيه مهم: هذا الملف جاهز للنسخ واللصق والنشر يدوياً في لوحة Firebase Console
 // بعد تفعيل خدمة Storage. لم يتم نشره تلقائياً بعد.
 service firebase.storage {

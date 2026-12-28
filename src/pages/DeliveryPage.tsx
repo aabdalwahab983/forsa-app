@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Bike, CheckCircle2, MapPin, Plus, ShieldCheck, Star } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
-import { COURIER_IMAGE } from '../data/demoData';
+import { COURIER_IMAGE } from '../data/constants';
 import { createId, formatEgp } from '../lib/format';
 import type { CourierProfile, DeliveryBid, DeliveryRequest } from '../types/forsa';
 
 interface DeliveryPageProps {
   deliveries: DeliveryRequest[];
   couriers: CourierProfile[];
+  currentUserName: string;
   onCreateDelivery: (req: DeliveryRequest) => void;
   onAcceptBid: (deliveryId: string, bidId: string) => void;
   onSubmitBid: (deliveryId: string, bid: DeliveryBid) => void;
@@ -18,6 +19,7 @@ type DeliveryTab = 'requests' | 'new' | 'couriers';
 export const DeliveryPage: React.FC<DeliveryPageProps> = ({
   deliveries,
   couriers,
+  currentUserName,
   onCreateDelivery,
   onAcceptBid,
   onSubmitBid,
@@ -46,7 +48,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
     }
     onCreateDelivery({
       id: createId('del'),
-      customerName: 'عميل فرصة (تجريبي)',
+      customerName: currentUserName || 'عميل فرصة',
       pickupLocation: pickup.trim(),
       dropoffLocation: dropoff.trim(),
       city: city.trim() || 'طور سيناء',
@@ -77,16 +79,15 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
       }));
       return;
     }
-    const courier = couriers[0];
     onSubmitBid(deliveryId, {
       id: createId('bid'),
-      courierId: courier.id,
-      courierName: courier.name,
-      courierRating: courier.rating,
+      courierId: 'pending',
+      courierName: currentUserName || 'مندوب فرصة',
+      courierRating: 0,
       priceEgp: Math.round(amount),
-      distanceKm: 1.6,
-      etaMinutes: 12,
-      note: 'عرض تجريبي جديد مرسل من واجهة الاختبار.',
+      distanceKm: 1.5,
+      etaMinutes: 15,
+      note: 'عرض سعر مقدم من مندوب عبر منصة فرصة.',
       createdAt: 'الآن',
     });
     setBidDrafts((prev) => ({ ...prev, [deliveryId]: '' }));
@@ -138,6 +139,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
       </div>
 
       {tab === 'requests' && (
+        deliveries.length > 0 ? (
         <div className="space-y-5">
           {deliveries.map((del) => {
             const accepted = del.bids.find((b) => b.id === del.acceptedBidId);
@@ -228,7 +230,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                       <p className="text-xs text-slate-500">في انتظار عروض المناديب لهذا الطلب.</p>
                     )}
 
-                    {/* Interactive demo courier bid tester */}
+                    {/* Courier price bid form */}
                     <div className="space-y-1.5 pt-2">
                       <div className="flex flex-col sm:flex-row gap-2">
                         <input
@@ -241,7 +243,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                               setBidErrors((prev) => ({ ...prev, [del.id]: '' }));
                             }
                           }}
-                          placeholder="تجربة تقديم عرض سعر كمندوب (مثال: 65)"
+                          placeholder="أدخل عرض السعر الخاص بك كمندوب (مثال: 65)"
                           className="flex-1 min-h-[42px] rounded-xl border border-slate-200 px-3.5 text-xs tabular-nums focus:outline-none focus:border-[#0EA5E9]"
                         />
                         <button
@@ -249,7 +251,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                           onClick={() => handleAddDemoBid(del.id)}
                           className="min-h-[42px] px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold whitespace-nowrap cursor-pointer"
                         >
-                          إضافة عرض تجريبي
+                          إرسال عرض سعر
                         </button>
                       </div>
                       {bidErrors[del.id] && (
@@ -262,6 +264,12 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
             );
           })}
         </div>
+        ) : (
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <p className="font-display text-lg font-bold text-[#0B2545]">لا توجد طلبات توصيل مفتوحة حالياً</p>
+            <p className="text-sm text-slate-600">أنشئ طلب توصيل جديد لاستقبال عروض المناديب مباشرة.</p>
+          </div>
+        )
       )}
 
       {tab === 'new' && (
@@ -359,38 +367,45 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
           <div className="rounded-2xl bg-slate-100 p-4 text-xs text-slate-700 leading-relaxed">
             <strong>خصوصية وأمان المستندات:</strong> بيانات رخصة القيادة ومستند الفيش الجنائي تخضع لمراجعة الإدارة المخولة فقط، ولا تظهر المستندات للعامة إطلاقاً.
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {couriers.map((courier) => (
-              <article key={courier.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h2 className="font-display text-base font-bold text-[#0B2545] flex items-center gap-1.5">
-                      <span>{courier.name}</span>
-                      {courier.phoneVerified && <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />}
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      {courier.city} · <span dir="ltr" className="tabular-nums">{courier.phoneMasked}</span>
-                    </p>
+          {couriers.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {couriers.map((courier) => (
+                <article key={courier.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 className="font-display text-base font-bold text-[#0B2545] flex items-center gap-1.5">
+                        <span>{courier.name}</span>
+                        {courier.phoneVerified && <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />}
+                      </h2>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        {courier.city} · {courier.phoneMasked}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums">
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                      {courier.rating.toFixed(1)}
+                    </span>
                   </div>
-                  <span className="inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    {courier.rating.toFixed(1)}
-                  </span>
-                </div>
 
-                <div className="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
-                  <p><strong className="text-slate-800">الموتوسيكل:</strong> {courier.motorcycleModel} ({courier.motorcycleColor})</p>
-                  <p><strong className="text-slate-800">رقم اللوحة:</strong> {courier.plateNumber}</p>
-                  <p><strong className="text-slate-800">الرحلات المكتملة:</strong> <span className="tabular-nums">{courier.completedTrips}</span></p>
-                </div>
+                  <div className="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                    <p><strong className="text-slate-800">الموتوسيكل:</strong> {courier.motorcycleModel} ({courier.motorcycleColor})</p>
+                    <p><strong className="text-slate-800">رقم اللوحة:</strong> {courier.plateNumber}</p>
+                    <p><strong className="text-slate-800">الرحلات المكتملة:</strong> <span className="tabular-nums">{courier.completedTrips}</span></p>
+                  </div>
 
-                <div className="border-t border-slate-100 pt-3 space-y-1 text-xs text-[#15803D] font-medium">
-                  <p>✓ رخصة القيادة: مُراجعة (مستند سري للإدارة)</p>
-                  <p>✓ الفيش الجنائي: مُراجع (مستند سري للإدارة)</p>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className="border-t border-slate-100 pt-3 space-y-1 text-xs text-[#15803D] font-medium">
+                    <p>{courier.licenseVerified ? '✓ رخصة القيادة: مُراجعة' : 'رخصة القيادة: قيد المراجعة'}</p>
+                    <p>{courier.criminalRecordVerified ? '✓ الفيش الجنائي: مُراجع' : 'الفيش الجنائي: قيد المراجعة'}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+              <p className="font-display text-lg font-bold text-[#0B2545]">لا يوجد مناديب متاحون حالياً</p>
+              <p className="text-sm text-slate-600">يمكنك تفعيل دور «مندوب توصيل» من صفحة حسابي لاستقبال الطلبات.</p>
+            </div>
+          )}
         </div>
       )}
     </div>

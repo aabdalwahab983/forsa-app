@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
-import { GOVERNORATES, JOB_CATEGORIES, PLATFORM_FEES } from '../../data/demoData';
+import { GOVERNORATES, JOB_CATEGORIES, PLATFORM_FEES } from '../../data/constants';
 import { createId, formatEgp } from '../../lib/format';
 import type { JobListing, JobType } from '../../types/forsa';
 
@@ -394,7 +394,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
         <p className="text-xs text-slate-500 flex items-center gap-1.5">
           <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
-          سيُضاف الإعلان فوراً إلى قائمة الوظائف في هذه النسخة التجريبية دون تحصيل رسوم.
+          سيُنشر الإعلان مباشرة في قاعدة بيانات فرصة براتب واضح ومعلن.
         </p>
         <button
           type="submit"

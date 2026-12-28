@@ -53,7 +53,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
           <ArrowLeft className="w-4 h-4" />
         </button>
         <span className="text-[11px] text-slate-300/80">
-          المرحلة الأولى — نسخة تجريبية تفاعلية
+          منصة فرص العمل والسوق والتوصيل في مصر
         </span>
       </div>
     </div>

@@ -13,13 +13,12 @@ import {
   RefreshCw,
   RotateCcw,
   Shield,
-  Upload,
   UserCheck,
   UserPlus,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { AccountType } from '../contexts/AuthContext';
-import { ROLE_LABELS } from '../data/demoData';
+import { ROLE_LABELS } from '../data/constants';
 import type {
   AppNotification,
   AppTab,
@@ -49,10 +48,6 @@ interface AccountPageProps {
   onSignOut: () => void;
   onClearAuthError: () => void;
   onRefreshCloud: () => void;
-  onMigrateLocalProfile: () => void;
-  migratingProfile: boolean;
-  showDemoFallbackInCloud: boolean;
-  onToggleDemoFallback: () => void;
   activeRoles: UserRole[];
   notifications: AppNotification[];
   applicationsCount: number;
@@ -86,10 +81,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   onSignOut,
   onClearAuthError,
   onRefreshCloud,
-  onMigrateLocalProfile,
-  migratingProfile,
-  showDemoFallbackInCloud,
-  onToggleDemoFallback,
   activeRoles,
   notifications,
   applicationsCount,
@@ -117,7 +108,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
     }
   }, [user]);
 
-  const displayTitle = user ? user.displayName || userName || 'مستخدم فرصة' : userName;
+  const displayTitle = user ? user.displayName || userName || 'مستخدم فرصة' : 'حسابي في فرصة';
 
   const openMode = (mode: AuthScreenMode) => {
     onClearAuthError();
@@ -470,7 +461,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     : ` · ${activeRoles.length} أدوار مفعلة`}
                 </>
               ) : (
-                `معاينة محلية · ${activeRoles.length} أدوار مفعلة`
+                'سجّل الدخول بالإيميل لإدارة حسابك ونشر الوظائف والمنتجات'
               )}
             </p>
           </div>
@@ -540,8 +531,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </h2>
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
                 {user
-                  ? `متصل بـ Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}`
-                  : 'أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول بالإيميل وكلمة السر لحفظ ملفك ومنشوراتك على Cloud Firestore.'}
+                  ? `متصل بـ Cloud Firestore · الوظائف المحمّلة: ${cloudSyncedStats.jobs} · المنتجات المحمّلة: ${cloudSyncedStats.products} · طلبات التوصيل: ${cloudSyncedStats.deliveries}`
+                  : 'التطبيق يعمل مباشرة على Firebase Auth وCloud Firestore. سجّل الدخول بالإيميل للوصول إلى بياناتك الخاصة وإضافة المحتوى.'}
               </p>
             </div>
           </div>
@@ -575,29 +566,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           </div>
         )}
 
-        {user && (
-          <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <button
-              type="button"
-              disabled={migratingProfile}
-              onClick={onMigrateLocalProfile}
-              className="min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-            >
-              <Upload className="w-4 h-4" />
-              <span>{migratingProfile ? 'جاري النقل...' : 'نقل ملفي المحلي إلى Firebase'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleDemoFallback}
-              className="min-h-[42px] px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
-            >
-              {showDemoFallbackInCloud
-                ? 'إخفاء بيانات المعاينة المحلية'
-                : 'عرض بيانات المعاينة بجانب الحقيقية'}
-            </button>
-          </div>
-        )}
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -685,7 +653,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </ul>
             {applications.length > 0 && (
               <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-                آخر تقديم وظيفي ({user ? 'محفوظ في Cloud Firestore' : 'محفوظ محلياً'}): {applications[0].jobTitle}.
+                آخر تقديم وظيفي محفوظ في Cloud Firestore: {applications[0].jobTitle}.
               </p>
             )}
           </section>

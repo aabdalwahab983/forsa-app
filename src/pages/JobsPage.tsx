@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Bookmark, Briefcase, FilePlus2, RotateCcw, Search, UserSquare2 } from 'lucide-react';
-import { JOB_CATEGORIES, LOCATIONS, PLATFORM_FEES } from '../data/demoData';
+import { JOB_CATEGORIES, LOCATIONS, PLATFORM_FEES } from '../data/constants';
 import { formatEgp } from '../lib/format';
 import type { JobApplication, JobListing, JobSeekerProfile, JobType } from '../types/forsa';
 import { EmployerPostJobForm } from '../components/jobs/EmployerPostJobForm';
@@ -15,6 +15,9 @@ interface JobsPageProps {
   favoriteJobIds: string[];
   applications: JobApplication[];
   seekerProfile: JobSeekerProfile;
+  jobsHasMore: boolean;
+  jobsLoadingMore: boolean;
+  onLoadMoreJobs: () => void;
   initialSubTab?: JobsSubTab;
   initialSearch?: string;
   initialJobId?: string | null;
@@ -31,6 +34,9 @@ export const JobsPage: React.FC<JobsPageProps> = ({
   favoriteJobIds,
   applications,
   seekerProfile,
+  jobsHasMore,
+  jobsLoadingMore,
+  onLoadMoreJobs,
   initialSubTab = 'browse',
   initialSearch = '',
   initialJobId = null,
@@ -258,7 +264,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
           {/* Result summary */}
           <div className="flex items-center justify-between text-xs text-slate-600 px-1">
             <span>
-              عرض <strong className="tabular-nums text-[#0B2545]">{filteredJobs.length}</strong> وظيفة متاحة (بيانات تجريبية)
+              عرض <strong className="tabular-nums text-[#0B2545]">{filteredJobs.length}</strong> وظيفة متاحة
             </span>
             {(searchQuery || selectedCity !== 'الكل' || selectedCategory !== 'الكل' || selectedJobType !== 'الكل' || minSalary > 0) && (
               <button
@@ -273,18 +279,32 @@ export const JobsPage: React.FC<JobsPageProps> = ({
           </div>
 
           {filteredJobs.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredJobs.map((job) => (
-                <JobCard
-                  key={job.id}
-                  job={job}
-                  isFavorite={favoriteSet.has(job.id)}
-                  isApplied={appliedJobIds.has(job.id)}
-                  onToggleFavorite={onToggleFavoriteJob}
-                  onOpenDetails={(j) => setActiveJobId(j.id)}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filteredJobs.map((job) => (
+                  <JobCard
+                    key={job.id}
+                    job={job}
+                    isFavorite={favoriteSet.has(job.id)}
+                    isApplied={appliedJobIds.has(job.id)}
+                    onToggleFavorite={onToggleFavoriteJob}
+                    onOpenDetails={(j) => setActiveJobId(j.id)}
+                  />
+                ))}
+              </div>
+              {jobsHasMore && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    disabled={jobsLoadingMore}
+                    onClick={onLoadMoreJobs}
+                    className="min-h-[44px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60"
+                  >
+                    {jobsLoadingMore ? 'جاري تحميل المزيد...' : 'عرض المزيد من الوظائف'}
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
               <p className="font-display text-lg font-bold text-[#0B2545]">

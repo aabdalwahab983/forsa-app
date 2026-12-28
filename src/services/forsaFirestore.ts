@@ -1,16 +1,21 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
   increment,
   limit,
+  orderBy,
   query,
   serverTimestamp,
   setDoc,
+  startAfter,
   updateDoc,
   where,
   writeBatch,
+  type DocumentData,
+  type QueryDocumentSnapshot,
   type Timestamp,
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
@@ -19,6 +24,8 @@ import { isValidEgyptPhone, LIMITS, normalizeEgyptPhone, VALID_DOC_ID_REGEX } fr
 import type {
   AppNotification,
   AppTab,
+  CartItem,
+  CourierProfile,
   DeliveryBid,
   DeliveryRequest,
   JobApplication,
@@ -27,11 +34,32 @@ import type {
   MarketOrder,
   MarketProduct,
   ProductCategory,
+  SocialPost,
   Storefront,
   UserRole,
 } from '../types/forsa';
+import type { AccountType } from '../contexts/AuthContext';
 
-const QUERY_LIMIT = 40;
+export const JOBS_PAGE_SIZE = 10;
+export const PRODUCTS_PAGE_SIZE = 12;
+export const POSTS_PAGE_SIZE = 8;
+const BOUNDED_QUERY_LIMIT = 40;
+
+export interface PaginatedResult<T> {
+  items: T[];
+  lastDoc: QueryDocumentSnapshot<DocumentData> | null;
+  hasMore: boolean;
+  indexPending?: boolean;
+}
+
+function isMissingIndexError(err: unknown): boolean {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code)
+      : '';
+  const msg = err instanceof Error ? err.message : String(err);
+  return code === 'failed-precondition' || msg.toLowerCase().includes('requires an index');
+}
 
 function toMillis(ts: unknown): number {
   if (!ts) return 0;
@@ -74,27 +102,93 @@ function assertValidId(id: string): void {
 
 export interface FirestoreJobRecord extends JobListing {
   ownerId: string;
-  isRealFirestore: true;
 }
 
 export interface FirestoreProductRecord extends MarketProduct {
   ownerId: string;
-  isRealFirestore: true;
 }
 
 export interface FirestoreStoreRecord extends Storefront {
   ownerId: string;
-  isRealFirestore: true;
 }
 
 export interface FirestoreDeliveryRecord extends DeliveryRequest {
   customerId: string;
-  isRealFirestore: true;
+}
+
+export interface FirestorePostRecord extends SocialPost {
+  authorId: string;
+}
+
+function mapJobDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestoreJobRecord {
+  const d = docSnap.data();
+  return {
+    id: docSnap.id,
+    ownerId: String(d.ownerId ?? ''),
+    title: String(d.title ?? ''),
+    employerName: String(d.employerName ?? ''),
+    employerVerified: Boolean(d.employerVerified),
+    employerRating: Number(d.employerRating ?? 0),
+    category: String(d.category ?? ''),
+    jobType: (d.jobType ?? 'دوام كامل') as JobListing['jobType'],
+    governorate: String(d.governorate ?? ''),
+    city: String(d.city ?? ''),
+    district: String(d.district ?? ''),
+    salaryEgp: Number(d.salaryEgp ?? 0),
+    salaryPeriod: (d.salaryPeriod ?? 'شهرياً') as JobListing['salaryPeriod'],
+    workHours: String(d.workHours ?? ''),
+    ageRequirement: String(d.ageRequirement ?? ''),
+    experienceRequired: String(d.experienceRequired ?? ''),
+    workersNeeded: Number(d.workersNeeded ?? 1),
+    description: String(d.description ?? ''),
+    postedAt: formatTimestampArabic(d.createdAt),
+    applicantsCount: Number(d.applicantsCount ?? 0),
+  };
+}
+
+function mapProductDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestoreProductRecord {
+  const d = docSnap.data();
+  return {
+    id: docSnap.id,
+    ownerId: String(d.ownerId ?? ''),
+    storeId: String(d.storeId ?? ''),
+    storeName: String(d.storeName ?? ''),
+    title: String(d.title ?? ''),
+    category: (d.category ?? 'هدايا') as ProductCategory,
+    priceEgp: Number(d.priceEgp ?? 0),
+    quantity: Number(d.quantity ?? 1),
+    governorate: String(d.governorate ?? ''),
+    city: String(d.city ?? ''),
+    description: String(d.description ?? ''),
+    rating: Number(d.rating ?? 0),
+    reviewsCount: Number(d.reviewsCount ?? 0),
+    fallbackIcon: (d.fallbackIcon ?? 'gift') as MarketProduct['fallbackIcon'],
+    postedAt: formatTimestampArabic(d.createdAt),
+    sellerVerified: Boolean(d.sellerVerified),
+  };
+}
+
+function mapPostDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestorePostRecord {
+  const d = docSnap.data();
+  return {
+    id: docSnap.id,
+    authorId: String(d.authorId ?? ''),
+    authorName: String(d.authorName ?? 'مستخدم فرصة'),
+    authorRole: String(d.authorRole ?? 'عضو'),
+    location: String(d.location ?? 'طور سيناء'),
+    content: String(d.content ?? ''),
+    postedAt: formatTimestampArabic(d.createdAt),
+    likes: Number(d.likesCount ?? 0),
+    comments: Number(d.commentsCount ?? 0),
+    linkedTab: d.linkedTab as AppTab | undefined,
+    linkedLabel: d.linkedLabel ? String(d.linkedLabel) : undefined,
+  };
 }
 
 // ---- User Public & Private Profile ----
 export async function loadUserPublicAndPrivate(uid: string): Promise<{
   roles: UserRole[] | null;
+  accountType: AccountType | null;
   profile: JobSeekerProfile | null;
 }> {
   assertValidId(uid);
@@ -102,6 +196,7 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
   const privatePath = `users/${uid}/private/profile`;
 
   let roles: UserRole[] | null = null;
+  let accountType: AccountType | null = null;
   let profile: JobSeekerProfile | null = null;
 
   try {
@@ -110,6 +205,9 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
       const data = pubSnap.data();
       if (Array.isArray(data.roles) && data.roles.length > 0) {
         roles = data.roles as UserRole[];
+      }
+      if (data.accountType === 'client' || data.accountType === 'worker') {
+        accountType = data.accountType;
       }
     }
   } catch (err) {
@@ -139,7 +237,7 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
     handleFirestoreError(err, OperationType.GET, privatePath);
   }
 
-  return { roles, profile };
+  return { roles, accountType, profile };
 }
 
 export async function saveUserPublicDoc(
@@ -147,7 +245,8 @@ export async function saveUserPublicDoc(
   displayName: string,
   roles: UserRole[],
   governorate: string,
-  city: string
+  city: string,
+  accountType?: AccountType | null
 ): Promise<void> {
   const path = `users/${user.uid}`;
   const cleanName = safeTrim(displayName || user.displayName || 'مستخدم فرصة', 100);
@@ -158,15 +257,19 @@ export async function saveUserPublicDoc(
     const ref = doc(db, 'users', user.uid);
     const snap = await getDoc(ref);
     if (snap.exists()) {
-      await updateDoc(ref, {
+      const updatePayload: Record<string, unknown> = {
         displayName: finalName,
         governorate: safeTrim(governorate, 80),
         city: safeTrim(city, 80),
         roles: validRoles,
         updatedAt: serverTimestamp(),
-      });
+      };
+      if (accountType === 'client' || accountType === 'worker') {
+        updatePayload.accountType = accountType;
+      }
+      await updateDoc(ref, updatePayload);
     } else {
-      await setDoc(ref, {
+      const createPayload: Record<string, unknown> = {
         uid: user.uid,
         displayName: finalName,
         governorate: safeTrim(governorate, 80),
@@ -174,7 +277,11 @@ export async function saveUserPublicDoc(
         roles: validRoles,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
-      });
+      };
+      if (accountType === 'client' || accountType === 'worker') {
+        createPayload.accountType = accountType;
+      }
+      await setDoc(ref, createPayload);
     }
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, path);
@@ -184,7 +291,8 @@ export async function saveUserPublicDoc(
 export async function saveUserPrivateProfile(
   user: User,
   profile: JobSeekerProfile,
-  roles: UserRole[]
+  roles: UserRole[],
+  accountType?: AccountType | null
 ): Promise<void> {
   const normalizedPhone = normalizeEgyptPhone(profile.phone);
   if (!isValidEgyptPhone(normalizedPhone)) {
@@ -195,8 +303,7 @@ export async function saveUserPrivateProfile(
     throw new Error('الاسم الكامل يجب ألا يقل عن 3 أحرف.');
   }
 
-  // Ensure public user doc exists/stays in sync first
-  await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city);
+  await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city, accountType);
 
   const path = `users/${user.uid}/private/profile`;
   try {
@@ -223,45 +330,145 @@ export async function saveUserPrivateProfile(
   }
 }
 
-// ---- Jobs ----
-export async function fetchActiveJobs(): Promise<FirestoreJobRecord[]> {
+// ---- Favorite Jobs (Firestore subcollection) ----
+export async function fetchMyFavoriteJobIds(uid: string): Promise<string[]> {
+  assertValidId(uid);
   try {
-    const q = query(
-      collection(db, 'jobs'),
-      where('status', '==', 'active'),
-      limit(QUERY_LIMIT)
+    const snap = await getDocs(
+      query(collection(db, 'users', uid, 'favoriteJobs'), limit(100))
     );
-    const snap = await getDocs(q);
-    return snap.docs
-      .slice()
-      .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
-      .map((docSnap) => {
-      const d = docSnap.data();
-      return {
-        id: docSnap.id,
-        ownerId: String(d.ownerId ?? ''),
-        title: String(d.title ?? ''),
-        employerName: String(d.employerName ?? ''),
-        employerVerified: Boolean(d.employerVerified),
-        employerRating: Number(d.employerRating ?? 0),
-        category: String(d.category ?? ''),
-        jobType: (d.jobType ?? 'دوام كامل') as JobListing['jobType'],
-        governorate: String(d.governorate ?? ''),
-        city: String(d.city ?? ''),
-        district: String(d.district ?? ''),
-        salaryEgp: Number(d.salaryEgp ?? 0),
-        salaryPeriod: (d.salaryPeriod ?? 'شهرياً') as JobListing['salaryPeriod'],
-        workHours: String(d.workHours ?? ''),
-        ageRequirement: String(d.ageRequirement ?? ''),
-        experienceRequired: String(d.experienceRequired ?? ''),
-        workersNeeded: Number(d.workersNeeded ?? 1),
-        description: String(d.description ?? ''),
-        postedAt: formatTimestampArabic(d.createdAt),
-        applicantsCount: Number(d.applicantsCount ?? 0),
-        isRealFirestore: true,
-      };
-    });
+    return snap.docs.map((d) => d.id);
   } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, `users/${uid}/favoriteJobs`);
+  }
+}
+
+export async function setFavoriteJobInFirestore(
+  uid: string,
+  jobId: string,
+  isFavorite: boolean
+): Promise<void> {
+  assertValidId(uid);
+  assertValidId(jobId);
+  const path = `users/${uid}/favoriteJobs/${jobId}`;
+  try {
+    const ref = doc(db, 'users', uid, 'favoriteJobs', jobId);
+    if (isFavorite) {
+      await setDoc(ref, { jobId, createdAt: serverTimestamp() });
+    } else {
+      await deleteDoc(ref);
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+// ---- Shopping Cart (Firestore subcollection) ----
+export async function fetchMyCart(uid: string): Promise<CartItem[]> {
+  assertValidId(uid);
+  try {
+    const snap = await getDocs(
+      query(collection(db, 'users', uid, 'cart'), limit(50))
+    );
+    return snap.docs
+      .map((d) => {
+        const data = d.data();
+        return {
+          productId: String(data.productId ?? d.id),
+          quantity: Math.max(1, Math.min(99, Number(data.quantity ?? 1))),
+        };
+      })
+      .filter((item) => Boolean(item.productId));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, `users/${uid}/cart`);
+  }
+}
+
+export async function setCartItemQtyInFirestore(
+  uid: string,
+  productId: string,
+  quantity: number
+): Promise<void> {
+  assertValidId(uid);
+  assertValidId(productId);
+  const path = `users/${uid}/cart/${productId}`;
+  try {
+    const ref = doc(db, 'users', uid, 'cart', productId);
+    if (quantity <= 0) {
+      await deleteDoc(ref);
+    } else {
+      await setDoc(ref, {
+        productId,
+        quantity: Math.min(99, Math.max(1, Math.round(quantity))),
+        updatedAt: serverTimestamp(),
+      });
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function clearCartInFirestore(uid: string, productIds: string[]): Promise<void> {
+  assertValidId(uid);
+  if (productIds.length === 0) return;
+  try {
+    const batch = writeBatch(db);
+    for (const productId of productIds.slice(0, 50)) {
+      if (VALID_DOC_ID_REGEX.test(productId)) {
+        batch.delete(doc(db, 'users', uid, 'cart', productId));
+      }
+    }
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, `users/${uid}/cart`);
+  }
+}
+
+// ---- Jobs (Cursor-based pagination) ----
+export async function fetchJobsPage(
+  pageSize = JOBS_PAGE_SIZE,
+  cursor: QueryDocumentSnapshot<DocumentData> | null = null
+): Promise<PaginatedResult<FirestoreJobRecord>> {
+  const safeSize = Math.min(Math.max(1, pageSize), 30);
+  try {
+    const q = cursor
+      ? query(
+          collection(db, 'jobs'),
+          where('status', '==', 'active'),
+          orderBy('createdAt', 'desc'),
+          startAfter(cursor),
+          limit(safeSize + 1)
+        )
+      : query(
+          collection(db, 'jobs'),
+          where('status', '==', 'active'),
+          orderBy('createdAt', 'desc'),
+          limit(safeSize + 1)
+        );
+    const snap = await getDocs(q);
+    const hasMore = snap.docs.length > safeSize;
+    const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+    return {
+      items: pageDocs.map(mapJobDoc),
+      lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+      hasMore,
+    };
+  } catch (err) {
+    if (isMissingIndexError(err) && !cursor) {
+      console.warn('Jobs composite index missing; run `firebase deploy --only firestore:indexes`.');
+      const fallbackSnap = await getDocs(
+        query(collection(db, 'jobs'), where('status', '==', 'active'), limit(safeSize))
+      );
+      const sorted = fallbackSnap.docs
+        .slice()
+        .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt));
+      return {
+        items: sorted.map(mapJobDoc),
+        lastDoc: null,
+        hasMore: false,
+        indexPending: true,
+      };
+    }
     handleFirestoreError(err, OperationType.LIST, 'jobs');
   }
 }
@@ -313,7 +520,6 @@ export async function createFirestoreJob(
       employerRating: 0,
       applicantsCount: 0,
       postedAt: 'الآن',
-      isRealFirestore: true,
     };
   } catch (err) {
     handleFirestoreError(err, OperationType.CREATE, `jobs/${jobRef.id}`);
@@ -326,25 +532,25 @@ export async function fetchMyApplications(uid: string): Promise<JobApplication[]
     const q = query(
       collection(db, 'jobApplications'),
       where('applicantId', '==', uid),
-      limit(QUERY_LIMIT)
+      limit(BOUNDED_QUERY_LIMIT)
     );
     const snap = await getDocs(q);
     return snap.docs
       .slice()
       .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
       .map((docSnap) => {
-      const d = docSnap.data();
-      return {
-        id: docSnap.id,
-        jobId: String(d.jobId ?? ''),
-        jobTitle: String(d.jobTitle ?? ''),
-        employerName: String(d.employerName ?? ''),
-        salaryEgp: Number(d.salaryEgp ?? 0),
-        note: d.note ? String(d.note) : undefined,
-        appliedAt: formatTimestampArabic(d.createdAt),
-        status: (d.status ?? 'قيد المراجعة') as JobApplication['status'],
-      };
-    });
+        const d = docSnap.data();
+        return {
+          id: docSnap.id,
+          jobId: String(d.jobId ?? ''),
+          jobTitle: String(d.jobTitle ?? ''),
+          employerName: String(d.employerName ?? ''),
+          salaryEgp: Number(d.salaryEgp ?? 0),
+          note: d.note ? String(d.note) : undefined,
+          appliedAt: formatTimestampArabic(d.createdAt),
+          status: (d.status ?? 'قيد المراجعة') as JobApplication['status'],
+        };
+      });
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, 'jobApplications');
   }
@@ -407,13 +613,13 @@ export async function submitFirestoreApplication(
   }
 }
 
-// ---- Stores & Products ----
+// ---- Stores & Products (Cursor-based pagination) ----
 export async function fetchStores(): Promise<FirestoreStoreRecord[]> {
   try {
     const q = query(
       collection(db, 'stores'),
       where('ownerId', '!=', ''),
-      limit(QUERY_LIMIT)
+      limit(BOUNDED_QUERY_LIMIT)
     );
     const snap = await getDocs(q);
     return snap.docs.map((docSnap) => {
@@ -431,7 +637,6 @@ export async function fetchStores(): Promise<FirestoreStoreRecord[]> {
         verified: Boolean(d.verified),
         description: String(d.description ?? ''),
         accentHue: 'sky',
-        isRealFirestore: true,
       };
     });
   } catch (err) {
@@ -445,23 +650,26 @@ async function ensureUserStorefront(
   specialty: ProductCategory,
   governorate: string,
   city: string
-): Promise<{ storeId: string; storeName: string }> {
+): Promise<{ storeId: string; storeName: string; isNew: boolean; record?: FirestoreStoreRecord }> {
   const storeId = `store_${user.uid}`;
   const storeRef = doc(db, 'stores', storeId);
   try {
     const snap = await getDoc(storeRef);
     if (snap.exists()) {
-      return { storeId, storeName: String(snap.data().name ?? storeName) };
+      return { storeId, storeName: String(snap.data().name ?? storeName), isNew: false };
     }
     const cleanStoreName = safeTrim(storeName || `متجر ${user.displayName ?? 'فرصة'}`, 120);
     const finalName = cleanStoreName.length >= 2 ? cleanStoreName : 'متجر فرصة';
+    const ownerName = safeTrim(user.displayName ?? 'بائع فرصة', 100);
+    const safeGov = safeTrim(governorate || 'جنوب سيناء', 80);
+    const safeCity = safeTrim(city || 'طور سيناء', 80);
     await setDoc(storeRef, {
       ownerId: user.uid,
       name: finalName,
-      ownerName: safeTrim(user.displayName ?? 'بائع فرصة', 100),
+      ownerName: ownerName.length >= 2 ? ownerName : 'بائع فرصة',
       specialty,
-      governorate: safeTrim(governorate || 'جنوب سيناء', 80),
-      city: safeTrim(city || 'طور سيناء', 80),
+      governorate: safeGov,
+      city: safeCity,
       description: 'متجر عضو مسجل في سوق فرصة.',
       rating: 0,
       reviewsCount: 0,
@@ -469,46 +677,74 @@ async function ensureUserStorefront(
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
-    return { storeId, storeName: finalName };
+    return {
+      storeId,
+      storeName: finalName,
+      isNew: true,
+      record: {
+        id: storeId,
+        ownerId: user.uid,
+        name: finalName,
+        ownerName: ownerName.length >= 2 ? ownerName : 'بائع فرصة',
+        specialty,
+        governorate: safeGov,
+        city: safeCity,
+        description: 'متجر عضو مسجل في سوق فرصة.',
+        rating: 0,
+        reviewsCount: 0,
+        verified: false,
+        accentHue: 'sky',
+      },
+    };
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, `stores/${storeId}`);
   }
 }
 
-export async function fetchActiveProducts(): Promise<FirestoreProductRecord[]> {
+export async function fetchProductsPage(
+  pageSize = PRODUCTS_PAGE_SIZE,
+  cursor: QueryDocumentSnapshot<DocumentData> | null = null
+): Promise<PaginatedResult<FirestoreProductRecord>> {
+  const safeSize = Math.min(Math.max(1, pageSize), 30);
   try {
-    const q = query(
-      collection(db, 'products'),
-      where('status', '==', 'active'),
-      limit(QUERY_LIMIT)
-    );
+    const q = cursor
+      ? query(
+          collection(db, 'products'),
+          where('status', '==', 'active'),
+          orderBy('createdAt', 'desc'),
+          startAfter(cursor),
+          limit(safeSize + 1)
+        )
+      : query(
+          collection(db, 'products'),
+          where('status', '==', 'active'),
+          orderBy('createdAt', 'desc'),
+          limit(safeSize + 1)
+        );
     const snap = await getDocs(q);
-    return snap.docs
-      .slice()
-      .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
-      .map((docSnap) => {
-      const d = docSnap.data();
-      return {
-        id: docSnap.id,
-        ownerId: String(d.ownerId ?? ''),
-        storeId: String(d.storeId ?? ''),
-        storeName: String(d.storeName ?? ''),
-        title: String(d.title ?? ''),
-        category: (d.category ?? 'هدايا') as ProductCategory,
-        priceEgp: Number(d.priceEgp ?? 0),
-        quantity: Number(d.quantity ?? 1),
-        governorate: String(d.governorate ?? ''),
-        city: String(d.city ?? ''),
-        description: String(d.description ?? ''),
-        rating: Number(d.rating ?? 0),
-        reviewsCount: Number(d.reviewsCount ?? 0),
-        fallbackIcon: (d.fallbackIcon ?? 'gift') as MarketProduct['fallbackIcon'],
-        postedAt: formatTimestampArabic(d.createdAt),
-        sellerVerified: Boolean(d.sellerVerified),
-        isRealFirestore: true,
-      };
-    });
+    const hasMore = snap.docs.length > safeSize;
+    const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+    return {
+      items: pageDocs.map(mapProductDoc),
+      lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+      hasMore,
+    };
   } catch (err) {
+    if (isMissingIndexError(err) && !cursor) {
+      console.warn('Products composite index missing; run `firebase deploy --only firestore:indexes`.');
+      const fallbackSnap = await getDocs(
+        query(collection(db, 'products'), where('status', '==', 'active'), limit(safeSize))
+      );
+      const sorted = fallbackSnap.docs
+        .slice()
+        .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt));
+      return {
+        items: sorted.map(mapProductDoc),
+        lastDoc: null,
+        hasMore: false,
+        indexPending: true,
+      };
+    }
     handleFirestoreError(err, OperationType.LIST, 'products');
   }
 }
@@ -516,7 +752,7 @@ export async function fetchActiveProducts(): Promise<FirestoreProductRecord[]> {
 export async function createFirestoreProduct(
   user: User,
   product: MarketProduct
-): Promise<FirestoreProductRecord> {
+): Promise<{ product: FirestoreProductRecord; newStore?: FirestoreStoreRecord }> {
   if (!Number.isFinite(product.priceEgp) || product.priceEgp <= 0) {
     throw new Error('السعر حقل إجباري ويجب أن يكون أكبر من صفر.');
   }
@@ -555,19 +791,174 @@ export async function createFirestoreProduct(
       updatedAt: serverTimestamp(),
     });
     return {
-      ...product,
-      id: productRef.id,
-      ownerId: user.uid,
-      storeId: ensuredStore.storeId,
-      storeName: ensuredStore.storeName,
-      rating: 0,
-      reviewsCount: 0,
-      sellerVerified: false,
-      postedAt: 'الآن',
-      isRealFirestore: true,
+      product: {
+        ...product,
+        id: productRef.id,
+        ownerId: user.uid,
+        storeId: ensuredStore.storeId,
+        storeName: ensuredStore.storeName,
+        rating: 0,
+        reviewsCount: 0,
+        sellerVerified: false,
+        postedAt: 'الآن',
+      },
+      newStore: ensuredStore.isNew ? ensuredStore.record : undefined,
     };
   } catch (err) {
     handleFirestoreError(err, OperationType.CREATE, `products/${productRef.id}`);
+  }
+}
+
+// ---- Community Social Posts (Cursor-based pagination + atomic likes) ----
+export async function fetchPostsPage(
+  pageSize = POSTS_PAGE_SIZE,
+  cursor: QueryDocumentSnapshot<DocumentData> | null = null
+): Promise<PaginatedResult<FirestorePostRecord>> {
+  const safeSize = Math.min(Math.max(1, pageSize), 25);
+  try {
+    const q = cursor
+      ? query(
+          collection(db, 'posts'),
+          where('status', '==', 'active'),
+          orderBy('createdAt', 'desc'),
+          startAfter(cursor),
+          limit(safeSize + 1)
+        )
+      : query(
+          collection(db, 'posts'),
+          where('status', '==', 'active'),
+          orderBy('createdAt', 'desc'),
+          limit(safeSize + 1)
+        );
+    const snap = await getDocs(q);
+    const hasMore = snap.docs.length > safeSize;
+    const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+    return {
+      items: pageDocs.map(mapPostDoc),
+      lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+      hasMore,
+    };
+  } catch (err) {
+    if (isMissingIndexError(err) && !cursor) {
+      console.warn('Posts composite index missing; run `firebase deploy --only firestore:indexes`.');
+      const fallbackSnap = await getDocs(
+        query(collection(db, 'posts'), where('status', '==', 'active'), limit(safeSize))
+      );
+      const sorted = fallbackSnap.docs
+        .slice()
+        .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt));
+      return {
+        items: sorted.map(mapPostDoc),
+        lastDoc: null,
+        hasMore: false,
+        indexPending: true,
+      };
+    }
+    handleFirestoreError(err, OperationType.LIST, 'posts');
+  }
+}
+
+export async function createFirestorePost(
+  user: User,
+  content: string,
+  authorName: string,
+  authorRole: string,
+  location: string,
+  linkedTab?: AppTab,
+  linkedLabel?: string
+): Promise<FirestorePostRecord> {
+  const cleanContent = safeTrim(content, 1500);
+  if (cleanContent.length < 5) {
+    throw new Error('اكتب منشوراً لا يقل عن 5 أحرف.');
+  }
+  const cleanAuthor = safeTrim(authorName || user.displayName || 'مستخدم فرصة', 120);
+  const cleanRole = safeTrim(authorRole || 'عضو', 80);
+  const cleanLocation = safeTrim(location || 'طور سيناء', 120);
+  const postRef = doc(collection(db, 'posts'));
+  try {
+    const payload: Record<string, unknown> = {
+      authorId: user.uid,
+      authorName: cleanAuthor.length >= 2 ? cleanAuthor : 'مستخدم فرصة',
+      authorRole: cleanRole.length >= 2 ? cleanRole : 'عضو',
+      location: cleanLocation.length >= 2 ? cleanLocation : 'طور سيناء',
+      content: cleanContent,
+      likesCount: 0,
+      commentsCount: 0,
+      status: 'active',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (linkedTab) {
+      payload.linkedTab = linkedTab;
+      payload.linkedLabel = safeTrim(linkedLabel || 'فتح القسم', 80);
+    }
+    await setDoc(postRef, payload);
+    return {
+      id: postRef.id,
+      authorId: user.uid,
+      authorName: String(payload.authorName),
+      authorRole: String(payload.authorRole),
+      location: String(payload.location),
+      content: cleanContent,
+      postedAt: 'الآن',
+      likes: 0,
+      comments: 0,
+      linkedTab,
+      linkedLabel: linkedTab ? String(payload.linkedLabel) : undefined,
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `posts/${postRef.id}`);
+  }
+}
+
+export async function fetchMyLikedPostIdsForPage(
+  uid: string,
+  postIds: string[]
+): Promise<string[]> {
+  assertValidId(uid);
+  if (postIds.length === 0) return [];
+  const checks = await Promise.allSettled(
+    postIds.slice(0, 25).map(async (postId) => {
+      if (!VALID_DOC_ID_REGEX.test(postId)) return null;
+      const snap = await getDoc(doc(db, 'posts', postId, 'likes', uid));
+      return snap.exists() ? postId : null;
+    })
+  );
+  return checks
+    .filter((r): r is PromiseFulfilledResult<string | null> => r.status === 'fulfilled')
+    .map((r) => r.value)
+    .filter((id): id is string => Boolean(id));
+}
+
+export async function togglePostLikeAtomic(
+  user: User,
+  postId: string,
+  currentlyLiked: boolean
+): Promise<void> {
+  assertValidId(postId);
+  const postRef = doc(db, 'posts', postId);
+  const likeRef = doc(db, 'posts', postId, 'likes', user.uid);
+  try {
+    const batch = writeBatch(db);
+    if (currentlyLiked) {
+      batch.delete(likeRef);
+      batch.update(postRef, {
+        likesCount: increment(-1),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      batch.set(likeRef, {
+        userId: user.uid,
+        createdAt: serverTimestamp(),
+      });
+      batch.update(postRef, {
+        likesCount: increment(1),
+        updatedAt: serverTimestamp(),
+      });
+    }
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `posts/${postId}/likes/${user.uid}`);
   }
 }
 
@@ -577,38 +968,40 @@ export async function fetchMyOrders(uid: string): Promise<MarketOrder[]> {
     const q = query(
       collection(db, 'orders'),
       where('buyerId', '==', uid),
-      limit(QUERY_LIMIT)
+      limit(BOUNDED_QUERY_LIMIT)
     );
     const snap = await getDocs(q);
     return snap.docs
       .slice()
       .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
       .map((docSnap) => {
-      const d = docSnap.data();
-      const rawStatus = String(d.status ?? 'تم استلام الطلب');
-      const status: MarketOrder['status'] =
-        rawStatus === 'جاري التجهيز'
-          ? 'جاري التجهيز'
-          : rawStatus === 'ملغي'
-          ? 'ملغي'
-          : 'تم استلام الطلب';
-      return {
-        id: docSnap.id,
-        items: [
-          {
-            productId: docSnap.id,
-            title: String(d.summary ?? 'طلب شراء'),
-            priceEgp: Number(d.totalEgp ?? 0),
-            quantity: 1,
-          },
-        ],
-        totalEgp: Number(d.totalEgp ?? 0),
-        paymentMethod: 'نقداً عند الاستلام',
-        status,
-        createdAt: formatTimestampArabic(d.createdAt),
-        deliveryCity: String(d.deliveryCity ?? ''),
-      };
-    });
+        const d = docSnap.data();
+        const rawStatus = String(d.status ?? 'تم استلام الطلب');
+        const status: MarketOrder['status'] =
+          rawStatus === 'جاري التجهيز'
+            ? 'جاري التجهيز'
+            : rawStatus === 'تم التسليم'
+            ? 'تم التسليم'
+            : rawStatus === 'ملغي'
+            ? 'ملغي'
+            : 'تم استلام الطلب';
+        return {
+          id: docSnap.id,
+          items: [
+            {
+              productId: docSnap.id,
+              title: String(d.summary ?? 'طلب شراء'),
+              priceEgp: Number(d.totalEgp ?? 0),
+              quantity: 1,
+            },
+          ],
+          totalEgp: Number(d.totalEgp ?? 0),
+          paymentMethod: 'نقداً عند الاستلام',
+          status,
+          createdAt: formatTimestampArabic(d.createdAt),
+          deliveryCity: String(d.deliveryCity ?? ''),
+        };
+      });
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, 'orders');
   }
@@ -646,6 +1039,38 @@ export async function createFirestoreOrder(
     };
   } catch (err) {
     handleFirestoreError(err, OperationType.CREATE, `orders/${orderRef.id}`);
+  }
+}
+
+// ---- Available Couriers ----
+export async function fetchAvailableCouriers(): Promise<CourierProfile[]> {
+  try {
+    const q = query(
+      collection(db, 'couriers'),
+      where('available', '==', true),
+      limit(30)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map((docSnap) => {
+      const d = docSnap.data();
+      return {
+        id: docSnap.id,
+        name: String(d.name ?? 'مندوب فرصة'),
+        phoneMasked: 'متاح بعد قبول العرض',
+        city: String(d.city ?? ''),
+        rating: Number(d.rating ?? 0),
+        completedTrips: Number(d.completedTrips ?? 0),
+        motorcycleModel: String(d.motorcycleModel ?? ''),
+        motorcycleColor: String(d.motorcycleColor ?? ''),
+        plateNumber: String(d.plateNumber ?? ''),
+        licenseVerified: Boolean(d.licenseVerified),
+        criminalRecordVerified: Boolean(d.criminalRecordVerified),
+        phoneVerified: true,
+        available: Boolean(d.available),
+      };
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'couriers');
   }
 }
 
@@ -701,7 +1126,6 @@ export async function fetchOpenDeliveryRequests(): Promise<FirestoreDeliveryReco
         acceptedBidId: d.acceptedBidId ? String(d.acceptedBidId) : undefined,
         bids,
         postedAt: formatTimestampArabic(d.createdAt),
-        isRealFirestore: true,
       });
     }
     return results;
@@ -736,7 +1160,6 @@ export async function createFirestoreDeliveryRequest(
       customerId: user.uid,
       bids: [],
       postedAt: 'الآن',
-      isRealFirestore: true,
     };
   } catch (err) {
     handleFirestoreError(err, OperationType.CREATE, `deliveryRequests/${ref.id}`);
@@ -789,23 +1212,23 @@ export async function fetchMyNotifications(uid: string): Promise<AppNotification
     const q = query(
       collection(db, 'notifications'),
       where('userId', '==', uid),
-      limit(QUERY_LIMIT)
+      limit(BOUNDED_QUERY_LIMIT)
     );
     const snap = await getDocs(q);
     return snap.docs
       .slice()
       .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
       .map((docSnap) => {
-      const d = docSnap.data();
-      return {
-        id: docSnap.id,
-        title: String(d.title ?? ''),
-        body: String(d.body ?? ''),
-        time: formatTimestampArabic(d.createdAt),
-        read: Boolean(d.read),
-        targetTab: (d.targetTab ?? 'account') as AppTab,
-      };
-    });
+        const d = docSnap.data();
+        return {
+          id: docSnap.id,
+          title: String(d.title ?? ''),
+          body: String(d.body ?? ''),
+          time: formatTimestampArabic(d.createdAt),
+          read: Boolean(d.read),
+          targetTab: (d.targetTab ?? 'account') as AppTab,
+        };
+      });
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, 'notifications');
   }

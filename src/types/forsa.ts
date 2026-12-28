@@ -109,7 +109,7 @@ export interface MarketOrder {
   items: { productId: string; title: string; priceEgp: number; quantity: number }[];
   totalEgp: number;
   paymentMethod: 'نقداً عند الاستلام';
-  status: 'تم استلام الطلب' | 'تم استلام الطلب (تجريبي)' | 'جاري التجهيز' | 'ملغي';
+  status: 'تم استلام الطلب' | 'جاري التجهيز' | 'تم التسليم' | 'ملغي';
   createdAt: string;
   deliveryCity: string;
 }
@@ -160,6 +160,7 @@ export interface DeliveryRequest {
 
 export interface SocialPost {
   id: string;
+  authorId?: string;
   authorName: string;
   authorRole: string;
   location: string;

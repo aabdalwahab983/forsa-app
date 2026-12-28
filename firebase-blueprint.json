@@ -10,6 +10,7 @@
         "city": { "type": "string", "maxLength": 80 },
         "governorate": { "type": "string", "maxLength": 80 },
         "roles": { "type": "array", "description": "Max 5 non-admin roles" },
+        "accountType": { "type": "string", "enum": ["client", "worker"] },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -233,6 +234,57 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "title", "body", "targetTab", "read", "createdAt", "updatedAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Published community post stored in Firestore with server-validated author and likes counter",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "authorRole": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "linkedTab": { "type": "string", "enum": ["home", "jobs", "market", "delivery", "account"] },
+        "linkedLabel": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorRole", "location", "content", "likesCount", "commentsCount", "status", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Per-user like marker document synced atomically with post likesCount",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "FavoriteJob": {
+      "title": "FavoriteJob",
+      "description": "Saved favorite job reference under user subcollection",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "createdAt"]
+    },
+    "CartEntry": {
+      "title": "CartEntry",
+      "description": "Shopping cart item stored per authenticated user in Firestore",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quantity": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "quantity", "updatedAt"]
     }
   },
   "firestore": {
@@ -243,6 +295,14 @@
     "/users/{userId}/private/{docId}": {
       "schema": { "$ref": "#/entities/UserPrivateProfile" },
       "description": "Private PII (phone, email, CV summary/filename) accessible only to owner and admin"
+    },
+    "/users/{userId}/favoriteJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/FavoriteJob" },
+      "description": "User saved favorite jobs replacing localStorage"
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartEntry" },
+      "description": "User shopping cart items replacing localStorage"
     },
     "/jobs/{jobId}": {
       "schema": { "$ref": "#/entities/JobListing" },
@@ -259,6 +319,14 @@
     "/products/{productId}": {
       "schema": { "$ref": "#/entities/MarketProduct" },
       "description": "Marketplace products enforcing positive mandatory EGP price"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Community social posts with pagination and atomic likes counter"
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Individual post likes bound to post likesCount"
     },
     "/orders/{orderId}": {
       "schema": { "$ref": "#/entities/MarketOrder" },

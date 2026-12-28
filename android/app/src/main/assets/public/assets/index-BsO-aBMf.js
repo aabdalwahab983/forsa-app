@@ -11936,26 +11936,6 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Upload = createLucideIcon("upload", [
-	["path", {
-		d: "M12 3v12",
-		key: "1x0j5s"
-	}],
-	["path", {
-		d: "m17 8-5-5-5 5",
-		key: "7q97r8"
-	}],
-	["path", {
-		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
-		key: "ih7n3h"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var UserCheck = createLucideIcon("user-check", [
 	["path", {
 		d: "m16 11 2 2 4-4",
@@ -12401,7 +12381,7 @@ var SplashScreen = ({ onDismiss }) => {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ابدأ الآن" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "text-[11px] text-slate-300/80",
-					children: "المرحلة الأولى — نسخة تجريبية تفاعلية"
+					children: "منصة فرص العمل والسوق والتوصيل في مصر"
 				})]
 			})
 		]
@@ -36810,8 +36790,15 @@ function ce(e, t) {
 	const n = e.filters.concat([t]);
 	return new __PRIVATE_QueryImpl(e.path, e.collectionGroup, e.explicitOrderBy.slice(), n, e.limit, e.limitType, e.startAt, e.endAt);
 }
+function de(e, t) {
+	const n = e.explicitOrderBy.concat([t]);
+	return new __PRIVATE_QueryImpl(e.path, e.collectionGroup, n, e.filters.slice(), e.limit, e.limitType, e.startAt, e.endAt);
+}
 function le(e, t, n) {
 	return new __PRIVATE_QueryImpl(e.path, e.collectionGroup, e.explicitOrderBy.slice(), e.filters.slice(), t, n, e.startAt, e.endAt);
+}
+function he(e, t) {
+	return new __PRIVATE_QueryImpl(e.path, e.collectionGroup, e.explicitOrderBy.slice(), e.filters.slice(), e.limit, e.limitType, t, e.endAt);
 }
 function __PRIVATE_queryEquals(e, t) {
 	return __PRIVATE_targetEquals(__PRIVATE_queryToTarget(e), __PRIVATE_queryToTarget(t)) && e.limitType === t.limitType;
@@ -51009,6 +50996,60 @@ function query(e, t, ...n) {
 	}
 };
 /**
+* A `QueryOrderByConstraint` is used to sort the set of documents returned by a
+* Firestore query. `QueryOrderByConstraint`s are created by invoking
+* {@link orderBy} and can then be passed to {@link (query:1)} to create a new query
+* instance that also contains this `QueryOrderByConstraint`.
+*
+* Note: Documents that do not contain the orderBy field will not be present in
+* the query result.
+*/ var QueryOrderByConstraint = class QueryOrderByConstraint extends QueryConstraint {
+	/**
+	* @internal
+	*/
+	constructor(e, t) {
+		super(), this._field = e, this._direction = t,
+		/** The type of this query constraint */
+		this.type = "orderBy";
+	}
+	static _create(e, t) {
+		return new QueryOrderByConstraint(e, t);
+	}
+	_apply(e) {
+		const t = function __PRIVATE_newQueryOrderBy(e, t, n) {
+			if (null !== e.startAt) throw new J(K.INVALID_ARGUMENT, "Invalid query. You must not call startAt() or startAfter() before calling orderBy().");
+			if (null !== e.endAt) throw new J(K.INVALID_ARGUMENT, "Invalid query. You must not call endAt() or endBefore() before calling orderBy().");
+			return new ye(t, n);
+		} /**
+		* Create a `Bound` from a query and a document.
+		*
+		* Note that the `Bound` will always include the key of the document
+		* and so only the provided document will compare equal to the returned
+		* position.
+		*
+		* Will throw if the document does not contain all fields of the order by
+		* of the query or if any of the fields in the order by are an uncommitted
+		* server timestamp.
+		*/(e._query, this._field, this._direction);
+		return new ie(e.firestore, e.converter, de(e._query, t));
+	}
+};
+/**
+* Creates a {@link QueryOrderByConstraint} that sorts the query result by the
+* specified field, optionally in descending order instead of ascending.
+*
+* Note: Documents that do not contain the specified field will not be present
+* in the query result.
+*
+* @param fieldPath - The field to sort by.
+* @param directionStr - Optional direction to sort by ('asc' or 'desc'). If
+* not specified, order will be ascending.
+* @returns The created {@link QueryOrderByConstraint}.
+*/ function orderBy(e, t = "asc") {
+	const n = t, r = X("orderBy", e);
+	return QueryOrderByConstraint._create(r, n);
+}
+/**
 * A `QueryLimitConstraint` is used to limit the number of documents returned by
 * a Firestore query.
 * `QueryLimitConstraint`s are created by invoking {@link limit} or
@@ -51038,6 +51079,78 @@ function query(e, t, ...n) {
 * @returns The created {@link QueryLimitConstraint}.
 */ function limit(e) {
 	return _e("limit", e), QueryLimitConstraint._create("limit", e, "F");
+}
+/**
+* A `QueryStartAtConstraint` is used to exclude documents from the start of a
+* result set returned by a Firestore query.
+* `QueryStartAtConstraint`s are created by invoking {@link (startAt:1)} or
+* {@link (startAfter:1)} and can then be passed to {@link (query:1)} to create a
+* new query instance that also contains this `QueryStartAtConstraint`.
+*/ var QueryStartAtConstraint = class QueryStartAtConstraint extends QueryConstraint {
+	/**
+	* @internal
+	*/
+	constructor(
+	/** The type of this query constraint */
+	e, t, n) {
+		super(), this.type = e, this._docOrFields = t, this._inclusive = n;
+	}
+	static _create(e, t, n) {
+		return new QueryStartAtConstraint(e, t, n);
+	}
+	_apply(e) {
+		const t = __PRIVATE_newQueryBoundFromDocOrFields(e, this.type, this._docOrFields, this._inclusive);
+		return new ie(e.firestore, e.converter, he(e._query, t));
+	}
+};
+function startAfter(...e) {
+	return QueryStartAtConstraint._create("startAfter", e, false);
+}
+/** Helper function to create a bound from a document or fields */ function __PRIVATE_newQueryBoundFromDocOrFields(e, t, n, r) {
+	if (n[0] = getModularInstance(n[0]), n[0] instanceof fe) return function __PRIVATE_newQueryBoundFromDocument(e, t, n, r, s) {
+		if (!r) throw new J(K.NOT_FOUND, `Can't use a DocumentSnapshot that doesn't exist for ${n}().`);
+		const a = [];
+		for (const n of ge(e)) if (n.field.isKeyField()) a.push(we(t, r.key));
+		else {
+			const e = r.data.field(n.field);
+			if (Ie(e)) throw new J(K.INVALID_ARGUMENT, "Invalid query. You are trying to start or end a query using a document for which the field \"" + n.field + "\" is an uncommitted server timestamp. (Since the value of this field is unknown, you cannot start/end a query with it.)");
+			if (null === e) {
+				const e = n.field.canonicalString();
+				throw new J(K.INVALID_ARGUMENT, `Invalid query. You are trying to start or end a query using a document for which the field '${e}' (used as the orderBy) does not exist.`);
+			}
+			a.push(e);
+		}
+		return new Ae(a, s);
+	} /**
+	* Converts a list of field values to a `Bound` for the given query.
+	*/(e._query, e.firestore._databaseId, t, n[0]._document, r);
+	{
+		const s = da(e.firestore);
+		return function __PRIVATE_newQueryBoundFromFields(e, t, n, r, s, a) {
+			const o = e.explicitOrderBy;
+			if (s.length > o.length) throw new J(K.INVALID_ARGUMENT, `Too many arguments provided to ${r}(). The number of arguments must be less than or equal to the number of orderBy() clauses`);
+			const i = [];
+			for (let a = 0; a < s.length; a++) {
+				const c = s[a];
+				if (o[a].field.isKeyField()) {
+					if ("string" != typeof c) throw new J(K.INVALID_ARGUMENT, `Invalid query. Expected a string for document ID in ${r}(), but got a ${typeof c}`);
+					if (!Te(e) && -1 !== c.indexOf("/")) throw new J(K.INVALID_ARGUMENT, `Invalid query. When querying a collection and ordering by documentId(), the value passed to ${r}() must be a plain document ID, but '${c}' contains a slash.`);
+					const n = e.path.child(be.fromString(c));
+					if (!Ee.isDocumentKey(n)) throw new J(K.INVALID_ARGUMENT, `Invalid query. When querying a collection group and ordering by documentId(), the value passed to ${r}() must result in a valid document path, but '${n}' is not because it contains an odd number of segments.`);
+					const s = new Ee(n);
+					i.push(we(t, s));
+				} else {
+					const e = me(n, r, c);
+					i.push(e);
+				}
+			}
+			return new Ae(i, a);
+		} /**
+		* Parses the given `documentIdValue` into a `ReferenceValue`, throwing
+		* appropriate errors if the value is anything other than a `DocumentReference`
+		* or `string`, or if the string is malformed.
+		*/(e._query, e.firestore._databaseId, s, t, n, r);
+	}
 }
 function __PRIVATE_parseDocumentIdValue(e, t, n) {
 	if ("string" == typeof (n = getModularInstance(n))) {
@@ -51303,6 +51416,31 @@ function updateDoc(e, t, n, ...r) {
 	let o;
 	o = "string" == typeof (t = getModularInstance(t)) || t instanceof Le ? Oe(a, "updateDoc", e._key, t, n, r) : Ne(a, "updateDoc", e._key, t);
 	return executeWrite(s, [o.toMutation(e._key, Me.exists(true))]);
+}
+/**
+* Deletes the document referred to by the specified `DocumentReference`.
+*
+* Note that the returned `Promise` does _not_ resolve until the document is
+* successfully deleted from the remote Firestore backend and, similarly, is not
+* rejected until the remote Firestore backend reports an error deleting the given
+* document. So if the client cannot reach the backend (for example, due to being
+* offline) then the returned `Promise` will not resolve for a potentially-long
+* time (for example, until the client has gone back online). That being said,
+* the given data _will_ be immediately deleted from the local cache and will be
+* reflected in future "get" operations as if it had been successfully
+* deleted from the remote Firestore server, a feature of Firestore called
+* "latency compensation". The document will _eventually_ be deleted from the remote
+* Firestore backend once a connection can be established. Therefore, it is
+* usually undesirable to `await` the `Promise` returned from this function
+* because the indefinite amount of time before which the promise resolves or
+* rejects can block application logic unnecessarily.
+*
+* @param reference - A reference to the document to delete.
+* @returns A `Promise` that resolves once the document has been successfully
+* deleted from the backend or rejects once the backend reports an error
+* deleting the document.
+*/ function deleteDoc(e) {
+	return executeWrite(ua(e.firestore, fa), [new $e(e._key, Me.none())]);
 }
 /**
 * Locally writes `mutations` on the async queue.
@@ -51611,12 +51749,8 @@ function useAuth() {
 	if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
 	return ctx;
 }
-// src/data/demoData.ts
+// src/data/constants.ts
 var HERO_TOR_SINAI_IMAGE = "/src/assets/images/hero_tor_sinai_1798466292045.jpg";
-var PERFUME_IMAGE = "/src/assets/images/product_perfume_1798466291853.jpg";
-var HANDICRAFT_IMAGE = "/src/assets/images/product_handicraft_1798466292332.jpg";
-var HOME_DECOR_IMAGE = "/src/assets/images/product_home_decor_1798466292510.jpg";
-var APPAREL_IMAGE = "/src/assets/images/product_apparel_1798466291900.jpg";
 var COURIER_IMAGE = "/src/assets/images/courier_delivery_1798466293343.jpg";
 var LOCATIONS = [
 	"الكل",
@@ -51680,517 +51814,24 @@ var ROLE_LABELS = {
 var PLATFORM_FEES = {
 	jobSeekerOneTimeFeeEgp: 20,
 	employerPerPostFeeEgp: 20,
-	storeFeeLabel: "قابلة للتحديد والتعديل من لوحة الإدارة (لم يُعتمد النموذج النهائي بعد)"
+	storeFeeLabel: "قابلة للتحديد والتعديل من لوحة الإدارة"
 };
-var INITIAL_SEEKER_PROFILE = {
-	fullName: "محمود عبد الرحمن",
-	phone: "01000000000",
+var EMPTY_SEEKER_PROFILE = {
+	fullName: "",
+	phone: "",
 	governorate: "جنوب سيناء",
 	city: "طور سيناء",
-	district: "حي المنشية",
-	profession: "مسؤول مبيعات وخدمة عملاء",
-	skills: "التفاوض، إدارة المخزون، خدمة العملاء، إجادة اللغة الإنجليزية",
-	experience: "3 سنوات في متاجر التجزئة والضيافة السياحية بجنوب سيناء",
-	qualification: "دبلوم تجارة / بكالوريوس نظم معلومات",
-	cvSummary: "شاب طموح من أبناء طور سيناء، أبحث عن فرصة عمل مستقرة بدوام كامل في المبيعات أو الفنادق.",
+	district: "",
+	profession: "",
+	skills: "",
+	experience: "",
+	qualification: "",
+	cvSummary: "",
 	hasOptionalPhoto: false
 };
-var DEMO_JOBS = [
-	{
-		id: "job_1",
-		title: "موظف استقبال بفندق سياحي",
-		employerName: "منتجع خليج الطور",
-		employerVerified: true,
-		employerRating: 4.8,
-		category: "سياحة وفنادق",
-		jobType: "دوام كامل",
-		governorate: "جنوب سيناء",
-		city: "طور سيناء",
-		district: "الكورنيش الجديد",
-		salaryEgp: 8500,
-		salaryPeriod: "شهرياً",
-		workHours: "8 ساعات يومياً (وردية صباحية أو مسائية)",
-		ageRequirement: "21 إلى 35 سنة",
-		experienceRequired: "سنة خبرة على الأقل في الاستقبال أو السياحة",
-		workersNeeded: 2,
-		description: "مطلوب موظف استقبال لبِق يجيد أساسيات اللغة الإنجليزية والتعامل مع الحجوزات اليومية والنزلاء. تتوفر وجبة يومية وبدل انتقالات داخل طور سيناء.",
-		postedAt: "منذ ساعتين",
-		applicantsCount: 9
-	},
-	{
-		id: "job_2",
-		title: "بائع ملابس وخدمة عملاء",
-		employerName: "محلات البحر الأحمر للأزياء",
-		employerVerified: true,
-		employerRating: 4.6,
-		category: "مبيعات وتجزئة",
-		jobType: "دوام كامل",
-		governorate: "جنوب سيناء",
-		city: "طور سيناء",
-		district: "شارع المنشية الرئيسي",
-		salaryEgp: 6e3,
-		salaryPeriod: "شهرياً",
-		workHours: "9 ساعات شاملة ساعة راحة",
-		ageRequirement: "19 إلى 32 سنة",
-		experienceRequired: "يفضّل خبرة سابقة في مجال الملابس",
-		workersNeeded: 3,
-		description: "مطلوب شباب وبنات للعمل في تنظيم المعروضات ومساعدة العملاء وإدارة الكاشير البسيط. الراتب أساسي بالإضافة إلى حافز مبيعات شهري.",
-		postedAt: "منذ 4 ساعات",
-		applicantsCount: 14
-	},
-	{
-		id: "job_3",
-		title: "باريستا ومحضّر مشروبات",
-		employerName: "كافيه نسيم سيناء",
-		employerVerified: true,
-		employerRating: 4.7,
-		category: "مطاعم وكافيهات",
-		jobType: "دوام جزئي",
-		governorate: "جنوب سيناء",
-		city: "دهب",
-		district: "الممشى السياحي",
-		salaryEgp: 7200,
-		salaryPeriod: "شهرياً",
-		workHours: "6 ساعات مسائية",
-		ageRequirement: "20 إلى 30 سنة",
-		experienceRequired: "خبرة في تحضير القهوة المختصة والمشروبات الباردة",
-		workersNeeded: 1,
-		description: "مطلوب باريستا محترف للعمل بالوردية المسائية في كافيه مطل على البحر بدهب مع سكن مشترك متاح للمغتربين.",
-		postedAt: "اليوم",
-		applicantsCount: 7
-	},
-	{
-		id: "job_4",
-		title: "فني صيانة تكييف وتبريد",
-		employerName: "شركة سيناء للتبريد الحديث",
-		employerVerified: false,
-		employerRating: 4.4,
-		category: "فني وصيانة",
-		jobType: "موسمي",
-		governorate: "جنوب سيناء",
-		city: "شرم الشيخ",
-		district: "الهضبة",
-		salaryEgp: 11e3,
-		salaryPeriod: "شهرياً",
-		workHours: "8 ساعات يومياً مع إجازة أسبوعية",
-		ageRequirement: "24 إلى 45 سنة",
-		experienceRequired: "خبرة 3 سنوات في صيانة أجهزة السبليت والمركزي",
-		workersNeeded: 4,
-		description: "فرصة عمل فورية لفرق الصيانة الدورية للفنادق والوحدات السكنية، مع توفير عدة العمل الكاملة والانتقالات.",
-		postedAt: "أمس",
-		applicantsCount: 11
-	},
-	{
-		id: "job_5",
-		title: "محاسب مبيعات وإدارة مخازن",
-		employerName: "مؤسسة التوريدات الساحلية",
-		employerVerified: true,
-		employerRating: 4.9,
-		category: "إدارة ومحاسبة",
-		jobType: "دوام كامل",
-		governorate: "القاهرة",
-		city: "القاهرة",
-		district: "مدينة نصر",
-		salaryEgp: 9500,
-		salaryPeriod: "شهرياً",
-		workHours: "8 ساعات (الأحد إلى الخميس)",
-		ageRequirement: "23 إلى 36 سنة",
-		experienceRequired: "خبرة سنتان وإجادة Excel وبرامج الحسابات",
-		workersNeeded: 1,
-		description: "متابعة فواتير المبيعات والمشتريات وإعداد تقارير الجرد الأسبوعية والتنسيق مع فروع المحافظات.",
-		postedAt: "أمس",
-		applicantsCount: 22
-	},
-	{
-		id: "job_6",
-		title: "شيف مساعد ومشرف مطبخ",
-		employerName: "مطعم مرسى نويبع",
-		employerVerified: true,
-		employerRating: 4.5,
-		category: "مطاعم وكافيهات",
-		jobType: "دوام كامل",
-		governorate: "جنوب سيناء",
-		city: "نويبع",
-		district: "الترابين",
-		salaryEgp: 7800,
-		salaryPeriod: "شهرياً",
-		workHours: "9 ساعات يومياً",
-		ageRequirement: "22 إلى 40 سنة",
-		experienceRequired: "خبرة في المأكولات البحرية والمشويات",
-		workersNeeded: 2,
-		description: "الانضمام لفريق مطبخ بحري نشط مع إقامة كاملة وثلاث وجبات يومياً وزيادة سنوية.",
-		postedAt: "منذ يومين",
-		applicantsCount: 5
-	}
-];
-var DEMO_STORES = [
-	{
-		id: "store_1",
-		name: "بيت التراث السيناوي",
-		ownerName: "أمينة سليمان",
-		specialty: "مشغولات يدوية",
-		governorate: "جنوب سيناء",
-		city: "طور سيناء",
-		rating: 4.9,
-		reviewsCount: 68,
-		verified: true,
-		description: "مشغولات بدوية مطرزة يدوياً بألوان البحر والصحراء، حقائب وإكسسوارات أصلية من أيادي حرفيات جنوب سيناء.",
-		image: HANDICRAFT_IMAGE,
-		accentHue: "sky"
-	},
-	{
-		id: "store_2",
-		name: "دار عطور سانت كاترين",
-		ownerName: "أحمد العطّار",
-		specialty: "عطور",
-		governorate: "جنوب سيناء",
-		city: "شرم الشيخ",
-		rating: 4.8,
-		reviewsCount: 94,
-		verified: true,
-		description: "زيوت عطرية طبيعية وعطور عود ومسك ثابتة مصنوعة بعناية وتُشحن لجميع مدن جنوب سيناء والمحافظات.",
-		image: PERFUME_IMAGE,
-		accentHue: "navy"
-	},
-	{
-		id: "store_3",
-		name: "بوتيك قطن سيناء",
-		ownerName: "كريم الشهاوي",
-		specialty: "ملابس",
-		governorate: "جنوب سيناء",
-		city: "طور سيناء",
-		rating: 4.7,
-		reviewsCount: 52,
-		verified: true,
-		description: "ملابس كاجوال قطنية وكتان مصري خفيف مناسب للأجواء الساحلية والحارة طوال العام.",
-		image: APPAREL_IMAGE,
-		accentHue: "sky"
-	},
-	{
-		id: "store_4",
-		name: "لمسة بيتي للديكور",
-		ownerName: "نهى حسن",
-		specialty: "منتجات منزلية",
-		governorate: "جنوب سيناء",
-		city: "دهب",
-		rating: 4.8,
-		reviewsCount: 41,
-		verified: true,
-		description: "فخار يدوي وفوانيس نحاسية وهدايا منزلية مختارة بتصميم عصري بسيط.",
-		image: HOME_DECOR_IMAGE,
-		accentHue: "green"
-	}
-];
-var DEMO_PRODUCTS = [
-	{
-		id: "prod_1",
-		storeId: "store_2",
-		storeName: "دار عطور سانت كاترين",
-		title: "عطر عنبر وعود جبلي 100 مل",
-		category: "عطور",
-		priceEgp: 480,
-		quantity: 14,
-		governorate: "جنوب سيناء",
-		city: "شرم الشيخ",
-		description: "زيت عطري فاخر بتركيز عالٍ يجمع بين نفحات العنبر الدافئ والعود الخشبي الهادئ مع ثبات يدوم طوال اليوم.",
-		rating: 4.9,
-		reviewsCount: 38,
-		image: PERFUME_IMAGE,
-		fallbackIcon: "perfume",
-		postedAt: "منذ ساعة",
-		sellerVerified: true
-	},
-	{
-		id: "prod_2",
-		storeId: "store_1",
-		storeName: "بيت التراث السيناوي",
-		title: "محفظة وسوار بدوي مطرز يدوياً",
-		category: "مشغولات يدوية",
-		priceEgp: 320,
-		quantity: 9,
-		governorate: "جنوب سيناء",
-		city: "طور سيناء",
-		description: "طقم تراثي متميز يجمع بين حقيبة يد صغيرة مطرزة بخيوط قطنية وأسورة خرز هندسية من شغل يدوي أصيل.",
-		rating: 5,
-		reviewsCount: 27,
-		image: HANDICRAFT_IMAGE,
-		fallbackIcon: "craft",
-		postedAt: "منذ 3 ساعات",
-		sellerVerified: true
-	},
-	{
-		id: "prod_3",
-		storeId: "store_4",
-		storeName: "لمسة بيتي للديكور",
-		title: "مزهرية فخار يدوي مع فانوس نحاسي",
-		category: "منتجات منزلية",
-		priceEgp: 650,
-		quantity: 6,
-		governorate: "جنوب سيناء",
-		city: "دهب",
-		description: "طقم ديكور عصري متكامل للمنزل أو المكتب يشمل مزهرية خزفية مصقولة وفانوساً هندسياً للشموع.",
-		rating: 4.8,
-		reviewsCount: 19,
-		image: HOME_DECOR_IMAGE,
-		fallbackIcon: "home",
-		postedAt: "اليوم",
-		sellerVerified: true
-	},
-	{
-		id: "prod_4",
-		storeId: "store_3",
-		storeName: "بوتيك قطن سيناء",
-		title: "قميص كتان وقطن مصري سماوي",
-		category: "ملابس",
-		priceEgp: 540,
-		quantity: 22,
-		governorate: "جنوب سيناء",
-		city: "طور سيناء",
-		description: "خامة قطن مع كتان طبيعي بارد على الجسم، مناسب للعمل والخروج الصيفي. متوفر مقاسات M / L / XL / XXL.",
-		rating: 4.7,
-		reviewsCount: 31,
-		image: APPAREL_IMAGE,
-		fallbackIcon: "apparel",
-		postedAt: "اليوم",
-		sellerVerified: true
-	},
-	{
-		id: "prod_5",
-		storeId: "store_1",
-		storeName: "بيت التراث السيناوي",
-		title: "سلسلة خرز فيروزي بطابع البحر الأحمر",
-		category: "إكسسوارات",
-		priceEgp: 195,
-		quantity: 18,
-		governorate: "جنوب سيناء",
-		city: "طور سيناء",
-		description: "إكسسوار يومي خفيف من خرز الفيروز المطعّم بلمسات فضية مطفية، تغليف مناسب للإهداء.",
-		rating: 4.6,
-		reviewsCount: 15,
-		fallbackIcon: "accessory",
-		postedAt: "أمس",
-		sellerVerified: true
-	},
-	{
-		id: "prod_6",
-		storeId: "store_2",
-		storeName: "دار عطور سانت كاترين",
-		title: "صندوق هدايا مسك وعطور شرقية",
-		category: "هدايا",
-		priceEgp: 790,
-		quantity: 7,
-		governorate: "جنوب سيناء",
-		city: "شرم الشيخ",
-		description: "مجموعة هدايا فاخرة تضم 3 زجاجات مسك وعطر مركز داخل علبة أنيقة مع بطاقة إهداء جاهزة.",
-		rating: 4.9,
-		reviewsCount: 22,
-		fallbackIcon: "gift",
-		postedAt: "أمس",
-		sellerVerified: true
-	}
-];
-var DEMO_COURIERS = [
-	{
-		id: "courier_1",
-		name: "إسلام حسن",
-		phoneMasked: "010••••4821",
-		city: "طور سيناء",
-		rating: 4.9,
-		completedTrips: 214,
-		motorcycleModel: "هوجن F250 موديل 2024",
-		motorcycleColor: "أزرق × أبيض",
-		plateNumber: "ط س ن 4821",
-		licenseVerified: true,
-		criminalRecordVerified: true,
-		phoneVerified: true,
-		available: true
-	},
-	{
-		id: "courier_2",
-		name: "يوسف محمد علي",
-		phoneMasked: "011••••9034",
-		city: "طور سيناء",
-		rating: 4.7,
-		completedTrips: 146,
-		motorcycleModel: "بينيلي VLR 200 موديل 2023",
-		motorcycleColor: "كحلي",
-		plateNumber: "ط س ق 7193",
-		licenseVerified: true,
-		criminalRecordVerified: true,
-		phoneVerified: true,
-		available: true
-	},
-	{
-		id: "courier_3",
-		name: "مصطفى سالم",
-		phoneMasked: "012••••3310",
-		city: "شرم الشيخ",
-		rating: 4.8,
-		completedTrips: 308,
-		motorcycleModel: "هوندا بوكسر 150",
-		motorcycleColor: "أسود × سماوي",
-		plateNumber: "ط س ر 2504",
-		licenseVerified: true,
-		criminalRecordVerified: true,
-		phoneVerified: true,
-		available: true
-	}
-];
-var DEMO_DELIVERIES = [{
-	id: "del_1",
-	customerName: "سارة عبد الله",
-	pickupLocation: "صيدلية الأمل — حي المنشية، طور سيناء",
-	dropoffLocation: "حي الزهراء — عمارة 14، طور سيناء",
-	city: "طور سيناء",
-	itemDescription: "استلام طلب صيدلية + مستندات ورقية مغلفة (الدفع نقداً عند الاستلام).",
-	suggestedPriceEgp: 50,
-	cashOnDeliveryAmountEgp: 185,
-	paymentMethod: "نقداً عند الاستلام",
-	status: "مفتوح للعروض",
-	postedAt: "منذ 12 دقيقة",
-	bids: [
-		{
-			id: "bid_1",
-			courierId: "courier_1",
-			courierName: "إسلام حسن",
-			courierRating: 4.9,
-			priceEgp: 60,
-			distanceKm: 1.4,
-			etaMinutes: 10,
-			note: "قريب من المنشية وجاهز للتحرك فوراً.",
-			createdAt: "منذ 8 دقائق"
-		},
-		{
-			id: "bid_2",
-			courierId: "courier_2",
-			courierName: "يوسف محمد علي",
-			courierRating: 4.7,
-			priceEgp: 70,
-			distanceKm: 2.3,
-			etaMinutes: 15,
-			note: "معي صندوق عازل محكم للحفاظ على الطلب.",
-			createdAt: "منذ 5 دقائق"
-		},
-		{
-			id: "bid_3",
-			courierId: "courier_3",
-			courierName: "مصطفى سالم",
-			courierRating: 4.8,
-			priceEgp: 100,
-			distanceKm: 4.1,
-			etaMinutes: 22,
-			note: "توصيل فوري مع إثبات استلام وتسليم.",
-			createdAt: "منذ دقيقتين"
-		}
-	]
-}, {
-	id: "del_2",
-	customerName: "محمد طارق",
-	pickupLocation: "بوتيك قطن سيناء — السوق القديم، طور سيناء",
-	dropoffLocation: "حي الفيروز — بجوار المسجد الكبير",
-	city: "طور سيناء",
-	itemDescription: "شحنة ملابس داخل كيس متجر مغلق، تُحصّل قيمة المنتج 540 ج.م نقداً عند التسليم.",
-	suggestedPriceEgp: 45,
-	cashOnDeliveryAmountEgp: 540,
-	paymentMethod: "نقداً عند الاستلام",
-	status: "مفتوح للعروض",
-	postedAt: "منذ 35 دقيقة",
-	bids: [{
-		id: "bid_4",
-		courierId: "courier_2",
-		courierName: "يوسف محمد علي",
-		courierRating: 4.7,
-		priceEgp: 50,
-		distanceKm: 1.8,
-		etaMinutes: 12,
-		note: "أقبل التوصيل والتحصيل النقدي وتسليمه للمتجر بنفس اليوم.",
-		createdAt: "منذ 20 دقيقة"
-	}]
-}];
-var DEMO_SOCIAL_POSTS = [
-	{
-		id: "post_1",
-		authorName: "منصة فرصة — طور سيناء",
-		authorRole: "تحديث المنصة",
-		location: "طور سيناء، جنوب سيناء",
-		content: "انطلاقة المرحلة الأولى من فرصة FORSA لربط الباحثين عن عمل وأصحاب المتاجر المحلية ومناديب التوصيل في مكان واحد، مع دعم الدفع نقداً عند الاستلام وتسعير واضح لكل وظيفة ومنتج.",
-		postedAt: "منذ ساعة",
-		likes: 46,
-		comments: 12,
-		image: HERO_TOR_SINAI_IMAGE,
-		linkedTab: "jobs",
-		linkedLabel: "تصفح أحدث الوظائف"
-	},
-	{
-		id: "post_2",
-		authorName: "بيت التراث السيناوي",
-		authorRole: "متجر معتمد",
-		location: "طور سيناء",
-		content: "وصلت دفعة جديدة من المحافظ والأساور البدوية المطرزة يدوياً بألوان البحر الأحمر. الكمية محدودة والتوصيل متاح داخل المدينة بنفس اليوم.",
-		postedAt: "منذ 3 ساعات",
-		likes: 29,
-		comments: 6,
-		image: HANDICRAFT_IMAGE,
-		linkedTab: "market",
-		linkedLabel: "شاهد المنتجات في السوق"
-	},
-	{
-		id: "post_3",
-		authorName: "شبكة مناديب طور سيناء",
-		authorRole: "خدمة التوصيل",
-		location: "طور سيناء",
-		content: "هل لديك طلب عاجل أو شحنة من متجر؟ أنشئ طلب التوصيل وحدد المبلغ المقترح وقارن عروض المناديب المعتمدين حسب السعر والمسافة والتقييم.",
-		postedAt: "منذ 5 ساعات",
-		likes: 33,
-		comments: 8,
-		image: COURIER_IMAGE,
-		linkedTab: "delivery",
-		linkedLabel: "اطلب مندوب توصيل الآن"
-	}
-];
-var INITIAL_NOTIFICATIONS = [
-	{
-		id: "notif_1",
-		title: "3 عروض أسعار جديدة على طلب التوصيل",
-		body: "قدم المندوبون عروضاً بقيمة 60 و70 و100 ج.م على طلب حي المنشية.",
-		time: "منذ 8 دقائق",
-		read: false,
-		targetTab: "delivery"
-	},
-	{
-		id: "notif_2",
-		title: "وظيفة جديدة تناسب ملفك في طور سيناء",
-		body: "منتجع خليج الطور أضاف وظيفة موظف استقبال براتب 8,500 ج.م.",
-		time: "منذ ساعتين",
-		read: false,
-		targetTab: "jobs"
-	},
-	{
-		id: "notif_3",
-		title: "تنويه بيانات المرحلة الأولى",
-		body: "البيانات المعروضة حالياً تجريبية للعرض والاختبار قبل الربط الفعلي مع Firebase.",
-		time: "اليوم",
-		read: true,
-		targetTab: "account"
-	}
-];
 // src/lib/format.ts
 function formatEgp(amount) {
 	return `${new Intl.NumberFormat("ar-EG").format(amount)} ج.م`;
-}
-function loadFromStorage(key, fallback) {
-	try {
-		const raw = window.localStorage.getItem(key);
-		if (!raw) return fallback;
-		return JSON.parse(raw);
-	} catch {
-		return fallback;
-	}
-}
-function saveToStorage(key, value) {
-	try {
-		window.localStorage.setItem(key, JSON.stringify(value));
-	} catch {}
 }
 function createId(prefix) {
 	return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -52203,7 +51844,7 @@ var ALL_ROLES = [
 	"buyer",
 	"courier"
 ];
-var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudConnected, cloudSyncing, cloudSyncedStats, onSignInEmail, onSignUpEmail, onResetPassword, onSignOut, onClearAuthError, onRefreshCloud, onMigrateLocalProfile, migratingProfile, showDemoFallbackInCloud, onToggleDemoFallback, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onToggleRole, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
+var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudConnected, cloudSyncing, cloudSyncedStats, onSignInEmail, onSignUpEmail, onResetPassword, onSignOut, onClearAuthError, onRefreshCloud, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onToggleRole, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
 	const [authMode, setAuthMode] = import_react.useState("closed");
 	const [nameInput, setNameInput] = import_react.useState("");
 	const [emailInput, setEmailInput] = import_react.useState("");
@@ -52217,7 +51858,7 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 			setResetSent(false);
 		}
 	}, [user]);
-	const displayTitle = user ? user.displayName || userName || "مستخدم فرصة" : userName;
+	const displayTitle = user ? user.displayName || userName || "مستخدم فرصة" : "حسابي في فرصة";
 	const openMode = (mode) => {
 		onClearAuthError();
 		setResetSent(false);
@@ -52483,7 +52124,7 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 								dir: "ltr",
 								className: "inline-block font-semibold text-slate-700",
 								children: user.email ?? "حساب بريد إلكتروني"
-							}), accountType ? ` · ${accountType === "worker" ? "صنايعي" : "عميل"}` : ` · ${activeRoles.length} أدوار مفعلة`] }) : `معاينة محلية · ${activeRoles.length} أدوار مفعلة`
+							}), accountType ? ` · ${accountType === "worker" ? "صنايعي" : "عميل"}` : ` · ${activeRoles.length} أدوار مفعلة`] }) : "سجّل الدخول بالإيميل لإدارة حسابك ونشر الوظائف والمنتجات"
 						})]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -52514,57 +52155,39 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-start gap-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${user && cloudConnected !== false ? "bg-emerald-50 text-emerald-700" : "bg-sky-50 text-[#0284C7]"}`,
-								children: user && cloudConnected !== false ? /* @__PURE__ */ import_jsx_runtime.jsx(Cloud, { className: "w-5 h-5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CloudOff, { className: "w-5 h-5" })
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "font-display text-base font-bold text-[#0B2545]",
-								children: "حالة ربط Firebase وقاعدة البيانات"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
-								children: user ? `متصل بـ Cloud Firestore · وظائف حقيقية: ${cloudSyncedStats.jobs} · منتجات حقيقية: ${cloudSyncedStats.products} · طلبات توصيل: ${cloudSyncedStats.deliveries}` : "أنت تتصفح بيانات تجريبية محفوظة محلياً على جهازك فقط. سجّل الدخول بالإيميل وكلمة السر لحفظ ملفك ومنشوراتك على Cloud Firestore."
-							})] })]
-						}), user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							disabled: cloudSyncing,
-							onClick: onRefreshCloud,
-							className: "min-h-[40px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${cloudSyncing ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: cloudSyncing ? "جاري التحديث..." : "تحديث من السحابة" })]
-						})]
-					}),
-					authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-start gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authError })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: onClearAuthError,
-							className: "font-bold underline shrink-0 cursor-pointer",
-							children: "إغلاق"
-						})]
-					}),
-					user && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							disabled: migratingProfile,
-							onClick: onMigrateLocalProfile,
-							className: "min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: migratingProfile ? "جاري النقل..." : "نقل ملفي المحلي إلى Firebase" })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: onToggleDemoFallback,
-							className: "min-h-[42px] px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer",
-							children: showDemoFallbackInCloud ? "إخفاء بيانات المعاينة المحلية" : "عرض بيانات المعاينة بجانب الحقيقية"
-						})]
-					})
-				]
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${user && cloudConnected !== false ? "bg-emerald-50 text-emerald-700" : "bg-sky-50 text-[#0284C7]"}`,
+							children: user && cloudConnected !== false ? /* @__PURE__ */ import_jsx_runtime.jsx(Cloud, { className: "w-5 h-5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CloudOff, { className: "w-5 h-5" })
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-base font-bold text-[#0B2545]",
+							children: "حالة ربط Firebase وقاعدة البيانات"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
+							children: user ? `متصل بـ Cloud Firestore · الوظائف المحمّلة: ${cloudSyncedStats.jobs} · المنتجات المحمّلة: ${cloudSyncedStats.products} · طلبات التوصيل: ${cloudSyncedStats.deliveries}` : "التطبيق يعمل مباشرة على Firebase Auth وCloud Firestore. سجّل الدخول بالإيميل للوصول إلى بياناتك الخاصة وإضافة المحتوى."
+						})] })]
+					}), user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						disabled: cloudSyncing,
+						onClick: onRefreshCloud,
+						className: "min-h-[40px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${cloudSyncing ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: cloudSyncing ? "جاري التحديث..." : "تحديث من السحابة" })]
+					})]
+				}), authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start justify-between gap-3 text-xs text-rose-800",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authError })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: onClearAuthError,
+						className: "font-bold underline shrink-0 cursor-pointer",
+						children: "إغلاق"
+					})]
+				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
@@ -52662,9 +52285,7 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 								applications.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 									className: "text-[11px] text-slate-500 pt-2 border-t border-slate-100",
 									children: [
-										"آخر تقديم وظيفي (",
-										user ? "محفوظ في Cloud Firestore" : "محفوظ محلياً",
-										"): ",
+										"آخر تقديم وظيفي محفوظ في Cloud Firestore: ",
 										applications[0].jobTitle,
 										"."
 									]
@@ -52757,7 +52378,7 @@ var SafeImage = ({ src, alt, className = "", fallbackLabel, fallbackIcon = "gene
 	});
 };
 // src/pages/DeliveryPage.tsx
-var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSubmitBid }) => {
+var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, onAcceptBid, onSubmitBid }) => {
 	const [tab, setTab] = import_react.useState("requests");
 	const [pickup, setPickup] = import_react.useState("");
 	const [dropoff, setDropoff] = import_react.useState("");
@@ -52781,7 +52402,7 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 		}
 		onCreateDelivery({
 			id: createId("del"),
-			customerName: "عميل فرصة (تجريبي)",
+			customerName: currentUserName || "عميل فرصة",
 			pickupLocation: pickup.trim(),
 			dropoffLocation: dropoff.trim(),
 			city: city.trim() || "طور سيناء",
@@ -52811,16 +52432,15 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 			}));
 			return;
 		}
-		const courier = couriers[0];
 		onSubmitBid(deliveryId, {
 			id: createId("bid"),
-			courierId: courier.id,
-			courierName: courier.name,
-			courierRating: courier.rating,
+			courierId: "pending",
+			courierName: currentUserName || "مندوب فرصة",
+			courierRating: 0,
 			priceEgp: Math.round(amount),
-			distanceKm: 1.6,
-			etaMinutes: 12,
-			note: "عرض تجريبي جديد مرسل من واجهة الاختبار.",
+			distanceKm: 1.5,
+			etaMinutes: 15,
+			note: "عرض سعر مقدم من مندوب عبر منصة فرصة.",
 			createdAt: "الآن"
 		});
 		setBidDrafts((prev) => ({
@@ -52887,7 +52507,7 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
 				}, id))
 			}),
-			tab === "requests" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			tab === "requests" && (deliveries.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "space-y-5",
 				children: deliveries.map((del) => {
 					const accepted = del.bids.find((b) => b.id === del.acceptedBidId);
@@ -53042,13 +52662,13 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 														[del.id]: ""
 													}));
 												},
-												placeholder: "تجربة تقديم عرض سعر كمندوب (مثال: 65)",
+												placeholder: "أدخل عرض السعر الخاص بك كمندوب (مثال: 65)",
 												className: "flex-1 min-h-[42px] rounded-xl border border-slate-200 px-3.5 text-xs tabular-nums focus:outline-none focus:border-[#0EA5E9]"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 												type: "button",
 												onClick: () => handleAddDemoBid(del.id),
 												className: "min-h-[42px] px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold whitespace-nowrap cursor-pointer",
-												children: "إضافة عرض تجريبي"
+												children: "إرسال عرض سعر"
 											})]
 										}), bidErrors[del.id] && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 											className: "text-xs text-red-600",
@@ -53061,7 +52681,16 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 						]
 					}, del.id);
 				})
-			}),
+			}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "font-display text-lg font-bold text-[#0B2545]",
+					children: "لا توجد طلبات توصيل مفتوحة حالياً"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-sm text-slate-600",
+					children: "أنشئ طلب توصيل جديد لاستقبال عروض المناديب مباشرة."
+				})]
+			})),
 			tab === "new" && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 				onSubmit: handleCreate,
 				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5",
@@ -53170,7 +52799,7 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "rounded-2xl bg-slate-100 p-4 text-xs text-slate-700 leading-relaxed",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "خصوصية وأمان المستندات:" }), " بيانات رخصة القيادة ومستند الفيش الجنائي تخضع لمراجعة الإدارة المخولة فقط، ولا تظهر المستندات للعامة إطلاقاً."]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				}), couriers.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "grid grid-cols-1 md:grid-cols-3 gap-4",
 					children: couriers.map((courier) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 						className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-3",
@@ -53185,11 +52814,7 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 									children: [
 										courier.city,
 										" · ",
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											dir: "ltr",
-											className: "tabular-nums",
-											children: courier.phoneMasked
-										})
+										courier.phoneMasked
 									]
 								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 									className: "inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums",
@@ -53233,21 +52858,42 @@ var DeliveryPage = ({ deliveries, couriers, onCreateDelivery, onAcceptBid, onSub
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "border-t border-slate-100 pt-3 space-y-1 text-xs text-[#15803D] font-medium",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "✓ رخصة القيادة: مُراجعة (مستند سري للإدارة)" }), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "✓ الفيش الجنائي: مُراجع (مستند سري للإدارة)" })]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: courier.licenseVerified ? "✓ رخصة القيادة: مُراجعة" : "رخصة القيادة: قيد المراجعة" }), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: courier.criminalRecordVerified ? "✓ الفيش الجنائي: مُراجع" : "الفيش الجنائي: قيد المراجعة" })]
 							})
 						]
 					}, courier.id))
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "font-display text-lg font-bold text-[#0B2545]",
+						children: "لا يوجد مناديب متاحون حالياً"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-sm text-slate-600",
+						children: "يمكنك تفعيل دور «مندوب توصيل» من صفحة حسابي لاستقبال الطلبات."
+					})]
 				})]
 			})
 		]
 	});
 };
 // src/pages/HomePage.tsx
-var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, likedPostIds, onToggleLikePost, onToggleFavoriteJob, onAddToCart, onNavigate }) => {
+var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, likedPostIds, isSignedIn, postsHasMore, postsLoadingMore, onLoadMorePosts, onCreatePost, onToggleLikePost, onToggleFavoriteJob, onAddToCart, onNavigate }) => {
 	const [searchInput, setSearchInput] = import_react.useState("");
 	const [feedFilter, setFeedFilter] = import_react.useState("all");
+	const [postDraft, setPostDraft] = import_react.useState("");
+	const [postSubmitting, setPostSubmitting] = import_react.useState(false);
 	const likedSet = import_react.useMemo(() => new Set(likedPostIds), [likedPostIds]);
 	const favJobSet = import_react.useMemo(() => new Set(favoriteJobIds), [favoriteJobIds]);
+	const handlePostSubmit = async (e) => {
+		e.preventDefault();
+		if (!postDraft.trim()) return;
+		setPostSubmitting(true);
+		try {
+			if (await onCreatePost(postDraft.trim())) setPostDraft("");
+		} finally {
+			setPostSubmitting(false);
+		}
+	};
 	const handleSearchSubmit = (e) => {
 		e.preventDefault();
 		if (!searchInput.trim()) return;
@@ -53424,7 +53070,7 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 									className: "text-xs font-semibold text-[#0284C7] hover:underline inline-flex items-center gap-1 cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "عرض الكل" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5" })]
 								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							}), jobs.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
 								children: jobs.slice(0, 2).map((job) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 									className: "bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3",
@@ -53477,6 +53123,9 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 										})]
 									})]
 								}, job.id))
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600",
+								children: "لا توجد وظائف منشورة حالياً. كن أول من ينشر وظيفة براتب معلن."
 							})]
 						}),
 						(feedFilter === "all" || feedFilter === "market") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -53492,7 +53141,7 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 									className: "text-xs font-semibold text-[#0284C7] hover:underline inline-flex items-center gap-1 cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تصفح السوق" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5" })]
 								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							}), products.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
 								children: products.slice(0, 2).map((product) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 									className: "bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col",
@@ -53531,6 +53180,9 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 										})]
 									})]
 								}, product.id))
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600",
+								children: "لا توجد منتجات معروضة حالياً. يمكنك إضافة أول منتج من قسم السوق."
 							})]
 						}),
 						(feedFilter === "all" || feedFilter === "delivery") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -53546,7 +53198,7 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 									className: "text-xs font-semibold text-[#0284C7] hover:underline inline-flex items-center gap-1 cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "كل الطلبات" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5" })]
 								})]
-							}), deliveries.slice(0, 1).map((del) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+							}), deliveries.length > 0 ? deliveries.slice(0, 1).map((del) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 								className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-3",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -53586,7 +53238,7 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 												" ",
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 													className: "font-bold text-[#0B2545] tabular-nums",
-													children: del.bids.map((b) => formatEgp(b.priceEgp)).join(" · ")
+													children: del.bids.length > 0 ? del.bids.map((b) => formatEgp(b.priceEgp)).join(" · ") : "في انتظار العروض"
 												})
 											]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -53597,19 +53249,61 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 										})]
 									})
 								]
-							}, del.id))]
+							}, del.id)) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600",
+								children: "لا توجد طلبات توصيل مفتوحة حالياً. أنشئ طلبك وحدد السعر المقترح."
+							})]
 						}),
 						(feedFilter === "all" || feedFilter === "posts") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 							className: "space-y-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "font-display text-lg font-bold text-[#0B2545] px-1",
-								children: "منشورات وإعلانات المجتمع"
-							}), posts.map((post) => {
-								const isLiked = likedSet.has(post.id);
-								return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-									className: "bg-white rounded-2xl border border-slate-200 overflow-hidden",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+									className: "font-display text-lg font-bold text-[#0B2545] px-1",
+									children: "منشورات وإعلانات المجتمع"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+									onSubmit: (e) => void handlePostSubmit(e),
+									className: "bg-white rounded-2xl border border-slate-200 p-4 space-y-3",
 									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+											htmlFor: "community-post-input",
+											className: "sr-only",
+											children: "اكتب منشوراً جديداً"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+											id: "community-post-input",
+											rows: 2,
+											value: postDraft,
+											onChange: (e) => setPostDraft(e.target.value),
+											maxLength: 1500,
+											placeholder: isSignedIn ? "شارك خبراً أو إعلاناً أو عرضاً مع مجتمع فرصة..." : "سجّل الدخول بالإيميل لنشر منشور في مجتمع فرصة...",
+											className: "w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+										}),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center justify-between gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-[11px] text-slate-500",
+												children: "يُحفظ المنشور مباشرة في Cloud Firestore"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "submit",
+												disabled: postSubmitting || isSignedIn && postDraft.trim().length < 5,
+												onClick: (e) => {
+													if (!isSignedIn) {
+														e.preventDefault();
+														onNavigate("account");
+													}
+												},
+												className: "min-h-[38px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer disabled:opacity-50",
+												children: isSignedIn ? postSubmitting ? "جاري النشر..." : "نشر المنشور" : "تسجيل الدخول للنشر"
+											})]
+										})
+									]
+								}),
+								posts.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [posts.map((post) => {
+									const isLiked = likedSet.has(post.id);
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+										className: "bg-white rounded-2xl border border-slate-200 overflow-hidden",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "p-5 space-y-3",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "flex items-center justify-between gap-3",
@@ -53630,19 +53324,10 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 													]
 												})] })
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-sm text-slate-700 leading-relaxed",
+												className: "text-sm text-slate-700 leading-relaxed whitespace-pre-line",
 												children: post.content
 											})]
-										}),
-										post.image && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "aspect-[16/9] bg-slate-100 overflow-hidden",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-												src: post.image,
-												alt: post.authorName,
-												className: "w-full h-full object-cover"
-											})
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "px-5 py-3 border-t border-slate-100 flex items-center justify-between gap-3",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex items-center gap-4",
@@ -53652,7 +53337,7 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 													className: `min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${isLiked ? "text-rose-600" : "text-slate-600 hover:text-rose-600"}`,
 													children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heart, { className: `w-4 h-4 ${isLiked ? "fill-rose-600" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 														className: "tabular-nums",
-														children: post.likes + (isLiked ? 1 : 0)
+														children: post.likes
 													})]
 												}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 													className: "text-xs text-slate-500 tabular-nums",
@@ -53664,10 +53349,22 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 												className: "text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer",
 												children: post.linkedLabel
 											})]
-										})
-									]
-								}, post.id);
-							})]
+										})]
+									}, post.id);
+								}), postsHasMore && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex justify-center pt-2",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										disabled: postsLoadingMore,
+										onClick: onLoadMorePosts,
+										className: "min-h-[42px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60",
+										children: postsLoadingMore ? "جاري تحميل المزيد..." : "عرض المزيد من المنشورات"
+									})
+								})] }) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600",
+									children: "لا توجد منشورات بعد. شارك أول منشور في مجتمع فرصة!"
+								})
+							]
 						})
 					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
@@ -53715,7 +53412,7 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 									className: "text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer",
 									children: "السوق"
 								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+							}), stores.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 								className: "divide-y divide-slate-100",
 								children: stores.slice(0, 4).map((store) => /* @__PURE__ */ import_jsx_runtime.jsx("li", {
 									className: "py-1 first:pt-0 last:pb-0",
@@ -53742,6 +53439,9 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 										})]
 									})
 								}, store.id))
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-slate-500",
+								children: "ستظهر هنا المتاجر المسجلة تلقائياً فور إضافة أول منتج."
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -53749,11 +53449,11 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "font-semibold text-[#0B2545] mb-1",
-									children: "تنويه المرحلة الأولى"
+									children: "بيانات حية ومباشرة"
 								}),
-								"جميع الوظائف والمنتجات والمتاجر وطلبات التوصيل المعروضة حالياً هي ",
-								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "بيانات تجريبية" }),
-								" لاختبار الهيكل وتجربة الاستخدام قبل الربط الفعلي بـ Firebase وخدمات التحقق والدفع."
+								"جميع الوظائف والمنتجات والمنشورات وطلبات التوصيل المعروضة هنا تأتي مباشرة من ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Firebase Cloud Firestore" }),
+								" بدون أي بيانات تجريبية."
 							]
 						})
 					]
@@ -54179,7 +53879,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 					className: "text-xs text-slate-500 flex items-center gap-1.5",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#16A34A] shrink-0" }), "سيُضاف الإعلان فوراً إلى قائمة الوظائف في هذه النسخة التجريبية دون تحصيل رسوم."]
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#16A34A] shrink-0" }), "سيُنشر الإعلان مباشرة في قاعدة بيانات فرصة براتب واضح ومعلن."]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "submit",
 					className: "min-h-[46px] px-7 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
@@ -54473,7 +54173,7 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 									children: formatEgp(PLATFORM_FEES.jobSeekerOneTimeFeeEgp)
 								}),
 								" ",
-								"مرة واحدة فقط، ولا يتم خصم أي مبلغ حالياً في هذه النسخة التجريبية."
+								"مرة واحدة فقط، ولا يتم خصم أي مبلغ إلكترونياً من التطبيق حالياً."
 							]
 						}),
 						!isApplied ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
@@ -54517,7 +54217,7 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 								className: "flex items-center gap-2.5 text-[#15803D]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-sm font-semibold",
-									children: "تم إرسال طلبك لهذه الوظيفة بنجاح (تجريبياً)"
+									children: "تم إرسال طلبك لهذه الوظيفة بنجاح"
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
@@ -54537,6 +54237,9 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 	const [draft, setDraft] = import_react.useState(profile);
 	const [newSkill, setNewSkill] = import_react.useState("");
 	const [error, setError] = import_react.useState("");
+	import_react.useEffect(() => {
+		setDraft(profile);
+	}, [profile]);
 	const cvFileName = draft.cvFileName ?? null;
 	const skillsList = import_react.useMemo(() => draft.skills.split(/[،,]/).map((s) => s.trim()).filter(Boolean), [draft.skills]);
 	const completeness = import_react.useMemo(() => {
@@ -54835,7 +54538,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 									children: cvFileName ? `تم اختيار الملف: ${cvFileName}` : "إرفاق ملف السيرة الذاتية (PDF / Word — اختياري)"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-xs text-slate-500 mt-0.5",
-									children: "معاينة محلية فقط في المرحلة الأولى؛ الرفع الفعلي المحمي يُفعّل عند ربط Firebase Storage."
+									children: "يُحفظ اسم الملف في بياناتك الخاصة داخل Firebase؛ رفع الملف نفسه يُفعّل عند تفعيل Firebase Storage."
 								})] })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 								className: "min-h-[40px] px-4 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-800 inline-flex items-center justify-center shrink-0 cursor-pointer",
@@ -54962,7 +54665,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: "text-[11px] text-slate-500 border-t border-slate-100 pt-3",
-					children: "تُحفظ التعديلات محلياً في المتصفح ضمن المرحلة الأولى."
+					children: "تُحفظ التعديلات بشكل خاص وآمن داخل حسابك على Firebase."
 				})
 			]
 		})]
@@ -54976,7 +54679,7 @@ var JOB_TYPE_OPTIONS = [
 	"موسمي",
 	"عن بُعد"
 ];
-var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, initialSubTab = "browse", initialSearch = "", initialJobId = null, onToggleFavoriteJob, onApplyJob, onCreateJob, onSaveSeekerProfile }) => {
+var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore, jobsLoadingMore, onLoadMoreJobs, initialSubTab = "browse", initialSearch = "", initialJobId = null, onToggleFavoriteJob, onApplyJob, onCreateJob, onSaveSeekerProfile }) => {
 	const [subTab, setSubTab] = import_react.useState(initialSubTab);
 	const [searchQuery, setSearchQuery] = import_react.useState(initialSearch);
 	const [selectedCity, setSelectedCity] = import_react.useState("الكل");
@@ -55219,7 +54922,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, initialSubT
 								className: "tabular-nums text-[#0B2545]",
 								children: filteredJobs.length
 							}),
-							" وظيفة متاحة (بيانات تجريبية)"
+							" وظيفة متاحة"
 						] }), (searchQuery || selectedCity !== "الكل" || selectedCategory !== "الكل" || selectedJobType !== "الكل" || minSalary > 0) && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: resetFilters,
@@ -55227,7 +54930,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, initialSubT
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" }), "إعادة ضبط التصفية"]
 						})]
 					}),
-					filteredJobs.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					filteredJobs.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "grid grid-cols-1 md:grid-cols-2 gap-4",
 						children: filteredJobs.map((job) => /* @__PURE__ */ import_jsx_runtime.jsx(JobCard, {
 							job,
@@ -55236,7 +54939,16 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, initialSubT
 							onToggleFavorite: onToggleFavoriteJob,
 							onOpenDetails: (j) => setActiveJobId(j.id)
 						}, job.id))
-					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					}), jobsHasMore && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex justify-center pt-2",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							disabled: jobsLoadingMore,
+							onClick: onLoadMoreJobs,
+							className: "min-h-[44px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60",
+							children: jobsLoadingMore ? "جاري تحميل المزيد..." : "عرض المزيد من الوظائف"
+						})
+					})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -55373,7 +55085,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, initialSubT
 	});
 };
 // src/pages/MarketPage.tsx
-var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAddToCart, onUpdateCartQty, onPlaceOrder, onCreateProduct }) => {
+var MarketPage = ({ products, stores, cart, orders, productsHasMore, productsLoadingMore, onLoadMoreProducts, initialStoreId = null, onAddToCart, onUpdateCartQty, onPlaceOrder, onCreateProduct }) => {
 	const [tab, setTab] = import_react.useState("products");
 	const [search, setSearch] = import_react.useState("");
 	const [category, setCategory] = import_react.useState("الكل");
@@ -55385,7 +55097,7 @@ var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAdd
 	const [pPrice, setPPrice] = import_react.useState("");
 	const [pQuantity, setPQuantity] = import_react.useState("1");
 	const [pCity, setPCity] = import_react.useState("طور سيناء");
-	const [pStoreId, setPStoreId] = import_react.useState(stores[0]?.id ?? "store_1");
+	const [pStoreName, setPStoreName] = import_react.useState("");
 	const [pDesc, setPDesc] = import_react.useState("");
 	const [formError, setFormError] = import_react.useState("");
 	const filteredProducts = import_react.useMemo(() => {
@@ -55446,23 +55158,23 @@ var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAdd
 			document.getElementById("p-desc")?.focus();
 			return;
 		}
-		const store = stores.find((s) => s.id === pStoreId) ?? stores[0];
+		const chosenStoreName = pStoreName.trim() || stores[0]?.name || "متجر فرصة";
 		onCreateProduct({
 			id: createId("prod"),
-			storeId: store.id,
-			storeName: store.name,
+			storeId: stores[0]?.id ?? "",
+			storeName: chosenStoreName,
 			title: pTitle.trim(),
 			category: pCategory,
 			priceEgp: Math.round(numericPrice),
 			quantity: Math.round(numericQty),
-			governorate: store.governorate,
-			city: pCity.trim() || store.city,
+			governorate: "جنوب سيناء",
+			city: pCity.trim() || "طور سيناء",
 			description: pDesc.trim(),
-			rating: 5,
+			rating: 0,
 			reviewsCount: 0,
 			fallbackIcon: pCategory === "عطور" ? "perfume" : pCategory === "ملابس" ? "apparel" : pCategory === "مشغولات يدوية" ? "craft" : pCategory === "منتجات منزلية" ? "home" : pCategory === "هدايا" ? "gift" : "accessory",
 			postedAt: "الآن",
-			sellerVerified: store.verified
+			sellerVerified: false
 		});
 		setPTitle("");
 		setPPrice("");
@@ -55585,7 +55297,7 @@ var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAdd
 							})]
 						})
 					]
-				}), filteredProducts.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				}), filteredProducts.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5",
 					children: filteredProducts.map((product) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 						className: "bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col",
@@ -55649,7 +55361,16 @@ var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAdd
 							})]
 						})]
 					}, product.id))
-				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				}), productsHasMore && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex justify-center pt-2",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						disabled: productsLoadingMore,
+						onClick: onLoadMoreProducts,
+						className: "min-h-[44px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60",
+						children: productsLoadingMore ? "جاري تحميل المزيد..." : "عرض المزيد من المنتجات"
+					})
+				})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -55669,7 +55390,7 @@ var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAdd
 					]
 				})]
 			}),
-			tab === "stores" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			tab === "stores" && (stores.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 gap-5",
 				children: stores.map((store) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 					className: "bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col",
@@ -55725,7 +55446,16 @@ var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAdd
 						})]
 					})]
 				}, store.id))
-			}),
+			}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "font-display text-lg font-bold text-[#0B2545]",
+					children: "لا توجد متاجر مسجلة بعد"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-sm text-slate-600",
+					children: "يتم إنشاء متجرك تلقائياً بمجرد نشر أول منتج في السوق."
+				})]
+			})),
 			tab === "cart" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -55877,16 +55607,14 @@ var MarketPage = ({ products, stores, cart, orders, initialStoreId = null, onAdd
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-store",
 								className: "block text-xs font-semibold text-slate-700 mb-1.5",
-								children: "المتجر"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								children: "اسم متجرك"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "p-store",
-								value: pStoreId,
-								onChange: (e) => setPStoreId(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3 text-sm focus:outline-none focus:border-[#0EA5E9]",
-								children: stores.map((s) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
-									value: s.id,
-									children: s.name
-								}, s.id))
+								type: "text",
+								value: pStoreName,
+								onChange: (e) => setPStoreName(e.target.value),
+								placeholder: "مثال: متجر النور (يُنشأ تلقائياً)",
+								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-price",
@@ -55991,8 +55719,12 @@ function normalizeEgyptPhone(raw) {
 function isValidEgyptPhone(raw) {
 	return EGYPT_PHONE_REGEX.test(normalizeEgyptPhone(raw));
 }
-// src/services/forsaFirestore.ts
-var QUERY_LIMIT = 40;
+var BOUNDED_QUERY_LIMIT = 40;
+function isMissingIndexError(err) {
+	const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
+	const msg = err instanceof Error ? err.message : String(err);
+	return code === "failed-precondition" || msg.toLowerCase().includes("requires an index");
+}
 function toMillis(ts) {
 	if (!ts) return 0;
 	try {
@@ -56026,17 +55758,81 @@ function safeTrim(val, max) {
 function assertValidId(id) {
 	if (!VALID_DOC_ID_REGEX.test(id)) throw new Error("معرّف غير صالح");
 }
+function mapJobDoc(docSnap) {
+	const d = docSnap.data();
+	return {
+		id: docSnap.id,
+		ownerId: String(d.ownerId ?? ""),
+		title: String(d.title ?? ""),
+		employerName: String(d.employerName ?? ""),
+		employerVerified: Boolean(d.employerVerified),
+		employerRating: Number(d.employerRating ?? 0),
+		category: String(d.category ?? ""),
+		jobType: d.jobType ?? "دوام كامل",
+		governorate: String(d.governorate ?? ""),
+		city: String(d.city ?? ""),
+		district: String(d.district ?? ""),
+		salaryEgp: Number(d.salaryEgp ?? 0),
+		salaryPeriod: d.salaryPeriod ?? "شهرياً",
+		workHours: String(d.workHours ?? ""),
+		ageRequirement: String(d.ageRequirement ?? ""),
+		experienceRequired: String(d.experienceRequired ?? ""),
+		workersNeeded: Number(d.workersNeeded ?? 1),
+		description: String(d.description ?? ""),
+		postedAt: formatTimestampArabic(d.createdAt),
+		applicantsCount: Number(d.applicantsCount ?? 0)
+	};
+}
+function mapProductDoc(docSnap) {
+	const d = docSnap.data();
+	return {
+		id: docSnap.id,
+		ownerId: String(d.ownerId ?? ""),
+		storeId: String(d.storeId ?? ""),
+		storeName: String(d.storeName ?? ""),
+		title: String(d.title ?? ""),
+		category: d.category ?? "هدايا",
+		priceEgp: Number(d.priceEgp ?? 0),
+		quantity: Number(d.quantity ?? 1),
+		governorate: String(d.governorate ?? ""),
+		city: String(d.city ?? ""),
+		description: String(d.description ?? ""),
+		rating: Number(d.rating ?? 0),
+		reviewsCount: Number(d.reviewsCount ?? 0),
+		fallbackIcon: d.fallbackIcon ?? "gift",
+		postedAt: formatTimestampArabic(d.createdAt),
+		sellerVerified: Boolean(d.sellerVerified)
+	};
+}
+function mapPostDoc(docSnap) {
+	const d = docSnap.data();
+	return {
+		id: docSnap.id,
+		authorId: String(d.authorId ?? ""),
+		authorName: String(d.authorName ?? "مستخدم فرصة"),
+		authorRole: String(d.authorRole ?? "عضو"),
+		location: String(d.location ?? "طور سيناء"),
+		content: String(d.content ?? ""),
+		postedAt: formatTimestampArabic(d.createdAt),
+		likes: Number(d.likesCount ?? 0),
+		comments: Number(d.commentsCount ?? 0),
+		linkedTab: d.linkedTab,
+		linkedLabel: d.linkedLabel ? String(d.linkedLabel) : void 0
+	};
+}
 async function loadUserPublicAndPrivate(uid) {
 	assertValidId(uid);
 	const userPath = `users/${uid}`;
 	const privatePath = `users/${uid}/private/profile`;
 	let roles = null;
+	let accountType = null;
 	let profile = null;
 	try {
 		const pubSnap = await getDoc(Ye(db, "users", uid));
 		if (pubSnap.exists()) {
 			const data = pubSnap.data();
 			if (Array.isArray(data.roles) && data.roles.length > 0) roles = data.roles;
+			if (data.accountType === "client" || data.accountType === "worker") accountType = data.accountType;
 		}
 	} catch (err) {
 		handleFirestoreError(err, OperationType.GET, userPath);
@@ -56065,42 +55861,50 @@ async function loadUserPublicAndPrivate(uid) {
 	}
 	return {
 		roles,
+		accountType,
 		profile
 	};
 }
-async function saveUserPublicDoc(user, displayName, roles, governorate, city) {
+async function saveUserPublicDoc(user, displayName, roles, governorate, city, accountType) {
 	const path = `users/${user.uid}`;
 	const cleanName = safeTrim(displayName || user.displayName || "مستخدم فرصة", 100);
 	const finalName = cleanName.length >= 2 ? cleanName : "مستخدم فرصة";
 	const validRoles = roles.length > 0 ? roles.slice(0, 5) : ["job_seeker"];
 	try {
 		const ref = Ye(db, "users", user.uid);
-		if ((await getDoc(ref)).exists()) await updateDoc(ref, {
-			displayName: finalName,
-			governorate: safeTrim(governorate, 80),
-			city: safeTrim(city, 80),
-			roles: validRoles,
-			updatedAt: serverTimestamp()
-		});
-		else await setDoc(ref, {
-			uid: user.uid,
-			displayName: finalName,
-			governorate: safeTrim(governorate, 80),
-			city: safeTrim(city, 80),
-			roles: validRoles,
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		});
+		if ((await getDoc(ref)).exists()) {
+			const updatePayload = {
+				displayName: finalName,
+				governorate: safeTrim(governorate, 80),
+				city: safeTrim(city, 80),
+				roles: validRoles,
+				updatedAt: serverTimestamp()
+			};
+			if (accountType === "client" || accountType === "worker") updatePayload.accountType = accountType;
+			await updateDoc(ref, updatePayload);
+		} else {
+			const createPayload = {
+				uid: user.uid,
+				displayName: finalName,
+				governorate: safeTrim(governorate, 80),
+				city: safeTrim(city, 80),
+				roles: validRoles,
+				createdAt: serverTimestamp(),
+				updatedAt: serverTimestamp()
+			};
+			if (accountType === "client" || accountType === "worker") createPayload.accountType = accountType;
+			await setDoc(ref, createPayload);
+		}
 	} catch (err) {
 		handleFirestoreError(err, OperationType.WRITE, path);
 	}
 }
-async function saveUserPrivateProfile(user, profile, roles) {
+async function saveUserPrivateProfile(user, profile, roles, accountType) {
 	const normalizedPhone = normalizeEgyptPhone(profile.phone);
 	if (!isValidEgyptPhone(normalizedPhone)) throw new Error("رقم الهاتف يجب أن يكون مصرياً صحيحاً مكوناً من 11 رقماً ويبدأ بـ 010 أو 011 أو 012 أو 015.");
 	const cleanFullName = safeTrim(profile.fullName, 120);
 	if (cleanFullName.length < 3) throw new Error("الاسم الكامل يجب ألا يقل عن 3 أحرف.");
-	await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city);
+	await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city, accountType);
 	const path = `users/${user.uid}/private/profile`;
 	try {
 		const payload = {
@@ -56125,35 +55929,91 @@ async function saveUserPrivateProfile(user, profile, roles) {
 		handleFirestoreError(err, OperationType.WRITE, path);
 	}
 }
-async function fetchActiveJobs() {
+async function fetchMyFavoriteJobIds(uid) {
+	assertValidId(uid);
 	try {
-		return (await getDocs(query(collection(db, "jobs"), where("status", "==", "active"), limit(QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
-			const d = docSnap.data();
+		return (await getDocs(query(collection(db, "users", uid, "favoriteJobs"), limit(100)))).docs.map((d) => d.id);
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, `users/${uid}/favoriteJobs`);
+	}
+}
+async function setFavoriteJobInFirestore(uid, jobId, isFavorite) {
+	assertValidId(uid);
+	assertValidId(jobId);
+	const path = `users/${uid}/favoriteJobs/${jobId}`;
+	try {
+		const ref = Ye(db, "users", uid, "favoriteJobs", jobId);
+		if (isFavorite) await setDoc(ref, {
+			jobId,
+			createdAt: serverTimestamp()
+		});
+		else await deleteDoc(ref);
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function fetchMyCart(uid) {
+	assertValidId(uid);
+	try {
+		return (await getDocs(query(collection(db, "users", uid, "cart"), limit(50)))).docs.map((d) => {
+			const data = d.data();
 			return {
-				id: docSnap.id,
-				ownerId: String(d.ownerId ?? ""),
-				title: String(d.title ?? ""),
-				employerName: String(d.employerName ?? ""),
-				employerVerified: Boolean(d.employerVerified),
-				employerRating: Number(d.employerRating ?? 0),
-				category: String(d.category ?? ""),
-				jobType: d.jobType ?? "دوام كامل",
-				governorate: String(d.governorate ?? ""),
-				city: String(d.city ?? ""),
-				district: String(d.district ?? ""),
-				salaryEgp: Number(d.salaryEgp ?? 0),
-				salaryPeriod: d.salaryPeriod ?? "شهرياً",
-				workHours: String(d.workHours ?? ""),
-				ageRequirement: String(d.ageRequirement ?? ""),
-				experienceRequired: String(d.experienceRequired ?? ""),
-				workersNeeded: Number(d.workersNeeded ?? 1),
-				description: String(d.description ?? ""),
-				postedAt: formatTimestampArabic(d.createdAt),
-				applicantsCount: Number(d.applicantsCount ?? 0),
-				isRealFirestore: true
+				productId: String(data.productId ?? d.id),
+				quantity: Math.max(1, Math.min(99, Number(data.quantity ?? 1)))
 			};
+		}).filter((item) => Boolean(item.productId));
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, `users/${uid}/cart`);
+	}
+}
+async function setCartItemQtyInFirestore(uid, productId, quantity) {
+	assertValidId(uid);
+	assertValidId(productId);
+	const path = `users/${uid}/cart/${productId}`;
+	try {
+		const ref = Ye(db, "users", uid, "cart", productId);
+		if (quantity <= 0) await deleteDoc(ref);
+		else await setDoc(ref, {
+			productId,
+			quantity: Math.min(99, Math.max(1, Math.round(quantity))),
+			updatedAt: serverTimestamp()
 		});
 	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function clearCartInFirestore(uid, productIds) {
+	assertValidId(uid);
+	if (productIds.length === 0) return;
+	try {
+		const batch = writeBatch(db);
+		for (const productId of productIds.slice(0, 50)) if (VALID_DOC_ID_REGEX.test(productId)) batch.delete(Ye(db, "users", uid, "cart", productId));
+		await batch.commit();
+	} catch (err) {
+		handleFirestoreError(err, OperationType.DELETE, `users/${uid}/cart`);
+	}
+}
+async function fetchJobsPage(pageSize = 10, cursor = null) {
+	const safeSize = Math.min(Math.max(1, pageSize), 30);
+	try {
+		const snap = await getDocs(cursor ? query(collection(db, "jobs"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "jobs"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
+		const hasMore = snap.docs.length > safeSize;
+		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+		return {
+			items: pageDocs.map(mapJobDoc),
+			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+			hasMore
+		};
+	} catch (err) {
+		if (isMissingIndexError(err) && !cursor) {
+			console.warn("Jobs composite index missing; run `firebase deploy --only firestore:indexes`.");
+			return {
+				items: (await getDocs(query(collection(db, "jobs"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapJobDoc),
+				lastDoc: null,
+				hasMore: false,
+				indexPending: true
+			};
+		}
 		handleFirestoreError(err, OperationType.LIST, "jobs");
 	}
 }
@@ -56197,8 +56057,7 @@ async function createFirestoreJob(user, job) {
 			employerVerified: false,
 			employerRating: 0,
 			applicantsCount: 0,
-			postedAt: "الآن",
-			isRealFirestore: true
+			postedAt: "الآن"
 		};
 	} catch (err) {
 		handleFirestoreError(err, OperationType.CREATE, `jobs/${jobRef.id}`);
@@ -56206,7 +56065,7 @@ async function createFirestoreJob(user, job) {
 }
 async function fetchMyApplications(uid) {
 	try {
-		return (await getDocs(query(collection(db, "jobApplications"), where("applicantId", "==", uid), limit(QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+		return (await getDocs(query(collection(db, "jobApplications"), where("applicantId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
 			const d = docSnap.data();
 			return {
 				id: docSnap.id,
@@ -56268,7 +56127,7 @@ async function submitFirestoreApplication(user, job, applicantName, note) {
 }
 async function fetchStores() {
 	try {
-		return (await getDocs(query(collection(db, "stores"), where("ownerId", "!=", ""), limit(QUERY_LIMIT)))).docs.map((docSnap) => {
+		return (await getDocs(query(collection(db, "stores"), where("ownerId", "!=", ""), limit(BOUNDED_QUERY_LIMIT)))).docs.map((docSnap) => {
 			const d = docSnap.data();
 			return {
 				id: docSnap.id,
@@ -56282,8 +56141,7 @@ async function fetchStores() {
 				reviewsCount: Number(d.reviewsCount ?? 0),
 				verified: Boolean(d.verified),
 				description: String(d.description ?? ""),
-				accentHue: "sky",
-				isRealFirestore: true
+				accentHue: "sky"
 			};
 		});
 	} catch (err) {
@@ -56297,17 +56155,21 @@ async function ensureUserStorefront(user, storeName, specialty, governorate, cit
 		const snap = await getDoc(storeRef);
 		if (snap.exists()) return {
 			storeId,
-			storeName: String(snap.data().name ?? storeName)
+			storeName: String(snap.data().name ?? storeName),
+			isNew: false
 		};
 		const cleanStoreName = safeTrim(storeName || `متجر ${user.displayName ?? "فرصة"}`, 120);
 		const finalName = cleanStoreName.length >= 2 ? cleanStoreName : "متجر فرصة";
+		const ownerName = safeTrim(user.displayName ?? "بائع فرصة", 100);
+		const safeGov = safeTrim(governorate || "جنوب سيناء", 80);
+		const safeCity = safeTrim(city || "طور سيناء", 80);
 		await setDoc(storeRef, {
 			ownerId: user.uid,
 			name: finalName,
-			ownerName: safeTrim(user.displayName ?? "بائع فرصة", 100),
+			ownerName: ownerName.length >= 2 ? ownerName : "بائع فرصة",
 			specialty,
-			governorate: safeTrim(governorate || "جنوب سيناء", 80),
-			city: safeTrim(city || "طور سيناء", 80),
+			governorate: safeGov,
+			city: safeCity,
 			description: "متجر عضو مسجل في سوق فرصة.",
 			rating: 0,
 			reviewsCount: 0,
@@ -56317,37 +56179,48 @@ async function ensureUserStorefront(user, storeName, specialty, governorate, cit
 		});
 		return {
 			storeId,
-			storeName: finalName
+			storeName: finalName,
+			isNew: true,
+			record: {
+				id: storeId,
+				ownerId: user.uid,
+				name: finalName,
+				ownerName: ownerName.length >= 2 ? ownerName : "بائع فرصة",
+				specialty,
+				governorate: safeGov,
+				city: safeCity,
+				description: "متجر عضو مسجل في سوق فرصة.",
+				rating: 0,
+				reviewsCount: 0,
+				verified: false,
+				accentHue: "sky"
+			}
 		};
 	} catch (err) {
 		handleFirestoreError(err, OperationType.WRITE, `stores/${storeId}`);
 	}
 }
-async function fetchActiveProducts() {
+async function fetchProductsPage(pageSize = 12, cursor = null) {
+	const safeSize = Math.min(Math.max(1, pageSize), 30);
 	try {
-		return (await getDocs(query(collection(db, "products"), where("status", "==", "active"), limit(QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
-			const d = docSnap.data();
-			return {
-				id: docSnap.id,
-				ownerId: String(d.ownerId ?? ""),
-				storeId: String(d.storeId ?? ""),
-				storeName: String(d.storeName ?? ""),
-				title: String(d.title ?? ""),
-				category: d.category ?? "هدايا",
-				priceEgp: Number(d.priceEgp ?? 0),
-				quantity: Number(d.quantity ?? 1),
-				governorate: String(d.governorate ?? ""),
-				city: String(d.city ?? ""),
-				description: String(d.description ?? ""),
-				rating: Number(d.rating ?? 0),
-				reviewsCount: Number(d.reviewsCount ?? 0),
-				fallbackIcon: d.fallbackIcon ?? "gift",
-				postedAt: formatTimestampArabic(d.createdAt),
-				sellerVerified: Boolean(d.sellerVerified),
-				isRealFirestore: true
-			};
-		});
+		const snap = await getDocs(cursor ? query(collection(db, "products"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "products"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
+		const hasMore = snap.docs.length > safeSize;
+		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+		return {
+			items: pageDocs.map(mapProductDoc),
+			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+			hasMore
+		};
 	} catch (err) {
+		if (isMissingIndexError(err) && !cursor) {
+			console.warn("Products composite index missing; run `firebase deploy --only firestore:indexes`.");
+			return {
+				items: (await getDocs(query(collection(db, "products"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapProductDoc),
+				lastDoc: null,
+				hasMore: false,
+				indexPending: true
+			};
+		}
 		handleFirestoreError(err, OperationType.LIST, "products");
 	}
 }
@@ -56378,27 +56251,130 @@ async function createFirestoreProduct(user, product) {
 			updatedAt: serverTimestamp()
 		});
 		return {
-			...product,
-			id: productRef.id,
-			ownerId: user.uid,
-			storeId: ensuredStore.storeId,
-			storeName: ensuredStore.storeName,
-			rating: 0,
-			reviewsCount: 0,
-			sellerVerified: false,
-			postedAt: "الآن",
-			isRealFirestore: true
+			product: {
+				...product,
+				id: productRef.id,
+				ownerId: user.uid,
+				storeId: ensuredStore.storeId,
+				storeName: ensuredStore.storeName,
+				rating: 0,
+				reviewsCount: 0,
+				sellerVerified: false,
+				postedAt: "الآن"
+			},
+			newStore: ensuredStore.isNew ? ensuredStore.record : void 0
 		};
 	} catch (err) {
 		handleFirestoreError(err, OperationType.CREATE, `products/${productRef.id}`);
 	}
 }
+async function fetchPostsPage(pageSize = 8, cursor = null) {
+	const safeSize = Math.min(Math.max(1, pageSize), 25);
+	try {
+		const snap = await getDocs(cursor ? query(collection(db, "posts"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "posts"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
+		const hasMore = snap.docs.length > safeSize;
+		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+		return {
+			items: pageDocs.map(mapPostDoc),
+			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+			hasMore
+		};
+	} catch (err) {
+		if (isMissingIndexError(err) && !cursor) {
+			console.warn("Posts composite index missing; run `firebase deploy --only firestore:indexes`.");
+			return {
+				items: (await getDocs(query(collection(db, "posts"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapPostDoc),
+				lastDoc: null,
+				hasMore: false,
+				indexPending: true
+			};
+		}
+		handleFirestoreError(err, OperationType.LIST, "posts");
+	}
+}
+async function createFirestorePost(user, content, authorName, authorRole, location, linkedTab, linkedLabel) {
+	const cleanContent = safeTrim(content, 1500);
+	if (cleanContent.length < 5) throw new Error("اكتب منشوراً لا يقل عن 5 أحرف.");
+	const cleanAuthor = safeTrim(authorName || user.displayName || "مستخدم فرصة", 120);
+	const cleanRole = safeTrim(authorRole || "عضو", 80);
+	const cleanLocation = safeTrim(location || "طور سيناء", 120);
+	const postRef = Ye(collection(db, "posts"));
+	try {
+		const payload = {
+			authorId: user.uid,
+			authorName: cleanAuthor.length >= 2 ? cleanAuthor : "مستخدم فرصة",
+			authorRole: cleanRole.length >= 2 ? cleanRole : "عضو",
+			location: cleanLocation.length >= 2 ? cleanLocation : "طور سيناء",
+			content: cleanContent,
+			likesCount: 0,
+			commentsCount: 0,
+			status: "active",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		};
+		if (linkedTab) {
+			payload.linkedTab = linkedTab;
+			payload.linkedLabel = safeTrim(linkedLabel || "فتح القسم", 80);
+		}
+		await setDoc(postRef, payload);
+		return {
+			id: postRef.id,
+			authorId: user.uid,
+			authorName: String(payload.authorName),
+			authorRole: String(payload.authorRole),
+			location: String(payload.location),
+			content: cleanContent,
+			postedAt: "الآن",
+			likes: 0,
+			comments: 0,
+			linkedTab,
+			linkedLabel: linkedTab ? String(payload.linkedLabel) : void 0
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `posts/${postRef.id}`);
+	}
+}
+async function fetchMyLikedPostIdsForPage(uid, postIds) {
+	assertValidId(uid);
+	if (postIds.length === 0) return [];
+	return (await Promise.allSettled(postIds.slice(0, 25).map(async (postId) => {
+		if (!VALID_DOC_ID_REGEX.test(postId)) return null;
+		return (await getDoc(Ye(db, "posts", postId, "likes", uid))).exists() ? postId : null;
+	}))).filter((r) => r.status === "fulfilled").map((r) => r.value).filter((id) => Boolean(id));
+}
+async function togglePostLikeAtomic(user, postId, currentlyLiked) {
+	assertValidId(postId);
+	const postRef = Ye(db, "posts", postId);
+	const likeRef = Ye(db, "posts", postId, "likes", user.uid);
+	try {
+		const batch = writeBatch(db);
+		if (currentlyLiked) {
+			batch.delete(likeRef);
+			batch.update(postRef, {
+				likesCount: increment(-1),
+				updatedAt: serverTimestamp()
+			});
+		} else {
+			batch.set(likeRef, {
+				userId: user.uid,
+				createdAt: serverTimestamp()
+			});
+			batch.update(postRef, {
+				likesCount: increment(1),
+				updatedAt: serverTimestamp()
+			});
+		}
+		await batch.commit();
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, `posts/${postId}/likes/${user.uid}`);
+	}
+}
 async function fetchMyOrders(uid) {
 	try {
-		return (await getDocs(query(collection(db, "orders"), where("buyerId", "==", uid), limit(QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+		return (await getDocs(query(collection(db, "orders"), where("buyerId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
 			const d = docSnap.data();
 			const rawStatus = String(d.status ?? "تم استلام الطلب");
-			const status = rawStatus === "جاري التجهيز" ? "جاري التجهيز" : rawStatus === "ملغي" ? "ملغي" : "تم استلام الطلب";
+			const status = rawStatus === "جاري التجهيز" ? "جاري التجهيز" : rawStatus === "تم التسليم" ? "تم التسليم" : rawStatus === "ملغي" ? "ملغي" : "تم استلام الطلب";
 			return {
 				id: docSnap.id,
 				items: [{
@@ -56448,6 +56424,30 @@ async function createFirestoreOrder(user, items, deliveryCity) {
 		handleFirestoreError(err, OperationType.CREATE, `orders/${orderRef.id}`);
 	}
 }
+async function fetchAvailableCouriers() {
+	try {
+		return (await getDocs(query(collection(db, "couriers"), where("available", "==", true), limit(30)))).docs.map((docSnap) => {
+			const d = docSnap.data();
+			return {
+				id: docSnap.id,
+				name: String(d.name ?? "مندوب فرصة"),
+				phoneMasked: "متاح بعد قبول العرض",
+				city: String(d.city ?? ""),
+				rating: Number(d.rating ?? 0),
+				completedTrips: Number(d.completedTrips ?? 0),
+				motorcycleModel: String(d.motorcycleModel ?? ""),
+				motorcycleColor: String(d.motorcycleColor ?? ""),
+				plateNumber: String(d.plateNumber ?? ""),
+				licenseVerified: Boolean(d.licenseVerified),
+				criminalRecordVerified: Boolean(d.criminalRecordVerified),
+				phoneVerified: true,
+				available: Boolean(d.available)
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "couriers");
+	}
+}
 async function fetchOpenDeliveryRequests() {
 	try {
 		const sortedDocs = (await getDocs(query(collection(db, "deliveryRequests"), where("status", "==", "مفتوح للعروض"), limit(20)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt));
@@ -56487,8 +56487,7 @@ async function fetchOpenDeliveryRequests() {
 				status: d.status === "تم تعيين المندوب" ? "تم تعيين المندوب" : "مفتوح للعروض",
 				acceptedBidId: d.acceptedBidId ? String(d.acceptedBidId) : void 0,
 				bids,
-				postedAt: formatTimestampArabic(d.createdAt),
-				isRealFirestore: true
+				postedAt: formatTimestampArabic(d.createdAt)
 			});
 		}
 		return results;
@@ -56518,8 +56517,7 @@ async function createFirestoreDeliveryRequest(user, req) {
 			id: ref.id,
 			customerId: user.uid,
 			bids: [],
-			postedAt: "الآن",
-			isRealFirestore: true
+			postedAt: "الآن"
 		};
 	} catch (err) {
 		handleFirestoreError(err, OperationType.CREATE, `deliveryRequests/${ref.id}`);
@@ -56561,7 +56559,7 @@ async function acceptFirestoreBid(deliveryId, bidId) {
 }
 async function fetchMyNotifications(uid) {
 	try {
-		return (await getDocs(query(collection(db, "notifications"), where("userId", "==", uid), limit(QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+		return (await getDocs(query(collection(db, "notifications"), where("userId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
 			const d = docSnap.data();
 			return {
 				id: docSnap.id,
@@ -56611,19 +56609,6 @@ async function markFirestoreNotificationRead(notificationId) {
 	}
 }
 // src/App.tsx
-var STORAGE_KEYS = {
-	jobs: "forsa_jobs_v1",
-	favoriteJobs: "forsa_fav_jobs_v1",
-	applications: "forsa_applications_v1",
-	seekerProfile: "forsa_seeker_profile_v1",
-	products: "forsa_products_v1",
-	cart: "forsa_cart_v1",
-	orders: "forsa_orders_v1",
-	deliveries: "forsa_deliveries_v1",
-	likedPosts: "forsa_liked_posts_v1",
-	roles: "forsa_roles_v1",
-	notifications: "forsa_notifications_v1"
-};
 function extractSafeErrorMessage(err, fallback) {
 	if (err instanceof Error) try {
 		const parsed = JSON.parse(err.message);
@@ -56645,41 +56630,32 @@ function App() {
 	const [marketInitialStoreId, setMarketInitialStoreId] = import_react.useState(null);
 	const [marketMountKey, setMarketMountKey] = import_react.useState(0);
 	const [toast, setToast] = import_react.useState(null);
-	const [localJobs, setLocalJobs] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.jobs, DEMO_JOBS));
-	const [favoriteJobIds, setFavoriteJobIds] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.favoriteJobs, ["job_1"]));
-	const [localApplications, setLocalApplications] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.applications, []));
-	const [seekerProfile, setSeekerProfile] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.seekerProfile, INITIAL_SEEKER_PROFILE));
-	const [localProducts, setLocalProducts] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.products, DEMO_PRODUCTS));
-	const [cart, setCart] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.cart, []));
-	const [localOrders, setLocalOrders] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.orders, []));
-	const [localDeliveries, setLocalDeliveries] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.deliveries, DEMO_DELIVERIES));
-	const [likedPostIds, setLikedPostIds] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.likedPosts, []));
-	const [activeRoles, setActiveRoles] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.roles, ["job_seeker", "buyer"]));
-	const [localNotifications, setLocalNotifications] = import_react.useState(() => loadFromStorage(STORAGE_KEYS.notifications, INITIAL_NOTIFICATIONS));
-	const [accountType, setAccountType] = import_react.useState(() => loadFromStorage("forsa_account_type_v1", null));
 	const [cloudConnected, setCloudConnected] = import_react.useState(null);
 	const [cloudSyncing, setCloudSyncing] = import_react.useState(false);
-	const [migratingProfile, setMigratingProfile] = import_react.useState(false);
-	const [showDemoFallbackInCloud, setShowDemoFallbackInCloud] = import_react.useState(false);
-	const [cloudJobs, setCloudJobs] = import_react.useState([]);
-	const [cloudProducts, setCloudProducts] = import_react.useState([]);
-	const [cloudStores, setCloudStores] = import_react.useState([]);
-	const [cloudDeliveries, setCloudDeliveries] = import_react.useState([]);
-	const [cloudApplications, setCloudApplications] = import_react.useState([]);
-	const [cloudOrders, setCloudOrders] = import_react.useState([]);
-	const [cloudNotifications, setCloudNotifications] = import_react.useState([]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.jobs, localJobs), [localJobs]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.favoriteJobs, favoriteJobIds), [favoriteJobIds]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.applications, localApplications), [localApplications]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.seekerProfile, seekerProfile), [seekerProfile]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.products, localProducts), [localProducts]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.cart, cart), [cart]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.orders, localOrders), [localOrders]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.deliveries, localDeliveries), [localDeliveries]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.likedPosts, likedPostIds), [likedPostIds]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.roles, activeRoles), [activeRoles]);
-	import_react.useEffect(() => saveToStorage(STORAGE_KEYS.notifications, localNotifications), [localNotifications]);
-	import_react.useEffect(() => saveToStorage("forsa_account_type_v1", accountType), [accountType]);
+	const [jobs, setJobs] = import_react.useState([]);
+	const [jobsCursor, setJobsCursor] = import_react.useState(null);
+	const [jobsHasMore, setJobsHasMore] = import_react.useState(false);
+	const [jobsLoadingMore, setJobsLoadingMore] = import_react.useState(false);
+	const [products, setProducts] = import_react.useState([]);
+	const [productsCursor, setProductsCursor] = import_react.useState(null);
+	const [productsHasMore, setProductsHasMore] = import_react.useState(false);
+	const [productsLoadingMore, setProductsLoadingMore] = import_react.useState(false);
+	const [posts, setPosts] = import_react.useState([]);
+	const [postsCursor, setPostsCursor] = import_react.useState(null);
+	const [postsHasMore, setPostsHasMore] = import_react.useState(false);
+	const [postsLoadingMore, setPostsLoadingMore] = import_react.useState(false);
+	const [stores, setStores] = import_react.useState([]);
+	const [couriers, setCouriers] = import_react.useState([]);
+	const [deliveries, setDeliveries] = import_react.useState([]);
+	const [accountType, setAccountType] = import_react.useState(null);
+	const [activeRoles, setActiveRoles] = import_react.useState(["buyer"]);
+	const [seekerProfile, setSeekerProfile] = import_react.useState(EMPTY_SEEKER_PROFILE);
+	const [favoriteJobIds, setFavoriteJobIds] = import_react.useState([]);
+	const [likedPostIds, setLikedPostIds] = import_react.useState([]);
+	const [cart, setCart] = import_react.useState([]);
+	const [applications, setApplications] = import_react.useState([]);
+	const [orders, setOrders] = import_react.useState([]);
+	const [notifications, setNotifications] = import_react.useState([]);
 	const showToast = import_react.useCallback((text, tone = "success") => {
 		setToast({
 			id: createId("toast"),
@@ -56687,6 +56663,16 @@ function App() {
 			tone
 		});
 	}, []);
+	const requireAuth = import_react.useCallback((actionLabel) => {
+		if (user) return true;
+		showToast(`سجّل الدخول بالإيميل أولاً لـ ${actionLabel}.`, "info");
+		setActiveTab("account");
+		window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+		return false;
+	}, [user, showToast]);
 	import_react.useEffect(() => {
 		let active = true;
 		testFirestoreConnection().then((res) => {
@@ -56696,98 +56682,177 @@ function App() {
 			active = false;
 		};
 	}, []);
-	const refreshCloudData = import_react.useCallback(async () => {
+	const loadPublicCatalog = import_react.useCallback(async () => {
+		setCloudSyncing(true);
+		try {
+			const results = await Promise.allSettled([
+				fetchJobsPage(10, null),
+				fetchProductsPage(12, null),
+				fetchPostsPage(8, null),
+				fetchStores(),
+				fetchAvailableCouriers()
+			]);
+			const [jobsRes, productsRes, postsRes, storesRes, couriersRes] = results;
+			if (jobsRes.status === "fulfilled") {
+				setJobs(jobsRes.value.items);
+				setJobsCursor(jobsRes.value.lastDoc);
+				setJobsHasMore(jobsRes.value.hasMore);
+			}
+			if (productsRes.status === "fulfilled") {
+				setProducts(productsRes.value.items);
+				setProductsCursor(productsRes.value.lastDoc);
+				setProductsHasMore(productsRes.value.hasMore);
+			}
+			if (postsRes.status === "fulfilled") {
+				setPosts(postsRes.value.items);
+				setPostsCursor(postsRes.value.lastDoc);
+				setPostsHasMore(postsRes.value.hasMore);
+			}
+			if (storesRes.status === "fulfilled") setStores(storesRes.value);
+			if (couriersRes.status === "fulfilled") setCouriers(couriersRes.value);
+			const anyOk = results.some((r) => r.status === "fulfilled");
+			setCloudConnected(anyOk);
+		} finally {
+			setCloudSyncing(false);
+		}
+	}, []);
+	const loadUserCloudData = import_react.useCallback(async () => {
 		if (!user) return;
 		setCloudSyncing(true);
 		try {
 			const results = await Promise.allSettled([
 				loadUserPublicAndPrivate(user.uid),
-				fetchActiveJobs(),
-				fetchActiveProducts(),
-				fetchStores(),
-				fetchOpenDeliveryRequests(),
+				fetchMyFavoriteJobIds(user.uid),
+				fetchMyCart(user.uid),
 				fetchMyApplications(user.uid),
 				fetchMyOrders(user.uid),
-				fetchMyNotifications(user.uid)
+				fetchMyNotifications(user.uid),
+				fetchOpenDeliveryRequests()
 			]);
-			const [userDocsRes, jobsRes, productsRes, storesRes, deliveriesRes, appsRes, ordersRes, notifsRes] = results;
+			const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes] = results;
 			if (userDocsRes.status === "fulfilled") {
 				if (userDocsRes.value.roles) setActiveRoles(userDocsRes.value.roles);
+				if (userDocsRes.value.accountType) setAccountType(userDocsRes.value.accountType);
 				if (userDocsRes.value.profile) setSeekerProfile(userDocsRes.value.profile);
 			}
-			if (jobsRes.status === "fulfilled") setCloudJobs(jobsRes.value);
-			if (productsRes.status === "fulfilled") setCloudProducts(productsRes.value);
-			if (storesRes.status === "fulfilled") setCloudStores(storesRes.value);
-			if (deliveriesRes.status === "fulfilled") setCloudDeliveries(deliveriesRes.value);
-			if (appsRes.status === "fulfilled") setCloudApplications(appsRes.value);
-			if (ordersRes.status === "fulfilled") setCloudOrders(ordersRes.value);
-			if (notifsRes.status === "fulfilled") setCloudNotifications(notifsRes.value);
-			const failed = results.filter((r) => r.status === "rejected");
-			if (failed.length === results.length) {
+			if (favsRes.status === "fulfilled") setFavoriteJobIds(favsRes.value);
+			if (cartRes.status === "fulfilled") setCart(cartRes.value);
+			if (appsRes.status === "fulfilled") setApplications(appsRes.value);
+			if (ordersRes.status === "fulfilled") setOrders(ordersRes.value);
+			if (notifsRes.status === "fulfilled") setNotifications(notifsRes.value);
+			if (deliveriesRes.status === "fulfilled") setDeliveries(deliveriesRes.value);
+			if (results.filter((r) => r.status === "rejected").length === results.length) {
 				setCloudConnected(false);
-				showToast("تعذر مزامنة البيانات من Cloud Firestore حالياً.", "info");
-			} else {
-				setCloudConnected(true);
-				if (failed.length > 0) showToast("تم تحميل معظم البيانات، وتعذر تحميل قسم واحد مؤقتاً.", "info");
-			}
+				showToast("تعذر تحميل بيانات حسابك من Cloud Firestore حالياً.", "info");
+			} else setCloudConnected(true);
 		} finally {
 			setCloudSyncing(false);
 		}
 	}, [user, showToast]);
+	const refreshCloudData = import_react.useCallback(async () => {
+		await loadPublicCatalog();
+		if (user) await loadUserCloudData();
+	}, [
+		loadPublicCatalog,
+		loadUserCloudData,
+		user
+	]);
 	import_react.useEffect(() => {
-		if (authReady && user) refreshCloudData();
-		else if (authReady && !user) {
-			setCloudJobs([]);
-			setCloudProducts([]);
-			setCloudStores([]);
-			setCloudDeliveries([]);
-			setCloudApplications([]);
-			setCloudOrders([]);
-			setCloudNotifications([]);
+		loadPublicCatalog();
+	}, [loadPublicCatalog]);
+	import_react.useEffect(() => {
+		if (!authReady) return;
+		if (user) loadUserCloudData();
+		else {
+			setAccountType(null);
+			setActiveRoles(["buyer"]);
+			setSeekerProfile(EMPTY_SEEKER_PROFILE);
+			setFavoriteJobIds([]);
+			setLikedPostIds([]);
+			setCart([]);
+			setApplications([]);
+			setOrders([]);
+			setNotifications([]);
+			setDeliveries([]);
 		}
 	}, [
 		authReady,
 		user,
-		refreshCloudData
+		loadUserCloudData
 	]);
-	const jobs = import_react.useMemo(() => {
-		if (!user) return localJobs;
-		return showDemoFallbackInCloud ? [...cloudJobs, ...DEMO_JOBS] : cloudJobs;
+	const postIdsKey = import_react.useMemo(() => posts.map((p) => p.id).join(","), [posts]);
+	import_react.useEffect(() => {
+		if (!user || posts.length === 0) return;
+		let active = true;
+		const ids = postIdsKey.split(",").filter(Boolean);
+		fetchMyLikedPostIdsForPage(user.uid, ids).then((liked) => {
+			if (active) setLikedPostIds(liked);
+		});
+		return () => {
+			active = false;
+		};
 	}, [
 		user,
-		localJobs,
-		cloudJobs,
-		showDemoFallbackInCloud
+		postIdsKey,
+		posts.length
 	]);
-	const products = import_react.useMemo(() => {
-		if (!user) return localProducts;
-		return showDemoFallbackInCloud ? [...cloudProducts, ...DEMO_PRODUCTS] : cloudProducts;
+	const handleLoadMoreJobs = import_react.useCallback(() => {
+		if (!jobsHasMore || jobsLoadingMore || !jobsCursor) return;
+		setJobsLoadingMore(true);
+		fetchJobsPage(10, jobsCursor).then((res) => {
+			setJobs((prev) => {
+				const existingIds = new Set(prev.map((j) => j.id));
+				return [...prev, ...res.items.filter((j) => !existingIds.has(j.id))];
+			});
+			setJobsCursor(res.lastDoc);
+			setJobsHasMore(res.hasMore);
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر تحميل المزيد من الوظائف."), "info");
+		}).finally(() => setJobsLoadingMore(false));
 	}, [
-		user,
-		localProducts,
-		cloudProducts,
-		showDemoFallbackInCloud
+		jobsHasMore,
+		jobsLoadingMore,
+		jobsCursor,
+		showToast
 	]);
-	const stores = import_react.useMemo(() => {
-		if (!user) return DEMO_STORES;
-		return showDemoFallbackInCloud ? [...cloudStores, ...DEMO_STORES] : cloudStores;
+	const handleLoadMoreProducts = import_react.useCallback(() => {
+		if (!productsHasMore || productsLoadingMore || !productsCursor) return;
+		setProductsLoadingMore(true);
+		fetchProductsPage(12, productsCursor).then((res) => {
+			setProducts((prev) => {
+				const existingIds = new Set(prev.map((p) => p.id));
+				return [...prev, ...res.items.filter((p) => !existingIds.has(p.id))];
+			});
+			setProductsCursor(res.lastDoc);
+			setProductsHasMore(res.hasMore);
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر تحميل المزيد من المنتجات."), "info");
+		}).finally(() => setProductsLoadingMore(false));
 	}, [
-		user,
-		cloudStores,
-		showDemoFallbackInCloud
+		productsHasMore,
+		productsLoadingMore,
+		productsCursor,
+		showToast
 	]);
-	const deliveries = import_react.useMemo(() => {
-		if (!user) return localDeliveries;
-		return showDemoFallbackInCloud ? [...cloudDeliveries, ...DEMO_DELIVERIES] : cloudDeliveries;
+	const handleLoadMorePosts = import_react.useCallback(() => {
+		if (!postsHasMore || postsLoadingMore || !postsCursor) return;
+		setPostsLoadingMore(true);
+		fetchPostsPage(8, postsCursor).then((res) => {
+			setPosts((prev) => {
+				const existingIds = new Set(prev.map((p) => p.id));
+				return [...prev, ...res.items.filter((p) => !existingIds.has(p.id))];
+			});
+			setPostsCursor(res.lastDoc);
+			setPostsHasMore(res.hasMore);
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر تحميل المزيد من المنشورات."), "info");
+		}).finally(() => setPostsLoadingMore(false));
 	}, [
-		user,
-		localDeliveries,
-		cloudDeliveries,
-		showDemoFallbackInCloud
+		postsHasMore,
+		postsLoadingMore,
+		postsCursor,
+		showToast
 	]);
-	const applications = user ? cloudApplications : localApplications;
-	const orders = user ? cloudOrders : localOrders;
-	const notifications = user ? cloudNotifications : localNotifications;
 	const unreadCount = import_react.useMemo(() => notifications.filter((n) => !n.read).length, [notifications]);
 	const totalCartItems = import_react.useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
 	const handleNavigate = import_react.useCallback((tab, options) => {
@@ -56808,128 +56873,114 @@ function App() {
 		});
 	}, []);
 	const handleToggleFavoriteJob = import_react.useCallback((jobId) => {
-		setFavoriteJobIds((prev) => {
-			const exists = prev.includes(jobId);
-			showToast(exists ? "تمت إزالة الوظيفة من المفضلة" : "تم حفظ الوظيفة في المفضلة", "info");
-			return exists ? prev.filter((id) => id !== jobId) : [...prev, jobId];
+		if (!requireAuth("حفظ الوظائف في المفضلة") || !user) return;
+		const currentlyFav = favoriteJobIds.includes(jobId);
+		const nextFav = !currentlyFav;
+		setFavoriteJobIds((prev) => nextFav ? [...prev, jobId] : prev.filter((id) => id !== jobId));
+		setFavoriteJobInFirestore(user.uid, jobId, nextFav).then(() => {
+			showToast(nextFav ? "تم حفظ الوظيفة في المفضلة" : "تمت إزالة الوظيفة من المفضلة", "info");
+		}).catch((err) => {
+			setFavoriteJobIds((prev) => currentlyFav ? [...prev, jobId] : prev.filter((id) => id !== jobId));
+			showToast(extractSafeErrorMessage(err, "تعذر تحديث المفضلة."), "info");
 		});
-	}, [showToast]);
-	const handleApplyJob = import_react.useCallback((job, note) => {
-		const realJob = user ? cloudJobs.find((j) => j.id === job.id) : void 0;
-		if (user && realJob) {
-			submitFirestoreApplication(user, realJob, seekerProfile.fullName, note).then(async (savedApp) => {
-				setCloudApplications((prev) => [savedApp, ...prev]);
-				setCloudJobs((prev) => prev.map((j) => j.id === realJob.id ? {
-					...j,
-					applicantsCount: j.applicantsCount + 1
-				} : j));
-				const notif = await createFirestoreNotification(user, "تم تسجيل طلبك للوظيفة في Cloud Firestore", `تم إرسال طلبك على "${realJob.title}" لدى ${realJob.employerName}.`, "jobs");
-				setCloudNotifications((prev) => [notif, ...prev]);
-				showToast("تم إرسال طلب التقديم وحفظه في قاعدة البيانات بنجاح");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تعذر حفظ طلب التقديم الآن."), "info");
-			});
-			return;
-		}
-		if (user && !realJob) {
-			showToast("هذه وظيفة تجريبية للمعاينة فقط. انشر وظيفة حقيقية أو طبّق على الوظائف المحفوظة في Firebase.", "info");
-			return;
-		}
-		setLocalApplications((prev) => {
-			if (prev.some((a) => a.jobId === job.id)) return prev;
-			return [{
-				id: createId("app"),
-				jobId: job.id,
-				jobTitle: job.title,
-				employerName: job.employerName,
-				salaryEgp: job.salaryEgp,
-				note: note || void 0,
-				appliedAt: "الآن",
-				status: "قيد المراجعة"
-			}, ...prev];
-		});
-		setLocalJobs((prev) => prev.map((j) => j.id === job.id ? {
-			...j,
-			applicantsCount: j.applicantsCount + 1
-		} : j));
-		setLocalNotifications((prev) => [{
-			id: createId("notif"),
-			title: "تم تسجيل طلبك للوظيفة (تجريبياً)",
-			body: `تم إرسال ملفك للتقديم على وظيفة "${job.title}" لدى ${job.employerName}.`,
-			time: "الآن",
-			read: false,
-			targetTab: "jobs"
-		}, ...prev]);
-		showToast("تم إرسال طلب التقديم محلياً (سجّل الدخول لحفظه في Firebase)");
 	}, [
+		requireAuth,
 		user,
-		cloudJobs,
+		favoriteJobIds,
+		showToast
+	]);
+	const handleApplyJob = import_react.useCallback((job, note) => {
+		if (!requireAuth("التقديم على الوظيفة") || !user) return;
+		const realJob = jobs.find((j) => j.id === job.id);
+		if (!realJob) return;
+		submitFirestoreApplication(user, realJob, seekerProfile.fullName, note).then(async (savedApp) => {
+			setApplications((prev) => [savedApp, ...prev]);
+			setJobs((prev) => prev.map((j) => j.id === realJob.id ? {
+				...j,
+				applicantsCount: j.applicantsCount + 1
+			} : j));
+			const notif = await createFirestoreNotification(user, "تم تسجيل طلبك للوظيفة", `تم إرسال طلبك على "${realJob.title}" لدى ${realJob.employerName}.`, "jobs");
+			setNotifications((prev) => [notif, ...prev]);
+			showToast("تم إرسال طلب التقديم وحفظه في قاعدة البيانات بنجاح");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ طلب التقديم الآن."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
+		jobs,
 		seekerProfile.fullName,
 		showToast
 	]);
 	const handleCreateJob = import_react.useCallback((job) => {
-		if (user) {
-			createFirestoreJob(user, job).then((saved) => {
-				setCloudJobs((prev) => [saved, ...prev]);
-				showToast("تم نشر الوظيفة وحفظها في Cloud Firestore بنجاح");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تعذر حفظ الوظيفة في قاعدة البيانات."), "info");
-			});
-			return;
-		}
-		setLocalJobs((prev) => [job, ...prev]);
-		showToast("تم نشر إعلان الوظيفة محلياً (سجّل الدخول لنشره في Firebase)");
-	}, [user, showToast]);
-	const handleSaveSeekerProfile = import_react.useCallback((profile) => {
-		setSeekerProfile(profile);
-		if (user) {
-			saveUserPrivateProfile(user, profile, activeRoles).then(() => {
-				showToast("تم حفظ ملفك وسيرتك الذاتية بشكل خاص وآمن على Firebase");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تم الحفظ محلياً فقط. تعذر الرفع إلى Firebase."), "info");
-			});
-			return;
-		}
-		showToast("تم حفظ ملف الباحث عن عمل محلياً (سجّل الدخول لحفظه بشكل محمي)");
+		if (!requireAuth("نشر وظيفة جديدة") || !user) return;
+		createFirestoreJob(user, job).then((saved) => {
+			setJobs((prev) => [saved, ...prev]);
+			showToast("تم نشر الوظيفة وحفظها في Cloud Firestore بنجاح");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ الوظيفة في قاعدة البيانات."), "info");
+		});
 	}, [
+		requireAuth,
 		user,
-		activeRoles,
 		showToast
 	]);
-	const handleMigrateLocalProfile = import_react.useCallback(() => {
-		if (!user) return;
-		setMigratingProfile(true);
-		saveUserPrivateProfile(user, seekerProfile, activeRoles).then(() => {
-			showToast("تم نقل ملفك الشخصي المحلي إلى Cloud Firestore بنجاح");
+	const handleSaveSeekerProfile = import_react.useCallback((profile) => {
+		if (!requireAuth("حفظ ملف الباحث عن عمل") || !user) return;
+		saveUserPrivateProfile(user, profile, activeRoles, accountType).then(() => {
+			setSeekerProfile(profile);
+			showToast("تم حفظ ملفك وسيرتك الذاتية بشكل خاص وآمن على Firebase");
 		}).catch((err) => {
-			showToast(extractSafeErrorMessage(err, "تعذر نقل الملف المحلي. تأكد من صحة رقم الهاتف المصري."), "info");
-		}).finally(() => setMigratingProfile(false));
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ ملف الباحث الآن."), "info");
+		});
 	}, [
+		requireAuth,
 		user,
-		seekerProfile,
 		activeRoles,
+		accountType,
 		showToast
 	]);
 	const handleAddToCart = import_react.useCallback((productId) => {
-		setCart((prev) => {
-			if (prev.find((i) => i.productId === productId)) return prev.map((i) => i.productId === productId ? {
-				...i,
-				quantity: i.quantity + 1
-			} : i);
-			return [...prev, {
-				productId,
-				quantity: 1
-			}];
-		});
-		showToast("تمت إضافة المنتج إلى السلة");
-	}, [showToast]);
-	const handleUpdateCartQty = import_react.useCallback((productId, delta) => {
-		setCart((prev) => prev.map((i) => i.productId === productId ? {
+		if (!requireAuth("إضافة منتجات إلى السلة") || !user) return;
+		const existing = cart.find((i) => i.productId === productId);
+		const nextQty = Math.min(99, (existing?.quantity ?? 0) + 1);
+		setCart((prev) => existing ? prev.map((i) => i.productId === productId ? {
 			...i,
-			quantity: i.quantity + delta
-		} : i).filter((i) => i.quantity > 0));
-	}, []);
+			quantity: nextQty
+		} : i) : [...prev, {
+			productId,
+			quantity: nextQty
+		}]);
+		setCartItemQtyInFirestore(user.uid, productId, nextQty).then(() => {
+			showToast("تمت إضافة المنتج إلى السلة");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر تحديث السلة."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
+		cart,
+		showToast
+	]);
+	const handleUpdateCartQty = import_react.useCallback((productId, delta) => {
+		if (!user) return;
+		const existing = cart.find((i) => i.productId === productId);
+		if (!existing) return;
+		const nextQty = existing.quantity + delta;
+		setCart((prev) => nextQty <= 0 ? prev.filter((i) => i.productId !== productId) : prev.map((i) => i.productId === productId ? {
+			...i,
+			quantity: nextQty
+		} : i));
+		setCartItemQtyInFirestore(user.uid, productId, nextQty).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر تحديث الكمية."), "info");
+		});
+	}, [
+		user,
+		cart,
+		showToast
+	]);
 	const handlePlaceOrder = import_react.useCallback((deliveryCity) => {
+		if (!requireAuth("تأكيد طلب الشراء") || !user) return;
 		const detailedItems = cart.map((item) => {
 			const product = products.find((p) => p.id === item.productId);
 			return product ? {
@@ -56940,164 +56991,167 @@ function App() {
 			} : null;
 		}).filter((x) => Boolean(x));
 		if (detailedItems.length === 0) return;
-		if (user) {
-			createFirestoreOrder(user, detailedItems, deliveryCity).then((savedOrder) => {
-				setCloudOrders((prev) => [savedOrder, ...prev]);
-				setCart([]);
-				showToast("تم تسجيل طلب الشراء في Cloud Firestore (الدفع نقداً عند الاستلام)");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تعذر تسجيل الطلب في قاعدة البيانات."), "info");
-			});
-			return;
-		}
-		const totalEgp = detailedItems.reduce((sum, i) => sum + i.priceEgp * i.quantity, 0);
-		const order = {
-			id: createId("order"),
-			items: detailedItems,
-			totalEgp,
-			paymentMethod: "نقداً عند الاستلام",
-			status: "تم استلام الطلب (تجريبي)",
-			createdAt: "الآن",
-			deliveryCity
-		};
-		setLocalOrders((prev) => [order, ...prev]);
-		setCart([]);
-		showToast("تم تسجيل طلب الشراء محلياً (الدفع نقداً عند الاستلام)");
+		createFirestoreOrder(user, detailedItems, deliveryCity).then(async (savedOrder) => {
+			setOrders((prev) => [savedOrder, ...prev]);
+			const cartIds = cart.map((i) => i.productId);
+			setCart([]);
+			await clearCartInFirestore(user.uid, cartIds);
+			showToast("تم تسجيل طلب الشراء في Cloud Firestore (الدفع نقداً عند الاستلام)");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر تسجيل الطلب في قاعدة البيانات."), "info");
+		});
 	}, [
+		requireAuth,
+		user,
 		cart,
 		products,
-		user,
 		showToast
 	]);
 	const handleCreateProduct = import_react.useCallback((product) => {
-		if (user) {
-			createFirestoreProduct(user, product).then((saved) => {
-				setCloudProducts((prev) => [saved, ...prev]);
-				showToast("تم نشر المنتج وحفظه في Cloud Firestore بسعره المحدد");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تعذر نشر المنتج في قاعدة البيانات."), "info");
-			});
-			return;
-		}
-		setLocalProducts((prev) => [product, ...prev]);
-		showToast("تم نشر المنتج محلياً بسعره المحدد");
-	}, [user, showToast]);
-	const handleCreateDelivery = import_react.useCallback((req) => {
-		if (user) {
-			createFirestoreDeliveryRequest(user, req).then((saved) => {
-				setCloudDeliveries((prev) => [saved, ...prev]);
-				showToast("تم نشر طلب التوصيل في Cloud Firestore بنجاح");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تعذر حفظ طلب التوصيل الآن."), "info");
-			});
-			return;
-		}
-		setLocalDeliveries((prev) => [req, ...prev]);
-		showToast("تم نشر طلب التوصيل محلياً وأصبح جاهزاً لعروض المناديب");
-	}, [user, showToast]);
-	const handleAcceptBid = import_react.useCallback((deliveryId, bidId) => {
-		const realReq = user ? cloudDeliveries.find((d) => d.id === deliveryId) : void 0;
-		if (user && realReq) {
-			acceptFirestoreBid(deliveryId, bidId).then(() => {
-				setCloudDeliveries((prev) => prev.map((d) => d.id === deliveryId ? {
-					...d,
-					status: "تم تعيين المندوب",
-					acceptedBidId: bidId
-				} : d));
-				showToast("تم تعيين المندوب وتثبيت العرض في Cloud Firestore");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تعذر تثبيت العرض في قاعدة البيانات."), "info");
-			});
-			return;
-		}
-		setLocalDeliveries((prev) => prev.map((d) => d.id === deliveryId ? {
-			...d,
-			status: "تم تعيين المندوب",
-			acceptedBidId: bidId
-		} : d));
-		showToast("تم اختيار المندوب وتثبيت العرض محلياً");
+		if (!requireAuth("إضافة منتج إلى السوق") || !user) return;
+		createFirestoreProduct(user, product).then(({ product: saved, newStore }) => {
+			setProducts((prev) => [saved, ...prev]);
+			if (newStore) setStores((prev) => [newStore, ...prev]);
+			showToast("تم نشر المنتج وحفظه في Cloud Firestore بسعره المحدد");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر نشر المنتج في قاعدة البيانات."), "info");
+		});
 	}, [
+		requireAuth,
 		user,
-		cloudDeliveries,
 		showToast
 	]);
-	const handleSubmitBid = import_react.useCallback((deliveryId, bid) => {
-		const realReq = user ? cloudDeliveries.find((d) => d.id === deliveryId) : void 0;
-		if (user && realReq) {
-			submitFirestoreBid(user, deliveryId, bid).then((savedBid) => {
-				setCloudDeliveries((prev) => prev.map((d) => d.id === deliveryId ? {
-					...d,
-					bids: [...d.bids, savedBid]
-				} : d));
-				showToast("تمت إضافة عرض السعر في Cloud Firestore بنجاح");
-			}).catch((err) => {
-				showToast(extractSafeErrorMessage(err, "تعذر إرسال العرض الآن."), "info");
-			});
-			return;
+	const handleCreatePost = import_react.useCallback(async (content) => {
+		if (!requireAuth("نشر منشور جديد") || !user) return false;
+		try {
+			const authorRole = accountType === "worker" ? "صنايعي / مقدم خدمة" : "عضو فرصة";
+			const saved = await createFirestorePost(user, content, seekerProfile.fullName || user.displayName || "مستخدم فرصة", authorRole, seekerProfile.city || "طور سيناء");
+			setPosts((prev) => [saved, ...prev]);
+			showToast("تم نشر المنشور بنجاح");
+			return true;
+		} catch (err) {
+			showToast(extractSafeErrorMessage(err, "تعذر نشر المنشور الآن."), "info");
+			return false;
 		}
-		setLocalDeliveries((prev) => prev.map((d) => d.id === deliveryId ? {
-			...d,
-			bids: [...d.bids, bid]
-		} : d));
-		showToast("تمت إضافة عرض السعر التجريبي للمقارنة");
 	}, [
+		requireAuth,
 		user,
-		cloudDeliveries,
+		accountType,
+		seekerProfile.fullName,
+		seekerProfile.city,
 		showToast
 	]);
 	const handleToggleLikePost = import_react.useCallback((postId) => {
-		setLikedPostIds((prev) => prev.includes(postId) ? prev.filter((id) => id !== postId) : [...prev, postId]);
-	}, []);
+		if (!requireAuth("الإعجاب بالمنشورات") || !user) return;
+		const currentlyLiked = likedPostIds.includes(postId);
+		setLikedPostIds((prev) => currentlyLiked ? prev.filter((id) => id !== postId) : [...prev, postId]);
+		setPosts((prev) => prev.map((p) => p.id === postId ? {
+			...p,
+			likes: Math.max(0, p.likes + (currentlyLiked ? -1 : 1))
+		} : p));
+		togglePostLikeAtomic(user, postId, currentlyLiked).catch((err) => {
+			setLikedPostIds((prev) => currentlyLiked ? [...prev, postId] : prev.filter((id) => id !== postId));
+			setPosts((prev) => prev.map((p) => p.id === postId ? {
+				...p,
+				likes: Math.max(0, p.likes + (currentlyLiked ? 1 : -1))
+			} : p));
+			showToast(extractSafeErrorMessage(err, "تعذر تحديث الإعجاب الآن."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
+		likedPostIds,
+		showToast
+	]);
+	const handleCreateDelivery = import_react.useCallback((req) => {
+		if (!requireAuth("إنشاء طلب توصيل") || !user) return;
+		createFirestoreDeliveryRequest(user, req).then((saved) => {
+			setDeliveries((prev) => [saved, ...prev]);
+			showToast("تم نشر طلب التوصيل في Cloud Firestore بنجاح");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ طلب التوصيل الآن."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
+		showToast
+	]);
+	const handleAcceptBid = import_react.useCallback((deliveryId, bidId) => {
+		if (!requireAuth("قبول عرض المندوب") || !user) return;
+		acceptFirestoreBid(deliveryId, bidId).then(() => {
+			setDeliveries((prev) => prev.map((d) => d.id === deliveryId ? {
+				...d,
+				status: "تم تعيين المندوب",
+				acceptedBidId: bidId
+			} : d));
+			showToast("تم تعيين المندوب وتثبيت العرض في Cloud Firestore");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر تثبيت العرض في قاعدة البيانات."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
+		showToast
+	]);
+	const handleSubmitBid = import_react.useCallback((deliveryId, bid) => {
+		if (!requireAuth("إرسال عرض سعر كمندوب") || !user) return;
+		submitFirestoreBid(user, deliveryId, bid).then((savedBid) => {
+			setDeliveries((prev) => prev.map((d) => d.id === deliveryId ? {
+				...d,
+				bids: [...d.bids, savedBid]
+			} : d));
+			showToast("تمت إضافة عرض السعر في Cloud Firestore بنجاح");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر إرسال العرض الآن."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
+		showToast
+	]);
 	const handleToggleRole = import_react.useCallback((role) => {
+		if (!requireAuth("تعديل أدوار حسابك") || !user) return;
 		if (activeRoles.includes(role) && activeRoles.length === 1) {
 			showToast("يجب الإبقاء على دور واحد مفعل على الأقل", "info");
 			return;
 		}
 		const next = activeRoles.includes(role) ? activeRoles.filter((r) => r !== role) : [...activeRoles, role];
 		setActiveRoles(next);
-		if (user) saveUserPublicDoc(user, seekerProfile.fullName || user.displayName || "مستخدم فرصة", next, seekerProfile.governorate, seekerProfile.city).catch(() => {});
+		saveUserPublicDoc(user, seekerProfile.fullName || user.displayName || "مستخدم فرصة", next, seekerProfile.governorate, seekerProfile.city, accountType).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ الأدوار في Firebase."), "info");
+		});
 	}, [
+		requireAuth,
+		user,
 		activeRoles,
 		showToast,
-		user,
 		seekerProfile.fullName,
 		seekerProfile.governorate,
-		seekerProfile.city
+		seekerProfile.city,
+		accountType
 	]);
 	const handleMarkAllRead = import_react.useCallback(() => {
-		if (user) {
-			const unread = cloudNotifications.filter((n) => !n.read);
-			setCloudNotifications((prev) => prev.map((n) => ({
-				...n,
-				read: true
-			})));
-			Promise.all(unread.map((n) => markFirestoreNotificationRead(n.id))).catch(() => {});
-			showToast("تم تحديد جميع الإشعارات كمقروءة", "info");
-			return;
-		}
-		setLocalNotifications((prev) => prev.map((n) => ({
+		if (!user) return;
+		const unread = notifications.filter((n) => !n.read);
+		if (unread.length === 0) return;
+		setNotifications((prev) => prev.map((n) => ({
 			...n,
 			read: true
 		})));
+		Promise.all(unread.map((n) => markFirestoreNotificationRead(n.id))).catch(() => {});
 		showToast("تم تحديد جميع الإشعارات كمقروءة", "info");
 	}, [
 		user,
-		cloudNotifications,
+		notifications,
 		showToast
 	]);
 	const handleMarkRead = import_react.useCallback((notifId) => {
-		if (user) {
-			setCloudNotifications((prev) => prev.map((n) => n.id === notifId ? {
-				...n,
-				read: true
-			} : n));
-			markFirestoreNotificationRead(notifId).catch(() => {});
-			return;
-		}
-		setLocalNotifications((prev) => prev.map((n) => n.id === notifId ? {
+		if (!user) return;
+		setNotifications((prev) => prev.map((n) => n.id === notifId ? {
 			...n,
 			read: true
 		} : n));
+		markFirestoreNotificationRead(notifId).catch(() => {});
 	}, [user]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "min-h-screen bg-slate-50 text-slate-900 flex flex-col",
@@ -57115,13 +57169,18 @@ function App() {
 				className: "flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-24 lg:pb-12",
 				children: [
 					activeTab === "home" && /* @__PURE__ */ import_jsx_runtime.jsx(HomePage, {
-						posts: DEMO_SOCIAL_POSTS,
+						posts,
 						jobs,
 						products,
 						stores,
 						deliveries,
 						favoriteJobIds,
 						likedPostIds,
+						isSignedIn: Boolean(user),
+						postsHasMore,
+						postsLoadingMore,
+						onLoadMorePosts: handleLoadMorePosts,
+						onCreatePost: handleCreatePost,
 						onToggleLikePost: handleToggleLikePost,
 						onToggleFavoriteJob: handleToggleFavoriteJob,
 						onAddToCart: handleAddToCart,
@@ -57132,6 +57191,9 @@ function App() {
 						favoriteJobIds,
 						applications,
 						seekerProfile,
+						jobsHasMore,
+						jobsLoadingMore,
+						onLoadMoreJobs: handleLoadMoreJobs,
 						initialSubTab: jobsInitialSubTab,
 						initialSearch: jobsInitialSearch,
 						initialJobId: jobsInitialJobId,
@@ -57145,6 +57207,9 @@ function App() {
 						stores,
 						cart,
 						orders,
+						productsHasMore,
+						productsLoadingMore,
+						onLoadMoreProducts: handleLoadMoreProducts,
 						initialStoreId: marketInitialStoreId,
 						onAddToCart: handleAddToCart,
 						onUpdateCartQty: handleUpdateCartQty,
@@ -57153,13 +57218,14 @@ function App() {
 					}, marketMountKey),
 					activeTab === "delivery" && /* @__PURE__ */ import_jsx_runtime.jsx(DeliveryPage, {
 						deliveries,
-						couriers: DEMO_COURIERS,
+						couriers,
+						currentUserName: seekerProfile.fullName || user?.displayName || "",
 						onCreateDelivery: handleCreateDelivery,
 						onAcceptBid: handleAcceptBid,
 						onSubmitBid: handleSubmitBid
 					}),
 					activeTab === "account" && /* @__PURE__ */ import_jsx_runtime.jsx(AccountPage, {
-						userName: seekerProfile.fullName,
+						userName: seekerProfile.fullName || user?.displayName || "",
 						user,
 						authLoading,
 						authError,
@@ -57167,9 +57233,9 @@ function App() {
 						cloudConnected,
 						cloudSyncing,
 						cloudSyncedStats: {
-							jobs: cloudJobs.length,
-							products: cloudProducts.length,
-							deliveries: cloudDeliveries.length
+							jobs: jobs.length,
+							products: products.length,
+							deliveries: deliveries.length
 						},
 						onSignInEmail: (email, password) => {
 							signInWithEmail(email, password).then((signedIn) => {
@@ -57189,7 +57255,9 @@ function App() {
 										...prev,
 										fullName: name.trim() || prev.fullName
 									}));
-									saveUserPublicDoc(createdUser, name.trim(), mappedRoles, seekerProfile.governorate, seekerProfile.city).catch(() => {});
+									saveUserPublicDoc(createdUser, name.trim(), mappedRoles, seekerProfile.governorate, seekerProfile.city, chosenType).catch((err) => {
+										showToast(extractSafeErrorMessage(err, "تم إنشاء الحساب، وتأكد من نشر Firestore Rules."), "info");
+									});
 									showToast("تم إنشاء حسابك وتسجيل الدخول بنجاح");
 									handleNavigate("home");
 								}
@@ -57202,15 +57270,11 @@ function App() {
 						},
 						onSignOut: () => {
 							signOutUser().then(() => {
-								showToast("تم تسجيل الخروج والعودة للمعاينة المحلية", "info");
+								showToast("تم تسجيل الخروج بنجاح", "info");
 							});
 						},
 						onClearAuthError: clearAuthError,
 						onRefreshCloud: () => void refreshCloudData(),
-						onMigrateLocalProfile: handleMigrateLocalProfile,
-						migratingProfile,
-						showDemoFallbackInCloud,
-						onToggleDemoFallback: () => setShowDemoFallbackInCloud((prev) => !prev),
 						activeRoles,
 						notifications,
 						applicationsCount: applications.length,
@@ -57229,7 +57293,7 @@ function App() {
 				className: "hidden lg:block border-t border-slate-200 bg-white mt-auto",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-slate-500",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: user ? showDemoFallbackInCloud ? "متصل بـ Cloud Firestore مع عرض بيانات معاينة إضافية" : "متصل بـ Cloud Firestore — بيانات حقيقية فقط" : "وضع المعاينة المحلية — سجّل الدخول بالإيميل للحفظ في Firebase" })]
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "متصل مباشرة بـ Firebase Auth & Cloud Firestore" })]
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(BottomNav, {

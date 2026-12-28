@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Bookmark, CheckCircle2, Clock, MapPin, Star, Users, X } from 'lucide-react';
-import { PLATFORM_FEES } from '../../data/demoData';
+import { PLATFORM_FEES } from '../../data/constants';
 import { formatEgp } from '../../lib/format';
 import type { JobListing } from '../../types/forsa';
 
@@ -159,7 +159,7 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
             <strong className="text-[#0B2545] tabular-nums">
               {formatEgp(PLATFORM_FEES.jobSeekerOneTimeFeeEgp)}
             </strong>{' '}
-            مرة واحدة فقط، ولا يتم خصم أي مبلغ حالياً في هذه النسخة التجريبية.
+            مرة واحدة فقط، ولا يتم خصم أي مبلغ إلكترونياً من التطبيق حالياً.
           </div>
 
           {!isApplied ? (
@@ -195,7 +195,7 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
             <div className="bg-emerald-50 rounded-2xl p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 text-[#15803D]">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
-                <span className="text-sm font-semibold">تم إرسال طلبك لهذه الوظيفة بنجاح (تجريبياً)</span>
+                <span className="text-sm font-semibold">تم إرسال طلبك لهذه الوظيفة بنجاح</span>
               </div>
               <button
                 type="button"

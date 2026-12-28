@@ -11,7 +11,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
-import { LOCATIONS, PLATFORM_FEES, PRODUCT_CATEGORIES } from '../data/demoData';
+import { LOCATIONS, PLATFORM_FEES, PRODUCT_CATEGORIES } from '../data/constants';
 import { createId, formatEgp } from '../lib/format';
 import type {
   CartItem,
@@ -26,6 +26,9 @@ interface MarketPageProps {
   stores: Storefront[];
   cart: CartItem[];
   orders: MarketOrder[];
+  productsHasMore: boolean;
+  productsLoadingMore: boolean;
+  onLoadMoreProducts: () => void;
   initialStoreId?: string | null;
   onAddToCart: (productId: string) => void;
   onUpdateCartQty: (productId: string, delta: number) => void;
@@ -40,6 +43,9 @@ export const MarketPage: React.FC<MarketPageProps> = ({
   stores,
   cart,
   orders,
+  productsHasMore,
+  productsLoadingMore,
+  onLoadMoreProducts,
   initialStoreId = null,
   onAddToCart,
   onUpdateCartQty,
@@ -59,7 +65,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
   const [pPrice, setPPrice] = useState('');
   const [pQuantity, setPQuantity] = useState('1');
   const [pCity, setPCity] = useState('طور سيناء');
-  const [pStoreId, setPStoreId] = useState(stores[0]?.id ?? 'store_1');
+  const [pStoreName, setPStoreName] = useState('');
   const [pDesc, setPDesc] = useState('');
   const [formError, setFormError] = useState('');
 
@@ -127,23 +133,23 @@ export const MarketPage: React.FC<MarketPageProps> = ({
       document.getElementById('p-desc')?.focus();
       return;
     }
-    const store = stores.find((s) => s.id === pStoreId) ?? stores[0];
+    const chosenStoreName = pStoreName.trim() || stores[0]?.name || 'متجر فرصة';
     onCreateProduct({
       id: createId('prod'),
-      storeId: store.id,
-      storeName: store.name,
+      storeId: stores[0]?.id ?? '',
+      storeName: chosenStoreName,
       title: pTitle.trim(),
       category: pCategory,
       priceEgp: Math.round(numericPrice),
       quantity: Math.round(numericQty),
-      governorate: store.governorate,
-      city: pCity.trim() || store.city,
+      governorate: 'جنوب سيناء',
+      city: pCity.trim() || 'طور سيناء',
       description: pDesc.trim(),
-      rating: 5.0,
+      rating: 0,
       reviewsCount: 0,
       fallbackIcon: pCategory === 'عطور' ? 'perfume' : pCategory === 'ملابس' ? 'apparel' : pCategory === 'مشغولات يدوية' ? 'craft' : pCategory === 'منتجات منزلية' ? 'home' : pCategory === 'هدايا' ? 'gift' : 'accessory',
       postedAt: 'الآن',
-      sellerVerified: store.verified,
+      sellerVerified: false,
     });
     setPTitle('');
     setPPrice('');
@@ -258,57 +264,71 @@ export const MarketPage: React.FC<MarketPageProps> = ({
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredProducts.map((product) => (
-                <article key={product.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
-                  <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
-                    <SafeImage
-                      src={product.image}
-                      alt={product.title}
-                      fallbackIcon={product.fallbackIcon}
-                      fallbackLabel={product.category}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-                        <span className="truncate flex items-center gap-1">
-                          {product.storeName}
-                          {product.sellerVerified && <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />}
-                        </span>
-                        <span className="inline-flex items-center gap-0.5 tabular-nums shrink-0">
-                          <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                          {product.rating.toFixed(1)}
-                        </span>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredProducts.map((product) => (
+                  <article key={product.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+                    <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                      <SafeImage
+                        src={product.image}
+                        alt={product.title}
+                        fallbackIcon={product.fallbackIcon}
+                        fallbackLabel={product.category}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                          <span className="truncate flex items-center gap-1">
+                            {product.storeName}
+                            {product.sellerVerified && <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />}
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 tabular-nums shrink-0">
+                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                            {product.rating.toFixed(1)}
+                          </span>
+                        </div>
+                        <h2 className="font-display text-base font-bold text-[#0B2545] leading-snug">
+                          {product.title}
+                        </h2>
+                        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                          {product.description}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {product.category} · {product.city} · المتاح <span className="tabular-nums">{product.quantity}</span>
+                        </p>
                       </div>
-                      <h2 className="font-display text-base font-bold text-[#0B2545] leading-snug">
-                        {product.title}
-                      </h2>
-                      <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                        {product.description}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {product.category} · {product.city} · المتاح <span className="tabular-nums">{product.quantity}</span>
-                      </p>
-                    </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                      <span className="font-display text-lg font-extrabold text-[#15803D] tabular-nums">
-                        {formatEgp(product.priceEgp)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onAddToCart(product.id)}
-                        className="min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer transition-colors"
-                      >
-                        أضف للسلة
-                      </button>
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span className="font-display text-lg font-extrabold text-[#15803D] tabular-nums">
+                          {formatEgp(product.priceEgp)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onAddToCart(product.id)}
+                          className="min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer transition-colors"
+                        >
+                          أضف للسلة
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+                  </article>
+                ))}
+              </div>
+              {productsHasMore && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    disabled={productsLoadingMore}
+                    onClick={onLoadMoreProducts}
+                    className="min-h-[44px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60"
+                  >
+                    {productsLoadingMore ? 'جاري تحميل المزيد...' : 'عرض المزيد من المنتجات'}
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
               <p className="font-display text-lg font-bold text-[#0B2545]">
@@ -330,48 +350,55 @@ export const MarketPage: React.FC<MarketPageProps> = ({
       )}
 
       {tab === 'stores' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {stores.map((store) => (
-            <article key={store.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
-              <div className="h-36 bg-slate-100 overflow-hidden">
-                <SafeImage
-                  src={store.image}
-                  alt={store.name}
-                  fallbackLabel={store.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-display text-lg font-bold text-[#0B2545] flex items-center gap-1.5">
-                      <span>{store.name}</span>
-                      {store.verified && <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />}
-                    </h2>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-slate-700">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      {store.rating.toFixed(1)} ({store.reviewsCount})
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {store.specialty} · {store.city} · بإدارة {store.ownerName}
-                  </p>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">{store.description}</p>
+        stores.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {stores.map((store) => (
+              <article key={store.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+                <div className="h-36 bg-slate-100 overflow-hidden">
+                  <SafeImage
+                    src={store.image}
+                    alt={store.name}
+                    fallbackLabel={store.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedStoreId(store.id);
-                    setTab('products');
-                  }}
-                  className="min-h-[42px] w-full rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold cursor-pointer transition-colors"
-                >
-                  عرض منتجات المتجر
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="font-display text-lg font-bold text-[#0B2545] flex items-center gap-1.5">
+                        <span>{store.name}</span>
+                        {store.verified && <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />}
+                      </h2>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-slate-700">
+                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                        {store.rating.toFixed(1)} ({store.reviewsCount})
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {store.specialty} · {store.city} · بإدارة {store.ownerName}
+                    </p>
+                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">{store.description}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedStoreId(store.id);
+                      setTab('products');
+                    }}
+                    className="min-h-[42px] w-full rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    عرض منتجات المتجر
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <p className="font-display text-lg font-bold text-[#0B2545]">لا توجد متاجر مسجلة بعد</p>
+            <p className="text-sm text-slate-600">يتم إنشاء متجرك تلقائياً بمجرد نشر أول منتج في السوق.</p>
+          </div>
+        )
       )}
 
       {tab === 'cart' && (
@@ -498,17 +525,15 @@ export const MarketPage: React.FC<MarketPageProps> = ({
             </div>
 
             <div>
-              <label htmlFor="p-store" className="block text-xs font-semibold text-slate-700 mb-1.5">المتجر</label>
-              <select
+              <label htmlFor="p-store" className="block text-xs font-semibold text-slate-700 mb-1.5">اسم متجرك</label>
+              <input
                 id="p-store"
-                value={pStoreId}
-                onChange={(e) => setPStoreId(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-slate-200 px-3 text-sm focus:outline-none focus:border-[#0EA5E9]"
-              >
-                {stores.map((s) => (
-                  <option key={s.id} value={s.id}>{s.name}</option>
-                ))}
-              </select>
+                type="text"
+                value={pStoreName}
+                onChange={(e) => setPStoreName(e.target.value)}
+                placeholder="مثال: متجر النور (يُنشأ تلقائياً)"
+                className="w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+              />
             </div>
 
             <div>

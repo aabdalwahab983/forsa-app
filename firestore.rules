@@ -63,6 +63,7 @@ service cloud.firestore {
         isValidString(data.displayName, 2, 100) &&
         (!('city' in data) || isValidString(data.city, 0, 80)) &&
         (!('governorate' in data) || isValidString(data.governorate, 0, 80)) &&
+        (!('accountType' in data) || data.accountType in ['client', 'worker']) &&
         isValidRolesList(data.roles) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -84,6 +85,21 @@ service cloud.firestore {
         (!('cvSummary' in data) || isValidString(data.cvSummary, 0, 2000)) &&
         (!('cvFileName' in data) || isValidString(data.cvFileName, 0, 200)) &&
         (!('hasOptionalPhoto' in data) || data.hasOptionalPhoto is bool) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFavoriteJob(data) {
+      return data.jobId is string &&
+        isValidId(data.jobId) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCartEntry(data) {
+      return data.productId is string &&
+        isValidId(data.productId) &&
+        data.quantity is number &&
+        data.quantity >= 1 &&
+        data.quantity <= 99 &&
         data.updatedAt is timestamp;
     }
 
@@ -173,6 +189,30 @@ service cloud.firestore {
         data.status in ['active', 'archived'] &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
+    }
+
+    function isValidPost(data) {
+      return data.authorId is string &&
+        isValidId(data.authorId) &&
+        isValidString(data.authorName, 2, 120) &&
+        isValidString(data.authorRole, 2, 80) &&
+        isValidString(data.location, 2, 120) &&
+        isValidString(data.content, 5, 1500) &&
+        data.likesCount is number &&
+        data.likesCount >= 0 &&
+        data.commentsCount is number &&
+        data.commentsCount >= 0 &&
+        (!('linkedTab' in data) || data.linkedTab in ['home', 'jobs', 'market', 'delivery', 'account']) &&
+        (!('linkedLabel' in data) || isValidString(data.linkedLabel, 0, 80)) &&
+        data.status in ['active', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPostLike(data) {
+      return data.userId is string &&
+        isValidId(data.userId) &&
+        data.createdAt is timestamp;
     }
 
     function isValidOrder(data) {
@@ -274,7 +314,7 @@ service cloud.firestore {
         isValidUserPublic(incoming()) &&
         incoming().uid == request.auth.uid &&
         incoming().keys().hasAll(['uid', 'displayName', 'roles', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['uid', 'displayName', 'city', 'governorate', 'roles', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'displayName', 'city', 'governorate', 'roles', 'accountType', 'createdAt', 'updatedAt']) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(userId) &&
@@ -285,7 +325,7 @@ service cloud.firestore {
         incoming().updatedAt == request.time &&
         (
           isAdmin() ||
-          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'city', 'governorate', 'roles', 'updatedAt']))
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'city', 'governorate', 'roles', 'accountType', 'updatedAt']))
         );
       allow delete: if isValidId(userId) && isAdmin();
 
@@ -312,12 +352,50 @@ service cloud.firestore {
           );
         allow delete: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
       }
+
+      // User saved favorite jobs (replaces localStorage)
+      match /favoriteJobs/{jobId} {
+        allow get: if isValidId(userId) && isValidId(jobId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(jobId) &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidFavoriteJob(incoming()) &&
+          incoming().jobId == jobId &&
+          incoming().keys().hasAll(['jobId', 'createdAt']) &&
+          incoming().keys().hasOnly(['jobId', 'createdAt']) &&
+          incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(jobId) && (isOwner(userId) || isAdmin());
+      }
+
+      // User shopping cart items (replaces localStorage)
+      match /cart/{productId} {
+        allow get: if isValidId(userId) && isValidId(productId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(productId) &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidCartEntry(incoming()) &&
+          incoming().productId == productId &&
+          incoming().keys().hasAll(['productId', 'quantity', 'updatedAt']) &&
+          incoming().keys().hasOnly(['productId', 'quantity', 'updatedAt']) &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(productId) &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidCartEntry(incoming()) &&
+          incoming().productId == existing().productId &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['quantity', 'updatedAt']) &&
+          incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(productId) && (isOwner(userId) || isAdmin());
+      }
     }
 
-    // ---- Jobs ----
+    // ---- Jobs (Active listings publicly readable, zero PII) ----
     match /jobs/{jobId} {
-      allow get: if isValidId(jobId) && isSignedIn() && (existing().status == 'active' || existing().ownerId == request.auth.uid || isAdmin());
-      allow list: if isSignedIn() && (existing().status == 'active' || existing().ownerId == request.auth.uid || isAdmin());
+      allow get: if isValidId(jobId) && (existing().status == 'active' || (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin());
+      allow list: if existing().status == 'active' || (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin();
       allow create: if isValidId(jobId) &&
         isVerifiedUser() &&
         isValidJob(incoming()) &&
@@ -388,10 +466,10 @@ service cloud.firestore {
       allow delete: if isValidId(applicationId) && isVerifiedUser() && (isOwner(existing().applicantId) || isAdmin());
     }
 
-    // ---- Stores ----
+    // ---- Stores (Publicly readable storefronts) ----
     match /stores/{storeId} {
-      allow get: if isValidId(storeId) && isSignedIn();
-      allow list: if isSignedIn() && (existing().ownerId != '' || existing().ownerId == request.auth.uid || isAdmin());
+      allow get: if isValidId(storeId) && existing().ownerId != '';
+      allow list: if existing().ownerId != '' || (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin();
       allow create: if isValidId(storeId) &&
         isVerifiedUser() &&
         isValidStore(incoming()) &&
@@ -416,10 +494,10 @@ service cloud.firestore {
       allow delete: if isValidId(storeId) && isAdmin();
     }
 
-    // ---- Products (Mandatory positive price) ----
+    // ---- Products (Active products publicly readable, mandatory positive price) ----
     match /products/{productId} {
-      allow get: if isValidId(productId) && isSignedIn() && (existing().status == 'active' || existing().ownerId == request.auth.uid || isAdmin());
-      allow list: if isSignedIn() && (existing().status == 'active' || existing().ownerId == request.auth.uid || isAdmin());
+      allow get: if isValidId(productId) && (existing().status == 'active' || (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin());
+      allow list: if existing().status == 'active' || (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin();
       allow create: if isValidId(productId) &&
         isVerifiedUser() &&
         isValidProduct(incoming()) &&
@@ -445,6 +523,69 @@ service cloud.firestore {
           (isOwner(existing().ownerId) && incoming().sellerVerified == existing().sellerVerified && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'priceEgp', 'quantity', 'governorate', 'city', 'description', 'fallbackIcon', 'status', 'updatedAt']))
         );
       allow delete: if isValidId(productId) && isVerifiedUser() && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    // ---- Community Social Posts (Active posts publicly readable, atomic likes) ----
+    match /posts/{postId} {
+      allow get: if isValidId(postId) && (existing().status == 'active' || (isSignedIn() && existing().authorId == request.auth.uid) || isAdmin());
+      allow list: if existing().status == 'active' || (isSignedIn() && existing().authorId == request.auth.uid) || isAdmin();
+      allow create: if isValidId(postId) &&
+        isVerifiedUser() &&
+        isValidPost(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().likesCount == 0 &&
+        incoming().commentsCount == 0 &&
+        incoming().status == 'active' &&
+        incoming().keys().hasAll(['authorId', 'authorName', 'authorRole', 'location', 'content', 'likesCount', 'commentsCount', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['authorId', 'authorName', 'authorRole', 'location', 'content', 'likesCount', 'commentsCount', 'linkedTab', 'linkedLabel', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(postId) &&
+        isVerifiedUser() &&
+        isValidPost(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().status == 'active' &&
+            existing().authorId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['content', 'location', 'status', 'updatedAt'])
+          ) ||
+          (
+            existing().status == 'active' &&
+            incoming().likesCount == existing().likesCount + 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+            !exists(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid)) &&
+            existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+          ) ||
+          (
+            existing().status == 'active' &&
+            existing().likesCount > 0 &&
+            incoming().likesCount == existing().likesCount - 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+            exists(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid)) &&
+            !existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+          )
+        );
+      allow delete: if isValidId(postId) && isVerifiedUser() && (isOwner(existing().authorId) || isAdmin());
+
+      match /likes/{userId} {
+        allow get: if isValidId(postId) && isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+        allow create: if isValidId(postId) && isValidId(userId) &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidPostLike(incoming()) &&
+          incoming().userId == request.auth.uid &&
+          incoming().keys().hasAll(['userId', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'createdAt']) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/posts/$(postId));
+        allow update: if false;
+        allow delete: if isValidId(postId) && isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
     }
 
     // ---- Orders (Private to buyer and admin) ----
@@ -544,8 +685,8 @@ service cloud.firestore {
 
     // ---- Couriers (Public info vs Private license/criminal record docs) ----
     match /couriers/{courierId} {
-      allow get: if isValidId(courierId) && isSignedIn();
-      allow list: if isSignedIn() && (existing().available == true || existing().ownerId == request.auth.uid || isAdmin());
+      allow get: if isValidId(courierId) && (existing().available == true || (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin());
+      allow list: if existing().available == true || (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin();
       allow create: if isValidId(courierId) &&
         isVerifiedUser() &&
         isOwner(courierId) &&

@@ -12,7 +12,7 @@ import {
   Star,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
-import { HERO_TOR_SINAI_IMAGE } from '../data/demoData';
+import { HERO_TOR_SINAI_IMAGE } from '../data/constants';
 import { formatEgp } from '../lib/format';
 import type {
   AppTab,
@@ -31,6 +31,11 @@ interface HomePageProps {
   deliveries: DeliveryRequest[];
   favoriteJobIds: string[];
   likedPostIds: string[];
+  isSignedIn: boolean;
+  postsHasMore: boolean;
+  postsLoadingMore: boolean;
+  onLoadMorePosts: () => void;
+  onCreatePost: (content: string) => Promise<boolean>;
   onToggleLikePost: (postId: string) => void;
   onToggleFavoriteJob: (jobId: string) => void;
   onAddToCart: (productId: string) => void;
@@ -55,6 +60,11 @@ export const HomePage: React.FC<HomePageProps> = ({
   deliveries,
   favoriteJobIds,
   likedPostIds,
+  isSignedIn,
+  postsHasMore,
+  postsLoadingMore,
+  onLoadMorePosts,
+  onCreatePost,
   onToggleLikePost,
   onToggleFavoriteJob,
   onAddToCart,
@@ -62,9 +72,23 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [searchInput, setSearchInput] = useState('');
   const [feedFilter, setFeedFilter] = useState<FeedFilter>('all');
+  const [postDraft, setPostDraft] = useState('');
+  const [postSubmitting, setPostSubmitting] = useState(false);
 
   const likedSet = useMemo(() => new Set(likedPostIds), [likedPostIds]);
   const favJobSet = useMemo(() => new Set(favoriteJobIds), [favoriteJobIds]);
+
+  const handlePostSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!postDraft.trim()) return;
+    setPostSubmitting(true);
+    try {
+      const ok = await onCreatePost(postDraft.trim());
+      if (ok) setPostDraft('');
+    } finally {
+      setPostSubmitting(false);
+    }
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -219,47 +243,53 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {jobs.slice(0, 2).map((job) => (
-                  <article key={job.id} className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="text-xs text-slate-500">{job.employerName}</span>
+              {jobs.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {jobs.slice(0, 2).map((job) => (
+                    <article key={job.id} className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-xs text-slate-500">{job.employerName}</span>
+                          <button
+                            type="button"
+                            onClick={() => onToggleFavoriteJob(job.id)}
+                            aria-label={favJobSet.has(job.id) ? 'إزالة من المفضلة' : 'حفظ الوظيفة'}
+                            className="min-w-[40px] min-h-[40px] -m-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 cursor-pointer"
+                          >
+                            <Bookmark className={`w-4 h-4 ${favJobSet.has(job.id) ? 'fill-[#0284C7] text-[#0284C7]' : ''}`} />
+                          </button>
+                        </div>
                         <button
                           type="button"
-                          onClick={() => onToggleFavoriteJob(job.id)}
-                          aria-label={favJobSet.has(job.id) ? 'إزالة من المفضلة' : 'حفظ الوظيفة'}
-                          className="min-w-[40px] min-h-[40px] -m-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 cursor-pointer"
+                          onClick={() => onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })}
+                          className="mt-1 text-right block font-display text-base font-bold text-[#0B2545] hover:text-[#0284C7] leading-snug cursor-pointer"
                         >
-                          <Bookmark className={`w-4 h-4 ${favJobSet.has(job.id) ? 'fill-[#0284C7] text-[#0284C7]' : ''}`} />
+                          {job.title}
+                        </button>
+                        <p className="mt-1 text-xs text-slate-500">
+                          {job.city} · {job.jobType} · {job.postedAt}
+                        </p>
+                      </div>
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span className="font-display text-base font-extrabold text-[#15803D] tabular-nums">
+                          {formatEgp(job.salaryEgp)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })}
+                          className="min-h-[36px] px-2 text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer"
+                        >
+                          التفاصيل
                         </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })}
-                        className="mt-1 text-right block font-display text-base font-bold text-[#0B2545] hover:text-[#0284C7] leading-snug cursor-pointer"
-                      >
-                        {job.title}
-                      </button>
-                      <p className="mt-1 text-xs text-slate-500">
-                        {job.city} · {job.jobType} · {job.postedAt}
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                      <span className="font-display text-base font-extrabold text-[#15803D] tabular-nums">
-                        {formatEgp(job.salaryEgp)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })}
-                        className="min-h-[36px] px-2 text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer"
-                      >
-                        التفاصيل
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600">
+                  لا توجد وظائف منشورة حالياً. كن أول من ينشر وظيفة براتب معلن.
+                </div>
+              )}
             </section>
           )}
 
@@ -277,43 +307,49 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {products.slice(0, 2).map((product) => (
-                  <article key={product.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
-                    <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
-                      <SafeImage
-                        src={product.image}
-                        alt={product.title}
-                        fallbackIcon={product.fallbackIcon}
-                        fallbackLabel={product.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                      <div>
-                        <p className="text-xs text-slate-500">
-                          {product.storeName} · {product.city}
-                        </p>
-                        <h3 className="mt-1 font-display text-base font-bold text-[#0B2545]">
-                          {product.title}
-                        </h3>
+              {products.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {products.slice(0, 2).map((product) => (
+                    <article key={product.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+                      <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <SafeImage
+                          src={product.image}
+                          alt={product.title}
+                          fallbackIcon={product.fallbackIcon}
+                          fallbackLabel={product.title}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
-                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                        <span className="font-display text-base font-extrabold text-[#15803D] tabular-nums">
-                          {formatEgp(product.priceEgp)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onAddToCart(product.id)}
-                          className="min-h-[38px] px-3.5 rounded-lg bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer transition-colors"
-                        >
-                          أضف للسلة
-                        </button>
+                      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                          <p className="text-xs text-slate-500">
+                            {product.storeName} · {product.city}
+                          </p>
+                          <h3 className="mt-1 font-display text-base font-bold text-[#0B2545]">
+                            {product.title}
+                          </h3>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                          <span className="font-display text-base font-extrabold text-[#15803D] tabular-nums">
+                            {formatEgp(product.priceEgp)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onAddToCart(product.id)}
+                            className="min-h-[38px] px-3.5 rounded-lg bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer transition-colors"
+                          >
+                            أضف للسلة
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600">
+                  لا توجد منتجات معروضة حالياً. يمكنك إضافة أول منتج من قسم السوق.
+                </div>
+              )}
             </section>
           )}
 
@@ -331,7 +367,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
               </div>
-              {deliveries.slice(0, 1).map((del) => (
+              {deliveries.length > 0 ? deliveries.slice(0, 1).map((del) => (
                 <article key={del.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-slate-500">
@@ -349,7 +385,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="text-xs text-slate-600">
                       عروض المناديب الحالية:{' '}
                       <span className="font-bold text-[#0B2545] tabular-nums">
-                        {del.bids.map((b) => formatEgp(b.priceEgp)).join(' · ')}
+                        {del.bids.length > 0
+                          ? del.bids.map((b) => formatEgp(b.priceEgp)).join(' · ')
+                          : 'في انتظار العروض'}
                       </span>
                     </div>
                     <button
@@ -361,7 +399,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </button>
                   </div>
                 </article>
-              ))}
+              )) : (
+                <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600">
+                  لا توجد طلبات توصيل مفتوحة حالياً. أنشئ طلبك وحدد السعر المقترح.
+                </div>
+              )}
             </section>
           )}
 
@@ -369,66 +411,118 @@ export const HomePage: React.FC<HomePageProps> = ({
           {(feedFilter === 'all' || feedFilter === 'posts') && (
             <section className="space-y-4">
               <h2 className="font-display text-lg font-bold text-[#0B2545] px-1">منشورات وإعلانات المجتمع</h2>
-              {posts.map((post) => {
-                const isLiked = likedSet.has(post.id);
-                return (
-                  <article key={post.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-                    <div className="p-5 space-y-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-display text-sm font-bold text-[#0B2545]">
-                              {post.authorName}
-                            </span>
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
+
+              <form
+                onSubmit={(e) => void handlePostSubmit(e)}
+                className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"
+              >
+                <label htmlFor="community-post-input" className="sr-only">
+                  اكتب منشوراً جديداً
+                </label>
+                <textarea
+                  id="community-post-input"
+                  rows={2}
+                  value={postDraft}
+                  onChange={(e) => setPostDraft(e.target.value)}
+                  maxLength={1500}
+                  placeholder={
+                    isSignedIn
+                      ? 'شارك خبراً أو إعلاناً أو عرضاً مع مجتمع فرصة...'
+                      : 'سجّل الدخول بالإيميل لنشر منشور في مجتمع فرصة...'
+                  }
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-slate-500">
+                    يُحفظ المنشور مباشرة في Cloud Firestore
+                  </span>
+                  <button
+                    type="submit"
+                    disabled={postSubmitting || (isSignedIn && postDraft.trim().length < 5)}
+                    onClick={(e) => {
+                      if (!isSignedIn) {
+                        e.preventDefault();
+                        onNavigate('account');
+                      }
+                    }}
+                    className="min-h-[38px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  >
+                    {isSignedIn ? (postSubmitting ? 'جاري النشر...' : 'نشر المنشور') : 'تسجيل الدخول للنشر'}
+                  </button>
+                </div>
+              </form>
+
+              {posts.length > 0 ? (
+                <>
+                  {posts.map((post) => {
+                    const isLiked = likedSet.has(post.id);
+                    return (
+                      <article key={post.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <div className="p-5 space-y-3">
+                          <div className="flex items-center justify-between gap-3">
+                            <div>
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-display text-sm font-bold text-[#0B2545]">
+                                  {post.authorName}
+                                </span>
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
+                              </div>
+                              <p className="text-xs text-slate-500">
+                                {post.authorRole} · {post.location} · {post.postedAt}
+                              </p>
+                            </div>
                           </div>
-                          <p className="text-xs text-slate-500">
-                            {post.authorRole} · {post.location} · {post.postedAt}
-                          </p>
+                          <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{post.content}</p>
                         </div>
-                      </div>
-                      <p className="text-sm text-slate-700 leading-relaxed">{post.content}</p>
-                    </div>
 
-                    {post.image && (
-                      <div className="aspect-[16/9] bg-slate-100 overflow-hidden">
-                        <SafeImage
-                          src={post.image}
-                          alt={post.authorName}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
+                        <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-4">
+                            <button
+                              type="button"
+                              onClick={() => onToggleLikePost(post.id)}
+                              className={`min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
+                                isLiked ? 'text-rose-600' : 'text-slate-600 hover:text-rose-600'
+                              }`}
+                            >
+                              <Heart className={`w-4 h-4 ${isLiked ? 'fill-rose-600' : ''}`} />
+                              <span className="tabular-nums">{post.likes}</span>
+                            </button>
+                            <span className="text-xs text-slate-500 tabular-nums">
+                              {post.comments} تعليق
+                            </span>
+                          </div>
+                          {post.linkedTab && (
+                            <button
+                              type="button"
+                              onClick={() => onNavigate(post.linkedTab!)}
+                              className="text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer"
+                            >
+                              {post.linkedLabel}
+                            </button>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
 
-                    <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-4">
-                        <button
-                          type="button"
-                          onClick={() => onToggleLikePost(post.id)}
-                          className={`min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-                            isLiked ? 'text-rose-600' : 'text-slate-600 hover:text-rose-600'
-                          }`}
-                        >
-                          <Heart className={`w-4 h-4 ${isLiked ? 'fill-rose-600' : ''}`} />
-                          <span className="tabular-nums">{post.likes + (isLiked ? 1 : 0)}</span>
-                        </button>
-                        <span className="text-xs text-slate-500 tabular-nums">
-                          {post.comments} تعليق
-                        </span>
-                      </div>
-                      {post.linkedTab && (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate(post.linkedTab!)}
-                          className="text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer"
-                        >
-                          {post.linkedLabel}
-                        </button>
-                      )}
+                  {postsHasMore && (
+                    <div className="flex justify-center pt-2">
+                      <button
+                        type="button"
+                        disabled={postsLoadingMore}
+                        onClick={onLoadMorePosts}
+                        className="min-h-[42px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60"
+                      >
+                        {postsLoadingMore ? 'جاري تحميل المزيد...' : 'عرض المزيد من المنشورات'}
+                      </button>
                     </div>
-                  </article>
-                );
-              })}
+                  )}
+                </>
+              ) : (
+                <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600">
+                  لا توجد منشورات بعد. شارك أول منشور في مجتمع فرصة!
+                </div>
+              )}
             </section>
           )}
         </div>
@@ -480,33 +574,39 @@ export const HomePage: React.FC<HomePageProps> = ({
                 السوق
               </button>
             </div>
-            <ul className="divide-y divide-slate-100">
-              {stores.slice(0, 4).map((store) => (
-                <li key={store.id} className="py-1 first:pt-0 last:pb-0">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('market', { storeId: store.id })}
-                    className="w-full py-2 flex items-center justify-between gap-3 text-right hover:bg-slate-50 rounded-lg px-1.5 -mx-1.5 transition-colors cursor-pointer"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#0B2545] truncate">{store.name}</p>
-                      <p className="text-xs text-slate-500">
-                        {store.specialty} · {store.city}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 tabular-nums shrink-0">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      {store.rating.toFixed(1)}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {stores.length > 0 ? (
+              <ul className="divide-y divide-slate-100">
+                {stores.slice(0, 4).map((store) => (
+                  <li key={store.id} className="py-1 first:pt-0 last:pb-0">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('market', { storeId: store.id })}
+                      className="w-full py-2 flex items-center justify-between gap-3 text-right hover:bg-slate-50 rounded-lg px-1.5 -mx-1.5 transition-colors cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#0B2545] truncate">{store.name}</p>
+                        <p className="text-xs text-slate-500">
+                          {store.specialty} · {store.city}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 tabular-nums shrink-0">
+                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                        {store.rating.toFixed(1)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-xs text-slate-500">
+                ستظهر هنا المتاجر المسجلة تلقائياً فور إضافة أول منتج.
+              </p>
+            )}
           </div>
 
           <div className="bg-slate-100 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed">
-            <p className="font-semibold text-[#0B2545] mb-1">تنويه المرحلة الأولى</p>
-            جميع الوظائف والمنتجات والمتاجر وطلبات التوصيل المعروضة حالياً هي <strong>بيانات تجريبية</strong> لاختبار الهيكل وتجربة الاستخدام قبل الربط الفعلي بـ Firebase وخدمات التحقق والدفع.
+            <p className="font-semibold text-[#0B2545] mb-1">بيانات حية ومباشرة</p>
+            جميع الوظائف والمنتجات والمنشورات وطلبات التوصيل المعروضة هنا تأتي مباشرة من <strong>Firebase Cloud Firestore</strong> بدون أي بيانات تجريبية.
           </div>
         </aside>
       </div>

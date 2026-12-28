@@ -1,21 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import { SplashScreen } from './components/SplashScreen';
 import { Toast, type ToastMessage } from './components/Toast';
 import { useAuth, type AccountType } from './contexts/AuthContext';
-import {
-  DEMO_COURIERS,
-  DEMO_DELIVERIES,
-  DEMO_JOBS,
-  DEMO_PRODUCTS,
-  DEMO_SOCIAL_POSTS,
-  DEMO_STORES,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_SEEKER_PROFILE,
-} from './data/demoData';
+import { EMPTY_SEEKER_PROFILE } from './data/constants';
 import { testFirestoreConnection } from './firebase';
-import { createId, loadFromStorage, saveToStorage } from './lib/format';
+import { createId } from './lib/format';
 import { AccountPage } from './pages/AccountPage';
 import { DeliveryPage } from './pages/DeliveryPage';
 import { HomePage } from './pages/HomePage';
@@ -23,26 +15,40 @@ import { JobsPage } from './pages/JobsPage';
 import { MarketPage } from './pages/MarketPage';
 import {
   acceptFirestoreBid,
+  clearCartInFirestore,
   createFirestoreDeliveryRequest,
   createFirestoreJob,
   createFirestoreNotification,
   createFirestoreOrder,
+  createFirestorePost,
   createFirestoreProduct,
-  fetchActiveJobs,
-  fetchActiveProducts,
+  fetchAvailableCouriers,
+  fetchJobsPage,
   fetchMyApplications,
+  fetchMyCart,
+  fetchMyFavoriteJobIds,
+  fetchMyLikedPostIdsForPage,
   fetchMyNotifications,
   fetchMyOrders,
   fetchOpenDeliveryRequests,
+  fetchPostsPage,
+  fetchProductsPage,
   fetchStores,
+  JOBS_PAGE_SIZE,
   loadUserPublicAndPrivate,
   markFirestoreNotificationRead,
+  POSTS_PAGE_SIZE,
+  PRODUCTS_PAGE_SIZE,
   saveUserPrivateProfile,
   saveUserPublicDoc,
+  setCartItemQtyInFirestore,
+  setFavoriteJobInFirestore,
   submitFirestoreApplication,
   submitFirestoreBid,
+  togglePostLikeAtomic,
   type FirestoreDeliveryRecord,
   type FirestoreJobRecord,
+  type FirestorePostRecord,
   type FirestoreProductRecord,
   type FirestoreStoreRecord,
 } from './services/forsaFirestore';
@@ -50,6 +56,7 @@ import type {
   AppNotification,
   AppTab,
   CartItem,
+  CourierProfile,
   DeliveryBid,
   DeliveryRequest,
   JobApplication,
@@ -57,23 +64,8 @@ import type {
   JobSeekerProfile,
   MarketOrder,
   MarketProduct,
-  Storefront,
   UserRole,
 } from './types/forsa';
-
-const STORAGE_KEYS = {
-  jobs: 'forsa_jobs_v1',
-  favoriteJobs: 'forsa_fav_jobs_v1',
-  applications: 'forsa_applications_v1',
-  seekerProfile: 'forsa_seeker_profile_v1',
-  products: 'forsa_products_v1',
-  cart: 'forsa_cart_v1',
-  orders: 'forsa_orders_v1',
-  deliveries: 'forsa_deliveries_v1',
-  likedPosts: 'forsa_liked_posts_v1',
-  roles: 'forsa_roles_v1',
-  notifications: 'forsa_notifications_v1',
-};
 
 function extractSafeErrorMessage(err: unknown, fallback: string): string {
   if (err instanceof Error) {
@@ -84,7 +76,6 @@ function extractSafeErrorMessage(err: unknown, fallback: string): string {
       }
       if (parsed?.error) return fallback;
     } catch {
-      // Plain Arabic validation message
       if (/[\u0600-\u06FF]/.test(err.message)) return err.message;
     }
   }
@@ -114,72 +105,57 @@ export default function App() {
   const [marketMountKey, setMarketMountKey] = useState(0);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
-  // Local Phase 1 state (preserved for offline/unauthenticated preview & migration)
-  const [localJobs, setLocalJobs] = useState<JobListing[]>(() => loadFromStorage(STORAGE_KEYS.jobs, DEMO_JOBS));
-  const [favoriteJobIds, setFavoriteJobIds] = useState<string[]>(() =>
-    loadFromStorage(STORAGE_KEYS.favoriteJobs, ['job_1'])
-  );
-  const [localApplications, setLocalApplications] = useState<JobApplication[]>(() =>
-    loadFromStorage(STORAGE_KEYS.applications, [])
-  );
-  const [seekerProfile, setSeekerProfile] = useState<JobSeekerProfile>(() =>
-    loadFromStorage(STORAGE_KEYS.seekerProfile, INITIAL_SEEKER_PROFILE)
-  );
-  const [localProducts, setLocalProducts] = useState<MarketProduct[]>(() =>
-    loadFromStorage(STORAGE_KEYS.products, DEMO_PRODUCTS)
-  );
-  const [cart, setCart] = useState<CartItem[]>(() => loadFromStorage(STORAGE_KEYS.cart, []));
-  const [localOrders, setLocalOrders] = useState<MarketOrder[]>(() =>
-    loadFromStorage(STORAGE_KEYS.orders, [])
-  );
-  const [localDeliveries, setLocalDeliveries] = useState<DeliveryRequest[]>(() =>
-    loadFromStorage(STORAGE_KEYS.deliveries, DEMO_DELIVERIES)
-  );
-  const [likedPostIds, setLikedPostIds] = useState<string[]>(() =>
-    loadFromStorage(STORAGE_KEYS.likedPosts, [])
-  );
-  const [activeRoles, setActiveRoles] = useState<UserRole[]>(() =>
-    loadFromStorage(STORAGE_KEYS.roles, ['job_seeker', 'buyer'])
-  );
-  const [localNotifications, setLocalNotifications] = useState<AppNotification[]>(() =>
-    loadFromStorage(STORAGE_KEYS.notifications, INITIAL_NOTIFICATIONS)
-  );
-
-  const [accountType, setAccountType] = useState<AccountType | null>(() =>
-    loadFromStorage<AccountType | null>('forsa_account_type_v1', null)
-  );
-
-  // Real Cloud Firestore state (loaded ONLY when authenticated via Email/Password)
+  // Cloud Firestore connection & sync flags
   const [cloudConnected, setCloudConnected] = useState<boolean | null>(null);
   const [cloudSyncing, setCloudSyncing] = useState(false);
-  const [migratingProfile, setMigratingProfile] = useState(false);
-  const [showDemoFallbackInCloud, setShowDemoFallbackInCloud] = useState(false);
-  const [cloudJobs, setCloudJobs] = useState<FirestoreJobRecord[]>([]);
-  const [cloudProducts, setCloudProducts] = useState<FirestoreProductRecord[]>([]);
-  const [cloudStores, setCloudStores] = useState<FirestoreStoreRecord[]>([]);
-  const [cloudDeliveries, setCloudDeliveries] = useState<FirestoreDeliveryRecord[]>([]);
-  const [cloudApplications, setCloudApplications] = useState<JobApplication[]>([]);
-  const [cloudOrders, setCloudOrders] = useState<MarketOrder[]>([]);
-  const [cloudNotifications, setCloudNotifications] = useState<AppNotification[]>([]);
 
-  useEffect(() => saveToStorage(STORAGE_KEYS.jobs, localJobs), [localJobs]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.favoriteJobs, favoriteJobIds), [favoriteJobIds]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.applications, localApplications), [localApplications]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.seekerProfile, seekerProfile), [seekerProfile]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.products, localProducts), [localProducts]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.cart, cart), [cart]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.orders, localOrders), [localOrders]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.deliveries, localDeliveries), [localDeliveries]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.likedPosts, likedPostIds), [likedPostIds]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.roles, activeRoles), [activeRoles]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.notifications, localNotifications), [localNotifications]);
-  useEffect(() => saveToStorage('forsa_account_type_v1', accountType), [accountType]);
+  // Paginated public catalog state (loaded directly from Firestore)
+  const [jobs, setJobs] = useState<FirestoreJobRecord[]>([]);
+  const [jobsCursor, setJobsCursor] = useState<QueryDocumentSnapshot<DocumentData> | null>(null);
+  const [jobsHasMore, setJobsHasMore] = useState(false);
+  const [jobsLoadingMore, setJobsLoadingMore] = useState(false);
+
+  const [products, setProducts] = useState<FirestoreProductRecord[]>([]);
+  const [productsCursor, setProductsCursor] = useState<QueryDocumentSnapshot<DocumentData> | null>(null);
+  const [productsHasMore, setProductsHasMore] = useState(false);
+  const [productsLoadingMore, setProductsLoadingMore] = useState(false);
+
+  const [posts, setPosts] = useState<FirestorePostRecord[]>([]);
+  const [postsCursor, setPostsCursor] = useState<QueryDocumentSnapshot<DocumentData> | null>(null);
+  const [postsHasMore, setPostsHasMore] = useState(false);
+  const [postsLoadingMore, setPostsLoadingMore] = useState(false);
+
+  const [stores, setStores] = useState<FirestoreStoreRecord[]>([]);
+  const [couriers, setCouriers] = useState<CourierProfile[]>([]);
+  const [deliveries, setDeliveries] = useState<FirestoreDeliveryRecord[]>([]);
+
+  // Authenticated user state (strictly from Firebase Auth + Firestore)
+  const [accountType, setAccountType] = useState<AccountType | null>(null);
+  const [activeRoles, setActiveRoles] = useState<UserRole[]>(['buyer']);
+  const [seekerProfile, setSeekerProfile] = useState<JobSeekerProfile>(EMPTY_SEEKER_PROFILE);
+  const [favoriteJobIds, setFavoriteJobIds] = useState<string[]>([]);
+  const [likedPostIds, setLikedPostIds] = useState<string[]>([]);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [applications, setApplications] = useState<JobApplication[]>([]);
+  const [orders, setOrders] = useState<MarketOrder[]>([]);
+  const [notifications, setNotifications] = useState<AppNotification[]>([]);
 
   const showToast = useCallback((text: string, tone: 'success' | 'info' = 'success') => {
     setToast({ id: createId('toast'), text, tone });
   }, []);
 
-  // Probe server connectivity once at startup
+  const requireAuth = useCallback(
+    (actionLabel: string): boolean => {
+      if (user) return true;
+      showToast(`سجّل الدخول بالإيميل أولاً لـ ${actionLabel}.`, 'info');
+      setActiveTab('account');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return false;
+    },
+    [user, showToast]
+  );
+
+  // Startup connection check
   useEffect(() => {
     let active = true;
     void testFirestoreConnection().then((res) => {
@@ -190,97 +166,187 @@ export default function App() {
     };
   }, []);
 
-  const refreshCloudData = useCallback(async () => {
+  // Load initial public catalog pages from Firestore (works for both guests & signed-in users)
+  const loadPublicCatalog = useCallback(async () => {
+    setCloudSyncing(true);
+    try {
+      const results = await Promise.allSettled([
+        fetchJobsPage(JOBS_PAGE_SIZE, null),
+        fetchProductsPage(PRODUCTS_PAGE_SIZE, null),
+        fetchPostsPage(POSTS_PAGE_SIZE, null),
+        fetchStores(),
+        fetchAvailableCouriers(),
+      ]);
+
+      const [jobsRes, productsRes, postsRes, storesRes, couriersRes] = results;
+
+      if (jobsRes.status === 'fulfilled') {
+        setJobs(jobsRes.value.items);
+        setJobsCursor(jobsRes.value.lastDoc);
+        setJobsHasMore(jobsRes.value.hasMore);
+      }
+      if (productsRes.status === 'fulfilled') {
+        setProducts(productsRes.value.items);
+        setProductsCursor(productsRes.value.lastDoc);
+        setProductsHasMore(productsRes.value.hasMore);
+      }
+      if (postsRes.status === 'fulfilled') {
+        setPosts(postsRes.value.items);
+        setPostsCursor(postsRes.value.lastDoc);
+        setPostsHasMore(postsRes.value.hasMore);
+      }
+      if (storesRes.status === 'fulfilled') {
+        setStores(storesRes.value);
+      }
+      if (couriersRes.status === 'fulfilled') {
+        setCouriers(couriersRes.value);
+      }
+
+      const anyOk = results.some((r) => r.status === 'fulfilled');
+      setCloudConnected(anyOk);
+    } finally {
+      setCloudSyncing(false);
+    }
+  }, []);
+
+  // Load private & authenticated user collections from Firestore
+  const loadUserCloudData = useCallback(async () => {
     if (!user) return;
     setCloudSyncing(true);
     try {
       const results = await Promise.allSettled([
         loadUserPublicAndPrivate(user.uid),
-        fetchActiveJobs(),
-        fetchActiveProducts(),
-        fetchStores(),
-        fetchOpenDeliveryRequests(),
+        fetchMyFavoriteJobIds(user.uid),
+        fetchMyCart(user.uid),
         fetchMyApplications(user.uid),
         fetchMyOrders(user.uid),
         fetchMyNotifications(user.uid),
+        fetchOpenDeliveryRequests(),
       ]);
 
-      const [
-        userDocsRes,
-        jobsRes,
-        productsRes,
-        storesRes,
-        deliveriesRes,
-        appsRes,
-        ordersRes,
-        notifsRes,
-      ] = results;
+      const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes] = results;
 
       if (userDocsRes.status === 'fulfilled') {
         if (userDocsRes.value.roles) setActiveRoles(userDocsRes.value.roles);
+        if (userDocsRes.value.accountType) setAccountType(userDocsRes.value.accountType);
         if (userDocsRes.value.profile) setSeekerProfile(userDocsRes.value.profile);
       }
-      if (jobsRes.status === 'fulfilled') setCloudJobs(jobsRes.value);
-      if (productsRes.status === 'fulfilled') setCloudProducts(productsRes.value);
-      if (storesRes.status === 'fulfilled') setCloudStores(storesRes.value);
-      if (deliveriesRes.status === 'fulfilled') setCloudDeliveries(deliveriesRes.value);
-      if (appsRes.status === 'fulfilled') setCloudApplications(appsRes.value);
-      if (ordersRes.status === 'fulfilled') setCloudOrders(ordersRes.value);
-      if (notifsRes.status === 'fulfilled') setCloudNotifications(notifsRes.value);
+      if (favsRes.status === 'fulfilled') setFavoriteJobIds(favsRes.value);
+      if (cartRes.status === 'fulfilled') setCart(cartRes.value);
+      if (appsRes.status === 'fulfilled') setApplications(appsRes.value);
+      if (ordersRes.status === 'fulfilled') setOrders(ordersRes.value);
+      if (notifsRes.status === 'fulfilled') setNotifications(notifsRes.value);
+      if (deliveriesRes.status === 'fulfilled') setDeliveries(deliveriesRes.value);
 
       const failed = results.filter((r) => r.status === 'rejected');
       if (failed.length === results.length) {
         setCloudConnected(false);
-        showToast('تعذر مزامنة البيانات من Cloud Firestore حالياً.', 'info');
+        showToast('تعذر تحميل بيانات حسابك من Cloud Firestore حالياً.', 'info');
       } else {
         setCloudConnected(true);
-        if (failed.length > 0) {
-          showToast('تم تحميل معظم البيانات، وتعذر تحميل قسم واحد مؤقتاً.', 'info');
-        }
       }
     } finally {
       setCloudSyncing(false);
     }
   }, [user, showToast]);
 
-  useEffect(() => {
-    if (authReady && user) {
-      void refreshCloudData();
-    } else if (authReady && !user) {
-      setCloudJobs([]);
-      setCloudProducts([]);
-      setCloudStores([]);
-      setCloudDeliveries([]);
-      setCloudApplications([]);
-      setCloudOrders([]);
-      setCloudNotifications([]);
+  const refreshCloudData = useCallback(async () => {
+    await loadPublicCatalog();
+    if (user) {
+      await loadUserCloudData();
     }
-  }, [authReady, user, refreshCloudData]);
+  }, [loadPublicCatalog, loadUserCloudData, user]);
 
-  // Display collections: never pretend demo data is real Firestore data.
-  const jobs: JobListing[] = useMemo(() => {
-    if (!user) return localJobs;
-    return showDemoFallbackInCloud ? [...cloudJobs, ...DEMO_JOBS] : cloudJobs;
-  }, [user, localJobs, cloudJobs, showDemoFallbackInCloud]);
+  useEffect(() => {
+    void loadPublicCatalog();
+  }, [loadPublicCatalog]);
 
-  const products: MarketProduct[] = useMemo(() => {
-    if (!user) return localProducts;
-    return showDemoFallbackInCloud ? [...cloudProducts, ...DEMO_PRODUCTS] : cloudProducts;
-  }, [user, localProducts, cloudProducts, showDemoFallbackInCloud]);
+  useEffect(() => {
+    if (!authReady) return;
+    if (user) {
+      void loadUserCloudData();
+    } else {
+      setAccountType(null);
+      setActiveRoles(['buyer']);
+      setSeekerProfile(EMPTY_SEEKER_PROFILE);
+      setFavoriteJobIds([]);
+      setLikedPostIds([]);
+      setCart([]);
+      setApplications([]);
+      setOrders([]);
+      setNotifications([]);
+      setDeliveries([]);
+    }
+  }, [authReady, user, loadUserCloudData]);
 
-  const stores: Storefront[] = useMemo(() => {
-    if (!user) return DEMO_STORES;
-    return showDemoFallbackInCloud ? [...cloudStores, ...DEMO_STORES] : cloudStores;
-  }, [user, cloudStores, showDemoFallbackInCloud]);
+  // Sync likedPostIds for currently loaded posts when authenticated
+  const postIdsKey = useMemo(() => posts.map((p) => p.id).join(','), [posts]);
+  useEffect(() => {
+    if (!user || posts.length === 0) return;
+    let active = true;
+    const ids = postIdsKey.split(',').filter(Boolean);
+    void fetchMyLikedPostIdsForPage(user.uid, ids).then((liked) => {
+      if (active) setLikedPostIds(liked);
+    });
+    return () => {
+      active = false;
+    };
+  }, [user, postIdsKey, posts.length]);
 
-  const deliveries: DeliveryRequest[] = useMemo(() => {
-    if (!user) return localDeliveries;
-    return showDemoFallbackInCloud ? [...cloudDeliveries, ...DEMO_DELIVERIES] : cloudDeliveries;
-  }, [user, localDeliveries, cloudDeliveries, showDemoFallbackInCloud]);
+  // Pagination handlers
+  const handleLoadMoreJobs = useCallback(() => {
+    if (!jobsHasMore || jobsLoadingMore || !jobsCursor) return;
+    setJobsLoadingMore(true);
+    void fetchJobsPage(JOBS_PAGE_SIZE, jobsCursor)
+      .then((res) => {
+        setJobs((prev) => {
+          const existingIds = new Set(prev.map((j) => j.id));
+          return [...prev, ...res.items.filter((j) => !existingIds.has(j.id))];
+        });
+        setJobsCursor(res.lastDoc);
+        setJobsHasMore(res.hasMore);
+      })
+      .catch((err) => {
+        showToast(extractSafeErrorMessage(err, 'تعذر تحميل المزيد من الوظائف.'), 'info');
+      })
+      .finally(() => setJobsLoadingMore(false));
+  }, [jobsHasMore, jobsLoadingMore, jobsCursor, showToast]);
 
-  const applications: JobApplication[] = user ? cloudApplications : localApplications;
-  const orders: MarketOrder[] = user ? cloudOrders : localOrders;
-  const notifications: AppNotification[] = user ? cloudNotifications : localNotifications;
+  const handleLoadMoreProducts = useCallback(() => {
+    if (!productsHasMore || productsLoadingMore || !productsCursor) return;
+    setProductsLoadingMore(true);
+    void fetchProductsPage(PRODUCTS_PAGE_SIZE, productsCursor)
+      .then((res) => {
+        setProducts((prev) => {
+          const existingIds = new Set(prev.map((p) => p.id));
+          return [...prev, ...res.items.filter((p) => !existingIds.has(p.id))];
+        });
+        setProductsCursor(res.lastDoc);
+        setProductsHasMore(res.hasMore);
+      })
+      .catch((err) => {
+        showToast(extractSafeErrorMessage(err, 'تعذر تحميل المزيد من المنتجات.'), 'info');
+      })
+      .finally(() => setProductsLoadingMore(false));
+  }, [productsHasMore, productsLoadingMore, productsCursor, showToast]);
+
+  const handleLoadMorePosts = useCallback(() => {
+    if (!postsHasMore || postsLoadingMore || !postsCursor) return;
+    setPostsLoadingMore(true);
+    void fetchPostsPage(POSTS_PAGE_SIZE, postsCursor)
+      .then((res) => {
+        setPosts((prev) => {
+          const existingIds = new Set(prev.map((p) => p.id));
+          return [...prev, ...res.items.filter((p) => !existingIds.has(p.id))];
+        });
+        setPostsCursor(res.lastDoc);
+        setPostsHasMore(res.hasMore);
+      })
+      .catch((err) => {
+        showToast(extractSafeErrorMessage(err, 'تعذر تحميل المزيد من المنشورات.'), 'info');
+      })
+      .finally(() => setPostsLoadingMore(false));
+  }, [postsHasMore, postsLoadingMore, postsCursor, showToast]);
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
@@ -320,163 +386,127 @@ export default function App() {
 
   const handleToggleFavoriteJob = useCallback(
     (jobId: string) => {
-      setFavoriteJobIds((prev) => {
-        const exists = prev.includes(jobId);
-        showToast(exists ? 'تمت إزالة الوظيفة من المفضلة' : 'تم حفظ الوظيفة في المفضلة', 'info');
-        return exists ? prev.filter((id) => id !== jobId) : [...prev, jobId];
-      });
+      if (!requireAuth('حفظ الوظائف في المفضلة') || !user) return;
+      const currentlyFav = favoriteJobIds.includes(jobId);
+      const nextFav = !currentlyFav;
+      setFavoriteJobIds((prev) =>
+        nextFav ? [...prev, jobId] : prev.filter((id) => id !== jobId)
+      );
+      void setFavoriteJobInFirestore(user.uid, jobId, nextFav)
+        .then(() => {
+          showToast(nextFav ? 'تم حفظ الوظيفة في المفضلة' : 'تمت إزالة الوظيفة من المفضلة', 'info');
+        })
+        .catch((err) => {
+          setFavoriteJobIds((prev) =>
+            currentlyFav ? [...prev, jobId] : prev.filter((id) => id !== jobId)
+          );
+          showToast(extractSafeErrorMessage(err, 'تعذر تحديث المفضلة.'), 'info');
+        });
     },
-    [showToast]
+    [requireAuth, user, favoriteJobIds, showToast]
   );
 
   const handleApplyJob = useCallback(
     (job: JobListing, note: string) => {
-      const realJob = user ? cloudJobs.find((j) => j.id === job.id) : undefined;
-      if (user && realJob) {
-        void submitFirestoreApplication(user, realJob, seekerProfile.fullName, note)
-          .then(async (savedApp) => {
-            setCloudApplications((prev) => [savedApp, ...prev]);
-            setCloudJobs((prev) =>
-              prev.map((j) =>
-                j.id === realJob.id ? { ...j, applicantsCount: j.applicantsCount + 1 } : j
-              )
-            );
-            const notif = await createFirestoreNotification(
-              user,
-              'تم تسجيل طلبك للوظيفة في Cloud Firestore',
-              `تم إرسال طلبك على "${realJob.title}" لدى ${realJob.employerName}.`,
-              'jobs'
-            );
-            setCloudNotifications((prev) => [notif, ...prev]);
-            showToast('تم إرسال طلب التقديم وحفظه في قاعدة البيانات بنجاح');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تعذر حفظ طلب التقديم الآن.'), 'info');
-          });
-        return;
-      }
-
-      if (user && !realJob) {
-        showToast('هذه وظيفة تجريبية للمعاينة فقط. انشر وظيفة حقيقية أو طبّق على الوظائف المحفوظة في Firebase.', 'info');
-        return;
-      }
-
-      setLocalApplications((prev) => {
-        if (prev.some((a) => a.jobId === job.id)) return prev;
-        return [
-          {
-            id: createId('app'),
-            jobId: job.id,
-            jobTitle: job.title,
-            employerName: job.employerName,
-            salaryEgp: job.salaryEgp,
-            note: note || undefined,
-            appliedAt: 'الآن',
-            status: 'قيد المراجعة',
-          },
-          ...prev,
-        ];
-      });
-      setLocalJobs((prev) =>
-        prev.map((j) =>
-          j.id === job.id ? { ...j, applicantsCount: j.applicantsCount + 1 } : j
-        )
-      );
-      setLocalNotifications((prev) => [
-        {
-          id: createId('notif'),
-          title: 'تم تسجيل طلبك للوظيفة (تجريبياً)',
-          body: `تم إرسال ملفك للتقديم على وظيفة "${job.title}" لدى ${job.employerName}.`,
-          time: 'الآن',
-          read: false,
-          targetTab: 'jobs',
-        },
-        ...prev,
-      ]);
-      showToast('تم إرسال طلب التقديم محلياً (سجّل الدخول لحفظه في Firebase)');
+      if (!requireAuth('التقديم على الوظيفة') || !user) return;
+      const realJob = jobs.find((j) => j.id === job.id);
+      if (!realJob) return;
+      void submitFirestoreApplication(user, realJob, seekerProfile.fullName, note)
+        .then(async (savedApp) => {
+          setApplications((prev) => [savedApp, ...prev]);
+          setJobs((prev) =>
+            prev.map((j) =>
+              j.id === realJob.id ? { ...j, applicantsCount: j.applicantsCount + 1 } : j
+            )
+          );
+          const notif = await createFirestoreNotification(
+            user,
+            'تم تسجيل طلبك للوظيفة',
+            `تم إرسال طلبك على "${realJob.title}" لدى ${realJob.employerName}.`,
+            'jobs'
+          );
+          setNotifications((prev) => [notif, ...prev]);
+          showToast('تم إرسال طلب التقديم وحفظه في قاعدة البيانات بنجاح');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر حفظ طلب التقديم الآن.'), 'info');
+        });
     },
-    [user, cloudJobs, seekerProfile.fullName, showToast]
+    [requireAuth, user, jobs, seekerProfile.fullName, showToast]
   );
 
   const handleCreateJob = useCallback(
     (job: JobListing) => {
-      if (user) {
-        void createFirestoreJob(user, job)
-          .then((saved) => {
-            setCloudJobs((prev) => [saved, ...prev]);
-            showToast('تم نشر الوظيفة وحفظها في Cloud Firestore بنجاح');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تعذر حفظ الوظيفة في قاعدة البيانات.'), 'info');
-          });
-        return;
-      }
-
-      setLocalJobs((prev) => [job, ...prev]);
-      showToast('تم نشر إعلان الوظيفة محلياً (سجّل الدخول لنشره في Firebase)');
+      if (!requireAuth('نشر وظيفة جديدة') || !user) return;
+      void createFirestoreJob(user, job)
+        .then((saved) => {
+          setJobs((prev) => [saved, ...prev]);
+          showToast('تم نشر الوظيفة وحفظها في Cloud Firestore بنجاح');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر حفظ الوظيفة في قاعدة البيانات.'), 'info');
+        });
     },
-    [user, showToast]
+    [requireAuth, user, showToast]
   );
 
   const handleSaveSeekerProfile = useCallback(
     (profile: JobSeekerProfile) => {
-      setSeekerProfile(profile);
-      if (user) {
-        void saveUserPrivateProfile(user, profile, activeRoles)
-          .then(() => {
-            showToast('تم حفظ ملفك وسيرتك الذاتية بشكل خاص وآمن على Firebase');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تم الحفظ محلياً فقط. تعذر الرفع إلى Firebase.'), 'info');
-          });
-        return;
-      }
-      showToast('تم حفظ ملف الباحث عن عمل محلياً (سجّل الدخول لحفظه بشكل محمي)');
+      if (!requireAuth('حفظ ملف الباحث عن عمل') || !user) return;
+      void saveUserPrivateProfile(user, profile, activeRoles, accountType)
+        .then(() => {
+          setSeekerProfile(profile);
+          showToast('تم حفظ ملفك وسيرتك الذاتية بشكل خاص وآمن على Firebase');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر حفظ ملف الباحث الآن.'), 'info');
+        });
     },
-    [user, activeRoles, showToast]
+    [requireAuth, user, activeRoles, accountType, showToast]
   );
-
-  const handleMigrateLocalProfile = useCallback(() => {
-    if (!user) return;
-    setMigratingProfile(true);
-    void saveUserPrivateProfile(user, seekerProfile, activeRoles)
-      .then(() => {
-        showToast('تم نقل ملفك الشخصي المحلي إلى Cloud Firestore بنجاح');
-      })
-      .catch((err) => {
-        showToast(extractSafeErrorMessage(err, 'تعذر نقل الملف المحلي. تأكد من صحة رقم الهاتف المصري.'), 'info');
-      })
-      .finally(() => setMigratingProfile(false));
-  }, [user, seekerProfile, activeRoles, showToast]);
 
   const handleAddToCart = useCallback(
     (productId: string) => {
-      setCart((prev) => {
-        const existing = prev.find((i) => i.productId === productId);
-        if (existing) {
-          return prev.map((i) =>
-            i.productId === productId ? { ...i, quantity: i.quantity + 1 } : i
-          );
-        }
-        return [...prev, { productId, quantity: 1 }];
-      });
-      showToast('تمت إضافة المنتج إلى السلة');
+      if (!requireAuth('إضافة منتجات إلى السلة') || !user) return;
+      const existing = cart.find((i) => i.productId === productId);
+      const nextQty = Math.min(99, (existing?.quantity ?? 0) + 1);
+      setCart((prev) =>
+        existing
+          ? prev.map((i) => (i.productId === productId ? { ...i, quantity: nextQty } : i))
+          : [...prev, { productId, quantity: nextQty }]
+      );
+      void setCartItemQtyInFirestore(user.uid, productId, nextQty)
+        .then(() => {
+          showToast('تمت إضافة المنتج إلى السلة');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر تحديث السلة.'), 'info');
+        });
     },
-    [showToast]
+    [requireAuth, user, cart, showToast]
   );
 
-  const handleUpdateCartQty = useCallback((productId: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((i) =>
-          i.productId === productId ? { ...i, quantity: i.quantity + delta } : i
-        )
-        .filter((i) => i.quantity > 0)
-    );
-  }, []);
+  const handleUpdateCartQty = useCallback(
+    (productId: string, delta: number) => {
+      if (!user) return;
+      const existing = cart.find((i) => i.productId === productId);
+      if (!existing) return;
+      const nextQty = existing.quantity + delta;
+      setCart((prev) =>
+        nextQty <= 0
+          ? prev.filter((i) => i.productId !== productId)
+          : prev.map((i) => (i.productId === productId ? { ...i, quantity: nextQty } : i))
+      );
+      void setCartItemQtyInFirestore(user.uid, productId, nextQty).catch((err) => {
+        showToast(extractSafeErrorMessage(err, 'تعذر تحديث الكمية.'), 'info');
+      });
+    },
+    [user, cart, showToast]
+  );
 
   const handlePlaceOrder = useCallback(
     (deliveryCity: string) => {
+      if (!requireAuth('تأكيد طلب الشراء') || !user) return;
       const detailedItems = cart
         .map((item) => {
           const product = products.find((p) => p.id === item.productId);
@@ -493,146 +523,147 @@ export default function App() {
 
       if (detailedItems.length === 0) return;
 
-      if (user) {
-        void createFirestoreOrder(user, detailedItems, deliveryCity)
-          .then((savedOrder) => {
-            setCloudOrders((prev) => [savedOrder, ...prev]);
-            setCart([]);
-            showToast('تم تسجيل طلب الشراء في Cloud Firestore (الدفع نقداً عند الاستلام)');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تعذر تسجيل الطلب في قاعدة البيانات.'), 'info');
-          });
-        return;
-      }
-
-      const totalEgp = detailedItems.reduce((sum, i) => sum + i.priceEgp * i.quantity, 0);
-      const order: MarketOrder = {
-        id: createId('order'),
-        items: detailedItems,
-        totalEgp,
-        paymentMethod: 'نقداً عند الاستلام',
-        status: 'تم استلام الطلب (تجريبي)',
-        createdAt: 'الآن',
-        deliveryCity,
-      };
-      setLocalOrders((prev) => [order, ...prev]);
-      setCart([]);
-      showToast('تم تسجيل طلب الشراء محلياً (الدفع نقداً عند الاستلام)');
+      void createFirestoreOrder(user, detailedItems, deliveryCity)
+        .then(async (savedOrder) => {
+          setOrders((prev) => [savedOrder, ...prev]);
+          const cartIds = cart.map((i) => i.productId);
+          setCart([]);
+          await clearCartInFirestore(user.uid, cartIds);
+          showToast('تم تسجيل طلب الشراء في Cloud Firestore (الدفع نقداً عند الاستلام)');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر تسجيل الطلب في قاعدة البيانات.'), 'info');
+        });
     },
-    [cart, products, user, showToast]
+    [requireAuth, user, cart, products, showToast]
   );
 
   const handleCreateProduct = useCallback(
     (product: MarketProduct) => {
-      if (user) {
-        void createFirestoreProduct(user, product)
-          .then((saved) => {
-            setCloudProducts((prev) => [saved, ...prev]);
-            showToast('تم نشر المنتج وحفظه في Cloud Firestore بسعره المحدد');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تعذر نشر المنتج في قاعدة البيانات.'), 'info');
-          });
-        return;
-      }
-
-      setLocalProducts((prev) => [product, ...prev]);
-      showToast('تم نشر المنتج محلياً بسعره المحدد');
+      if (!requireAuth('إضافة منتج إلى السوق') || !user) return;
+      void createFirestoreProduct(user, product)
+        .then(({ product: saved, newStore }) => {
+          setProducts((prev) => [saved, ...prev]);
+          if (newStore) {
+            setStores((prev) => [newStore, ...prev]);
+          }
+          showToast('تم نشر المنتج وحفظه في Cloud Firestore بسعره المحدد');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر نشر المنتج في قاعدة البيانات.'), 'info');
+        });
     },
-    [user, showToast]
+    [requireAuth, user, showToast]
+  );
+
+  const handleCreatePost = useCallback(
+    async (content: string): Promise<boolean> => {
+      if (!requireAuth('نشر منشور جديد') || !user) return false;
+      try {
+        const authorRole = accountType === 'worker' ? 'صنايعي / مقدم خدمة' : 'عضو فرصة';
+        const saved = await createFirestorePost(
+          user,
+          content,
+          seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+          authorRole,
+          seekerProfile.city || 'طور سيناء'
+        );
+        setPosts((prev) => [saved, ...prev]);
+        showToast('تم نشر المنشور بنجاح');
+        return true;
+      } catch (err) {
+        showToast(extractSafeErrorMessage(err, 'تعذر نشر المنشور الآن.'), 'info');
+        return false;
+      }
+    },
+    [requireAuth, user, accountType, seekerProfile.fullName, seekerProfile.city, showToast]
+  );
+
+  const handleToggleLikePost = useCallback(
+    (postId: string) => {
+      if (!requireAuth('الإعجاب بالمنشورات') || !user) return;
+      const currentlyLiked = likedPostIds.includes(postId);
+      setLikedPostIds((prev) =>
+        currentlyLiked ? prev.filter((id) => id !== postId) : [...prev, postId]
+      );
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === postId ? { ...p, likes: Math.max(0, p.likes + (currentlyLiked ? -1 : 1)) } : p
+        )
+      );
+      void togglePostLikeAtomic(user, postId, currentlyLiked).catch((err) => {
+        setLikedPostIds((prev) =>
+          currentlyLiked ? [...prev, postId] : prev.filter((id) => id !== postId)
+        );
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.id === postId ? { ...p, likes: Math.max(0, p.likes + (currentlyLiked ? 1 : -1)) } : p
+          )
+        );
+        showToast(extractSafeErrorMessage(err, 'تعذر تحديث الإعجاب الآن.'), 'info');
+      });
+    },
+    [requireAuth, user, likedPostIds, showToast]
   );
 
   const handleCreateDelivery = useCallback(
     (req: DeliveryRequest) => {
-      if (user) {
-        void createFirestoreDeliveryRequest(user, req)
-          .then((saved) => {
-            setCloudDeliveries((prev) => [saved, ...prev]);
-            showToast('تم نشر طلب التوصيل في Cloud Firestore بنجاح');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تعذر حفظ طلب التوصيل الآن.'), 'info');
-          });
-        return;
-      }
-
-      setLocalDeliveries((prev) => [req, ...prev]);
-      showToast('تم نشر طلب التوصيل محلياً وأصبح جاهزاً لعروض المناديب');
+      if (!requireAuth('إنشاء طلب توصيل') || !user) return;
+      void createFirestoreDeliveryRequest(user, req)
+        .then((saved) => {
+          setDeliveries((prev) => [saved, ...prev]);
+          showToast('تم نشر طلب التوصيل في Cloud Firestore بنجاح');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر حفظ طلب التوصيل الآن.'), 'info');
+        });
     },
-    [user, showToast]
+    [requireAuth, user, showToast]
   );
 
   const handleAcceptBid = useCallback(
     (deliveryId: string, bidId: string) => {
-      const realReq = user ? cloudDeliveries.find((d) => d.id === deliveryId) : undefined;
-      if (user && realReq) {
-        void acceptFirestoreBid(deliveryId, bidId)
-          .then(() => {
-            setCloudDeliveries((prev) =>
-              prev.map((d) =>
-                d.id === deliveryId
-                  ? { ...d, status: 'تم تعيين المندوب', acceptedBidId: bidId }
-                  : d
-              )
-            );
-            showToast('تم تعيين المندوب وتثبيت العرض في Cloud Firestore');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تعذر تثبيت العرض في قاعدة البيانات.'), 'info');
-          });
-        return;
-      }
-
-      setLocalDeliveries((prev) =>
-        prev.map((d) =>
-          d.id === deliveryId
-            ? { ...d, status: 'تم تعيين المندوب', acceptedBidId: bidId }
-            : d
-        )
-      );
-      showToast('تم اختيار المندوب وتثبيت العرض محلياً');
+      if (!requireAuth('قبول عرض المندوب') || !user) return;
+      void acceptFirestoreBid(deliveryId, bidId)
+        .then(() => {
+          setDeliveries((prev) =>
+            prev.map((d) =>
+              d.id === deliveryId
+                ? { ...d, status: 'تم تعيين المندوب', acceptedBidId: bidId }
+                : d
+            )
+          );
+          showToast('تم تعيين المندوب وتثبيت العرض في Cloud Firestore');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر تثبيت العرض في قاعدة البيانات.'), 'info');
+        });
     },
-    [user, cloudDeliveries, showToast]
+    [requireAuth, user, showToast]
   );
 
   const handleSubmitBid = useCallback(
     (deliveryId: string, bid: DeliveryBid) => {
-      const realReq = user ? cloudDeliveries.find((d) => d.id === deliveryId) : undefined;
-      if (user && realReq) {
-        void submitFirestoreBid(user, deliveryId, bid)
-          .then((savedBid) => {
-            setCloudDeliveries((prev) =>
-              prev.map((d) =>
-                d.id === deliveryId ? { ...d, bids: [...d.bids, savedBid] } : d
-              )
-            );
-            showToast('تمت إضافة عرض السعر في Cloud Firestore بنجاح');
-          })
-          .catch((err) => {
-            showToast(extractSafeErrorMessage(err, 'تعذر إرسال العرض الآن.'), 'info');
-          });
-        return;
-      }
-
-      setLocalDeliveries((prev) =>
-        prev.map((d) =>
-          d.id === deliveryId ? { ...d, bids: [...d.bids, bid] } : d
-        )
-      );
-      showToast('تمت إضافة عرض السعر التجريبي للمقارنة');
+      if (!requireAuth('إرسال عرض سعر كمندوب') || !user) return;
+      void submitFirestoreBid(user, deliveryId, bid)
+        .then((savedBid) => {
+          setDeliveries((prev) =>
+            prev.map((d) =>
+              d.id === deliveryId ? { ...d, bids: [...d.bids, savedBid] } : d
+            )
+          );
+          showToast('تمت إضافة عرض السعر في Cloud Firestore بنجاح');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر إرسال العرض الآن.'), 'info');
+        });
     },
-    [user, cloudDeliveries, showToast]
+    [requireAuth, user, showToast]
   );
-
-  const handleToggleLikePost = useCallback((postId: string) => {
-    setLikedPostIds((prev) =>
-      prev.includes(postId) ? prev.filter((id) => id !== postId) : [...prev, postId]
-    );
-  }, []);
 
   const handleToggleRole = useCallback(
     (role: UserRole) => {
+      if (!requireAuth('تعديل أدوار حسابك') || !user) return;
       if (activeRoles.includes(role) && activeRoles.length === 1) {
         showToast('يجب الإبقاء على دور واحد مفعل على الأقل', 'info');
         return;
@@ -641,49 +672,40 @@ export default function App() {
         ? activeRoles.filter((r) => r !== role)
         : [...activeRoles, role];
       setActiveRoles(next);
-      if (user) {
-        void saveUserPublicDoc(
-          user,
-          seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
-          next,
-          seekerProfile.governorate,
-          seekerProfile.city
-        ).catch(() => {
-          // Silent retry on next save; keep UI responsive.
-        });
-      }
+      void saveUserPublicDoc(
+        user,
+        seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+        next,
+        seekerProfile.governorate,
+        seekerProfile.city,
+        accountType
+      ).catch((err) => {
+        showToast(extractSafeErrorMessage(err, 'تعذر حفظ الأدوار في Firebase.'), 'info');
+      });
     },
-    [activeRoles, showToast, user, seekerProfile.fullName, seekerProfile.governorate, seekerProfile.city]
+    [requireAuth, user, activeRoles, showToast, seekerProfile.fullName, seekerProfile.governorate, seekerProfile.city, accountType]
   );
 
   const handleMarkAllRead = useCallback(() => {
-    if (user) {
-      const unread = cloudNotifications.filter((n) => !n.read);
-      setCloudNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-      void Promise.all(unread.map((n) => markFirestoreNotificationRead(n.id))).catch(() => {
-        // Keep optimistic state readable.
-      });
-      showToast('تم تحديد جميع الإشعارات كمقروءة', 'info');
-      return;
-    }
-    setLocalNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    if (!user) return;
+    const unread = notifications.filter((n) => !n.read);
+    if (unread.length === 0) return;
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    void Promise.all(unread.map((n) => markFirestoreNotificationRead(n.id))).catch(() => {
+      // Keep UI responsive.
+    });
     showToast('تم تحديد جميع الإشعارات كمقروءة', 'info');
-  }, [user, cloudNotifications, showToast]);
+  }, [user, notifications, showToast]);
 
   const handleMarkRead = useCallback(
     (notifId: string) => {
-      if (user) {
-        setCloudNotifications((prev) =>
-          prev.map((n) => (n.id === notifId ? { ...n, read: true } : n))
-        );
-        void markFirestoreNotificationRead(notifId).catch(() => {
-          // Ignore single read-mark transient error.
-        });
-        return;
-      }
-      setLocalNotifications((prev) =>
+      if (!user) return;
+      setNotifications((prev) =>
         prev.map((n) => (n.id === notifId ? { ...n, read: true } : n))
       );
+      void markFirestoreNotificationRead(notifId).catch(() => {
+        // Keep UI responsive.
+      });
     },
     [user]
   );
@@ -704,13 +726,18 @@ export default function App() {
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-24 lg:pb-12">
         {activeTab === 'home' && (
           <HomePage
-            posts={DEMO_SOCIAL_POSTS}
+            posts={posts}
             jobs={jobs}
             products={products}
             stores={stores}
             deliveries={deliveries}
             favoriteJobIds={favoriteJobIds}
             likedPostIds={likedPostIds}
+            isSignedIn={Boolean(user)}
+            postsHasMore={postsHasMore}
+            postsLoadingMore={postsLoadingMore}
+            onLoadMorePosts={handleLoadMorePosts}
+            onCreatePost={handleCreatePost}
             onToggleLikePost={handleToggleLikePost}
             onToggleFavoriteJob={handleToggleFavoriteJob}
             onAddToCart={handleAddToCart}
@@ -725,6 +752,9 @@ export default function App() {
             favoriteJobIds={favoriteJobIds}
             applications={applications}
             seekerProfile={seekerProfile}
+            jobsHasMore={jobsHasMore}
+            jobsLoadingMore={jobsLoadingMore}
+            onLoadMoreJobs={handleLoadMoreJobs}
             initialSubTab={jobsInitialSubTab}
             initialSearch={jobsInitialSearch}
             initialJobId={jobsInitialJobId}
@@ -742,6 +772,9 @@ export default function App() {
             stores={stores}
             cart={cart}
             orders={orders}
+            productsHasMore={productsHasMore}
+            productsLoadingMore={productsLoadingMore}
+            onLoadMoreProducts={handleLoadMoreProducts}
             initialStoreId={marketInitialStoreId}
             onAddToCart={handleAddToCart}
             onUpdateCartQty={handleUpdateCartQty}
@@ -753,7 +786,8 @@ export default function App() {
         {activeTab === 'delivery' && (
           <DeliveryPage
             deliveries={deliveries}
-            couriers={DEMO_COURIERS}
+            couriers={couriers}
+            currentUserName={seekerProfile.fullName || user?.displayName || ''}
             onCreateDelivery={handleCreateDelivery}
             onAcceptBid={handleAcceptBid}
             onSubmitBid={handleSubmitBid}
@@ -762,7 +796,7 @@ export default function App() {
 
         {activeTab === 'account' && (
           <AccountPage
-            userName={seekerProfile.fullName}
+            userName={seekerProfile.fullName || user?.displayName || ''}
             user={user}
             authLoading={authLoading}
             authError={authError}
@@ -770,9 +804,9 @@ export default function App() {
             cloudConnected={cloudConnected}
             cloudSyncing={cloudSyncing}
             cloudSyncedStats={{
-              jobs: cloudJobs.length,
-              products: cloudProducts.length,
-              deliveries: cloudDeliveries.length,
+              jobs: jobs.length,
+              products: products.length,
+              deliveries: deliveries.length,
             }}
             onSignInEmail={(email, password) => {
               void signInWithEmail(email, password).then((signedIn) => {
@@ -795,9 +829,10 @@ export default function App() {
                     name.trim(),
                     mappedRoles,
                     seekerProfile.governorate,
-                    seekerProfile.city
-                  ).catch(() => {
-                    // Non-blocking: user can still use the app while rules sync in console.
+                    seekerProfile.city,
+                    chosenType
+                  ).catch((err) => {
+                    showToast(extractSafeErrorMessage(err, 'تم إنشاء الحساب، وتأكد من نشر Firestore Rules.'), 'info');
                   });
                   showToast('تم إنشاء حسابك وتسجيل الدخول بنجاح');
                   handleNavigate('home');
@@ -813,15 +848,11 @@ export default function App() {
             }}
             onSignOut={() => {
               void signOutUser().then(() => {
-                showToast('تم تسجيل الخروج والعودة للمعاينة المحلية', 'info');
+                showToast('تم تسجيل الخروج بنجاح', 'info');
               });
             }}
             onClearAuthError={clearAuthError}
             onRefreshCloud={() => void refreshCloudData()}
-            onMigrateLocalProfile={handleMigrateLocalProfile}
-            migratingProfile={migratingProfile}
-            showDemoFallbackInCloud={showDemoFallbackInCloud}
-            onToggleDemoFallback={() => setShowDemoFallbackInCloud((prev) => !prev)}
             activeRoles={activeRoles}
             notifications={notifications}
             applicationsCount={applications.length}
@@ -840,13 +871,7 @@ export default function App() {
       <footer className="hidden lg:block border-t border-slate-200 bg-white mt-auto">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-slate-500">
           <span>© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر</span>
-          <span>
-            {user
-              ? showDemoFallbackInCloud
-                ? 'متصل بـ Cloud Firestore مع عرض بيانات معاينة إضافية'
-                : 'متصل بـ Cloud Firestore — بيانات حقيقية فقط'
-              : 'وضع المعاينة المحلية — سجّل الدخول بالإيميل للحفظ في Firebase'}
-          </span>
+          <span>متصل مباشرة بـ Firebase Auth &amp; Cloud Firestore</span>
         </div>
       </footer>
 
