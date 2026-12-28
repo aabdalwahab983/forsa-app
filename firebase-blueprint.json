@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public-safe user profile without phone, email, or private documents",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "governorate": { "type": "string", "maxLength": 80 },
+        "roles": { "type": "array", "description": "Max 5 non-admin roles" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "roles", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private PII and job seeker CV summary restricted to owner and authorized admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 11, "maxLength": 15, "pattern": "^01[0125][0-9]{8}$" },
+        "email": { "type": "string", "maxLength": 150 },
+        "governorate": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 100 },
+        "profession": { "type": "string", "maxLength": 120 },
+        "skills": { "type": "string", "maxLength": 600 },
+        "experience": { "type": "string", "maxLength": 600 },
+        "qualification": { "type": "string", "maxLength": 200 },
+        "cvSummary": { "type": "string", "maxLength": 2000 },
+        "cvFileName": { "type": "string", "maxLength": 200 },
+        "hasOptionalPhoto": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "phone", "updatedAt"]
+    },
+    "JobListing": {
+      "title": "JobListing",
+      "description": "Job listing with mandatory positive salary in EGP",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "employerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "employerVerified": { "type": "boolean" },
+        "employerRating": { "type": "number" },
+        "category": { "type": "string", "maxLength": 80 },
+        "jobType": { "type": "string", "enum": ["دوام كامل", "دوام جزئي", "موسمي", "عن بُعد"] },
+        "governorate": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 100 },
+        "salaryEgp": { "type": "number", "description": "Mandatory strictly positive salary in EGP" },
+        "salaryPeriod": { "type": "string", "enum": ["شهرياً", "يومياً", "أسبوعياً"] },
+        "workHours": { "type": "string", "maxLength": 120 },
+        "ageRequirement": { "type": "string", "maxLength": 100 },
+        "experienceRequired": { "type": "string", "maxLength": 200 },
+        "workersNeeded": { "type": "number" },
+        "description": { "type": "string", "minLength": 15, "maxLength": 2500 },
+        "applicantsCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "employerName", "category", "jobType", "governorate", "city", "salaryEgp", "salaryPeriod", "workersNeeded", "description", "applicantsCount", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Application submitted by a job seeker for a specific job",
+      "type": "object",
+      "properties": {
+        "applicantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "employerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "salaryEgp": { "type": "number" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["قيد المراجعة", "تمت المشاهدة", "مقابلة مقترحة"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicantId", "jobId", "jobOwnerId", "jobTitle", "employerName", "salaryEgp", "applicantName", "status", "createdAt", "updatedAt"]
+    },
+    "Storefront": {
+      "title": "Storefront",
+      "description": "Marketplace seller storefront",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "specialty": { "type": "string", "maxLength": 80 },
+        "governorate": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "ownerName", "specialty", "governorate", "city", "rating", "reviewsCount", "verified", "createdAt", "updatedAt"]
+    },
+    "MarketProduct": {
+      "title": "MarketProduct",
+      "description": "Marketplace product with mandatory positive EGP price",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "category": { "type": "string", "enum": ["ملابس", "عطور", "إكسسوارات", "مشغولات يدوية", "منتجات منزلية", "هدايا"] },
+        "priceEgp": { "type": "number", "description": "Mandatory strictly positive price in EGP" },
+        "quantity": { "type": "number" },
+        "governorate": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "sellerVerified": { "type": "boolean" },
+        "fallbackIcon": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "storeId", "storeName", "title", "category", "priceEgp", "quantity", "governorate", "city", "description", "rating", "reviewsCount", "sellerVerified", "status", "createdAt", "updatedAt"]
+    },
+    "MarketOrder": {
+      "title": "MarketOrder",
+      "description": "Cash-on-delivery purchase order belonging to a buyer",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemCount": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 500 },
+        "totalEgp": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["نقداً عند الاستلام"] },
+        "status": { "type": "string", "enum": ["تم استلام الطلب", "جاري التجهيز", "تم التسليم", "ملغي"] },
+        "deliveryCity": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "itemCount", "summary", "totalEgp", "paymentMethod", "status", "deliveryCity", "createdAt", "updatedAt"]
+    },
+    "DeliveryRequest": {
+      "title": "DeliveryRequest",
+      "description": "Motorcycle delivery request supporting reverse bidding",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "pickupLocation": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "dropoffLocation": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "itemDescription": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "suggestedPriceEgp": { "type": "number" },
+        "cashOnDeliveryAmountEgp": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["نقداً عند الاستلام"] },
+        "status": { "type": "string", "enum": ["مفتوح للعروض", "تم تعيين المندوب", "مكتمل"] },
+        "acceptedBidId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "pickupLocation", "dropoffLocation", "city", "itemDescription", "suggestedPriceEgp", "cashOnDeliveryAmountEgp", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "DeliveryBid": {
+      "title": "DeliveryBid",
+      "description": "Courier price offer on a delivery request",
+      "type": "object",
+      "properties": {
+        "courierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courierName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "courierRating": { "type": "number" },
+        "priceEgp": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "etaMinutes": { "type": "number" },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courierId", "courierName", "courierRating", "priceEgp", "distanceKm", "etaMinutes", "note", "createdAt"]
+    },
+    "CourierPublic": {
+      "title": "CourierPublic",
+      "description": "Public courier profile without sensitive license/criminal record documents",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "completedTrips": { "type": "number" },
+        "motorcycleModel": { "type": "string", "maxLength": 120 },
+        "motorcycleColor": { "type": "string", "maxLength": 60 },
+        "plateNumber": { "type": "string", "maxLength": 40 },
+        "available": { "type": "boolean" },
+        "licenseVerified": { "type": "boolean" },
+        "criminalRecordVerified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "city", "rating", "completedTrips", "motorcycleModel", "motorcycleColor", "plateNumber", "available", "licenseVerified", "criminalRecordVerified", "updatedAt"]
+    },
+    "CourierPrivateDocs": {
+      "title": "CourierPrivateDocs",
+      "description": "Sensitive courier verification metadata restricted exclusively to owner and authorized admin",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phone": { "type": "string", "minLength": 11, "maxLength": 15, "pattern": "^01[0125][0-9]{8}$" },
+        "licenseRefName": { "type": "string", "maxLength": 200 },
+        "criminalRecordRefName": { "type": "string", "maxLength": 200 },
+        "reviewStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "phone", "reviewStatus", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Per-user notification restricted to recipient",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 600 },
+        "targetTab": { "type": "string", "enum": ["home", "jobs", "market", "delivery", "account"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "targetTab", "read", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public display info and non-admin roles for FORSA users"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private PII (phone, email, CV summary/filename) accessible only to owner and admin"
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobListing" },
+      "description": "Job listings enforcing positive mandatory EGP salary"
+    },
+    "/jobApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Job applications visible only to applicant, job owner, or admin"
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Storefront" },
+      "description": "Marketplace storefronts"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/MarketProduct" },
+      "description": "Marketplace products enforcing positive mandatory EGP price"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketOrder" },
+      "description": "Cash-on-delivery orders accessible only to buyer or admin"
+    },
+    "/deliveryRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DeliveryRequest" },
+      "description": "Reverse-bidding motorcycle delivery requests"
+    },
+    "/deliveryRequests/{requestId}/bids/{bidId}": {
+      "schema": { "$ref": "#/entities/DeliveryBid" },
+      "description": "Courier price bids for a delivery request"
+    },
+    "/couriers/{courierId}": {
+      "schema": { "$ref": "#/entities/CourierPublic" },
+      "description": "Public-safe courier profiles without sensitive documents"
+    },
+    "/couriers/{courierId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CourierPrivateDocs" },
+      "description": "Sensitive license and criminal record metadata restricted to owner and admin"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Private per-user notifications"
+    }
+  }
+}

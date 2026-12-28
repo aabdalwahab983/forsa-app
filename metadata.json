@@ -1,0 +1,6 @@
+{
+  "name": "فرصة - FORSA",
+  "description": "منصة مصرية متكاملة تجمع بين فرص العمل والتوظيف وسوق فرصة للبيع والشراء وخدمات التوصيل بالموتوسيكلات، انطلاقاً من طور سيناء وجنوب سيناء إلى جميع محافظات مصر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

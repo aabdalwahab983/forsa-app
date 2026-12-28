@@ -1,0 +1,66 @@
+import React from 'react';
+import { Bike, Briefcase, Home, ShoppingBag, User } from 'lucide-react';
+import type { AppTab } from '../types/forsa';
+
+interface BottomNavProps {
+  activeTab: AppTab;
+  onSelectTab: (tab: AppTab) => void;
+  cartCount: number;
+}
+
+const TABS: {
+  id: AppTab;
+  label: string;
+  Icon: React.FC<{ className?: string }>;
+}[] = [
+  { id: 'home', label: 'الرئيسية', Icon: Home },
+  { id: 'jobs', label: 'الوظائف', Icon: Briefcase },
+  { id: 'market', label: 'السوق', Icon: ShoppingBag },
+  { id: 'delivery', label: 'التوصيل', Icon: Bike },
+  { id: 'account', label: 'حسابي', Icon: User },
+];
+
+export const BottomNav: React.FC<BottomNavProps> = ({
+  activeTab,
+  onSelectTab,
+  cartCount,
+}) => {
+  return (
+    <nav
+      aria-label="شريط التنقل السفلي"
+      className="lg:hidden fixed bottom-0 right-0 left-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe"
+    >
+      <div className="grid grid-cols-5 h-16 items-center">
+        {TABS.map(({ id, label, Icon }) => {
+          const isActive = activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onSelectTab(id)}
+              className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                isActive ? 'text-[#0284C7]' : 'text-slate-500 hover:text-slate-800'
+              }`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {isActive && (
+                <span className="absolute top-0 right-4 left-4 h-0.5 rounded-b-full bg-[#0EA5E9]" />
+              )}
+              <span className="relative">
+                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
+                {id === 'market' && cartCount > 0 && (
+                  <span className="absolute -top-1.5 -left-2 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                    {cartCount}
+                  </span>
+                )}
+              </span>
+              <span className={`text-[11px] leading-none whitespace-nowrap ${isActive ? 'font-bold text-[#0B2545]' : 'font-medium'}`}>
+                {label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+};

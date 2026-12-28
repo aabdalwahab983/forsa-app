@@ -1,0 +1,135 @@
+rules_version = '2';
+
+// قواعد حماية Firebase Storage لمشروع فرصة — FORSA
+// المشروع: stone-affinity-n6t0w
+// الحزمة: stone-affinity-n6t0w.firebasestorage.app
+// تنبيه مهم: هذا الملف جاهز للنسخ واللصق والنشر يدوياً في لوحة Firebase Console
+// بعد تفعيل خدمة Storage. لم يتم نشره تلقائياً بعد.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // إغلاق افتراضي شامل لكل المسارات غير المذكورة صراحةً
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // صلاحية الإدارة الموثّقة (لا تعتمد على قاعدة بيانات Firestore المسماة)
+    // عند إضافة custom claims لاحقاً يمكنك إضافة: || request.auth.token.admin == true
+    function isAdmin() {
+      return isVerifiedUser() &&
+        request.auth.token.email == 'aabdalwahab983@gmail.com';
+    }
+
+    function isValidFileName(name) {
+      return name is string && name.size() >= 1 && name.size() <= 120;
+    }
+
+    function isAllowedImage(maxMb) {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= maxMb * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    function isAllowedPrivateDocument(maxMb) {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= maxMb * 1024 * 1024 &&
+        (
+          request.resource.contentType == 'application/pdf' ||
+          request.resource.contentType == 'application/msword' ||
+          request.resource.contentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+          request.resource.contentType.matches('image/(jpeg|png|webp)')
+        );
+    }
+
+    function isAllowedVerificationScan(maxMb) {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= maxMb * 1024 * 1024 &&
+        (
+          request.resource.contentType == 'application/pdf' ||
+          request.resource.contentType.matches('image/(jpeg|png|webp)')
+        );
+    }
+
+    // 1) الصورة الشخصية الاختيارية للمستخدم (عرض بالرابط المباشر للمسجلين، تعديل وحذف للمالك الموثّق فقط)
+    match /users/{userId}/avatar/{fileName} {
+      allow get: if isSignedIn() && isValidFileName(fileName);
+      allow list: if isVerifiedUser() && (isOwner(userId) || isAdmin());
+      allow create, update: if isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidFileName(fileName) &&
+        isAllowedImage(3);
+      allow delete: if isVerifiedUser() && (isOwner(userId) || isAdmin());
+    }
+
+    // 2) السير الذاتية للباحثين عن عمل — سرية تماماً (المالك والإدارة الموثّقة فقط)
+    match /users/{userId}/cv/{fileName} {
+      allow get, list: if isVerifiedUser() && (isOwner(userId) || isAdmin());
+      allow create, update: if isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidFileName(fileName) &&
+        isAllowedPrivateDocument(10);
+      allow delete: if isVerifiedUser() && (isOwner(userId) || isAdmin());
+    }
+
+    // 3) مستندات توثيق المناديب (الرخصة، الفيش الجنائي، البطاقة) — سرية تماماً (المالك والإدارة الموثّقة فقط)
+    match /couriers/{userId}/private/{docType}/{fileName} {
+      allow get, list: if isVerifiedUser() &&
+        docType in ['license', 'criminal_record', 'national_id'] &&
+        (isOwner(userId) || isAdmin());
+      allow create, update: if isVerifiedUser() &&
+        isOwner(userId) &&
+        docType in ['license', 'criminal_record', 'national_id'] &&
+        isValidFileName(fileName) &&
+        isAllowedVerificationScan(10);
+      allow delete: if isVerifiedUser() && (isOwner(userId) || isAdmin());
+    }
+
+    // 4) صور منتجات سوق فرصة (عرض بالرابط للمسجلين، رفع وتعديل وحذف لصاحب المنتج فقط)
+    match /products/{ownerId}/{productId}/{fileName} {
+      allow get: if isSignedIn();
+      allow list: if isVerifiedUser() && (isOwner(ownerId) || isAdmin());
+      allow create, update: if isVerifiedUser() &&
+        isOwner(ownerId) &&
+        isValidFileName(fileName) &&
+        isAllowedImage(5);
+      allow delete: if isVerifiedUser() && (isOwner(ownerId) || isAdmin());
+    }
+
+    // 5) صور وشعارات المتاجر (عرض بالرابط للمسجلين، رفع وتعديل وحذف لصاحب المتجر فقط)
+    match /stores/{ownerId}/{storeId}/{fileName} {
+      allow get: if isSignedIn();
+      allow list: if isVerifiedUser() && (isOwner(ownerId) || isAdmin());
+      allow create, update: if isVerifiedUser() &&
+        isOwner(ownerId) &&
+        isValidFileName(fileName) &&
+        isAllowedImage(5);
+      allow delete: if isVerifiedUser() && (isOwner(ownerId) || isAdmin());
+    }
+
+    // 6) صور إعلانات الوظائف الاختيارية (عرض بالرابط للمسجلين، رفع وتعديل وحذف لصاحب الإعلان فقط)
+    match /jobs/{ownerId}/{jobId}/{fileName} {
+      allow get: if isSignedIn();
+      allow list: if isVerifiedUser() && (isOwner(ownerId) || isAdmin());
+      allow create, update: if isVerifiedUser() &&
+        isOwner(ownerId) &&
+        isValidFileName(fileName) &&
+        isAllowedImage(5);
+      allow delete: if isVerifiedUser() && (isOwner(ownerId) || isAdmin());
+    }
+  }
+}
