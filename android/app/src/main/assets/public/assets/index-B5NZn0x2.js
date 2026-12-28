@@ -56103,7 +56103,7 @@ function App() {
 	const [cloudConnected, setCloudConnected] = import_react.useState(null);
 	const [cloudSyncing, setCloudSyncing] = import_react.useState(false);
 	const [migratingProfile, setMigratingProfile] = import_react.useState(false);
-	const [showDemoFallbackInCloud, setShowDemoFallbackInCloud] = import_react.useState(true);
+	const [showDemoFallbackInCloud, setShowDemoFallbackInCloud] = import_react.useState(false);
 	const [cloudJobs, setCloudJobs] = import_react.useState([]);
 	const [cloudProducts, setCloudProducts] = import_react.useState([]);
 	const [cloudStores, setCloudStores] = import_react.useState([]);

@@ -140,7 +140,7 @@ export default function App() {
   const [cloudConnected, setCloudConnected] = useState<boolean | null>(null);
   const [cloudSyncing, setCloudSyncing] = useState(false);
   const [migratingProfile, setMigratingProfile] = useState(false);
-  const [showDemoFallbackInCloud, setShowDemoFallbackInCloud] = useState(true);
+  const [showDemoFallbackInCloud, setShowDemoFallbackInCloud] = useState(false);
   const [cloudJobs, setCloudJobs] = useState<FirestoreJobRecord[]>([]);
   const [cloudProducts, setCloudProducts] = useState<FirestoreProductRecord[]>([]);
   const [cloudStores, setCloudStores] = useState<FirestoreStoreRecord[]>([]);
