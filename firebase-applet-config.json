@@ -1,12 +1,12 @@
 {
-  "projectId": "stone-affinity-n6t0w",
-  "appId": "1:13230050604:web:c2c5803ea1781f547ff089",
-  "apiKey": "AIzaSyAVjuXJ97WPMFm1FHpDyCJRL3lq-Wmz3gY",
-  "authDomain": "stone-affinity-n6t0w.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-forsa-e538f364-dd34-451b-b2ff-78a752b0c80b",
-  "storageBucket": "stone-affinity-n6t0w.firebasestorage.app",
-  "messagingSenderId": "13230050604",
+  "projectId": "forsa-app-932d9",
+  "appId": "1:144315982823:android:d6ab359dc45cdf85f3d342",
+  "apiKey": "AIzaSyBcclWip8rR9ArcwfCMRFG6ADOMgRCCyXQ",
+  "authDomain": "forsa-app-932d9.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "forsa-app-932d9.firebasestorage.app",
+  "messagingSenderId": "144315982823",
   "measurementId": "",
-  "oAuthClientId": "13230050604-phuv0disn4cha9r8492g5rsmo00i90ha.apps.googleusercontent.com",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
