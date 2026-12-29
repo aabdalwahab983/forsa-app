@@ -713,7 +713,17 @@ export default function App() {
     },
     [user]
   );
-
+  if (user && profile && profile.status === 'pending' && !profile.isAdmin) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6 text-center">
+        <div className="bg-white rounded-2xl border p-6 max-w-md w-full space-y-3">
+          <h1 className="text-xl font-extrabold text-[#0B2545]">حسابك قيد المراجعة</h1>
+          <p className="text-sm text-slate-600">حسابك مستني موافقة المدير. مش هتقدر تدخل لحد ما يتقبل.</p>
+          <button onClick={() => signOutUser()} className="w-full min-h-[44px] rounded-xl bg-rose-50 text-rose-700 font-bold text-sm">تسجيل خروج</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {showSplash && <SplashScreen onDismiss={() => setShowSplash(false)} />}
