@@ -51690,11 +51690,11 @@ var firebase_applet_config_default = {
 	appId: "1:144315982823:web:42d1b0309b29e9baf3d342",
 	apiKey: "AIzaSyCVqJrnBdU883feK7uPh_62_0vs2Q4GSe0",
 	authDomain: "forsa-app-932d9.firebaseapp.com",
-	firestoreDatabaseId: "(default)",
+	firestoreDatabaseId: "ai-studio-forsa-e538f364-dd34-451b-b2ff-78a752b0c80b",
 	storageBucket: "forsa-app-932d9.firebasestorage.app",
 	messagingSenderId: "144315982823",
 	measurementId: "G-GQ48DCTN2Y",
-	oAuthClientId: "",
+	oAuthClientId: "144315982823-bbjknoih4aga9glgqt5e1thfss0acam0.apps.googleusercontent.com",
 	recaptchaSiteKey: ""
 };
 // src/firebase.ts
@@ -60932,6 +60932,11 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 };
 // src/main.tsx
+if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+	if (!(typeof window.Capacitor?.isNativePlatform === "function" && window.Capacitor.isNativePlatform())) window.addEventListener("load", () => {
+		navigator.serviceWorker.register("/sw.js").catch(() => {});
+	});
+}
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(ErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(AuthProvider, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }) }));
 /**
 * @license
