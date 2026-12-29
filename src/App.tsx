@@ -85,6 +85,7 @@ function extractSafeErrorMessage(err: unknown, fallback: string): string {
 export default function App() {
   const {
     user,
+    profile,
     authReady,
     authLoading,
     authError,
