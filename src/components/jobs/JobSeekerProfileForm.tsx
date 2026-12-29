@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FileText, Plus, UserCheck, X } from 'lucide-react';
-import { GOVERNORATES, PLATFORM_FEES } from '../../data/constants';
+import {
+  GOVERNORATES,
+  PLATFORM_FEES,
+  SOUTH_SINAI_CITY_OPTIONS,
+  WORKER_JOB_TYPES,
+} from '../../data/constants';
 import { formatEgp } from '../../lib/format';
 import type { JobSeekerProfile } from '../../types/forsa';
 
@@ -179,13 +184,39 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
             <label htmlFor="seeker-city" className="block text-xs font-semibold text-slate-700 mb-1.5">
               المدينة
             </label>
-            <input
+            <select
               id="seeker-city"
-              type="text"
               value={draft.city}
               onChange={(e) => setDraft({ ...draft, city: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
-            />
+              className="w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+            >
+              {SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => (
+                <option key={cityOpt.value} value={cityOpt.value}>
+                  {cityOpt.label}
+                </option>
+              ))}
+              {!SOUTH_SINAI_CITY_OPTIONS.some((c) => c.value === draft.city) && draft.city && (
+                <option value={draft.city}>{draft.city}</option>
+              )}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="seeker-job-specialty" className="block text-xs font-semibold text-slate-700 mb-1.5">
+              نوع الوظيفة المطلوبة (لوظائف قريبة منك)
+            </label>
+            <select
+              id="seeker-job-specialty"
+              value={draft.jobSpecialty || WORKER_JOB_TYPES[0]}
+              onChange={(e) => setDraft({ ...draft, jobSpecialty: e.target.value })}
+              className="w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+            >
+              {WORKER_JOB_TYPES.map((jt) => (
+                <option key={jt} value={jt}>
+                  {jt}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>

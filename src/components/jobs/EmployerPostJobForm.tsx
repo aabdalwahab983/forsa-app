@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
-import { GOVERNORATES, JOB_CATEGORIES, PLATFORM_FEES } from '../../data/constants';
+import { GOVERNORATES, JOB_CATEGORIES, PLATFORM_FEES, SOUTH_SINAI_CITY_OPTIONS } from '../../data/constants';
 import { createId, formatEgp } from '../../lib/format';
 import type { JobListing, JobType } from '../../types/forsa';
 
@@ -230,7 +230,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
 
         <div>
           <label htmlFor="job-category" className="block text-xs font-semibold text-slate-700 mb-1.5">
-            التصنيف
+            نوع الوظيفة / التخصص <span className="text-red-600">*</span>
           </label>
           <select
             id="job-category"
@@ -280,19 +280,23 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
           <label htmlFor="job-city" className="block text-xs font-semibold text-slate-700 mb-1.5">
             المدينة <span className="text-red-600">*</span>
           </label>
-          <input
+          <select
             id="job-city"
-            type="text"
             value={city}
             onChange={(e) => {
               setCity(e.target.value);
               if (errors.city) setErrors((prev) => ({ ...prev, city: '' }));
             }}
-            placeholder="طور سيناء"
-            className={`w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9] ${
+            className={`w-full min-h-[44px] rounded-xl border px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9] ${
               errors.city ? 'border-red-400 bg-red-50/40' : 'border-slate-200 bg-white'
             }`}
-          />
+          >
+            {SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => (
+              <option key={cityOpt.value} value={cityOpt.value}>
+                {cityOpt.label}
+              </option>
+            ))}
+          </select>
           {errors.city && <p className="mt-1 text-xs text-red-600">{errors.city}</p>}
         </div>
 

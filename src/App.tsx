@@ -5,10 +5,15 @@ import { BottomNav } from './components/BottomNav';
 import { SplashScreen } from './components/SplashScreen';
 import { Toast, type ToastMessage } from './components/Toast';
 import { useAuth, type AccountType } from './contexts/AuthContext';
-import { EMPTY_SEEKER_PROFILE } from './data/constants';
+import {
+  accountTypeToRole,
+  EMPTY_SEEKER_PROFILE,
+  WORKER_JOB_TYPES,
+} from './data/constants';
 import { testFirestoreConnection } from './firebase';
 import { createId } from './lib/format';
-import { AccountPage } from './pages/AccountPage';
+import { AccountPage, type SignUpPayload } from './pages/AccountPage';
+import { AdminPage } from './pages/AdminPage';
 import { DeliveryPage } from './pages/DeliveryPage';
 import { HomePage } from './pages/HomePage';
 import { JobsPage } from './pages/JobsPage';
@@ -45,6 +50,7 @@ import {
   setFavoriteJobInFirestore,
   submitFirestoreApplication,
   submitFirestoreBid,
+  submitVerificationRequest,
   togglePostLikeAtomic,
   type FirestoreDeliveryRecord,
   type FirestoreJobRecord,
@@ -52,6 +58,10 @@ import {
   type FirestoreProductRecord,
   type FirestoreStoreRecord,
 } from './services/forsaFirestore';
+import {
+  uploadVerificationDocument,
+  type ProcessedVerificationDoc,
+} from './services/verificationDocs';
 import type {
   AppNotification,
   AppTab,
@@ -64,7 +74,9 @@ import type {
   JobSeekerProfile,
   MarketOrder,
   MarketProduct,
+  SingleAccountType,
   UserRole,
+  VerificationStatus,
 } from './types/forsa';
 
 function extractSafeErrorMessage(err: unknown, fallback: string): string {
@@ -85,7 +97,6 @@ function extractSafeErrorMessage(err: unknown, fallback: string): string {
 export default function App() {
   const {
     user,
-    profile,
     authReady,
     authLoading,
     authError,
@@ -98,7 +109,8 @@ export default function App() {
 
   const [showSplash, setShowSplash] = useState(true);
   const [activeTab, setActiveTab] = useState<AppTab>('home');
-  const [jobsInitialSubTab, setJobsInitialSubTab] = useState<'browse' | 'post' | 'profile' | 'saved'>('browse');
+  const [showAdminView, setShowAdminView] = useState(false);
+  const [jobsInitialSubTab, setJobsInitialSubTab] = useState<'browse' | 'post' | 'profile' | 'saved' | 'near_you'>('browse');
   const [jobsInitialSearch, setJobsInitialSearch] = useState('');
   const [jobsInitialJobId, setJobsInitialJobId] = useState<string | null>(null);
   const [jobsMountKey, setJobsMountKey] = useState(0);
@@ -132,9 +144,10 @@ export default function App() {
 
   // Authenticated user state (strictly from Firebase Auth + Firestore)
   const [accountType, setAccountType] = useState<AccountType | null>(null);
-    useEffect(() => {
-    if (profile) setAccountType(profile.role);
-  }, [profile]);
+  const [verificationStatus, setVerificationStatus] = useState<VerificationStatus | null>(null);
+  const [verificationNote, setVerificationNote] = useState<string | null>(null);
+  const [userCity, setUserCity] = useState<string>('طور سيناء');
+  const [userJobSpecialty, setUserJobSpecialty] = useState<string>(WORKER_JOB_TYPES[0]);
   const [activeRoles, setActiveRoles] = useState<UserRole[]>(['buyer']);
   const [seekerProfile, setSeekerProfile] = useState<JobSeekerProfile>(EMPTY_SEEKER_PROFILE);
   const [favoriteJobIds, setFavoriteJobIds] = useState<string[]>([]);
@@ -231,9 +244,19 @@ export default function App() {
       const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes] = results;
 
       if (userDocsRes.status === 'fulfilled') {
-        if (userDocsRes.value.roles) setActiveRoles(userDocsRes.value.roles);
+        if (userDocsRes.value.roles) setActiveRoles([userDocsRes.value.roles[0]]);
         if (userDocsRes.value.accountType) setAccountType(userDocsRes.value.accountType);
-        if (userDocsRes.value.profile) setSeekerProfile(userDocsRes.value.profile);
+        if (userDocsRes.value.city) setUserCity(userDocsRes.value.city);
+        if (userDocsRes.value.jobSpecialty) setUserJobSpecialty(userDocsRes.value.jobSpecialty);
+        setVerificationStatus(userDocsRes.value.verificationStatus);
+        setVerificationNote(userDocsRes.value.verificationNote);
+        if (userDocsRes.value.profile) {
+          setSeekerProfile(userDocsRes.value.profile);
+          if (userDocsRes.value.profile.city) setUserCity(userDocsRes.value.profile.city);
+          if (userDocsRes.value.profile.jobSpecialty) {
+            setUserJobSpecialty(userDocsRes.value.profile.jobSpecialty);
+          }
+        }
       }
       if (favsRes.status === 'fulfilled') setFavoriteJobIds(favsRes.value);
       if (cartRes.status === 'fulfilled') setCart(cartRes.value);
@@ -270,7 +293,12 @@ export default function App() {
     if (user) {
       void loadUserCloudData();
     } else {
+      setShowAdminView(false);
       setAccountType(null);
+      setVerificationStatus(null);
+      setVerificationNote(null);
+      setUserCity('طور سيناء');
+      setUserJobSpecialty(WORKER_JOB_TYPES[0]);
       setActiveRoles(['buyer']);
       setSeekerProfile(EMPTY_SEEKER_PROFILE);
       setFavoriteJobIds([]);
@@ -367,11 +395,12 @@ export default function App() {
       tab: AppTab,
       options?: {
         search?: string;
-        jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved';
+        jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved' | 'near_you';
         jobId?: string;
         storeId?: string;
       }
     ) => {
+      setShowAdminView(false);
       if (tab === 'jobs') {
         setJobsInitialSubTab(options?.jobsSubTab ?? 'browse');
         setJobsInitialSearch(options?.search ?? '');
@@ -460,6 +489,8 @@ export default function App() {
       void saveUserPrivateProfile(user, profile, activeRoles, accountType)
         .then(() => {
           setSeekerProfile(profile);
+          if (profile.city) setUserCity(profile.city);
+          if (profile.jobSpecialty) setUserJobSpecialty(profile.jobSpecialty);
           showToast('تم حفظ ملفك وسيرتك الذاتية بشكل خاص وآمن على Firebase');
         })
         .catch((err) => {
@@ -467,6 +498,31 @@ export default function App() {
         });
     },
     [requireAuth, user, activeRoles, accountType, showToast]
+  );
+
+  const handleSaveWorkerPreferences = useCallback(
+    (city: string, jobType: string) => {
+      if (!requireAuth('حفظ المدينة ونوع الوظيفة') || !user) return;
+      setUserCity(city);
+      setUserJobSpecialty(jobType);
+      setSeekerProfile((prev) => ({ ...prev, city, jobSpecialty: jobType }));
+      void saveUserPublicDoc(
+        user,
+        seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+        activeRoles,
+        seekerProfile.governorate,
+        city,
+        accountType,
+        { jobSpecialty: jobType }
+      )
+        .then(() => {
+          showToast('تم حفظ مدينتك ونوع الوظيفة بنجاح');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر حفظ التفضيلات الآن.'), 'info');
+        });
+    },
+    [requireAuth, user, seekerProfile.fullName, seekerProfile.governorate, activeRoles, accountType, showToast]
   );
 
   const handleAddToCart = useCallback(
@@ -665,29 +721,172 @@ export default function App() {
     [requireAuth, user, showToast]
   );
 
-  const handleToggleRole = useCallback(
-    (role: UserRole) => {
-      if (!requireAuth('تعديل أدوار حسابك') || !user) return;
-      if (activeRoles.includes(role) && activeRoles.length === 1) {
-        showToast('يجب الإبقاء على دور واحد مفعل على الأقل', 'info');
-        return;
-      }
-      const next = activeRoles.includes(role)
-        ? activeRoles.filter((r) => r !== role)
-        : [...activeRoles, role];
-      setActiveRoles(next);
+  const handleSelectSingleRole = useCallback(
+    (type: SingleAccountType) => {
+      if (!requireAuth('تعديل نوع حسابك') || !user) return;
+      const singleRole = accountTypeToRole(type);
+      setAccountType(type);
+      setActiveRoles([singleRole]);
       void saveUserPublicDoc(
         user,
         seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
-        next,
+        [singleRole],
+        seekerProfile.governorate,
+        userCity || seekerProfile.city,
+        type,
+        { jobSpecialty: userJobSpecialty }
+      )
+        .then(() => {
+          showToast('تم تحديث نوع حسابك بنجاح');
+        })
+        .catch((err) => {
+          showToast(extractSafeErrorMessage(err, 'تعذر حفظ نوع الحساب في Firebase.'), 'info');
+        });
+    },
+    [requireAuth, user, seekerProfile.fullName, seekerProfile.governorate, seekerProfile.city, userCity, userJobSpecialty, showToast]
+  );
+
+  const handleToggleRole = useCallback(
+    (role: UserRole) => {
+      if (!requireAuth('تعديل نوع حسابك') || !user) return;
+      setActiveRoles([role]);
+      void saveUserPublicDoc(
+        user,
+        seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+        [role],
         seekerProfile.governorate,
         seekerProfile.city,
         accountType
       ).catch((err) => {
-        showToast(extractSafeErrorMessage(err, 'تعذر حفظ الأدوار في Firebase.'), 'info');
+        showToast(extractSafeErrorMessage(err, 'تعذر حفظ نوع الحساب في Firebase.'), 'info');
       });
     },
-    [requireAuth, user, activeRoles, showToast, seekerProfile.fullName, seekerProfile.governorate, seekerProfile.city, accountType]
+    [requireAuth, user, showToast, seekerProfile.fullName, seekerProfile.governorate, seekerProfile.city, accountType]
+  );
+
+  const handleResubmitVerificationDocs = useCallback(
+    async (
+      chosenType: SingleAccountType,
+      city: string,
+      jobSpecialty: string,
+      nationalIdDoc: ProcessedVerificationDoc,
+      criminalRecordDoc: ProcessedVerificationDoc | null
+    ): Promise<boolean> => {
+      if (!requireAuth('رفع مستندات التوثيق') || !user) return false;
+      try {
+        const uploadedId = await uploadVerificationDocument(user.uid, 'national_id', nationalIdDoc);
+        const uploadedFish = criminalRecordDoc
+          ? await uploadVerificationDocument(user.uid, 'criminal_record', criminalRecordDoc)
+          : null;
+        await submitVerificationRequest(user, {
+          fullName: seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+          accountType: chosenType,
+          city,
+          jobSpecialty: chosenType === 'worker' ? jobSpecialty : '',
+          nationalId: uploadedId,
+          criminalRecord: uploadedFish,
+        });
+        await saveUserPublicDoc(
+          user,
+          seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+          [accountTypeToRole(chosenType)],
+          seekerProfile.governorate,
+          city,
+          chosenType,
+          {
+            jobSpecialty: chosenType === 'worker' ? jobSpecialty : undefined,
+            verificationStatus: 'pending',
+            hasNationalId: true,
+            hasCriminalRecord: Boolean(uploadedFish),
+          }
+        );
+        setVerificationStatus('pending');
+        setVerificationNote(null);
+        showToast('تم رفع المستندات بنجاح وهي الآن قيد مراجعة الإدارة');
+        return true;
+      } catch (err) {
+        showToast(extractSafeErrorMessage(err, 'تعذر رفع المستندات الآن.'), 'info');
+        return false;
+      }
+    },
+    [requireAuth, user, seekerProfile.fullName, seekerProfile.governorate, showToast]
+  );
+
+  const handleSignUpWithDocs = useCallback(
+    async (payload: SignUpPayload) => {
+      const createdUser = await signUpWithEmail(
+        payload.name,
+        payload.email,
+        payload.password,
+        payload.accountType
+      );
+      if (!createdUser) return;
+
+      const singleRole = accountTypeToRole(payload.accountType);
+      setAccountType(payload.accountType);
+      setActiveRoles([singleRole]);
+      setUserCity(payload.city);
+      setUserJobSpecialty(payload.jobSpecialty);
+      setVerificationStatus('pending');
+      setVerificationNote(null);
+      setSeekerProfile((prev) => ({
+        ...prev,
+        fullName: payload.name.trim() || prev.fullName,
+        city: payload.city,
+        jobSpecialty: payload.jobSpecialty,
+      }));
+
+      try {
+        const uploadedId = await uploadVerificationDocument(
+          createdUser.uid,
+          'national_id',
+          payload.nationalIdDoc
+        );
+        const uploadedFish = payload.criminalRecordDoc
+          ? await uploadVerificationDocument(
+              createdUser.uid,
+              'criminal_record',
+              payload.criminalRecordDoc
+            )
+          : null;
+
+        await saveUserPublicDoc(
+          createdUser,
+          payload.name.trim(),
+          [singleRole],
+          seekerProfile.governorate,
+          payload.city,
+          payload.accountType,
+          {
+            jobSpecialty: payload.accountType === 'worker' ? payload.jobSpecialty : undefined,
+            verificationStatus: 'pending',
+            hasNationalId: true,
+            hasCriminalRecord: Boolean(uploadedFish),
+          }
+        );
+
+        await submitVerificationRequest(createdUser, {
+          fullName: payload.name.trim(),
+          accountType: payload.accountType,
+          city: payload.city,
+          jobSpecialty: payload.accountType === 'worker' ? payload.jobSpecialty : '',
+          nationalId: uploadedId,
+          criminalRecord: uploadedFish,
+        });
+
+        showToast('تم إنشاء حسابك وإرسال البطاقة والمستندات لمراجعة الإدارة');
+      } catch (err) {
+        showToast(
+          extractSafeErrorMessage(
+            err,
+            'تم إنشاء الحساب، ولكن تعذر حفظ المستندات الآن. يمكنك إعادة رفعها من صفحة حسابي.'
+          ),
+          'info'
+        );
+      }
+      handleNavigate('home');
+    },
+    [signUpWithEmail, seekerProfile.governorate, showToast, handleNavigate]
   );
 
   const handleMarkAllRead = useCallback(() => {
@@ -713,17 +912,7 @@ export default function App() {
     },
     [user]
   );
-  if (user && profile && profile.status === 'pending' && !profile.isAdmin) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6 text-center">
-        <div className="bg-white rounded-2xl border p-6 max-w-md w-full space-y-3">
-          <h1 className="text-xl font-extrabold text-[#0B2545]">حسابك قيد المراجعة</h1>
-          <p className="text-sm text-slate-600">حسابك مستني موافقة المدير. مش هتقدر تدخل لحد ما يتقبل.</p>
-          <button onClick={() => signOutUser()} className="w-full min-h-[44px] rounded-xl bg-rose-50 text-rose-700 font-bold text-sm">تسجيل خروج</button>
-        </div>
-      </div>
-    );
-  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {showSplash && <SplashScreen onDismiss={() => setShowSplash(false)} />}
@@ -738,147 +927,149 @@ export default function App() {
       />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-24 lg:pb-12">
-        {activeTab === 'home' && (
-          <HomePage
-            posts={posts}
-            jobs={jobs}
-            products={products}
-            stores={stores}
-            deliveries={deliveries}
-            favoriteJobIds={favoriteJobIds}
-            likedPostIds={likedPostIds}
-            isSignedIn={Boolean(user)}
-            postsHasMore={postsHasMore}
-            postsLoadingMore={postsLoadingMore}
-            onLoadMorePosts={handleLoadMorePosts}
-            onCreatePost={handleCreatePost}
-            onToggleLikePost={handleToggleLikePost}
-            onToggleFavoriteJob={handleToggleFavoriteJob}
-            onAddToCart={handleAddToCart}
-            onNavigate={handleNavigate}
-          />
-        )}
-
-        {activeTab === 'jobs' && (
-          <JobsPage
-            key={jobsMountKey}
-            jobs={jobs}
-            favoriteJobIds={favoriteJobIds}
-            applications={applications}
-            seekerProfile={seekerProfile}
-            jobsHasMore={jobsHasMore}
-            jobsLoadingMore={jobsLoadingMore}
-            onLoadMoreJobs={handleLoadMoreJobs}
-            initialSubTab={jobsInitialSubTab}
-            initialSearch={jobsInitialSearch}
-            initialJobId={jobsInitialJobId}
-            onToggleFavoriteJob={handleToggleFavoriteJob}
-            onApplyJob={handleApplyJob}
-            onCreateJob={handleCreateJob}
-            onSaveSeekerProfile={handleSaveSeekerProfile}
-          />
-        )}
-
-        {activeTab === 'market' && (
-          <MarketPage
-            key={marketMountKey}
-            products={products}
-            stores={stores}
-            cart={cart}
-            orders={orders}
-            productsHasMore={productsHasMore}
-            productsLoadingMore={productsLoadingMore}
-            onLoadMoreProducts={handleLoadMoreProducts}
-            initialStoreId={marketInitialStoreId}
-            onAddToCart={handleAddToCart}
-            onUpdateCartQty={handleUpdateCartQty}
-            onPlaceOrder={handlePlaceOrder}
-            onCreateProduct={handleCreateProduct}
-          />
-        )}
-
-        {activeTab === 'delivery' && (
-          <DeliveryPage
-            deliveries={deliveries}
-            couriers={couriers}
-            currentUserName={seekerProfile.fullName || user?.displayName || ''}
-            onCreateDelivery={handleCreateDelivery}
-            onAcceptBid={handleAcceptBid}
-            onSubmitBid={handleSubmitBid}
-          />
-        )}
-
-        {activeTab === 'account' && (
-          <AccountPage
-            userName={seekerProfile.fullName || user?.displayName || ''}
+        {showAdminView ? (
+          <AdminPage
             user={user}
-            authLoading={authLoading}
-            authError={authError}
-            accountType={accountType}
-            cloudConnected={cloudConnected}
-            cloudSyncing={cloudSyncing}
-            cloudSyncedStats={{
-              jobs: jobs.length,
-              products: products.length,
-              deliveries: deliveries.length,
-            }}
-            onSignInEmail={(email, password) => {
-              void signInWithEmail(email, password).then((signedIn) => {
-                if (signedIn) {
-                  showToast('تم تسجيل الدخول بنجاح');
-                  handleNavigate('home');
-                }
-              });
-            }}
-            onSignUpEmail={(name, email, password, chosenType) => {
-              void signUpWithEmail(name, email, password, chosenType).then((createdUser) => {
-                if (createdUser) {
-                  const mappedRoles: UserRole[] =
-                    chosenType === 'worker' ? ['job_seeker', 'seller'] : ['buyer'];
-                  setAccountType(chosenType);
-                  setActiveRoles(mappedRoles);
-                  setSeekerProfile((prev) => ({ ...prev, fullName: name.trim() || prev.fullName }));
-                  void saveUserPublicDoc(
-                    createdUser,
-                    name.trim(),
-                    mappedRoles,
-                    seekerProfile.governorate,
-                    seekerProfile.city,
-                    chosenType
-                  ).catch((err) => {
-                    showToast(extractSafeErrorMessage(err, 'تم إنشاء الحساب، وتأكد من نشر Firestore Rules.'), 'info');
-                  });
-                  showToast('تم إنشاء حسابك وتسجيل الدخول بنجاح');
-                  handleNavigate('home');
-                }
-              });
-            }}
-            onResetPassword={async (email) => {
-              const sent = await resetPasswordByEmail(email);
-              if (sent) {
-                showToast('تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك', 'info');
-              }
-              return sent;
-            }}
-            onSignOut={() => {
-              void signOutUser().then(() => {
-                showToast('تم تسجيل الخروج بنجاح', 'info');
-              });
-            }}
-            onClearAuthError={clearAuthError}
-            onRefreshCloud={() => void refreshCloudData()}
-            activeRoles={activeRoles}
-            notifications={notifications}
-            applicationsCount={applications.length}
-            favoriteJobsCount={favoriteJobIds.length}
-            orders={orders}
-            applications={applications}
-            onToggleRole={handleToggleRole}
-            onMarkAllRead={handleMarkAllRead}
-            onMarkRead={handleMarkRead}
-            onNavigate={(tab, options) => handleNavigate(tab, options)}
-            onReplaySplash={() => setShowSplash(true)}
+            onBack={() => setShowAdminView(false)}
+            onToast={showToast}
           />
+        ) : (
+          <>
+            {activeTab === 'home' && (
+              <HomePage
+                posts={posts}
+                jobs={jobs}
+                products={products}
+                stores={stores}
+                deliveries={deliveries}
+                favoriteJobIds={favoriteJobIds}
+                likedPostIds={likedPostIds}
+                isSignedIn={Boolean(user)}
+                postsHasMore={postsHasMore}
+                postsLoadingMore={postsLoadingMore}
+                onLoadMorePosts={handleLoadMorePosts}
+                onCreatePost={handleCreatePost}
+                onToggleLikePost={handleToggleLikePost}
+                onToggleFavoriteJob={handleToggleFavoriteJob}
+                onAddToCart={handleAddToCart}
+                onNavigate={handleNavigate}
+              />
+            )}
+
+            {activeTab === 'jobs' && (
+              <JobsPage
+                key={jobsMountKey}
+                jobs={jobs}
+                favoriteJobIds={favoriteJobIds}
+                applications={applications}
+                seekerProfile={seekerProfile}
+                jobsHasMore={jobsHasMore}
+                jobsLoadingMore={jobsLoadingMore}
+                onLoadMoreJobs={handleLoadMoreJobs}
+                initialSubTab={jobsInitialSubTab}
+                initialSearch={jobsInitialSearch}
+                initialJobId={jobsInitialJobId}
+                onToggleFavoriteJob={handleToggleFavoriteJob}
+                onApplyJob={handleApplyJob}
+                onCreateJob={handleCreateJob}
+                onSaveSeekerProfile={handleSaveSeekerProfile}
+                isSignedIn={Boolean(user)}
+                isWorker={accountType === 'worker' || activeRoles.includes('job_seeker')}
+                workerCity={userCity || seekerProfile.city}
+                workerJobType={userJobSpecialty || seekerProfile.jobSpecialty || WORKER_JOB_TYPES[0]}
+                onSaveWorkerPreferences={handleSaveWorkerPreferences}
+                onGoToAccount={() => handleNavigate('account')}
+              />
+            )}
+
+            {activeTab === 'market' && (
+              <MarketPage
+                key={marketMountKey}
+                products={products}
+                stores={stores}
+                cart={cart}
+                orders={orders}
+                productsHasMore={productsHasMore}
+                productsLoadingMore={productsLoadingMore}
+                onLoadMoreProducts={handleLoadMoreProducts}
+                initialStoreId={marketInitialStoreId}
+                onAddToCart={handleAddToCart}
+                onUpdateCartQty={handleUpdateCartQty}
+                onPlaceOrder={handlePlaceOrder}
+                onCreateProduct={handleCreateProduct}
+              />
+            )}
+
+            {activeTab === 'delivery' && (
+              <DeliveryPage
+                deliveries={deliveries}
+                couriers={couriers}
+                currentUserName={seekerProfile.fullName || user?.displayName || ''}
+                onCreateDelivery={handleCreateDelivery}
+                onAcceptBid={handleAcceptBid}
+                onSubmitBid={handleSubmitBid}
+              />
+            )}
+
+            {activeTab === 'account' && (
+              <AccountPage
+                userName={seekerProfile.fullName || user?.displayName || ''}
+                user={user}
+                authLoading={authLoading}
+                authError={authError}
+                accountType={accountType}
+                verificationStatus={verificationStatus}
+                verificationNote={verificationNote}
+                cloudConnected={cloudConnected}
+                cloudSyncing={cloudSyncing}
+                cloudSyncedStats={{
+                  jobs: jobs.length,
+                  products: products.length,
+                  deliveries: deliveries.length,
+                }}
+                onSignInEmail={(email, password) => {
+                  void signInWithEmail(email, password).then((signedIn) => {
+                    if (signedIn) {
+                      showToast('تم تسجيل الدخول بنجاح');
+                      handleNavigate('home');
+                    }
+                  });
+                }}
+                onSignUpEmail={handleSignUpWithDocs}
+                onResubmitDocs={handleResubmitVerificationDocs}
+                onResetPassword={async (email) => {
+                  const sent = await resetPasswordByEmail(email);
+                  if (sent) {
+                    showToast('تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك', 'info');
+                  }
+                  return sent;
+                }}
+                onSignOut={() => {
+                  void signOutUser().then(() => {
+                    showToast('تم تسجيل الخروج بنجاح', 'info');
+                  });
+                }}
+                onClearAuthError={clearAuthError}
+                onRefreshCloud={() => void refreshCloudData()}
+                activeRoles={activeRoles}
+                notifications={notifications}
+                applicationsCount={applications.length}
+                favoriteJobsCount={favoriteJobIds.length}
+                orders={orders}
+                applications={applications}
+                onToggleRole={handleToggleRole}
+                onSelectSingleRole={handleSelectSingleRole}
+                onOpenAdminPage={() => {
+                  setShowAdminView(true);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onMarkAllRead={handleMarkAllRead}
+                onMarkRead={handleMarkRead}
+                onNavigate={(tab, options) => handleNavigate(tab, options)}
+                onReplaySplash={() => setShowSplash(true)}
+              />
+            )}
+          </>
         )}
       </main>
 

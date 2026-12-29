@@ -44,6 +44,31 @@ export interface JobSeekerProfile {
   cvSummary: string;
   cvFileName?: string;
   hasOptionalPhoto: boolean;
+  jobSpecialty?: string;
+}
+
+export type SingleAccountType = 'worker' | 'employer' | 'seller' | 'buyer' | 'delivery';
+
+export type VerificationStatus = 'pending' | 'approved' | 'rejected';
+
+export interface VerificationRequestRecord {
+  uid: string;
+  fullName: string;
+  email: string;
+  accountType: SingleAccountType;
+  city: string;
+  jobSpecialty: string;
+  nationalIdUrl?: string;
+  nationalIdData?: string;
+  nationalIdFileName: string;
+  criminalRecordUrl?: string;
+  criminalRecordData?: string;
+  criminalRecordFileName?: string;
+  status: VerificationStatus;
+  rejectionReason?: string;
+  reviewedBy?: string;
+  submittedAt: string;
+  reviewedAt?: string;
 }
 
 export interface JobApplication {

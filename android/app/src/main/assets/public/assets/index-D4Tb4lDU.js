@@ -11406,6 +11406,28 @@ var CircleCheck = createLucideIcon("circle-check", [["circle", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CircleX = createLucideIcon("circle-x", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "m15 9-6 6",
+		key: "1uzhvr"
+	}],
+	["path", {
+		d: "m9 9 6 6",
+		key: "z0biqf"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Clock = createLucideIcon("clock", [["path", {
 	d: "M12 6v6l4 2",
 	key: "mmk7yg"
@@ -11445,6 +11467,32 @@ var Cloud = createLucideIcon("cloud", [["path", {
 	d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
 	key: "p7xjir"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileImage = createLucideIcon("file-image", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["circle", {
+		cx: "10",
+		cy: "12",
+		r: "2",
+		key: "737tya"
+	}],
+	["path", {
+		d: "m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22",
+		key: "wt3hpn"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11624,6 +11672,26 @@ var LogOut = createLucideIcon("log-out", [
 	["path", {
 		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
 		key: "1uf3rs"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MailCheck = createLucideIcon("mail-check", [
+	["path", {
+		d: "M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8",
+		key: "12jkf8"
+	}],
+	["path", {
+		d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7",
+		key: "1ocrg3"
+	}],
+	["path", {
+		d: "m16 19 2 2 4-4",
+		key: "1b14m6"
 	}]
 ]);
 /**
@@ -11928,6 +11996,26 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 	["path", {
 		d: "M12 17h.01",
 		key: "p32p05"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Upload = createLucideIcon("upload", [
+	["path", {
+		d: "M12 3v12",
+		key: "1x0j5s"
+	}],
+	["path", {
+		d: "m17 8-5-5-5 5",
+		key: "7q97r8"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
 	}]
 ]);
 /**
@@ -14363,7 +14451,7 @@ function isVersionServiceProvider(provider) {
 	return provider.getComponent()?.type === "VERSION";
 }
 var name$r = "@firebase/app";
-var version$1 = "0.16.8";
+var version$1$1 = "0.16.8";
 /**
 * @license
 * Copyright 2019 Google LLC
@@ -14406,7 +14494,7 @@ var name$5 = "@firebase/storage";
 var name$4 = "@firebase/storage-compat";
 var name$3 = "@firebase/firestore";
 var name$2 = "@firebase/ai";
-var name$1 = "@firebase/firestore-compat";
+var name$1$1 = "@firebase/firestore-compat";
 var name$10 = "firebase";
 var version$2 = "13.5.0";
 /**
@@ -14457,7 +14545,7 @@ var PLATFORM_LOG_STRING = {
 	[name$5]: "fire-gcs",
 	[name$4]: "fire-gcs-compat",
 	[name$3]: "fire-fst",
-	[name$1]: "fire-fst-compat",
+	[name$1$1]: "fire-fst-compat",
 	[name$2]: "fire-vertex",
 	"fire-js": "fire-js",
 	[name$10]: "fire-js-all"
@@ -15064,8 +15152,8 @@ function getEarliestHeartbeatIdx(heartbeats) {
 function registerCoreComponents(variant) {
 	_registerComponent(new Component("platform-logger", (container) => new PlatformLoggerServiceImpl(container), "PRIVATE"));
 	_registerComponent(new Component("heartbeat", (container) => new HeartbeatServiceImpl(container), "PRIVATE"));
-	registerVersion(name$r, version$1, variant);
-	registerVersion(name$r, version$1, "esm2020");
+	registerVersion(name$r, version$1$1, variant);
+	registerVersion(name$r, version$1$1, "esm2020");
 	registerVersion("fire-js", "");
 }
 /**
@@ -18000,6 +18088,9 @@ async function signInWithPassword(auth, request) {
 async function sendOobCode(auth, request) {
 	return _performApiRequest(auth, "POST", "/v1/accounts:sendOobCode", _addTidIfNecessary(auth, request));
 }
+async function sendEmailVerification$1(auth, request) {
+	return sendOobCode(auth, request);
+}
 async function sendPasswordResetEmail$1(auth, request) {
 	return sendOobCode(auth, request);
 }
@@ -19648,6 +19739,46 @@ function signInWithEmailAndPassword(auth, email, password) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+/**
+* Sends a verification email to a user.
+*
+* @remarks
+* The verification process is completed by calling {@link applyActionCode}.
+*
+* @example
+* ```javascript
+* const actionCodeSettings = {
+*   url: 'https://www.example.com/?email=user@example.com',
+*   iOS: {
+*      bundleId: 'com.example.ios'
+*   },
+*   android: {
+*     packageName: 'com.example.android',
+*     installApp: true,
+*     minimumVersion: '12'
+*   },
+*   handleCodeInApp: true
+* };
+* await sendEmailVerification(user, actionCodeSettings);
+* // Obtain code from the user.
+* await applyActionCode(auth, code);
+* ```
+*
+* @param user - The user.
+* @param actionCodeSettings - The {@link ActionCodeSettings}.
+*
+* @public
+*/
+async function sendEmailVerification(user, actionCodeSettings) {
+	const userInternal = getModularInstance(user);
+	const request = {
+		requestType: "VERIFY_EMAIL",
+		idToken: await user.getIdToken()
+	};
+	if (actionCodeSettings) _setActionCodeSettingsOnRequest(userInternal.auth, request, actionCodeSettings);
+	const { email } = await sendEmailVerification$1(userInternal.auth, request);
+	if (email !== user.email) await user.reload();
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -22584,8 +22715,8 @@ var TotpSecret = class TotpSecret {
 function _isEmptyString(input) {
 	return typeof input === "undefined" || input?.length === 0;
 }
-var name = "@firebase/auth";
-var version = "1.13.13";
+var name$1 = "@firebase/auth";
+var version$1 = "1.13.13";
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -22699,8 +22830,8 @@ function registerAuth(clientPlatform) {
 	_registerComponent(new Component("auth-internal", (container) => {
 		return ((auth) => new AuthInterop(auth))(_castAuth(container.getProvider("auth").getImmediate()));
 	}, "PRIVATE").setInstantiationMode("EXPLICIT"));
-	registerVersion(name, version, getVersionForPlatform(clientPlatform));
-	registerVersion(name, version, "esm2020");
+	registerVersion(name$1, version$1, getVersionForPlatform(clientPlatform));
+	registerVersion(name$1, version$1, "esm2020");
 }
 /**
 * @license
@@ -23287,7 +23418,7 @@ SPDX-License-Identifier: Apache-2.0
 var XhrIo;
 var WebChannel;
 var EventType;
-var ErrorCode;
+var ErrorCode$1;
 var Stat;
 var Event;
 var getStatEventTarget;
@@ -25351,7 +25482,7 @@ var createWebChannelTransport;
 	ub.NO_ERROR = 0;
 	ub.TIMEOUT = 8;
 	ub.HTTP_ERROR = 6;
-	ErrorCode = webchannel_blob_es2018.ErrorCode = ub;
+	ErrorCode$1 = webchannel_blob_es2018.ErrorCode = ub;
 	vb.COMPLETE = "complete";
 	EventType = webchannel_blob_es2018.EventType = vb;
 	fb.EventType = H;
@@ -39263,14 +39394,14 @@ var __PRIVATE_WebChannelConnection = class __PRIVATE_WebChannelConnection extend
 			o.setWithCredentials(true), o.listenOnce(EventType.COMPLETE, () => {
 				try {
 					switch (o.getLastErrorCode()) {
-						case ErrorCode.NO_ERROR:
+						case ErrorCode$1.NO_ERROR:
 							const t = o.getResponseJson();
 							_t(Ar, `XHR for RPC '${e}' ${s} received:`, JSON.stringify(t)), i(t);
 							break;
-						case ErrorCode.TIMEOUT:
+						case ErrorCode$1.TIMEOUT:
 							_t(Ar, `RPC '${e}' ${s} timed out`), _(new J(K.DEADLINE_EXCEEDED, "Request time out"));
 							break;
-						case ErrorCode.HTTP_ERROR:
+						case ErrorCode$1.HTTP_ERROR:
 							const n = o.getStatus();
 							if (_t(Ar, `RPC '${e}' ${s} failed with status:`, n, "response text:", o.getResponseText()), n > 0) {
 								let e = o.getResponseJson();
@@ -51789,28 +51920,6 @@ var JOB_CATEGORIES = [
 	"إدارة ومحاسبة",
 	"خدمات وتوصيل"
 ];
-var ROLE_LABELS = {
-	job_seeker: {
-		title: "باحث عن عمل",
-		summary: "إنشاء ملف مهني والتقديم على الوظائف"
-	},
-	employer: {
-		title: "صاحب عمل",
-		summary: "نشر إعلانات وظائف براتب واضح"
-	},
-	seller: {
-		title: "بائع / صاحب متجر",
-		summary: "عرض المنتجات وإدارة الطلبات"
-	},
-	buyer: {
-		title: "مشتري",
-		summary: "تصفح السوق والدفع عند الاستلام"
-	},
-	courier: {
-		title: "مندوب توصيل",
-		summary: "تقديم عروض أسعار للتوصيل بالموتوسيكل"
-	}
-};
 var PLATFORM_FEES = {
 	jobSeekerOneTimeFeeEgp: 20,
 	employerPerPostFeeEgp: 20,
@@ -51827,8 +51936,91 @@ var EMPTY_SEEKER_PROFILE = {
 	experience: "",
 	qualification: "",
 	cvSummary: "",
-	hasOptionalPhoto: false
+	hasOptionalPhoto: false,
+	jobSpecialty: "سياحة وفنادق"
 };
+var SOUTH_SINAI_CITY_OPTIONS = [
+	{
+		value: "شرم الشيخ",
+		label: "شرم الشيخ (Sharm)"
+	},
+	{
+		value: "دهب",
+		label: "دهب (Dahab)"
+	},
+	{
+		value: "نويبع",
+		label: "نويبع (Nuweiba)"
+	},
+	{
+		value: "طور سيناء",
+		label: "طور سيناء (El Tor)"
+	},
+	{
+		value: "طابا",
+		label: "طابا (Taba)"
+	}
+];
+var WORKER_JOB_TYPES = JOB_CATEGORIES.filter((c) => c !== "الكل");
+var ACCOUNT_TYPE_OPTIONS = [
+	{
+		value: "worker",
+		role: "job_seeker",
+		title: "عامل / باحث عن عمل",
+		englishLabel: "Worker",
+		summary: "استعراض وظائف قريبة منك والتقديم عليها",
+		requiresFish: true
+	},
+	{
+		value: "employer",
+		role: "employer",
+		title: "صاحب عمل",
+		englishLabel: "Employer",
+		summary: "نشر إعلانات وظائف حسب المدينة ونوع الوظيفة",
+		requiresFish: false
+	},
+	{
+		value: "seller",
+		role: "seller",
+		title: "بائع / صاحب متجر",
+		englishLabel: "Seller",
+		summary: "عرض المنتجات وإدارة الطلبات",
+		requiresFish: false
+	},
+	{
+		value: "buyer",
+		role: "buyer",
+		title: "مشتري",
+		englishLabel: "Buyer",
+		summary: "تصفح السوق والدفع عند الاستلام",
+		requiresFish: false
+	},
+	{
+		value: "delivery",
+		role: "courier",
+		title: "مندوب توصيل",
+		englishLabel: "Delivery",
+		summary: "تقديم عروض أسعار للتوصيل بالموتوسيكل",
+		requiresFish: true
+	}
+];
+function accountTypeToRole(type) {
+	const match = ACCOUNT_TYPE_OPTIONS.find((opt) => opt.value === type);
+	return match ? match.role : "buyer";
+}
+function roleToAccountType(role) {
+	const match = ACCOUNT_TYPE_OPTIONS.find((opt) => opt.role === role);
+	return match ? match.value : "buyer";
+}
+function getAccountTypeLabel(type) {
+	const match = ACCOUNT_TYPE_OPTIONS.find((opt) => opt.value === type);
+	if (match) return match.title;
+	if (type === "client") return "عميل";
+	return "عضو فرصة";
+}
+function requiresCriminalRecord(type) {
+	return type === "worker" || type === "delivery";
+}
 // src/lib/format.ts
 function formatEgp(amount) {
 	return `${new Intl.NumberFormat("ar-EG").format(amount)} ج.م`;
@@ -51836,21 +52028,2143 @@ function formatEgp(amount) {
 function createId(prefix) {
 	return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
+// node_modules/@firebase/storage/dist/index.esm.js
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Constants used in the Firebase Storage library.
+*/
+/**
+* Domain name for firebase storage.
+*/
+var DEFAULT_HOST = "firebasestorage.googleapis.com";
+/**
+* The key in Firebase config json for the storage bucket.
+*/
+var CONFIG_STORAGE_BUCKET_KEY = "storageBucket";
+/**
+* 2 minutes
+*
+* The timeout for all operations except upload.
+*/
+var DEFAULT_MAX_OPERATION_RETRY_TIME = 12e4;
+/**
+* 10 minutes
+*
+* The timeout for upload.
+*/
+var DEFAULT_MAX_UPLOAD_RETRY_TIME = 6e5;
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* An error returned by the Firebase Storage SDK.
+* @public
+*/
+var StorageError = class StorageError extends FirebaseError {
+	/**
+	* @param code - A `StorageErrorCode` string to be prefixed with 'storage/' and
+	*  added to the end of the message.
+	* @param message  - Error message.
+	* @param status_ - Corresponding HTTP Status Code
+	*/
+	constructor(code, message, status_ = 0) {
+		super(prependCode(code), `Firebase Storage: ${message} (${prependCode(code)})`);
+		this.status_ = status_;
+		/**
+		* Stores custom error data unique to the `StorageError`.
+		*/
+		this.customData = { serverResponse: null };
+		this._baseMessage = this.message;
+		Object.setPrototypeOf(this, StorageError.prototype);
+	}
+	get status() {
+		return this.status_;
+	}
+	set status(status) {
+		this.status_ = status;
+	}
+	/**
+	* Compares a `StorageErrorCode` against this error's code, filtering out the prefix.
+	*/
+	_codeEquals(code) {
+		return prependCode(code) === this.code;
+	}
+	/**
+	* Optional response message that was added by the server.
+	*/
+	get serverResponse() {
+		return this.customData.serverResponse;
+	}
+	set serverResponse(serverResponse) {
+		this.customData.serverResponse = serverResponse;
+		if (this.customData.serverResponse) this.message = `${this._baseMessage}\n${this.customData.serverResponse}`;
+		else this.message = this._baseMessage;
+	}
+};
+/**
+* @public
+* Error codes that can be attached to `StorageError` objects.
+*/
+var StorageErrorCode;
+(function(StorageErrorCode) {
+	StorageErrorCode["UNKNOWN"] = "unknown";
+	StorageErrorCode["OBJECT_NOT_FOUND"] = "object-not-found";
+	StorageErrorCode["BUCKET_NOT_FOUND"] = "bucket-not-found";
+	StorageErrorCode["PROJECT_NOT_FOUND"] = "project-not-found";
+	StorageErrorCode["QUOTA_EXCEEDED"] = "quota-exceeded";
+	StorageErrorCode["UNAUTHENTICATED"] = "unauthenticated";
+	StorageErrorCode["UNAUTHORIZED"] = "unauthorized";
+	StorageErrorCode["UNAUTHORIZED_APP"] = "unauthorized-app";
+	StorageErrorCode["RETRY_LIMIT_EXCEEDED"] = "retry-limit-exceeded";
+	StorageErrorCode["INVALID_CHECKSUM"] = "invalid-checksum";
+	StorageErrorCode["CANCELED"] = "canceled";
+	StorageErrorCode["INVALID_EVENT_NAME"] = "invalid-event-name";
+	StorageErrorCode["INVALID_URL"] = "invalid-url";
+	StorageErrorCode["INVALID_DEFAULT_BUCKET"] = "invalid-default-bucket";
+	StorageErrorCode["NO_DEFAULT_BUCKET"] = "no-default-bucket";
+	StorageErrorCode["CANNOT_SLICE_BLOB"] = "cannot-slice-blob";
+	StorageErrorCode["SERVER_FILE_WRONG_SIZE"] = "server-file-wrong-size";
+	StorageErrorCode["NO_DOWNLOAD_URL"] = "no-download-url";
+	StorageErrorCode["INVALID_ARGUMENT"] = "invalid-argument";
+	StorageErrorCode["INVALID_ARGUMENT_COUNT"] = "invalid-argument-count";
+	StorageErrorCode["APP_DELETED"] = "app-deleted";
+	StorageErrorCode["INVALID_ROOT_OPERATION"] = "invalid-root-operation";
+	StorageErrorCode["INVALID_FORMAT"] = "invalid-format";
+	StorageErrorCode["INTERNAL_ERROR"] = "internal-error";
+	StorageErrorCode["UNSUPPORTED_ENVIRONMENT"] = "unsupported-environment";
+})(StorageErrorCode || (StorageErrorCode = {}));
+function prependCode(code) {
+	return "storage/" + code;
+}
+function unknown() {
+	return new StorageError(StorageErrorCode.UNKNOWN, "An unknown error occurred, please check the error payload for server response.");
+}
+function objectNotFound(path) {
+	return new StorageError(StorageErrorCode.OBJECT_NOT_FOUND, "Object '" + path + "' does not exist.");
+}
+function quotaExceeded(bucket) {
+	return new StorageError(StorageErrorCode.QUOTA_EXCEEDED, "Quota for bucket '" + bucket + "' exceeded, please view quota on https://firebase.google.com/pricing/.");
+}
+function unauthenticated() {
+	return new StorageError(StorageErrorCode.UNAUTHENTICATED, "User is not authenticated, please authenticate using Firebase Authentication and try again.");
+}
+function unauthorizedApp() {
+	return new StorageError(StorageErrorCode.UNAUTHORIZED_APP, "This app does not have permission to access Firebase Storage on this project.");
+}
+function unauthorized(path) {
+	return new StorageError(StorageErrorCode.UNAUTHORIZED, "User does not have permission to access '" + path + "'.");
+}
+function retryLimitExceeded() {
+	return new StorageError(StorageErrorCode.RETRY_LIMIT_EXCEEDED, "Max retry time for operation exceeded, please try again.");
+}
+function canceled() {
+	return new StorageError(StorageErrorCode.CANCELED, "User canceled the upload/download.");
+}
+function invalidUrl(url) {
+	return new StorageError(StorageErrorCode.INVALID_URL, "Invalid URL '" + url + "'.");
+}
+function invalidDefaultBucket(bucket) {
+	return new StorageError(StorageErrorCode.INVALID_DEFAULT_BUCKET, "Invalid default bucket '" + bucket + "'.");
+}
+function noDefaultBucket() {
+	return new StorageError(StorageErrorCode.NO_DEFAULT_BUCKET, "No default bucket found. Did you set the 'storageBucket' property when initializing the app?");
+}
+function cannotSliceBlob() {
+	return new StorageError(StorageErrorCode.CANNOT_SLICE_BLOB, "Cannot slice blob for upload. Please retry the upload.");
+}
+function noDownloadURL() {
+	return new StorageError(StorageErrorCode.NO_DOWNLOAD_URL, "The given file does not have any download URLs.");
+}
+function missingPolyFill(polyFill) {
+	return new StorageError(StorageErrorCode.UNSUPPORTED_ENVIRONMENT, `${polyFill} is missing. Make sure to install the required polyfills. See https://firebase.google.com/docs/web/environments-js-sdk#polyfills for more information.`);
+}
+/**
+* @internal
+*/
+function invalidArgument(message) {
+	return new StorageError(StorageErrorCode.INVALID_ARGUMENT, message);
+}
+function appDeleted() {
+	return new StorageError(StorageErrorCode.APP_DELETED, "The Firebase app was deleted.");
+}
+/**
+* @param name - The name of the operation that was invalid.
+*
+* @internal
+*/
+function invalidRootOperation(name) {
+	return new StorageError(StorageErrorCode.INVALID_ROOT_OPERATION, "The operation '" + name + "' cannot be performed on a root reference, create a non-root reference using child, such as .child('file.png').");
+}
+/**
+* @param format - The format that was not valid.
+* @param message - A message describing the format violation.
+*/
+function invalidFormat(format, message) {
+	return new StorageError(StorageErrorCode.INVALID_FORMAT, "String does not match format '" + format + "': " + message);
+}
+/**
+* @param message - A message describing the internal error.
+*/
+function internalError(message) {
+	throw new StorageError(StorageErrorCode.INTERNAL_ERROR, "Internal error: " + message);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Functionality related to the parsing/composition of bucket/
+* object location.
+*/
+/**
+* Firebase Storage location data.
+*
+* @internal
+*/
+var Location = class Location {
+	constructor(bucket, path) {
+		this.bucket = bucket;
+		this.path_ = path;
+	}
+	get path() {
+		return this.path_;
+	}
+	get isRoot() {
+		return this.path.length === 0;
+	}
+	fullServerUrl() {
+		const encode = encodeURIComponent;
+		return "/b/" + encode(this.bucket) + "/o/" + encode(this.path);
+	}
+	bucketOnlyServerUrl() {
+		return "/b/" + encodeURIComponent(this.bucket) + "/o";
+	}
+	static makeFromBucketSpec(bucketString, host) {
+		let bucketLocation;
+		try {
+			bucketLocation = Location.makeFromUrl(bucketString, host);
+		} catch (e) {
+			return new Location(bucketString, "");
+		}
+		if (bucketLocation.path === "") return bucketLocation;
+		else throw invalidDefaultBucket(bucketString);
+	}
+	static makeFromUrl(url, host) {
+		let location = null;
+		const bucketDomain = "([A-Za-z0-9.\\-_]+)";
+		function gsModify(loc) {
+			if (loc.path.charAt(loc.path.length - 1) === "/") loc.path_ = loc.path_.slice(0, -1);
+		}
+		const gsRegex = new RegExp("^gs://" + bucketDomain + "(/(.*))?$", "i");
+		const gsIndices = {
+			bucket: 1,
+			path: 3
+		};
+		function httpModify(loc) {
+			loc.path_ = decodeURIComponent(loc.path);
+		}
+		const version = "v[A-Za-z0-9_]+";
+		const firebaseStorageHost = host.replace(/[.]/g, "\\.");
+		const firebaseStorageRegExp = new RegExp(`^https?://${firebaseStorageHost}/${version}/b/${bucketDomain}/o(/([^?#]*).*)?$`, "i");
+		const firebaseStorageIndices = {
+			bucket: 1,
+			path: 3
+		};
+		const cloudStorageRegExp = new RegExp(`^https?://${host === DEFAULT_HOST ? "(?:storage.googleapis.com|storage.cloud.google.com)" : host}/${bucketDomain}/([^?#]*)`, "i");
+		const groups = [
+			{
+				regex: gsRegex,
+				indices: gsIndices,
+				postModify: gsModify
+			},
+			{
+				regex: firebaseStorageRegExp,
+				indices: firebaseStorageIndices,
+				postModify: httpModify
+			},
+			{
+				regex: cloudStorageRegExp,
+				indices: {
+					bucket: 1,
+					path: 2
+				},
+				postModify: httpModify
+			}
+		];
+		for (let i = 0; i < groups.length; i++) {
+			const group = groups[i];
+			const captures = group.regex.exec(url);
+			if (captures) {
+				const bucketValue = captures[group.indices.bucket];
+				let pathValue = captures[group.indices.path];
+				if (!pathValue) pathValue = "";
+				location = new Location(bucketValue, pathValue);
+				group.postModify(location);
+				break;
+			}
+		}
+		if (location == null) throw invalidUrl(url);
+		return location;
+	}
+};
+/**
+* A request whose promise always fails.
+*/
+var FailRequest = class {
+	constructor(error) {
+		this.promise_ = Promise.reject(error);
+	}
+	/** @inheritDoc */
+	getPromise() {
+		return this.promise_;
+	}
+	/** @inheritDoc */
+	cancel(_appDelete = false) {}
+};
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Accepts a callback for an action to perform (`doRequest`),
+* and then a callback for when the backoff has completed (`backoffCompleteCb`).
+* The callback sent to start requires an argument to call (`onRequestComplete`).
+* When `start` calls `doRequest`, it passes a callback for when the request has
+* completed, `onRequestComplete`. Based on this, the backoff continues, with
+* another call to `doRequest` and the above loop continues until the timeout
+* is hit, or a successful response occurs.
+* @description
+* @param doRequest Callback to perform request
+* @param backoffCompleteCb Callback to call when backoff has been completed
+*/
+function start(doRequest, backoffCompleteCb, timeout) {
+	let waitSeconds = 1;
+	let retryTimeoutId = null;
+	let globalTimeoutId = null;
+	let hitTimeout = false;
+	let cancelState = 0;
+	function canceled() {
+		return cancelState === 2;
+	}
+	let triggeredCallback = false;
+	function triggerCallback(...args) {
+		if (!triggeredCallback) {
+			triggeredCallback = true;
+			backoffCompleteCb.apply(null, args);
+		}
+	}
+	function callWithDelay(millis) {
+		retryTimeoutId = setTimeout(() => {
+			retryTimeoutId = null;
+			doRequest(responseHandler, canceled());
+		}, millis);
+	}
+	function clearGlobalTimeout() {
+		if (globalTimeoutId) clearTimeout(globalTimeoutId);
+	}
+	function responseHandler(success, ...args) {
+		if (triggeredCallback) {
+			clearGlobalTimeout();
+			return;
+		}
+		if (success) {
+			clearGlobalTimeout();
+			triggerCallback.call(null, success, ...args);
+			return;
+		}
+		if (canceled() || hitTimeout) {
+			clearGlobalTimeout();
+			triggerCallback.call(null, success, ...args);
+			return;
+		}
+		if (waitSeconds < 64) waitSeconds *= 2;
+		let waitMillis;
+		if (cancelState === 1) {
+			cancelState = 2;
+			waitMillis = 0;
+		} else waitMillis = (waitSeconds + Math.random()) * 1e3;
+		callWithDelay(waitMillis);
+	}
+	let stopped = false;
+	function stop(wasTimeout) {
+		if (stopped) return;
+		stopped = true;
+		clearGlobalTimeout();
+		if (triggeredCallback) return;
+		if (retryTimeoutId !== null) {
+			if (!wasTimeout) cancelState = 2;
+			clearTimeout(retryTimeoutId);
+			callWithDelay(0);
+		} else if (!wasTimeout) cancelState = 1;
+	}
+	callWithDelay(0);
+	globalTimeoutId = setTimeout(() => {
+		hitTimeout = true;
+		stop(true);
+	}, timeout);
+	return stop;
+}
+/**
+* Stops the retry loop from repeating.
+* If the function is currently "in between" retries, it is invoked immediately
+* with the second parameter as "true". Otherwise, it will be invoked once more
+* after the current invocation finishes iff the current invocation would have
+* triggered another retry.
+*/
+function stop(id) {
+	id(false);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function isJustDef(p) {
+	return p !== void 0;
+}
+function isNonArrayObject(p) {
+	return typeof p === "object" && !Array.isArray(p);
+}
+function isString(p) {
+	return typeof p === "string" || p instanceof String;
+}
+function isNativeBlob(p) {
+	return isNativeBlobDefined() && p instanceof Blob;
+}
+function isNativeBlobDefined() {
+	return typeof Blob !== "undefined";
+}
+function validateNumber(argument, minValue, maxValue, value) {
+	if (value < minValue) throw invalidArgument(`Invalid value for '${argument}'. Expected ${minValue} or greater.`);
+	if (value > maxValue) throw invalidArgument(`Invalid value for '${argument}'. Expected ${maxValue} or less.`);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function makeUrl(urlPart, host, protocol) {
+	let origin = host;
+	if (protocol == null) origin = `https://${host}`;
+	return `${protocol}://${origin}/v0${urlPart}`;
+}
+function makeQueryString(params) {
+	const encode = encodeURIComponent;
+	let queryPart = "?";
+	for (const key in params) if (params.hasOwnProperty(key)) {
+		const nextPart = encode(key) + "=" + encode(params[key]);
+		queryPart = queryPart + nextPart + "&";
+	}
+	queryPart = queryPart.slice(0, -1);
+	return queryPart;
+}
+/**
+* Error codes for requests made by the XhrIo wrapper.
+*/
+var ErrorCode;
+(function(ErrorCode) {
+	ErrorCode[ErrorCode["NO_ERROR"] = 0] = "NO_ERROR";
+	ErrorCode[ErrorCode["NETWORK_ERROR"] = 1] = "NETWORK_ERROR";
+	ErrorCode[ErrorCode["ABORT"] = 2] = "ABORT";
+})(ErrorCode || (ErrorCode = {}));
+/**
+* @license
+* Copyright 2022 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Checks the status code to see if the action should be retried.
+*
+* @param status Current HTTP status code returned by server.
+* @param additionalRetryCodes additional retry codes to check against
+*/
+function isRetryStatusCode(status, additionalRetryCodes) {
+	const isFiveHundredCode = status >= 500 && status < 600;
+	const isExtraRetryCode = [408, 429].indexOf(status) !== -1;
+	const isAdditionalRetryCode = additionalRetryCodes.indexOf(status) !== -1;
+	return isFiveHundredCode || isExtraRetryCode || isAdditionalRetryCode;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Defines methods used to actually send HTTP requests from
+* abstract representations.
+*/
+/**
+* Handles network logic for all Storage Requests, including error reporting and
+* retries with backoff.
+*
+* @param I - the type of the backend's network response.
+* @param - O the output type used by the rest of the SDK. The conversion
+* happens in the specified `callback_`.
+*/
+var NetworkRequest = class {
+	constructor(url_, method_, headers_, body_, successCodes_, additionalRetryCodes_, callback_, errorCallback_, timeout_, progressCallback_, connectionFactory_, retry = true, isUsingEmulator = false) {
+		this.url_ = url_;
+		this.method_ = method_;
+		this.headers_ = headers_;
+		this.body_ = body_;
+		this.successCodes_ = successCodes_;
+		this.additionalRetryCodes_ = additionalRetryCodes_;
+		this.callback_ = callback_;
+		this.errorCallback_ = errorCallback_;
+		this.timeout_ = timeout_;
+		this.progressCallback_ = progressCallback_;
+		this.connectionFactory_ = connectionFactory_;
+		this.retry = retry;
+		this.isUsingEmulator = isUsingEmulator;
+		this.pendingConnection_ = null;
+		this.backoffId_ = null;
+		this.canceled_ = false;
+		this.appDelete_ = false;
+		this.promise_ = new Promise((resolve, reject) => {
+			this.resolve_ = resolve;
+			this.reject_ = reject;
+			this.start_();
+		});
+	}
+	/**
+	* Actually starts the retry loop.
+	*/
+	start_() {
+		const doTheRequest = (backoffCallback, canceled) => {
+			if (canceled) {
+				backoffCallback(false, new RequestEndStatus(false, null, true));
+				return;
+			}
+			const connection = this.connectionFactory_();
+			this.pendingConnection_ = connection;
+			const progressListener = (progressEvent) => {
+				const loaded = progressEvent.loaded;
+				const total = progressEvent.lengthComputable ? progressEvent.total : -1;
+				if (this.progressCallback_ !== null) this.progressCallback_(loaded, total);
+			};
+			if (this.progressCallback_ !== null) connection.addUploadProgressListener(progressListener);
+			connection.send(this.url_, this.method_, this.isUsingEmulator, this.body_, this.headers_).then(() => {
+				if (this.progressCallback_ !== null) connection.removeUploadProgressListener(progressListener);
+				this.pendingConnection_ = null;
+				const hitServer = connection.getErrorCode() === ErrorCode.NO_ERROR;
+				const status = connection.getStatus();
+				if (!hitServer || isRetryStatusCode(status, this.additionalRetryCodes_) && this.retry) {
+					backoffCallback(false, new RequestEndStatus(false, null, connection.getErrorCode() === ErrorCode.ABORT));
+					return;
+				}
+				backoffCallback(true, new RequestEndStatus(this.successCodes_.indexOf(status) !== -1, connection));
+			});
+		};
+		/**
+		* @param requestWentThrough - True if the request eventually went
+		*     through, false if it hit the retry limit or was canceled.
+		*/
+		const backoffDone = (requestWentThrough, status) => {
+			const resolve = this.resolve_;
+			const reject = this.reject_;
+			const connection = status.connection;
+			if (status.wasSuccessCode) try {
+				const result = this.callback_(connection, connection.getResponse());
+				if (isJustDef(result)) resolve(result);
+				else resolve();
+			} catch (e) {
+				reject(e);
+			}
+			else if (connection !== null) {
+				const err = unknown();
+				err.serverResponse = connection.getErrorText();
+				if (this.errorCallback_) reject(this.errorCallback_(connection, err));
+				else reject(err);
+			} else if (status.canceled) reject(this.appDelete_ ? appDeleted() : canceled());
+			else reject(retryLimitExceeded());
+		};
+		if (this.canceled_) backoffDone(false, new RequestEndStatus(false, null, true));
+		else this.backoffId_ = start(doTheRequest, backoffDone, this.timeout_);
+	}
+	/** @inheritDoc */
+	getPromise() {
+		return this.promise_;
+	}
+	/** @inheritDoc */
+	cancel(appDelete) {
+		this.canceled_ = true;
+		this.appDelete_ = appDelete || false;
+		if (this.backoffId_ !== null) stop(this.backoffId_);
+		if (this.pendingConnection_ !== null) this.pendingConnection_.abort();
+	}
+};
+/**
+* A collection of information about the result of a network request.
+* @param opt_canceled - Defaults to false.
+*/
+var RequestEndStatus = class {
+	constructor(wasSuccessCode, connection, canceled) {
+		this.wasSuccessCode = wasSuccessCode;
+		this.connection = connection;
+		this.canceled = !!canceled;
+	}
+};
+function addAuthHeader_(headers, authToken) {
+	if (authToken !== null && authToken.length > 0) headers["Authorization"] = "Firebase " + authToken;
+}
+function addVersionHeader_(headers, firebaseVersion) {
+	headers["X-Firebase-Storage-Version"] = "webjs/" + (firebaseVersion ?? "AppManager");
+}
+function addGmpidHeader_(headers, appId) {
+	if (appId) headers["X-Firebase-GMPID"] = appId;
+}
+function addAppCheckHeader_(headers, appCheckToken) {
+	if (appCheckToken !== null) headers["X-Firebase-AppCheck"] = appCheckToken;
+}
+function makeRequest(requestInfo, appId, authToken, appCheckToken, requestFactory, firebaseVersion, retry = true, isUsingEmulator = false) {
+	const queryPart = makeQueryString(requestInfo.urlParams);
+	const url = requestInfo.url + queryPart;
+	const headers = Object.assign({}, requestInfo.headers);
+	addGmpidHeader_(headers, appId);
+	addAuthHeader_(headers, authToken);
+	addVersionHeader_(headers, firebaseVersion);
+	addAppCheckHeader_(headers, appCheckToken);
+	return new NetworkRequest(url, requestInfo.method, headers, requestInfo.body, requestInfo.successCodes, requestInfo.additionalRetryCodes, requestInfo.handler, requestInfo.errorHandler, requestInfo.timeout, requestInfo.progressCallback, requestFactory, retry, isUsingEmulator);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Some methods copied from goog.fs.
+* We don't include goog.fs because it pulls in a bunch of Deferred code that
+* bloats the size of the released binary.
+*/
+function getBlobBuilder() {
+	if (typeof BlobBuilder !== "undefined") return BlobBuilder;
+	else if (typeof WebKitBlobBuilder !== "undefined") return WebKitBlobBuilder;
+	else return;
+}
+/**
+* Concatenates one or more values together and converts them to a Blob.
+*
+* @param args The values that will make up the resulting blob.
+* @return The blob.
+*/
+function getBlob$1(...args) {
+	const BlobBuilder = getBlobBuilder();
+	if (BlobBuilder !== void 0) {
+		const bb = new BlobBuilder();
+		for (let i = 0; i < args.length; i++) bb.append(args[i]);
+		return bb.getBlob();
+	} else if (isNativeBlobDefined()) return new Blob(args);
+	else throw new StorageError(StorageErrorCode.UNSUPPORTED_ENVIRONMENT, "This browser doesn't seem to support creating Blobs");
+}
+/**
+* Slices the blob. The returned blob contains data from the start byte
+* (inclusive) till the end byte (exclusive). Negative indices cannot be used.
+*
+* @param blob The blob to be sliced.
+* @param start Index of the starting byte.
+* @param end Index of the ending byte.
+* @return The blob slice or null if not supported.
+*/
+function sliceBlob(blob, start, end) {
+	if (blob.webkitSlice) return blob.webkitSlice(start, end);
+	else if (blob.mozSlice) return blob.mozSlice(start, end);
+	else if (blob.slice) return blob.slice(start, end);
+	return null;
+}
+/**
+* @license
+* Copyright 2021 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Converts a Base64 encoded string to a binary string. */
+function decodeBase64(encoded) {
+	if (typeof atob === "undefined") throw missingPolyFill("base-64");
+	return atob(encoded);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* An enumeration of the possible string formats for upload.
+* @public
+*/
+var StringFormat = {
+	/**
+	* Indicates the string should be interpreted "raw", that is, as normal text.
+	* The string will be interpreted as UTF-16, then uploaded as a UTF-8 byte
+	* sequence.
+	* Example: The string 'Hello! \\ud83d\\ude0a' becomes the byte sequence
+	* 48 65 6c 6c 6f 21 20 f0 9f 98 8a
+	*/
+	RAW: "raw",
+	/**
+	* Indicates the string should be interpreted as base64-encoded data.
+	* Padding characters (trailing '='s) are optional.
+	* Example: The string 'rWmO++E6t7/rlw==' becomes the byte sequence
+	* ad 69 8e fb e1 3a b7 bf eb 97
+	*/
+	BASE64: "base64",
+	/**
+	* Indicates the string should be interpreted as base64url-encoded data.
+	* Padding characters (trailing '='s) are optional.
+	* Example: The string 'rWmO--E6t7_rlw==' becomes the byte sequence
+	* ad 69 8e fb e1 3a b7 bf eb 97
+	*/
+	BASE64URL: "base64url",
+	/**
+	* Indicates the string is a data URL, such as one obtained from
+	* canvas.toDataURL().
+	* Example: the string 'data:application/octet-stream;base64,aaaa'
+	* becomes the byte sequence
+	* 69 a6 9a
+	* (the content-type "application/octet-stream" is also applied, but can
+	* be overridden in the metadata object).
+	*/
+	DATA_URL: "data_url"
+};
+var StringData = class {
+	constructor(data, contentType) {
+		this.data = data;
+		this.contentType = contentType || null;
+	}
+};
+/**
+* @internal
+*/
+function dataFromString(format, stringData) {
+	switch (format) {
+		case StringFormat.RAW: return new StringData(utf8Bytes_(stringData));
+		case StringFormat.BASE64:
+		case StringFormat.BASE64URL: return new StringData(base64Bytes_(format, stringData));
+		case StringFormat.DATA_URL: return new StringData(dataURLBytes_(stringData), dataURLContentType_(stringData));
+	}
+	throw unknown();
+}
+function utf8Bytes_(value) {
+	const b = [];
+	for (let i = 0; i < value.length; i++) {
+		let c = value.charCodeAt(i);
+		if (c <= 127) b.push(c);
+		else if (c <= 2047) b.push(192 | c >> 6, 128 | c & 63);
+		else if ((c & 64512) === 55296) {
+			if (!(i < value.length - 1 && (value.charCodeAt(i + 1) & 64512) === 56320)) b.push(239, 191, 189);
+			else {
+				const hi = c;
+				const lo = value.charCodeAt(++i);
+				c = 65536 | (hi & 1023) << 10 | lo & 1023;
+				b.push(240 | c >> 18, 128 | c >> 12 & 63, 128 | c >> 6 & 63, 128 | c & 63);
+			}
+		} else if ((c & 64512) === 56320) b.push(239, 191, 189);
+		else b.push(224 | c >> 12, 128 | c >> 6 & 63, 128 | c & 63);
+	}
+	return new Uint8Array(b);
+}
+function percentEncodedBytes_(value) {
+	let decoded;
+	try {
+		decoded = decodeURIComponent(value);
+	} catch (e) {
+		throw invalidFormat(StringFormat.DATA_URL, "Malformed data URL.");
+	}
+	return utf8Bytes_(decoded);
+}
+function base64Bytes_(format, value) {
+	switch (format) {
+		case StringFormat.BASE64: {
+			const hasMinus = value.indexOf("-") !== -1;
+			const hasUnder = value.indexOf("_") !== -1;
+			if (hasMinus || hasUnder) throw invalidFormat(format, "Invalid character '" + (hasMinus ? "-" : "_") + "' found: is it base64url encoded?");
+			break;
+		}
+		case StringFormat.BASE64URL: {
+			const hasPlus = value.indexOf("+") !== -1;
+			const hasSlash = value.indexOf("/") !== -1;
+			if (hasPlus || hasSlash) throw invalidFormat(format, "Invalid character '" + (hasPlus ? "+" : "/") + "' found: is it base64 encoded?");
+			value = value.replace(/-/g, "+").replace(/_/g, "/");
+			break;
+		}
+	}
+	let bytes;
+	try {
+		bytes = decodeBase64(value);
+	} catch (e) {
+		if (e.message.includes("polyfill")) throw e;
+		throw invalidFormat(format, "Invalid character found");
+	}
+	const array = new Uint8Array(bytes.length);
+	for (let i = 0; i < bytes.length; i++) array[i] = bytes.charCodeAt(i);
+	return array;
+}
+var DataURLParts = class {
+	constructor(dataURL) {
+		this.base64 = false;
+		this.contentType = null;
+		const matches = dataURL.match(/^data:([^,]+)?,/);
+		if (matches === null) throw invalidFormat(StringFormat.DATA_URL, "Must be formatted 'data:[<mediatype>][;base64],<data>");
+		const middle = matches[1] || null;
+		if (middle != null) {
+			this.base64 = endsWith(middle, ";base64");
+			this.contentType = this.base64 ? middle.substring(0, middle.length - 7) : middle;
+		}
+		this.rest = dataURL.substring(dataURL.indexOf(",") + 1);
+	}
+};
+function dataURLBytes_(dataUrl) {
+	const parts = new DataURLParts(dataUrl);
+	if (parts.base64) return base64Bytes_(StringFormat.BASE64, parts.rest);
+	else return percentEncodedBytes_(parts.rest);
+}
+function dataURLContentType_(dataUrl) {
+	return new DataURLParts(dataUrl).contentType;
+}
+function endsWith(s, end) {
+	if (!(s.length >= end.length)) return false;
+	return s.substring(s.length - end.length) === end;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @file Provides a Blob-like wrapper for various binary types (including the
+* native Blob type). This makes it possible to upload types like ArrayBuffers,
+* making uploads possible in environments without the native Blob type.
+*/
+/**
+* @param opt_elideCopy - If true, doesn't copy mutable input data
+*     (e.g. Uint8Arrays). Pass true only if you know the objects will not be
+*     modified after this blob's construction.
+*
+* @internal
+*/
+var FbsBlob = class FbsBlob {
+	constructor(data, elideCopy) {
+		let size = 0;
+		let blobType = "";
+		if (isNativeBlob(data)) {
+			this.data_ = data;
+			size = data.size;
+			blobType = data.type;
+		} else if (data instanceof ArrayBuffer) {
+			if (elideCopy) this.data_ = new Uint8Array(data);
+			else {
+				this.data_ = new Uint8Array(data.byteLength);
+				this.data_.set(new Uint8Array(data));
+			}
+			size = this.data_.length;
+		} else if (data instanceof Uint8Array) {
+			if (elideCopy) this.data_ = data;
+			else {
+				this.data_ = new Uint8Array(data.length);
+				this.data_.set(data);
+			}
+			size = data.length;
+		}
+		this.size_ = size;
+		this.type_ = blobType;
+	}
+	size() {
+		return this.size_;
+	}
+	type() {
+		return this.type_;
+	}
+	slice(startByte, endByte) {
+		if (isNativeBlob(this.data_)) {
+			const sliced = sliceBlob(this.data_, startByte, endByte);
+			if (sliced === null) return null;
+			return new FbsBlob(sliced);
+		} else {
+			const slice = new Uint8Array(this.data_.buffer, startByte, endByte - startByte);
+			return new FbsBlob(slice, true);
+		}
+	}
+	static getBlob(...args) {
+		if (isNativeBlobDefined()) {
+			const blobby = args.map((val) => {
+				if (val instanceof FbsBlob) return val.data_;
+				else return val;
+			});
+			return new FbsBlob(getBlob$1.apply(null, blobby));
+		} else {
+			const uint8Arrays = args.map((val) => {
+				if (isString(val)) return dataFromString(StringFormat.RAW, val).data;
+				else return val.data_;
+			});
+			let finalLength = 0;
+			uint8Arrays.forEach((array) => {
+				finalLength += array.byteLength;
+			});
+			const merged = new Uint8Array(finalLength);
+			let index = 0;
+			uint8Arrays.forEach((array) => {
+				for (let i = 0; i < array.length; i++) merged[index++] = array[i];
+			});
+			return new FbsBlob(merged, true);
+		}
+	}
+	uploadData() {
+		return this.data_;
+	}
+};
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Returns the Object resulting from parsing the given JSON, or null if the
+* given string does not represent a JSON object.
+*/
+function jsonObjectOrNull(s) {
+	let obj;
+	try {
+		obj = JSON.parse(s);
+	} catch (e) {
+		return null;
+	}
+	if (isNonArrayObject(obj)) return obj;
+	else return null;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Contains helper methods for manipulating paths.
+*/
+/**
+* @return Null if the path is already at the root.
+*/
+function parent(path) {
+	if (path.length === 0) return null;
+	const index = path.lastIndexOf("/");
+	if (index === -1) return "";
+	return path.slice(0, index);
+}
+function child(path, childPath) {
+	const canonicalChildPath = childPath.split("/").filter((component) => component.length > 0).join("/");
+	if (path.length === 0) return canonicalChildPath;
+	else return path + "/" + canonicalChildPath;
+}
+/**
+* Returns the last component of a path.
+* '/foo/bar' -> 'bar'
+* '/foo/bar/baz/' -> 'baz/'
+* '/a' -> 'a'
+*/
+function lastComponent(path) {
+	const index = path.lastIndexOf("/", path.length - 2);
+	if (index === -1) return path;
+	else return path.slice(index + 1);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function noXform_(metadata, value) {
+	return value;
+}
+var Mapping = class {
+	constructor(server, local, writable, xform) {
+		this.server = server;
+		this.local = local || server;
+		this.writable = !!writable;
+		this.xform = xform || noXform_;
+	}
+};
+var mappings_ = null;
+function xformPath(fullPath) {
+	if (!isString(fullPath) || fullPath.length < 2) return fullPath;
+	else return lastComponent(fullPath);
+}
+function getMappings() {
+	if (mappings_) return mappings_;
+	const mappings = [];
+	mappings.push(new Mapping("bucket"));
+	mappings.push(new Mapping("generation"));
+	mappings.push(new Mapping("metageneration"));
+	mappings.push(new Mapping("name", "fullPath", true));
+	function mappingsXformPath(_metadata, fullPath) {
+		return xformPath(fullPath);
+	}
+	const nameMapping = new Mapping("name");
+	nameMapping.xform = mappingsXformPath;
+	mappings.push(nameMapping);
+	/**
+	* Coerces the second param to a number, if it is defined.
+	*/
+	function xformSize(_metadata, size) {
+		if (size !== void 0) return Number(size);
+		else return size;
+	}
+	const sizeMapping = new Mapping("size");
+	sizeMapping.xform = xformSize;
+	mappings.push(sizeMapping);
+	mappings.push(new Mapping("timeCreated"));
+	mappings.push(new Mapping("updated"));
+	mappings.push(new Mapping("md5Hash", null, true));
+	mappings.push(new Mapping("cacheControl", null, true));
+	mappings.push(new Mapping("contentDisposition", null, true));
+	mappings.push(new Mapping("contentEncoding", null, true));
+	mappings.push(new Mapping("contentLanguage", null, true));
+	mappings.push(new Mapping("contentType", null, true));
+	mappings.push(new Mapping("metadata", "customMetadata", true));
+	mappings_ = mappings;
+	return mappings_;
+}
+function addRef(metadata, service) {
+	function generateRef() {
+		const loc = new Location(metadata["bucket"], metadata["fullPath"]);
+		return service._makeStorageReference(loc);
+	}
+	Object.defineProperty(metadata, "ref", { get: generateRef });
+}
+function fromResource(service, resource, mappings) {
+	const metadata = {};
+	metadata["type"] = "file";
+	const len = mappings.length;
+	for (let i = 0; i < len; i++) {
+		const mapping = mappings[i];
+		metadata[mapping.local] = mapping.xform(metadata, resource[mapping.server]);
+	}
+	addRef(metadata, service);
+	return metadata;
+}
+function fromResourceString(service, resourceString, mappings) {
+	const obj = jsonObjectOrNull(resourceString);
+	if (obj === null) return null;
+	return fromResource(service, obj, mappings);
+}
+function downloadUrlFromResourceString(metadata, resourceString, host, protocol) {
+	const obj = jsonObjectOrNull(resourceString);
+	if (obj === null) return null;
+	if (!isString(obj["downloadTokens"])) return null;
+	const tokens = obj["downloadTokens"];
+	if (tokens.length === 0) return null;
+	const encode = encodeURIComponent;
+	return tokens.split(",").map((token) => {
+		const bucket = metadata["bucket"];
+		const path = metadata["fullPath"];
+		return makeUrl("/b/" + encode(bucket) + "/o/" + encode(path), host, protocol) + makeQueryString({
+			alt: "media",
+			token
+		});
+	})[0];
+}
+function toResourceString(metadata, mappings) {
+	const resource = {};
+	const len = mappings.length;
+	for (let i = 0; i < len; i++) {
+		const mapping = mappings[i];
+		if (mapping.writable) resource[mapping.server] = metadata[mapping.local];
+	}
+	return JSON.stringify(resource);
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Contains a fully specified request.
+*
+* @param I - the type of the backend's network response.
+* @param O - the output response type used by the rest of the SDK.
+*/
+var RequestInfo = class {
+	constructor(url, method, 
+	/**
+	* Returns the value with which to resolve the request's promise. Only called
+	* if the request is successful. Throw from this function to reject the
+	* returned Request's promise with the thrown error.
+	* Note: The XhrIo passed to this function may be reused after this callback
+	* returns. Do not keep a reference to it in any way.
+	*/
+	handler, timeout) {
+		this.url = url;
+		this.method = method;
+		this.handler = handler;
+		this.timeout = timeout;
+		this.urlParams = {};
+		this.headers = {};
+		this.body = null;
+		this.errorHandler = null;
+		/**
+		* Called with the current number of bytes uploaded and total size (-1 if not
+		* computable) of the request body (i.e. used to report upload progress).
+		*/
+		this.progressCallback = null;
+		this.successCodes = [200];
+		this.additionalRetryCodes = [];
+	}
+};
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Throws the UNKNOWN StorageError if cndn is false.
+*/
+function handlerCheck(cndn) {
+	if (!cndn) throw unknown();
+}
+function metadataHandler(service, mappings) {
+	function handler(xhr, text) {
+		const metadata = fromResourceString(service, text, mappings);
+		handlerCheck(metadata !== null);
+		return metadata;
+	}
+	return handler;
+}
+function downloadUrlHandler(service, mappings) {
+	function handler(xhr, text) {
+		const metadata = fromResourceString(service, text, mappings);
+		handlerCheck(metadata !== null);
+		return downloadUrlFromResourceString(metadata, text, service.host, service._protocol);
+	}
+	return handler;
+}
+function sharedErrorHandler(location) {
+	function errorHandler(xhr, err) {
+		let newErr;
+		if (xhr.getStatus() === 401) {
+			if (xhr.getErrorText().includes("Firebase App Check token is invalid")) newErr = unauthorizedApp();
+			else newErr = unauthenticated();
+		} else if (xhr.getStatus() === 402) newErr = quotaExceeded(location.bucket);
+		else if (xhr.getStatus() === 403) newErr = unauthorized(location.path);
+		else newErr = err;
+		newErr.status = xhr.getStatus();
+		newErr.serverResponse = err.serverResponse;
+		return newErr;
+	}
+	return errorHandler;
+}
+function objectErrorHandler(location) {
+	const shared = sharedErrorHandler(location);
+	function errorHandler(xhr, err) {
+		let newErr = shared(xhr, err);
+		if (xhr.getStatus() === 404) newErr = objectNotFound(location.path);
+		newErr.serverResponse = err.serverResponse;
+		return newErr;
+	}
+	return errorHandler;
+}
+function getDownloadUrl(service, location, mappings) {
+	const url = makeUrl(location.fullServerUrl(), service.host, service._protocol);
+	const method = "GET";
+	const timeout = service.maxOperationRetryTime;
+	const requestInfo = new RequestInfo(url, method, downloadUrlHandler(service, mappings), timeout);
+	requestInfo.errorHandler = objectErrorHandler(location);
+	return requestInfo;
+}
+function determineContentType_(metadata, blob) {
+	return metadata && metadata["contentType"] || blob && blob.type() || "application/octet-stream";
+}
+function metadataForUpload_(location, blob, metadata) {
+	const metadataClone = Object.assign({}, metadata);
+	metadataClone["fullPath"] = location.path;
+	metadataClone["size"] = blob.size();
+	if (!metadataClone["contentType"]) metadataClone["contentType"] = determineContentType_(null, blob);
+	return metadataClone;
+}
+/**
+* Prepare RequestInfo for uploads as Content-Type: multipart.
+*/
+function multipartUpload(service, location, mappings, blob, metadata) {
+	const urlPart = location.bucketOnlyServerUrl();
+	const headers = { "X-Goog-Upload-Protocol": "multipart" };
+	function genBoundary() {
+		let str = "";
+		for (let i = 0; i < 2; i++) str = str + Math.random().toString().slice(2);
+		return str;
+	}
+	const boundary = genBoundary();
+	headers["Content-Type"] = "multipart/related; boundary=" + boundary;
+	const metadata_ = metadataForUpload_(location, blob, metadata);
+	const metadataString = toResourceString(metadata_, mappings);
+	const preBlobPart = "--" + boundary + "\r\nContent-Type: application/json; charset=utf-8\r\n\r\n" + metadataString + "\r\n--" + boundary + "\r\nContent-Type: " + metadata_["contentType"] + "\r\n\r\n";
+	const postBlobPart = "\r\n--" + boundary + "--";
+	const body = FbsBlob.getBlob(preBlobPart, blob, postBlobPart);
+	if (body === null) throw cannotSliceBlob();
+	const urlParams = { name: metadata_["fullPath"] };
+	const url = makeUrl(urlPart, service.host, service._protocol);
+	const method = "POST";
+	const timeout = service.maxUploadRetryTime;
+	const requestInfo = new RequestInfo(url, method, metadataHandler(service, mappings), timeout);
+	requestInfo.urlParams = urlParams;
+	requestInfo.headers = headers;
+	requestInfo.body = body.uploadData();
+	requestInfo.errorHandler = sharedErrorHandler(location);
+	return requestInfo;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Network layer for browsers. We use this instead of goog.net.XhrIo because
+* goog.net.XhrIo is hyuuuuge and doesn't work in React Native on Android.
+*/
+var XhrConnection = class {
+	constructor() {
+		this.sent_ = false;
+		this.xhr_ = new XMLHttpRequest();
+		this.initXhr();
+		this.errorCode_ = ErrorCode.NO_ERROR;
+		this.sendPromise_ = new Promise((resolve) => {
+			this.xhr_.addEventListener("abort", () => {
+				this.errorCode_ = ErrorCode.ABORT;
+				resolve();
+			});
+			this.xhr_.addEventListener("error", () => {
+				this.errorCode_ = ErrorCode.NETWORK_ERROR;
+				resolve();
+			});
+			this.xhr_.addEventListener("load", () => {
+				resolve();
+			});
+		});
+	}
+	send(url, method, isUsingEmulator, body, headers) {
+		if (this.sent_) throw internalError("cannot .send() more than once");
+		if (isCloudWorkstation(url) && isUsingEmulator) this.xhr_.withCredentials = true;
+		this.sent_ = true;
+		this.xhr_.open(method, url, true);
+		if (headers !== void 0) {
+			for (const key in headers) if (headers.hasOwnProperty(key)) this.xhr_.setRequestHeader(key, headers[key].toString());
+		}
+		if (body !== void 0) this.xhr_.send(body);
+		else this.xhr_.send();
+		return this.sendPromise_;
+	}
+	getErrorCode() {
+		if (!this.sent_) throw internalError("cannot .getErrorCode() before sending");
+		return this.errorCode_;
+	}
+	getStatus() {
+		if (!this.sent_) throw internalError("cannot .getStatus() before sending");
+		try {
+			return this.xhr_.status;
+		} catch (e) {
+			return -1;
+		}
+	}
+	getResponse() {
+		if (!this.sent_) throw internalError("cannot .getResponse() before sending");
+		return this.xhr_.response;
+	}
+	getErrorText() {
+		if (!this.sent_) throw internalError("cannot .getErrorText() before sending");
+		return this.xhr_.statusText;
+	}
+	/** Aborts the request. */
+	abort() {
+		this.xhr_.abort();
+	}
+	getResponseHeader(header) {
+		return this.xhr_.getResponseHeader(header);
+	}
+	addUploadProgressListener(listener) {
+		if (this.xhr_.upload != null) this.xhr_.upload.addEventListener("progress", listener);
+	}
+	removeUploadProgressListener(listener) {
+		if (this.xhr_.upload != null) this.xhr_.upload.removeEventListener("progress", listener);
+	}
+};
+var XhrTextConnection = class extends XhrConnection {
+	initXhr() {
+		this.xhr_.responseType = "text";
+	}
+};
+function newTextConnection() {
+	return new XhrTextConnection();
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Defines the Firebase StorageReference class.
+*/
+/**
+* Provides methods to interact with a bucket in the Firebase Storage service.
+* @internal
+* @param _location - An fbs.location, or the URL at
+*     which to base this object, in one of the following forms:
+*         gs://<bucket>/<object-path>
+*         http[s]://firebasestorage.googleapis.com/
+*                     <api-version>/b/<bucket>/o/<object-path>
+*     Any query or fragment strings will be ignored in the http[s]
+*     format. If no value is passed, the storage object will use a URL based on
+*     the project ID of the base firebase.App instance.
+*/
+var Reference = class Reference {
+	constructor(_service, location) {
+		this._service = _service;
+		if (location instanceof Location) this._location = location;
+		else this._location = Location.makeFromUrl(location, _service.host);
+	}
+	/**
+	* Returns the URL for the bucket and path this object references,
+	*     in the form gs://<bucket>/<object-path>
+	* @override
+	*/
+	toString() {
+		return "gs://" + this._location.bucket + "/" + this._location.path;
+	}
+	_newRef(service, location) {
+		return new Reference(service, location);
+	}
+	/**
+	* A reference to the root of this object's bucket.
+	*/
+	get root() {
+		const location = new Location(this._location.bucket, "");
+		return this._newRef(this._service, location);
+	}
+	/**
+	* The name of the bucket containing this reference's object.
+	*/
+	get bucket() {
+		return this._location.bucket;
+	}
+	/**
+	* The full path of this object.
+	*/
+	get fullPath() {
+		return this._location.path;
+	}
+	/**
+	* The short name of this object, which is the last component of the full path.
+	* For example, if fullPath is 'full/path/image.png', name is 'image.png'.
+	*/
+	get name() {
+		return lastComponent(this._location.path);
+	}
+	/**
+	* The `StorageService` instance this `StorageReference` is associated with.
+	*/
+	get storage() {
+		return this._service;
+	}
+	/**
+	* A `StorageReference` pointing to the parent location of this `StorageReference`, or null if
+	* this reference is the root.
+	*/
+	get parent() {
+		const newPath = parent(this._location.path);
+		if (newPath === null) return null;
+		const location = new Location(this._location.bucket, newPath);
+		return new Reference(this._service, location);
+	}
+	/**
+	* Utility function to throw an error in methods that do not accept a root reference.
+	*/
+	_throwIfRoot(name) {
+		if (this._location.path === "") throw invalidRootOperation(name);
+	}
+};
+/**
+* Uploads data to this object's location.
+* The upload is not resumable.
+*
+* @param ref - StorageReference where data should be uploaded.
+* @param data - The data to upload.
+* @param metadata - Metadata for the newly uploaded data.
+* @returns A Promise containing an UploadResult
+*/
+function uploadBytes$1(ref, data, metadata) {
+	ref._throwIfRoot("uploadBytes");
+	const requestInfo = multipartUpload(ref.storage, ref._location, getMappings(), new FbsBlob(data, true), metadata);
+	return ref.storage.makeRequestWithTokens(requestInfo, newTextConnection).then((finalMetadata) => {
+		return {
+			metadata: finalMetadata,
+			ref
+		};
+	});
+}
+/**
+* Returns the download URL for the given Reference.
+* @public
+* @returns A `Promise` that resolves with the download
+*     URL for this object.
+*/
+function getDownloadURL$1(ref) {
+	ref._throwIfRoot("getDownloadURL");
+	const requestInfo = getDownloadUrl(ref.storage, ref._location, getMappings());
+	return ref.storage.makeRequestWithTokens(requestInfo, newTextConnection).then((url) => {
+		if (url === null) throw noDownloadURL();
+		return url;
+	});
+}
+/**
+* Returns reference for object obtained by appending `childPath` to `ref`.
+*
+* @param ref - StorageReference to get child of.
+* @param childPath - Child path from provided ref.
+* @returns A reference to the object obtained by
+* appending childPath, removing any duplicate, beginning, or trailing
+* slashes.
+*
+*/
+function _getChild$1(ref, childPath) {
+	const newPath = child(ref._location.path, childPath);
+	const location = new Location(ref._location.bucket, newPath);
+	return new Reference(ref.storage, location);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function isUrl(path) {
+	return /^[A-Za-z]+:\/\//.test(path);
+}
+/**
+* Returns a firebaseStorage.Reference for the given url.
+*/
+function refFromURL(service, url) {
+	return new Reference(service, url);
+}
+/**
+* Returns a firebaseStorage.Reference for the given path in the default
+* bucket.
+*/
+function refFromPath(ref, path) {
+	if (ref instanceof FirebaseStorageImpl) {
+		const service = ref;
+		if (service._bucket == null) throw noDefaultBucket();
+		const reference = new Reference(service, service._bucket);
+		if (path != null) return refFromPath(reference, path);
+		else return reference;
+	} else if (path !== void 0) return _getChild$1(ref, path);
+	else return ref;
+}
+function ref$1(serviceOrRef, pathOrUrl) {
+	if (pathOrUrl && isUrl(pathOrUrl)) {
+		if (serviceOrRef instanceof FirebaseStorageImpl) return refFromURL(serviceOrRef, pathOrUrl);
+		else throw invalidArgument("To use ref(service, url), the first argument must be a Storage instance.");
+	} else return refFromPath(serviceOrRef, pathOrUrl);
+}
+function extractBucket(host, config) {
+	const bucketString = config?.[CONFIG_STORAGE_BUCKET_KEY];
+	if (bucketString == null) return null;
+	return Location.makeFromBucketSpec(bucketString, host);
+}
+function connectStorageEmulator$1(storage, host, port, options = {}) {
+	storage.host = `${host}:${port}`;
+	const useSsl = isCloudWorkstation(host);
+	if (useSsl) pingServer(`https://${storage.host}/b`).catch(() => {});
+	storage._isUsingEmulator = true;
+	storage._protocol = useSsl ? "https" : "http";
+	const { mockUserToken } = options;
+	if (mockUserToken) storage._overrideAuthToken = typeof mockUserToken === "string" ? mockUserToken : createMockUserToken(mockUserToken, storage.app.options.projectId);
+}
+/**
+* A service that provides Firebase Storage Reference instances.
+* @param opt_url - gs:// url to a custom Storage Bucket
+*
+* @internal
+*/
+var FirebaseStorageImpl = class {
+	constructor(
+	/**
+	* FirebaseApp associated with this StorageService instance.
+	*/
+	app, _authProvider, 
+	/**
+	* @internal
+	*/
+	_appCheckProvider, 
+	/**
+	* @internal
+	*/
+	_url, _firebaseVersion, _isUsingEmulator = false) {
+		this.app = app;
+		this._authProvider = _authProvider;
+		this._appCheckProvider = _appCheckProvider;
+		this._url = _url;
+		this._firebaseVersion = _firebaseVersion;
+		this._isUsingEmulator = _isUsingEmulator;
+		this._bucket = null;
+		/**
+		* This string can be in the formats:
+		* - host
+		* - host:port
+		*/
+		this._host = DEFAULT_HOST;
+		this._protocol = "https";
+		this._appId = null;
+		this._deleted = false;
+		this._maxOperationRetryTime = DEFAULT_MAX_OPERATION_RETRY_TIME;
+		this._maxUploadRetryTime = DEFAULT_MAX_UPLOAD_RETRY_TIME;
+		this._requests = /* @__PURE__ */ new Set();
+		if (_url != null) this._bucket = Location.makeFromBucketSpec(_url, this._host);
+		else this._bucket = extractBucket(this._host, this.app.options);
+	}
+	/**
+	* The host string for this service, in the form of `host` or
+	* `host:port`.
+	*/
+	get host() {
+		return this._host;
+	}
+	set host(host) {
+		this._host = host;
+		if (this._url != null) this._bucket = Location.makeFromBucketSpec(this._url, host);
+		else this._bucket = extractBucket(host, this.app.options);
+	}
+	/**
+	* The maximum time to retry uploads in milliseconds.
+	*/
+	get maxUploadRetryTime() {
+		return this._maxUploadRetryTime;
+	}
+	set maxUploadRetryTime(time) {
+		validateNumber("time", 0, Number.POSITIVE_INFINITY, time);
+		this._maxUploadRetryTime = time;
+	}
+	/**
+	* The maximum time to retry operations other than uploads or downloads in
+	* milliseconds.
+	*/
+	get maxOperationRetryTime() {
+		return this._maxOperationRetryTime;
+	}
+	set maxOperationRetryTime(time) {
+		validateNumber("time", 0, Number.POSITIVE_INFINITY, time);
+		this._maxOperationRetryTime = time;
+	}
+	async _getAuthToken() {
+		if (this._overrideAuthToken) return this._overrideAuthToken;
+		const auth = this._authProvider.getImmediate({ optional: true });
+		if (auth) {
+			const tokenData = await auth.getToken();
+			if (tokenData !== null) return tokenData.accessToken;
+		}
+		return null;
+	}
+	async _getAppCheckToken() {
+		if (_isFirebaseServerApp(this.app) && this.app.settings.appCheckToken) return this.app.settings.appCheckToken;
+		const appCheck = this._appCheckProvider.getImmediate({ optional: true });
+		if (appCheck) return (await appCheck.getToken()).token;
+		return null;
+	}
+	/**
+	* Stop running requests and prevent more from being created.
+	*/
+	_delete() {
+		if (!this._deleted) {
+			this._deleted = true;
+			this._requests.forEach((request) => request.cancel());
+			this._requests.clear();
+		}
+		return Promise.resolve();
+	}
+	/**
+	* Returns a new firebaseStorage.Reference object referencing this StorageService
+	* at the given Location.
+	*/
+	_makeStorageReference(loc) {
+		return new Reference(this, loc);
+	}
+	/**
+	* @param requestInfo - HTTP RequestInfo object
+	* @param authToken - Firebase auth token
+	*/
+	_makeRequest(requestInfo, requestFactory, authToken, appCheckToken, retry = true) {
+		if (!this._deleted) {
+			const request = makeRequest(requestInfo, this._appId, authToken, appCheckToken, requestFactory, this._firebaseVersion, retry, this._isUsingEmulator);
+			this._requests.add(request);
+			request.getPromise().then(() => this._requests.delete(request), () => this._requests.delete(request));
+			return request;
+		} else return new FailRequest(appDeleted());
+	}
+	async makeRequestWithTokens(requestInfo, requestFactory) {
+		const [authToken, appCheckToken] = await Promise.all([this._getAuthToken(), this._getAppCheckToken()]);
+		return this._makeRequest(requestInfo, requestFactory, authToken, appCheckToken).getPromise();
+	}
+};
+var name = "@firebase/storage";
+var version = "0.14.7";
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Type constant for Firebase Storage.
+*/
+var STORAGE_TYPE = "storage";
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Uploads data to this object's location.
+* The upload is not resumable.
+* @public
+* @param ref - {@link StorageReference} where data should be uploaded.
+* @param data - The data to upload.
+* @param metadata - Metadata for the data to upload.
+* @returns A Promise containing an UploadResult
+*/
+function uploadBytes(ref, data, metadata) {
+	ref = getModularInstance(ref);
+	return uploadBytes$1(ref, data, metadata);
+}
+/**
+* Returns the download URL for the given {@link StorageReference}.
+* @public
+* @param ref - {@link StorageReference} to get the download URL for.
+* @returns A `Promise` that resolves with the download
+*     URL for this object.
+*/
+function getDownloadURL(ref) {
+	ref = getModularInstance(ref);
+	return getDownloadURL$1(ref);
+}
+function ref(serviceOrRef, pathOrUrl) {
+	serviceOrRef = getModularInstance(serviceOrRef);
+	return ref$1(serviceOrRef, pathOrUrl);
+}
+/**
+* Gets a {@link FirebaseStorage} instance for the given Firebase app.
+* @public
+* @param app - Firebase app to get {@link FirebaseStorage} instance for.
+* @param bucketUrl - The gs:// url to your Firebase Storage Bucket.
+* If not passed, uses the app's default Storage Bucket.
+* @returns A {@link FirebaseStorage} instance.
+*/
+function getStorage(app = getApp(), bucketUrl) {
+	app = getModularInstance(app);
+	const storageInstance = _getProvider(app, STORAGE_TYPE).getImmediate({ identifier: bucketUrl });
+	const emulator = getDefaultEmulatorHostnameAndPort("storage");
+	if (emulator) connectStorageEmulator(storageInstance, ...emulator);
+	return storageInstance;
+}
+/**
+* Modify this {@link FirebaseStorage} instance to communicate with the Cloud Storage emulator.
+*
+* @param storage - The {@link FirebaseStorage} instance
+* @param host - The emulator host (ex: localhost)
+* @param port - The emulator port (ex: 5001)
+* @param options - Emulator options. `options.mockUserToken` is the mock auth
+* token to use for unit testing Security Rules.
+* @public
+*/
+function connectStorageEmulator(storage, host, port, options = {}) {
+	connectStorageEmulator$1(storage, host, port, options);
+}
+/**
+* @license
+* Copyright 2021 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Cloud Storage for Firebase
+*
+* @packageDocumentation
+*/
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function factory(container, { instanceIdentifier: url }) {
+	return new FirebaseStorageImpl(container.getProvider("app").getImmediate(), container.getProvider("auth-internal"), container.getProvider("app-check-internal"), url, SDK_VERSION);
+}
+function registerStorage() {
+	_registerComponent(new Component(STORAGE_TYPE, factory, "PUBLIC").setMultipleInstances(true));
+	registerVersion(name, version, "");
+	registerVersion(name, version, "esm2020");
+}
+registerStorage();
+// src/services/verificationDocs.ts
+var ALLOWED_IMAGE_TYPES = /* @__PURE__ */ new Set([
+	"image/jpeg",
+	"image/png",
+	"image/webp"
+]);
+var MAX_RAW_FILE_BYTES = 0xa00000;
+var MAX_COMPRESSED_DATA_URL_LENGTH = 3e5;
+var STORAGE_UPLOAD_TIMEOUT_MS = 6e3;
+function sanitizeFileName(raw) {
+	return (raw.replace(/[^a-zA-Z0-9._\-\u0600-\u06FF ]/g, "").trim() || "document.jpg").slice(0, 120);
+}
+function readFileAsDataUrl(file) {
+	return new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onload = () => resolve(String(reader.result ?? ""));
+		reader.onerror = () => reject(/* @__PURE__ */ new Error("تعذر قراءة الصورة المختارة."));
+		reader.readAsDataURL(file);
+	});
+}
+function loadImageElement(src) {
+	return new Promise((resolve, reject) => {
+		const img = new Image();
+		img.onload = () => resolve(img);
+		img.onerror = () => reject(/* @__PURE__ */ new Error("الملف المختار ليس صورة صالحة."));
+		img.src = src;
+	});
+}
+function canvasToBlob(canvas, quality) {
+	return new Promise((resolve, reject) => {
+		canvas.toBlob((blob) => {
+			if (!blob) {
+				reject(/* @__PURE__ */ new Error("تعذر معالجة الصورة المختارة."));
+				return;
+			}
+			resolve(blob);
+		}, "image/jpeg", quality);
+	});
+}
+async function compressVerificationImage(file) {
+	if (!ALLOWED_IMAGE_TYPES.has(file.type)) throw new Error("يرجى اختيار صورة بصيغة JPG أو PNG أو WebP فقط.");
+	if (file.size <= 0 || file.size > MAX_RAW_FILE_BYTES) throw new Error("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
+	const img = await loadImageElement(await readFileAsDataUrl(file));
+	const scaleCandidates = [
+		900,
+		760,
+		640
+	];
+	const qualityCandidates = [
+		.68,
+		.56,
+		.44,
+		.34
+	];
+	for (const maxDim of scaleCandidates) {
+		const ratio = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+		const width = Math.max(1, Math.round(img.width * ratio));
+		const height = Math.max(1, Math.round(img.height * ratio));
+		const canvas = document.createElement("canvas");
+		canvas.width = width;
+		canvas.height = height;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) throw new Error("تعذر ضغط الصورة في هذا المتصفح.");
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, width, height);
+		ctx.drawImage(img, 0, 0, width, height);
+		for (const quality of qualityCandidates) {
+			const blob = await canvasToBlob(canvas, quality);
+			const dataUrl = await readFileAsDataUrl(blob);
+			if (dataUrl.length <= MAX_COMPRESSED_DATA_URL_LENGTH && dataUrl.startsWith("data:image/jpeg;base64,")) return {
+				fileName: sanitizeFileName(file.name),
+				dataUrl,
+				blob,
+				sizeBytes: blob.size
+			};
+		}
+	}
+	throw new Error("الصورة كبيرة جداً بعد الضغط. جرّب تصويرها بوضوح أقل أو اقتصاص الحواف.");
+}
+function getFirebaseStorageSafe() {
+	return getStorage(getApps().length > 0 ? getApp() : initializeApp(firebase_applet_config_default));
+}
+function withTimeout(promise, ms) {
+	return new Promise((resolve, reject) => {
+		const timer = window.setTimeout(() => reject(/* @__PURE__ */ new Error("storage-timeout")), ms);
+		promise.then((val) => {
+			window.clearTimeout(timer);
+			resolve(val);
+		}, (err) => {
+			window.clearTimeout(timer);
+			reject(err);
+		});
+	});
+}
+async function uploadVerificationDocument(userId, kind, docFile) {
+	try {
+		const fileRef = ref(getFirebaseStorageSafe(), `users/${userId}/verification/${kind}_${Date.now()}.jpg`);
+		await withTimeout(uploadBytes(fileRef, docFile.blob, { contentType: "image/jpeg" }), STORAGE_UPLOAD_TIMEOUT_MS);
+		const url = await withTimeout(getDownloadURL(fileRef), STORAGE_UPLOAD_TIMEOUT_MS);
+		if (url.startsWith("https://")) return {
+			fileName: docFile.fileName,
+			url,
+			storageMode: "storage"
+		};
+	} catch {}
+	return {
+		fileName: docFile.fileName,
+		dataUrl: docFile.dataUrl,
+		storageMode: "firestore_fallback"
+	};
+}
+function isSafeVerificationImageSrc(src) {
+	if (!src) return false;
+	if (src.startsWith("https://")) return true;
+	return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src);
+}
 // src/pages/AccountPage.tsx
-var ALL_ROLES = [
-	"job_seeker",
-	"employer",
-	"seller",
-	"buyer",
-	"courier"
-];
-var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudConnected, cloudSyncing, cloudSyncedStats, onSignInEmail, onSignUpEmail, onResetPassword, onSignOut, onClearAuthError, onRefreshCloud, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onToggleRole, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
+var AccountPage = ({ userName, user, authLoading, authError, accountType, verificationStatus, verificationNote, cloudConnected, cloudSyncing, cloudSyncedStats, onSignInEmail, onSignUpEmail, onResubmitDocs, onResetPassword, onSignOut, onClearAuthError, onRefreshCloud, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onSelectSingleRole, onOpenAdminPage, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
 	const [authMode, setAuthMode] = import_react.useState("closed");
 	const [nameInput, setNameInput] = import_react.useState("");
 	const [emailInput, setEmailInput] = import_react.useState("");
 	const [passwordInput, setPasswordInput] = import_react.useState("");
-	const [selectedType, setSelectedType] = import_react.useState("client");
+	const [selectedType, setSelectedType] = import_react.useState("buyer");
+	const [signupCity, setSignupCity] = import_react.useState(SOUTH_SINAI_CITY_OPTIONS[0].value);
+	const [signupJobSpecialty, setSignupJobSpecialty] = import_react.useState(WORKER_JOB_TYPES[0]);
+	const [nationalIdDoc, setNationalIdDoc] = import_react.useState(null);
+	const [criminalRecordDoc, setCriminalRecordDoc] = import_react.useState(null);
+	const [docProcessing, setDocProcessing] = import_react.useState(false);
+	const [localFormError, setLocalFormError] = import_react.useState("");
 	const [resetSent, setResetSent] = import_react.useState(false);
+	const [showResubmitDocs, setShowResubmitDocs] = import_react.useState(false);
+	const [resubmitIdDoc, setResubmitIdDoc] = import_react.useState(null);
+	const [resubmitFishDoc, setResubmitFishDoc] = import_react.useState(null);
+	const [resubmitError, setResubmitError] = import_react.useState("");
+	const [resubmitting, setResubmitting] = import_react.useState(false);
+	const isAdminUser = Boolean(user?.email && user.email.toLowerCase() === "aabdalwahab983@gmail.com");
+	const currentSingleType = accountType && accountType !== "client" ? accountType : roleToAccountType(activeRoles[0]);
+	const needsFishForSignup = requiresCriminalRecord(selectedType);
+	const needsFishForResubmit = requiresCriminalRecord(currentSingleType);
 	import_react.useEffect(() => {
 		if (user) {
 			setAuthMode("closed");
@@ -51862,15 +54176,73 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 	const openMode = (mode) => {
 		onClearAuthError();
 		setResetSent(false);
+		setLocalFormError("");
 		setAuthMode(mode);
+	};
+	const handleFileSelect = async (file, setter, errorSetter) => {
+		if (!file) return;
+		setDocProcessing(true);
+		errorSetter("");
+		try {
+			setter(await compressVerificationImage(file));
+		} catch (err) {
+			setter(null);
+			errorSetter(err instanceof Error ? err.message : "تعذر تحميل الصورة المختارة.");
+		} finally {
+			setDocProcessing(false);
+		}
 	};
 	const handleLoginSubmit = (e) => {
 		e.preventDefault();
 		onSignInEmail(emailInput, passwordInput);
 	};
-	const handleSignupSubmit = (e) => {
+	const handleSignupSubmit = async (e) => {
 		e.preventDefault();
-		onSignUpEmail(nameInput, emailInput, passwordInput, selectedType);
+		setLocalFormError("");
+		if (!nameInput.trim() || nameInput.trim().length < 2) {
+			setLocalFormError("يرجى إدخال اسمك الكامل (حرفين على الأقل).");
+			return;
+		}
+		if (!nationalIdDoc) {
+			setLocalFormError("صورة البطاقة الشخصية إجبارية — لا يمكن إنشاء الحساب بدونها.");
+			return;
+		}
+		if (needsFishForSignup && !criminalRecordDoc) {
+			setLocalFormError("صورة الفيش الجنائي إجبارية للعامل ومندوب التوصيل.");
+			return;
+		}
+		await onSignUpEmail({
+			name: nameInput.trim(),
+			email: emailInput.trim(),
+			password: passwordInput,
+			accountType: selectedType,
+			city: signupCity,
+			jobSpecialty: signupJobSpecialty,
+			nationalIdDoc,
+			criminalRecordDoc: needsFishForSignup ? criminalRecordDoc : null
+		});
+	};
+	const handleResubmitSubmit = async (e) => {
+		e.preventDefault();
+		setResubmitError("");
+		if (!resubmitIdDoc) {
+			setResubmitError("يرجى رفع صورة البطاقة الشخصية.");
+			return;
+		}
+		if (needsFishForResubmit && !resubmitFishDoc) {
+			setResubmitError("صورة الفيش الجنائي مطلوبة لحساب العامل أو مندوب التوصيل.");
+			return;
+		}
+		setResubmitting(true);
+		try {
+			if (await onResubmitDocs(currentSingleType, signupCity, signupJobSpecialty, resubmitIdDoc, needsFishForResubmit ? resubmitFishDoc : null)) {
+				setShowResubmitDocs(false);
+				setResubmitIdDoc(null);
+				setResubmitFishDoc(null);
+			}
+		} finally {
+			setResubmitting(false);
+		}
 	};
 	const handleResetSubmit = async (e) => {
 		e.preventDefault();
@@ -52005,30 +54377,225 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 							placeholder: "6 أحرف على الأقل",
 							className: "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
 						})] }),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 							className: "block text-xs font-semibold text-slate-700 mb-2",
-							children: "نوع الحساب"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "grid grid-cols-2 gap-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: () => setSelectedType("client"),
-								"aria-pressed": selectedType === "client",
-								className: `min-h-[48px] px-3 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${selectedType === "client" ? "border-[#0EA5E9] bg-sky-50 text-[#0B2545]" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: `w-4 h-4 ${selectedType === "client" ? "text-[#0284C7]" : "text-slate-300"}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "عميل" })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: () => setSelectedType("worker"),
-								"aria-pressed": selectedType === "worker",
-								className: `min-h-[48px] px-3 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${selectedType === "worker" ? "border-[#16A34A] bg-emerald-50 text-[#0B2545]" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: `w-4 h-4 ${selectedType === "worker" ? "text-[#16A34A]" : "text-slate-300"}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "صنايعي" })]
+							children: ["نوع الحساب (اختر نوعاً واحداً فقط) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-red-600",
+								children: "*"
 							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "space-y-2",
+							role: "radiogroup",
+							"aria-label": "نوع الحساب",
+							children: ACCOUNT_TYPE_OPTIONS.map((opt) => {
+								const checked = selectedType === opt.value;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: `flex items-start gap-3 p-3 rounded-xl border transition-colors cursor-pointer ${checked ? "border-[#0EA5E9] bg-sky-50/70" : "border-slate-200 bg-white hover:bg-slate-50"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "radio",
+										name: "signup-account-type",
+										value: opt.value,
+										checked,
+										onChange: () => {
+											setSelectedType(opt.value);
+											setLocalFormError("");
+										},
+										className: "mt-1 w-4 h-4 accent-[#0284C7] shrink-0"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "min-w-0 flex-1",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-sm font-bold text-[#0B2545]",
+													children: opt.title
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-[11px] font-semibold text-slate-500",
+													children: opt.englishLabel
+												})]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-[11px] text-slate-600 mt-0.5",
+												children: opt.summary
+											}),
+											opt.requiresFish && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-[11px] font-semibold text-[#15803D] mt-0.5",
+												children: "يتطلب رفع صورة الفيش الجنائي"
+											})
+										]
+									})]
+								}, opt.value);
+							})
 						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "forsa-signup-city",
+								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								children: ["المدينة ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-red-600",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								id: "forsa-signup-city",
+								value: signupCity,
+								onChange: (e) => setSignupCity(e.target.value),
+								className: "w-full min-h-[44px] px-3 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50",
+								children: SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: cityOpt.value,
+									children: cityOpt.label
+								}, cityOpt.value))
+							})] }), selectedType === "worker" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "forsa-signup-job-type",
+								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								children: ["نوع الوظيفة / التخصص ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-red-600",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								id: "forsa-signup-job-type",
+								value: signupJobSpecialty,
+								onChange: (e) => setSignupJobSpecialty(e.target.value),
+								className: "w-full min-h-[44px] px-3 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50",
+								children: WORKER_JOB_TYPES.map((jt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: jt,
+									children: jt
+								}, jt))
+							})] })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start justify-between gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs font-bold text-[#0B2545] flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileImage, { className: "w-4 h-4 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["صورة البطاقة الشخصية ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-red-600",
+										children: "*"
+									})] })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-slate-600 mt-0.5",
+									children: "إجبارية لجميع الحسابات — تظهر للإدارة فقط للمراجعة والتوثيق."
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "min-h-[36px] px-3 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-[#0B2545] inline-flex items-center gap-1.5 shrink-0 cursor-pointer",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: nationalIdDoc ? "تغيير" : "رفع الصورة" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "file",
+											accept: "image/jpeg,image/png,image/webp",
+											className: "sr-only",
+											onChange: (e) => {
+												handleFileSelect(e.target.files?.[0], setNationalIdDoc, setLocalFormError);
+											}
+										})
+									]
+								})]
+							}), nationalIdDoc && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-3 pt-1",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+										src: nationalIdDoc.dataUrl,
+										alt: "معاينة البطاقة الشخصية",
+										className: "w-20 h-14 object-cover rounded-lg border border-slate-200 bg-white shrink-0"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "min-w-0 flex-1",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs font-semibold text-emerald-700 truncate",
+											children: nationalIdDoc.fileName
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "text-[11px] text-slate-500",
+											children: [
+												"تم تجهيز الصورة للمراجعة (",
+												Math.max(1, Math.round(nationalIdDoc.sizeBytes / 1024)),
+												" KB)"
+											]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setNationalIdDoc(null),
+										className: "p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer",
+										"aria-label": "حذف صورة البطاقة",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-4 h-4" })
+									})
+								]
+							})]
+						}),
+						needsFishForSignup && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start justify-between gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs font-bold text-[#0B2545] flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-4 h-4 text-[#16A34A]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["صورة الفيش الجنائي (فيش وتشبيه) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-red-600",
+										children: "*"
+									})] })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-slate-600 mt-0.5",
+									children: "إجباري لحساب العامل ومندوب التوصيل — سري ويظهر للإدارة فقط."
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "min-h-[36px] px-3 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-xs font-semibold text-[#15803D] inline-flex items-center gap-1.5 shrink-0 cursor-pointer",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: criminalRecordDoc ? "تغيير" : "رفع الفيش" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "file",
+											accept: "image/jpeg,image/png,image/webp",
+											className: "sr-only",
+											onChange: (e) => {
+												handleFileSelect(e.target.files?.[0], setCriminalRecordDoc, setLocalFormError);
+											}
+										})
+									]
+								})]
+							}), criminalRecordDoc && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-3 pt-1",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+										src: criminalRecordDoc.dataUrl,
+										alt: "معاينة الفيش الجنائي",
+										className: "w-20 h-14 object-cover rounded-lg border border-emerald-200 bg-white shrink-0"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "min-w-0 flex-1",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs font-semibold text-emerald-700 truncate",
+											children: criminalRecordDoc.fileName
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "text-[11px] text-slate-500",
+											children: [
+												"تم تجهيز الصورة (",
+												Math.max(1, Math.round(criminalRecordDoc.sizeBytes / 1024)),
+												" KB)"
+											]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setCriminalRecordDoc(null),
+										className: "p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer",
+										"aria-label": "حذف صورة الفيش الجنائي",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-4 h-4" })
+									})
+								]
+							})]
+						}),
+						localFormError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-xs text-rose-800",
+							role: "alert",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "font-semibold",
+								children: localFormError
+							})]
+						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "submit",
-							disabled: authLoading,
+							disabled: authLoading || docProcessing,
 							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري إنشاء الحساب..." : "إنشاء حساب جديد" })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: docProcessing ? "جاري تجهيز الصورة..." : authLoading ? "جاري إنشاء الحساب..." : "إنشاء حساب جديد" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 							className: "text-center text-xs text-slate-600",
@@ -52124,7 +54691,7 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 								dir: "ltr",
 								className: "inline-block font-semibold text-slate-700",
 								children: user.email ?? "حساب بريد إلكتروني"
-							}), accountType ? ` · ${accountType === "worker" ? "صنايعي" : "عميل"}` : ` · ${activeRoles.length} أدوار مفعلة`] }) : "سجّل الدخول بالإيميل لإدارة حسابك ونشر الوظائف والمنتجات"
+							}), accountType ? ` · ${getAccountTypeLabel(accountType)}` : ` · ${getAccountTypeLabel(currentSingleType)}`] }) : "سجّل الدخول بالإيميل لإدارة حسابك ونشر الوظائف والمنتجات"
 						})]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -52194,32 +54761,152 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "lg:col-span-7 space-y-6",
 					children: [
+						isAdminUser && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+							className: "bg-white rounded-2xl border border-[#0EA5E9]/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "w-11 h-11 rounded-xl bg-[#0B2545] text-white flex items-center justify-center shrink-0",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-5 h-5" })
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+									className: "font-display text-base font-bold text-[#0B2545]",
+									children: "لوحة الإدارة — مراجعة المستخدمين"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
+									children: "مراجعة صور البطاقة الشخصية والفيش الجنائي للمسجلين الجدد والموافقة أو الرفض."
+								})] })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: onOpenAdminPage,
+								className: "min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+								children: "فتح صفحة الإدارة"
+							})]
+						}),
+						user && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: `w-5 h-5 shrink-0 ${verificationStatus === "approved" ? "text-[#16A34A]" : verificationStatus === "rejected" ? "text-rose-600" : "text-[#0284C7]"}` }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+										className: "font-display text-sm font-bold text-[#0B2545]",
+										children: [
+											"حالة توثيق الحساب:",
+											" ",
+											verificationStatus === "approved" ? "تمت الموافقة (موثّق)" : verificationStatus === "rejected" ? "مرفوض — يرجى إعادة رفع الصور" : "قيد مراجعة الإدارة"
+										]
+									}), verificationNote && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-xs text-rose-700 mt-0.5",
+										children: ["سبب الرفض: ", verificationNote]
+									})] })]
+								}), verificationStatus !== "approved" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => {
+										setShowResubmitDocs((v) => !v);
+										setResubmitError("");
+									},
+									className: "min-h-[38px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0B2545] shrink-0 cursor-pointer",
+									children: showResubmitDocs ? "إخفاء النموذج" : "رفع / تحديث المستندات"
+								})]
+							}), showResubmitDocs && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+								onSubmit: (e) => void handleResubmitSubmit(e),
+								className: "space-y-3 pt-3 border-t border-slate-100",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-xs font-semibold text-[#0B2545]",
+											children: resubmitIdDoc ? `البطاقة: ${resubmitIdDoc.fileName}` : "صورة البطاقة الشخصية (إجباري)"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+											className: "min-h-[34px] px-3 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#0B2545] inline-flex items-center gap-1.5 cursor-pointer",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "اختيار صورة" }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+													type: "file",
+													accept: "image/jpeg,image/png,image/webp",
+													className: "sr-only",
+													onChange: (e) => {
+														handleFileSelect(e.target.files?.[0], setResubmitIdDoc, setResubmitError);
+													}
+												})
+											]
+										})]
+									}),
+									needsFishForResubmit && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-xs font-semibold text-[#0B2545]",
+											children: resubmitFishDoc ? `الفيش: ${resubmitFishDoc.fileName}` : "صورة الفيش الجنائي (إجباري)"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+											className: "min-h-[34px] px-3 rounded-lg bg-white border border-emerald-300 text-xs font-semibold text-[#15803D] inline-flex items-center gap-1.5 cursor-pointer",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "اختيار صورة" }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+													type: "file",
+													accept: "image/jpeg,image/png,image/webp",
+													className: "sr-only",
+													onChange: (e) => {
+														handleFileSelect(e.target.files?.[0], setResubmitFishDoc, setResubmitError);
+													}
+												})
+											]
+										})]
+									}),
+									resubmitError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs font-semibold text-rose-700",
+										children: resubmitError
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "submit",
+										disabled: resubmitting || docProcessing,
+										className: "min-h-[40px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold cursor-pointer disabled:opacity-60",
+										children: resubmitting ? "جاري الإرسال..." : "إرسال للمراجعة"
+									})
+								]
+							})]
+						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 								className: "font-display text-lg font-bold text-[#0B2545]",
-								children: "الأدوار المفعلة في حسابك"
+								children: "نوع حسابك (اختيار واحد فقط)"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-slate-600 mt-1",
-								children: "يمكن للمستخدم الواحد الجمع بين أكثر من دور داخل منصة فرصة."
+								children: "يمكنك اختيار نوع حساب واحد فقط من الخيارات التالية."
 							})] }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-								children: ALL_ROLES.map((role) => {
-									const enabled = activeRoles.includes(role);
-									const info = ROLE_LABELS[role];
-									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onToggleRole(role),
-										"aria-pressed": enabled,
-										className: `text-right p-3.5 rounded-xl border transition-colors flex items-start justify-between gap-2 cursor-pointer ${enabled ? "border-[#0EA5E9] bg-sky-50/70" : "border-slate-200 bg-white hover:bg-slate-50"}`,
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-sm font-bold text-[#0B2545]",
-											children: info.title
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs text-slate-500 mt-0.5",
-											children: info.summary
-										})] }), /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: `w-5 h-5 shrink-0 mt-0.5 ${enabled ? "text-[#0284C7]" : "text-slate-300"}` })]
-									}, role);
+								role: "radiogroup",
+								"aria-label": "تحديد نوع الحساب",
+								children: ACCOUNT_TYPE_OPTIONS.map((opt) => {
+									const selected = currentSingleType === opt.value;
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+										className: `text-right p-3.5 rounded-xl border transition-colors flex items-start gap-3 cursor-pointer ${selected ? "border-[#0EA5E9] bg-sky-50/70" : "border-slate-200 bg-white hover:bg-slate-50"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "radio",
+											name: "account-single-role",
+											value: opt.value,
+											checked: selected,
+											onChange: () => onSelectSingleRole(opt.value),
+											className: "mt-1 w-4 h-4 accent-[#0284C7] shrink-0"
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "min-w-0 flex-1",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+													className: "text-sm font-bold text-[#0B2545]",
+													children: opt.title
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-[10px] font-semibold text-slate-500",
+													children: opt.englishLabel
+												})]
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-xs text-slate-500 mt-0.5",
+												children: opt.summary
+											})]
+										})]
+									}, opt.value);
 								})
 							})]
 						}),
@@ -52338,6 +55025,1472 @@ var AccountPage = ({ userName, user, authLoading, authError, accountType, cloudC
 						}, n.id))
 					})]
 				})]
+			})
+		]
+	});
+};
+// src/services/validation.ts
+var EGYPT_PHONE_REGEX = /^01[0125]\d{8}$/;
+var VALID_DOC_ID_REGEX = /^[a-zA-Z0-9_-]+$/;
+var LIMITS = {
+	TITLE_MIN: 3,
+	TITLE_MAX: 150,
+	EMPLOYER_MIN: 2,
+	EMPLOYER_MAX: 120,
+	CITY_MIN: 2,
+	CITY_MAX: 80,
+	DESC_JOB_MIN: 15,
+	DESC_JOB_MAX: 2500,
+	DESC_PRODUCT_MIN: 10,
+	DESC_PRODUCT_MAX: 2e3,
+	NOTE_MAX: 800,
+	CV_SUMMARY_MAX: 2e3
+};
+function normalizeEgyptPhone(raw) {
+	return raw.replace(/[\s-]/g, "");
+}
+function isValidEgyptPhone(raw) {
+	return EGYPT_PHONE_REGEX.test(normalizeEgyptPhone(raw));
+}
+// src/services/forsaFirestore.ts
+var VALID_ACCOUNT_TYPES = /* @__PURE__ */ new Set([
+	"worker",
+	"employer",
+	"seller",
+	"buyer",
+	"delivery",
+	"client"
+]);
+var VALID_SINGLE_ACCOUNT_TYPES = /* @__PURE__ */ new Set([
+	"worker",
+	"employer",
+	"seller",
+	"buyer",
+	"delivery"
+]);
+var BOUNDED_QUERY_LIMIT = 40;
+function isMissingIndexError(err) {
+	const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
+	const msg = err instanceof Error ? err.message : String(err);
+	return code === "failed-precondition" || msg.toLowerCase().includes("requires an index");
+}
+function toMillis(ts) {
+	if (!ts) return 0;
+	try {
+		const asTs = ts;
+		if (typeof asTs.toMillis === "function") return asTs.toMillis();
+		const d = new Date(String(ts));
+		return Number.isNaN(d.getTime()) ? 0 : d.getTime();
+	} catch {
+		return 0;
+	}
+}
+function formatTimestampArabic(ts) {
+	if (!ts) return "الآن";
+	try {
+		const asTs = ts;
+		const date = typeof asTs.toDate === "function" ? asTs.toDate() : new Date(String(ts));
+		if (Number.isNaN(date.getTime())) return "الآن";
+		return date.toLocaleDateString("ar-EG", {
+			day: "numeric",
+			month: "short",
+			hour: "2-digit",
+			minute: "2-digit"
+		});
+	} catch {
+		return "الآن";
+	}
+}
+function safeTrim(val, max) {
+	return (val ?? "").trim().slice(0, max);
+}
+function assertValidId(id) {
+	if (!VALID_DOC_ID_REGEX.test(id)) throw new Error("معرّف غير صالح");
+}
+function mapJobDoc(docSnap) {
+	const d = docSnap.data();
+	return {
+		id: docSnap.id,
+		ownerId: String(d.ownerId ?? ""),
+		title: String(d.title ?? ""),
+		employerName: String(d.employerName ?? ""),
+		employerVerified: Boolean(d.employerVerified),
+		employerRating: Number(d.employerRating ?? 0),
+		category: String(d.category ?? ""),
+		jobType: d.jobType ?? "دوام كامل",
+		governorate: String(d.governorate ?? ""),
+		city: String(d.city ?? ""),
+		district: String(d.district ?? ""),
+		salaryEgp: Number(d.salaryEgp ?? 0),
+		salaryPeriod: d.salaryPeriod ?? "شهرياً",
+		workHours: String(d.workHours ?? ""),
+		ageRequirement: String(d.ageRequirement ?? ""),
+		experienceRequired: String(d.experienceRequired ?? ""),
+		workersNeeded: Number(d.workersNeeded ?? 1),
+		description: String(d.description ?? ""),
+		postedAt: formatTimestampArabic(d.createdAt),
+		applicantsCount: Number(d.applicantsCount ?? 0)
+	};
+}
+function mapProductDoc(docSnap) {
+	const d = docSnap.data();
+	return {
+		id: docSnap.id,
+		ownerId: String(d.ownerId ?? ""),
+		storeId: String(d.storeId ?? ""),
+		storeName: String(d.storeName ?? ""),
+		title: String(d.title ?? ""),
+		category: d.category ?? "هدايا",
+		priceEgp: Number(d.priceEgp ?? 0),
+		quantity: Number(d.quantity ?? 1),
+		governorate: String(d.governorate ?? ""),
+		city: String(d.city ?? ""),
+		description: String(d.description ?? ""),
+		rating: Number(d.rating ?? 0),
+		reviewsCount: Number(d.reviewsCount ?? 0),
+		fallbackIcon: d.fallbackIcon ?? "gift",
+		postedAt: formatTimestampArabic(d.createdAt),
+		sellerVerified: Boolean(d.sellerVerified)
+	};
+}
+function mapPostDoc(docSnap) {
+	const d = docSnap.data();
+	return {
+		id: docSnap.id,
+		authorId: String(d.authorId ?? ""),
+		authorName: String(d.authorName ?? "مستخدم فرصة"),
+		authorRole: String(d.authorRole ?? "عضو"),
+		location: String(d.location ?? "طور سيناء"),
+		content: String(d.content ?? ""),
+		postedAt: formatTimestampArabic(d.createdAt),
+		likes: Number(d.likesCount ?? 0),
+		comments: Number(d.commentsCount ?? 0),
+		linkedTab: d.linkedTab,
+		linkedLabel: d.linkedLabel ? String(d.linkedLabel) : void 0
+	};
+}
+async function loadUserPublicAndPrivate(uid) {
+	assertValidId(uid);
+	const userPath = `users/${uid}`;
+	const privatePath = `users/${uid}/private/profile`;
+	let roles = null;
+	let accountType = null;
+	let city = null;
+	let jobSpecialty = null;
+	let verificationStatus = null;
+	let verificationNote = null;
+	let profile = null;
+	try {
+		const pubSnap = await getDoc(Ye(db, "users", uid));
+		if (pubSnap.exists()) {
+			const data = pubSnap.data();
+			if (Array.isArray(data.roles) && data.roles.length > 0) roles = data.roles;
+			if (typeof data.accountType === "string" && VALID_ACCOUNT_TYPES.has(data.accountType)) accountType = data.accountType;
+			if (typeof data.city === "string" && data.city.trim()) city = data.city.trim();
+			if (typeof data.jobSpecialty === "string" && data.jobSpecialty.trim()) jobSpecialty = data.jobSpecialty.trim();
+			if (data.verificationStatus === "pending" || data.verificationStatus === "approved" || data.verificationStatus === "rejected") verificationStatus = data.verificationStatus;
+			if (typeof data.verificationNote === "string" && data.verificationNote.trim()) verificationNote = data.verificationNote.trim();
+		}
+	} catch (err) {
+		handleFirestoreError(err, OperationType.GET, userPath);
+	}
+	try {
+		const privSnap = await getDoc(Ye(db, "users", uid, "private", "profile"));
+		if (privSnap.exists()) {
+			const d = privSnap.data();
+			profile = {
+				fullName: String(d.fullName ?? ""),
+				phone: String(d.phone ?? ""),
+				governorate: String(d.governorate ?? "جنوب سيناء"),
+				city: String(d.city ?? city ?? "طور سيناء"),
+				district: String(d.district ?? ""),
+				profession: String(d.profession ?? ""),
+				skills: String(d.skills ?? ""),
+				experience: String(d.experience ?? ""),
+				qualification: String(d.qualification ?? ""),
+				cvSummary: String(d.cvSummary ?? ""),
+				cvFileName: d.cvFileName ? String(d.cvFileName) : void 0,
+				hasOptionalPhoto: Boolean(d.hasOptionalPhoto),
+				jobSpecialty: d.jobSpecialty ? String(d.jobSpecialty) : jobSpecialty ?? "سياحة وفنادق"
+			};
+		}
+	} catch (err) {
+		handleFirestoreError(err, OperationType.GET, privatePath);
+	}
+	return {
+		roles,
+		accountType,
+		city,
+		jobSpecialty,
+		verificationStatus,
+		verificationNote,
+		profile
+	};
+}
+async function saveUserPublicDoc(user, displayName, roles, governorate, city, accountType, extras) {
+	const path = `users/${user.uid}`;
+	const cleanName = safeTrim(displayName || user.displayName || "مستخدم فرصة", 100);
+	const finalName = cleanName.length >= 2 ? cleanName : "مستخدم فرصة";
+	const validRoles = roles.length > 0 ? [roles[0]] : ["buyer"];
+	try {
+		const ref = Ye(db, "users", user.uid);
+		if ((await getDoc(ref)).exists()) {
+			const updatePayload = {
+				displayName: finalName,
+				governorate: safeTrim(governorate, 80),
+				city: safeTrim(city, 80),
+				roles: validRoles,
+				updatedAt: serverTimestamp()
+			};
+			if (accountType && VALID_ACCOUNT_TYPES.has(accountType)) updatePayload.accountType = accountType;
+			if (extras?.jobSpecialty) updatePayload.jobSpecialty = safeTrim(extras.jobSpecialty, 80);
+			if (extras?.verificationStatus === "pending") updatePayload.verificationStatus = "pending";
+			if (typeof extras?.hasNationalId === "boolean") updatePayload.hasNationalId = extras.hasNationalId;
+			if (typeof extras?.hasCriminalRecord === "boolean") updatePayload.hasCriminalRecord = extras.hasCriminalRecord;
+			await updateDoc(ref, updatePayload);
+		} else {
+			const createPayload = {
+				uid: user.uid,
+				displayName: finalName,
+				governorate: safeTrim(governorate, 80),
+				city: safeTrim(city, 80),
+				roles: validRoles,
+				createdAt: serverTimestamp(),
+				updatedAt: serverTimestamp()
+			};
+			if (accountType && VALID_ACCOUNT_TYPES.has(accountType)) createPayload.accountType = accountType;
+			if (extras?.jobSpecialty) createPayload.jobSpecialty = safeTrim(extras.jobSpecialty, 80);
+			if (extras?.verificationStatus === "pending") createPayload.verificationStatus = "pending";
+			if (typeof extras?.hasNationalId === "boolean") createPayload.hasNationalId = extras.hasNationalId;
+			if (typeof extras?.hasCriminalRecord === "boolean") createPayload.hasCriminalRecord = extras.hasCriminalRecord;
+			await setDoc(ref, createPayload);
+		}
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function saveUserPrivateProfile(user, profile, roles, accountType) {
+	const normalizedPhone = normalizeEgyptPhone(profile.phone);
+	if (!isValidEgyptPhone(normalizedPhone)) throw new Error("رقم الهاتف يجب أن يكون مصرياً صحيحاً مكوناً من 11 رقماً ويبدأ بـ 010 أو 011 أو 012 أو 015.");
+	const cleanFullName = safeTrim(profile.fullName, 120);
+	if (cleanFullName.length < 3) throw new Error("الاسم الكامل يجب ألا يقل عن 3 أحرف.");
+	await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city, accountType, { jobSpecialty: profile.jobSpecialty });
+	const path = `users/${user.uid}/private/profile`;
+	try {
+		const payload = {
+			uid: user.uid,
+			fullName: cleanFullName,
+			phone: normalizedPhone,
+			email: safeTrim(user.email ?? "", 150),
+			governorate: safeTrim(profile.governorate, 80),
+			city: safeTrim(profile.city, 80),
+			district: safeTrim(profile.district, 100),
+			profession: safeTrim(profile.profession, 120),
+			skills: safeTrim(profile.skills, 600),
+			experience: safeTrim(profile.experience, 600),
+			qualification: safeTrim(profile.qualification, 200),
+			cvSummary: safeTrim(profile.cvSummary, LIMITS.CV_SUMMARY_MAX),
+			cvFileName: safeTrim(profile.cvFileName, 200),
+			hasOptionalPhoto: Boolean(profile.hasOptionalPhoto),
+			jobSpecialty: safeTrim(profile.jobSpecialty, 80),
+			updatedAt: serverTimestamp()
+		};
+		await setDoc(Ye(db, "users", user.uid, "private", "profile"), payload);
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function fetchMyFavoriteJobIds(uid) {
+	assertValidId(uid);
+	try {
+		return (await getDocs(query(collection(db, "users", uid, "favoriteJobs"), limit(100)))).docs.map((d) => d.id);
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, `users/${uid}/favoriteJobs`);
+	}
+}
+async function setFavoriteJobInFirestore(uid, jobId, isFavorite) {
+	assertValidId(uid);
+	assertValidId(jobId);
+	const path = `users/${uid}/favoriteJobs/${jobId}`;
+	try {
+		const ref = Ye(db, "users", uid, "favoriteJobs", jobId);
+		if (isFavorite) await setDoc(ref, {
+			jobId,
+			createdAt: serverTimestamp()
+		});
+		else await deleteDoc(ref);
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function fetchMyCart(uid) {
+	assertValidId(uid);
+	try {
+		return (await getDocs(query(collection(db, "users", uid, "cart"), limit(50)))).docs.map((d) => {
+			const data = d.data();
+			return {
+				productId: String(data.productId ?? d.id),
+				quantity: Math.max(1, Math.min(99, Number(data.quantity ?? 1)))
+			};
+		}).filter((item) => Boolean(item.productId));
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, `users/${uid}/cart`);
+	}
+}
+async function setCartItemQtyInFirestore(uid, productId, quantity) {
+	assertValidId(uid);
+	assertValidId(productId);
+	const path = `users/${uid}/cart/${productId}`;
+	try {
+		const ref = Ye(db, "users", uid, "cart", productId);
+		if (quantity <= 0) await deleteDoc(ref);
+		else await setDoc(ref, {
+			productId,
+			quantity: Math.min(99, Math.max(1, Math.round(quantity))),
+			updatedAt: serverTimestamp()
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function clearCartInFirestore(uid, productIds) {
+	assertValidId(uid);
+	if (productIds.length === 0) return;
+	try {
+		const batch = writeBatch(db);
+		for (const productId of productIds.slice(0, 50)) if (VALID_DOC_ID_REGEX.test(productId)) batch.delete(Ye(db, "users", uid, "cart", productId));
+		await batch.commit();
+	} catch (err) {
+		handleFirestoreError(err, OperationType.DELETE, `users/${uid}/cart`);
+	}
+}
+async function fetchJobsPage(pageSize = 10, cursor = null) {
+	const safeSize = Math.min(Math.max(1, pageSize), 30);
+	try {
+		const snap = await getDocs(cursor ? query(collection(db, "jobs"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "jobs"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
+		const hasMore = snap.docs.length > safeSize;
+		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+		return {
+			items: pageDocs.map(mapJobDoc),
+			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+			hasMore
+		};
+	} catch (err) {
+		if (isMissingIndexError(err) && !cursor) {
+			console.warn("Jobs composite index missing; run `firebase deploy --only firestore:indexes`.");
+			return {
+				items: (await getDocs(query(collection(db, "jobs"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapJobDoc),
+				lastDoc: null,
+				hasMore: false,
+				indexPending: true
+			};
+		}
+		handleFirestoreError(err, OperationType.LIST, "jobs");
+	}
+}
+async function createFirestoreJob(user, job) {
+	if (!Number.isFinite(job.salaryEgp) || job.salaryEgp <= 0) throw new Error("الراتب حقل إجباري ويجب أن يكون أكبر من صفر.");
+	const title = safeTrim(job.title, LIMITS.TITLE_MAX);
+	const employerName = safeTrim(job.employerName, LIMITS.EMPLOYER_MAX);
+	const description = safeTrim(job.description, LIMITS.DESC_JOB_MAX);
+	if (title.length < LIMITS.TITLE_MIN) throw new Error("المسمى الوظيفي قصير جداً.");
+	if (employerName.length < LIMITS.EMPLOYER_MIN) throw new Error("اسم جهة العمل مطلوب.");
+	if (description.length < LIMITS.DESC_JOB_MIN) throw new Error("تفاصيل الوظيفة يجب ألا تقل عن 15 حرفاً.");
+	const jobRef = Ye(collection(db, "jobs"));
+	try {
+		await setDoc(jobRef, {
+			ownerId: user.uid,
+			title,
+			employerName,
+			employerVerified: false,
+			employerRating: 0,
+			category: safeTrim(job.category || "خدمات", 80),
+			jobType: job.jobType,
+			governorate: safeTrim(job.governorate || "جنوب سيناء", 80),
+			city: safeTrim(job.city || "طور سيناء", LIMITS.CITY_MAX),
+			district: safeTrim(job.district, 100),
+			salaryEgp: Number(job.salaryEgp),
+			salaryPeriod: job.salaryPeriod,
+			workHours: safeTrim(job.workHours, 120),
+			ageRequirement: safeTrim(job.ageRequirement, 100),
+			experienceRequired: safeTrim(job.experienceRequired, 200),
+			workersNeeded: Math.max(1, Math.min(500, Math.round(job.workersNeeded || 1))),
+			description,
+			applicantsCount: 0,
+			status: "active",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		});
+		return {
+			...job,
+			id: jobRef.id,
+			ownerId: user.uid,
+			employerVerified: false,
+			employerRating: 0,
+			applicantsCount: 0,
+			postedAt: "الآن"
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `jobs/${jobRef.id}`);
+	}
+}
+async function fetchMyApplications(uid) {
+	try {
+		return (await getDocs(query(collection(db, "jobApplications"), where("applicantId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+			const d = docSnap.data();
+			return {
+				id: docSnap.id,
+				jobId: String(d.jobId ?? ""),
+				jobTitle: String(d.jobTitle ?? ""),
+				employerName: String(d.employerName ?? ""),
+				salaryEgp: Number(d.salaryEgp ?? 0),
+				note: d.note ? String(d.note) : void 0,
+				appliedAt: formatTimestampArabic(d.createdAt),
+				status: d.status ?? "قيد المراجعة"
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "jobApplications");
+	}
+}
+async function submitFirestoreApplication(user, job, applicantName, note) {
+	const applicationId = `${job.id}_${user.uid}`;
+	const appRef = Ye(db, "jobApplications", applicationId);
+	const jobRef = Ye(db, "jobs", job.id);
+	const cleanName = safeTrim(applicantName || user.displayName || "متقدم فرصة", 120);
+	const cleanNote = safeTrim(note, LIMITS.NOTE_MAX);
+	try {
+		if ((await getDoc(appRef)).exists()) throw new Error("لقد قمت بالتقديم على هذه الوظيفة مسبقاً.");
+		const batch = writeBatch(db);
+		const payload = {
+			applicantId: user.uid,
+			jobId: job.id,
+			jobOwnerId: job.ownerId,
+			jobTitle: safeTrim(job.title, 150),
+			employerName: safeTrim(job.employerName, 120),
+			salaryEgp: Number(job.salaryEgp),
+			applicantName: cleanName.length >= 2 ? cleanName : "متقدم فرصة",
+			note: cleanNote,
+			status: "قيد المراجعة",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		};
+		batch.set(appRef, payload);
+		batch.update(jobRef, {
+			applicantsCount: increment(1),
+			updatedAt: serverTimestamp()
+		});
+		await batch.commit();
+		return {
+			id: applicationId,
+			jobId: job.id,
+			jobTitle: job.title,
+			employerName: job.employerName,
+			salaryEgp: job.salaryEgp,
+			note: cleanNote || void 0,
+			appliedAt: "الآن",
+			status: "قيد المراجعة"
+		};
+	} catch (err) {
+		if (err instanceof Error && err.message.includes("مسبقاً")) throw err;
+		handleFirestoreError(err, OperationType.WRITE, `jobApplications/${applicationId}`);
+	}
+}
+async function fetchStores() {
+	try {
+		return (await getDocs(query(collection(db, "stores"), where("ownerId", "!=", ""), limit(BOUNDED_QUERY_LIMIT)))).docs.map((docSnap) => {
+			const d = docSnap.data();
+			return {
+				id: docSnap.id,
+				ownerId: String(d.ownerId ?? ""),
+				name: String(d.name ?? ""),
+				ownerName: String(d.ownerName ?? ""),
+				specialty: d.specialty ?? "متجر متنوع",
+				governorate: String(d.governorate ?? ""),
+				city: String(d.city ?? ""),
+				rating: Number(d.rating ?? 0),
+				reviewsCount: Number(d.reviewsCount ?? 0),
+				verified: Boolean(d.verified),
+				description: String(d.description ?? ""),
+				accentHue: "sky"
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "stores");
+	}
+}
+async function ensureUserStorefront(user, storeName, specialty, governorate, city) {
+	const storeId = `store_${user.uid}`;
+	const storeRef = Ye(db, "stores", storeId);
+	try {
+		const snap = await getDoc(storeRef);
+		if (snap.exists()) return {
+			storeId,
+			storeName: String(snap.data().name ?? storeName),
+			isNew: false
+		};
+		const cleanStoreName = safeTrim(storeName || `متجر ${user.displayName ?? "فرصة"}`, 120);
+		const finalName = cleanStoreName.length >= 2 ? cleanStoreName : "متجر فرصة";
+		const ownerName = safeTrim(user.displayName ?? "بائع فرصة", 100);
+		const safeGov = safeTrim(governorate || "جنوب سيناء", 80);
+		const safeCity = safeTrim(city || "طور سيناء", 80);
+		await setDoc(storeRef, {
+			ownerId: user.uid,
+			name: finalName,
+			ownerName: ownerName.length >= 2 ? ownerName : "بائع فرصة",
+			specialty,
+			governorate: safeGov,
+			city: safeCity,
+			description: "متجر عضو مسجل في سوق فرصة.",
+			rating: 0,
+			reviewsCount: 0,
+			verified: false,
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		});
+		return {
+			storeId,
+			storeName: finalName,
+			isNew: true,
+			record: {
+				id: storeId,
+				ownerId: user.uid,
+				name: finalName,
+				ownerName: ownerName.length >= 2 ? ownerName : "بائع فرصة",
+				specialty,
+				governorate: safeGov,
+				city: safeCity,
+				description: "متجر عضو مسجل في سوق فرصة.",
+				rating: 0,
+				reviewsCount: 0,
+				verified: false,
+				accentHue: "sky"
+			}
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, `stores/${storeId}`);
+	}
+}
+async function fetchProductsPage(pageSize = 12, cursor = null) {
+	const safeSize = Math.min(Math.max(1, pageSize), 30);
+	try {
+		const snap = await getDocs(cursor ? query(collection(db, "products"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "products"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
+		const hasMore = snap.docs.length > safeSize;
+		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+		return {
+			items: pageDocs.map(mapProductDoc),
+			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+			hasMore
+		};
+	} catch (err) {
+		if (isMissingIndexError(err) && !cursor) {
+			console.warn("Products composite index missing; run `firebase deploy --only firestore:indexes`.");
+			return {
+				items: (await getDocs(query(collection(db, "products"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapProductDoc),
+				lastDoc: null,
+				hasMore: false,
+				indexPending: true
+			};
+		}
+		handleFirestoreError(err, OperationType.LIST, "products");
+	}
+}
+async function createFirestoreProduct(user, product) {
+	if (!Number.isFinite(product.priceEgp) || product.priceEgp <= 0) throw new Error("السعر حقل إجباري ويجب أن يكون أكبر من صفر.");
+	const description = safeTrim(product.description, LIMITS.DESC_PRODUCT_MAX);
+	if (description.length < LIMITS.DESC_PRODUCT_MIN) throw new Error("وصف المنتج يجب ألا يقل عن 10 أحرف.");
+	const ensuredStore = await ensureUserStorefront(user, product.storeName, product.category, product.governorate, product.city);
+	const productRef = Ye(collection(db, "products"));
+	try {
+		await setDoc(productRef, {
+			ownerId: user.uid,
+			storeId: ensuredStore.storeId,
+			storeName: ensuredStore.storeName,
+			title: safeTrim(product.title, LIMITS.TITLE_MAX),
+			category: product.category,
+			priceEgp: Number(product.priceEgp),
+			quantity: Math.max(1, Math.min(1e5, Math.round(product.quantity || 1))),
+			governorate: safeTrim(product.governorate || "جنوب سيناء", 80),
+			city: safeTrim(product.city || "طور سيناء", 80),
+			description,
+			rating: 0,
+			reviewsCount: 0,
+			sellerVerified: false,
+			fallbackIcon: product.fallbackIcon || "gift",
+			status: "active",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		});
+		return {
+			product: {
+				...product,
+				id: productRef.id,
+				ownerId: user.uid,
+				storeId: ensuredStore.storeId,
+				storeName: ensuredStore.storeName,
+				rating: 0,
+				reviewsCount: 0,
+				sellerVerified: false,
+				postedAt: "الآن"
+			},
+			newStore: ensuredStore.isNew ? ensuredStore.record : void 0
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `products/${productRef.id}`);
+	}
+}
+async function fetchPostsPage(pageSize = 8, cursor = null) {
+	const safeSize = Math.min(Math.max(1, pageSize), 25);
+	try {
+		const snap = await getDocs(cursor ? query(collection(db, "posts"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "posts"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
+		const hasMore = snap.docs.length > safeSize;
+		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
+		return {
+			items: pageDocs.map(mapPostDoc),
+			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
+			hasMore
+		};
+	} catch (err) {
+		if (isMissingIndexError(err) && !cursor) {
+			console.warn("Posts composite index missing; run `firebase deploy --only firestore:indexes`.");
+			return {
+				items: (await getDocs(query(collection(db, "posts"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapPostDoc),
+				lastDoc: null,
+				hasMore: false,
+				indexPending: true
+			};
+		}
+		handleFirestoreError(err, OperationType.LIST, "posts");
+	}
+}
+async function createFirestorePost(user, content, authorName, authorRole, location, linkedTab, linkedLabel) {
+	const cleanContent = safeTrim(content, 1500);
+	if (cleanContent.length < 5) throw new Error("اكتب منشوراً لا يقل عن 5 أحرف.");
+	const cleanAuthor = safeTrim(authorName || user.displayName || "مستخدم فرصة", 120);
+	const cleanRole = safeTrim(authorRole || "عضو", 80);
+	const cleanLocation = safeTrim(location || "طور سيناء", 120);
+	const postRef = Ye(collection(db, "posts"));
+	try {
+		const payload = {
+			authorId: user.uid,
+			authorName: cleanAuthor.length >= 2 ? cleanAuthor : "مستخدم فرصة",
+			authorRole: cleanRole.length >= 2 ? cleanRole : "عضو",
+			location: cleanLocation.length >= 2 ? cleanLocation : "طور سيناء",
+			content: cleanContent,
+			likesCount: 0,
+			commentsCount: 0,
+			status: "active",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		};
+		if (linkedTab) {
+			payload.linkedTab = linkedTab;
+			payload.linkedLabel = safeTrim(linkedLabel || "فتح القسم", 80);
+		}
+		await setDoc(postRef, payload);
+		return {
+			id: postRef.id,
+			authorId: user.uid,
+			authorName: String(payload.authorName),
+			authorRole: String(payload.authorRole),
+			location: String(payload.location),
+			content: cleanContent,
+			postedAt: "الآن",
+			likes: 0,
+			comments: 0,
+			linkedTab,
+			linkedLabel: linkedTab ? String(payload.linkedLabel) : void 0
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `posts/${postRef.id}`);
+	}
+}
+async function fetchMyLikedPostIdsForPage(uid, postIds) {
+	assertValidId(uid);
+	if (postIds.length === 0) return [];
+	return (await Promise.allSettled(postIds.slice(0, 25).map(async (postId) => {
+		if (!VALID_DOC_ID_REGEX.test(postId)) return null;
+		return (await getDoc(Ye(db, "posts", postId, "likes", uid))).exists() ? postId : null;
+	}))).filter((r) => r.status === "fulfilled").map((r) => r.value).filter((id) => Boolean(id));
+}
+async function togglePostLikeAtomic(user, postId, currentlyLiked) {
+	assertValidId(postId);
+	const postRef = Ye(db, "posts", postId);
+	const likeRef = Ye(db, "posts", postId, "likes", user.uid);
+	try {
+		const batch = writeBatch(db);
+		if (currentlyLiked) {
+			batch.delete(likeRef);
+			batch.update(postRef, {
+				likesCount: increment(-1),
+				updatedAt: serverTimestamp()
+			});
+		} else {
+			batch.set(likeRef, {
+				userId: user.uid,
+				createdAt: serverTimestamp()
+			});
+			batch.update(postRef, {
+				likesCount: increment(1),
+				updatedAt: serverTimestamp()
+			});
+		}
+		await batch.commit();
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, `posts/${postId}/likes/${user.uid}`);
+	}
+}
+async function fetchMyOrders(uid) {
+	try {
+		return (await getDocs(query(collection(db, "orders"), where("buyerId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+			const d = docSnap.data();
+			const rawStatus = String(d.status ?? "تم استلام الطلب");
+			const status = rawStatus === "جاري التجهيز" ? "جاري التجهيز" : rawStatus === "تم التسليم" ? "تم التسليم" : rawStatus === "ملغي" ? "ملغي" : "تم استلام الطلب";
+			return {
+				id: docSnap.id,
+				items: [{
+					productId: docSnap.id,
+					title: String(d.summary ?? "طلب شراء"),
+					priceEgp: Number(d.totalEgp ?? 0),
+					quantity: 1
+				}],
+				totalEgp: Number(d.totalEgp ?? 0),
+				paymentMethod: "نقداً عند الاستلام",
+				status,
+				createdAt: formatTimestampArabic(d.createdAt),
+				deliveryCity: String(d.deliveryCity ?? "")
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "orders");
+	}
+}
+async function createFirestoreOrder(user, items, deliveryCity) {
+	const totalEgp = items.reduce((sum, i) => sum + i.priceEgp * i.quantity, 0);
+	const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
+	const summary = safeTrim(items.map((i) => `${i.title} ×${i.quantity}`).join("، "), 500);
+	const orderRef = Ye(collection(db, "orders"));
+	try {
+		await setDoc(orderRef, {
+			buyerId: user.uid,
+			itemCount: Math.max(1, Math.min(100, itemCount)),
+			summary: summary || "طلب شراء من سوق فرصة",
+			totalEgp: Number(totalEgp),
+			paymentMethod: "نقداً عند الاستلام",
+			status: "تم استلام الطلب",
+			deliveryCity: safeTrim(deliveryCity || "طور سيناء", 150),
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		});
+		return {
+			id: orderRef.id,
+			items,
+			totalEgp,
+			paymentMethod: "نقداً عند الاستلام",
+			status: "تم استلام الطلب",
+			createdAt: "الآن",
+			deliveryCity
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `orders/${orderRef.id}`);
+	}
+}
+async function fetchAvailableCouriers() {
+	try {
+		return (await getDocs(query(collection(db, "couriers"), where("available", "==", true), limit(30)))).docs.map((docSnap) => {
+			const d = docSnap.data();
+			return {
+				id: docSnap.id,
+				name: String(d.name ?? "مندوب فرصة"),
+				phoneMasked: "متاح بعد قبول العرض",
+				city: String(d.city ?? ""),
+				rating: Number(d.rating ?? 0),
+				completedTrips: Number(d.completedTrips ?? 0),
+				motorcycleModel: String(d.motorcycleModel ?? ""),
+				motorcycleColor: String(d.motorcycleColor ?? ""),
+				plateNumber: String(d.plateNumber ?? ""),
+				licenseVerified: Boolean(d.licenseVerified),
+				criminalRecordVerified: Boolean(d.criminalRecordVerified),
+				phoneVerified: true,
+				available: Boolean(d.available)
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "couriers");
+	}
+}
+async function fetchOpenDeliveryRequests() {
+	try {
+		const sortedDocs = (await getDocs(query(collection(db, "deliveryRequests"), where("status", "==", "مفتوح للعروض"), limit(20)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt));
+		const results = [];
+		for (const docSnap of sortedDocs) {
+			const d = docSnap.data();
+			let bids = [];
+			try {
+				bids = (await getDocs(query(collection(db, "deliveryRequests", docSnap.id, "bids"), limit(15)))).docs.map((bSnap) => {
+					const bd = bSnap.data();
+					return {
+						id: bSnap.id,
+						courierId: String(bd.courierId ?? ""),
+						courierName: String(bd.courierName ?? ""),
+						courierRating: Number(bd.courierRating ?? 0),
+						priceEgp: Number(bd.priceEgp ?? 0),
+						distanceKm: Number(bd.distanceKm ?? 0),
+						etaMinutes: Number(bd.etaMinutes ?? 15),
+						note: String(bd.note ?? ""),
+						createdAt: formatTimestampArabic(bd.createdAt)
+					};
+				});
+			} catch (bidErr) {
+				handleFirestoreError(bidErr, OperationType.LIST, `deliveryRequests/${docSnap.id}/bids`);
+			}
+			results.push({
+				id: docSnap.id,
+				customerId: String(d.customerId ?? ""),
+				customerName: String(d.customerName ?? ""),
+				pickupLocation: String(d.pickupLocation ?? ""),
+				dropoffLocation: String(d.dropoffLocation ?? ""),
+				city: String(d.city ?? ""),
+				itemDescription: String(d.itemDescription ?? ""),
+				suggestedPriceEgp: Number(d.suggestedPriceEgp ?? 0),
+				cashOnDeliveryAmountEgp: Number(d.cashOnDeliveryAmountEgp ?? 0),
+				paymentMethod: "نقداً عند الاستلام",
+				status: d.status === "تم تعيين المندوب" ? "تم تعيين المندوب" : "مفتوح للعروض",
+				acceptedBidId: d.acceptedBidId ? String(d.acceptedBidId) : void 0,
+				bids,
+				postedAt: formatTimestampArabic(d.createdAt)
+			});
+		}
+		return results;
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "deliveryRequests");
+	}
+}
+async function createFirestoreDeliveryRequest(user, req) {
+	const ref = Ye(collection(db, "deliveryRequests"));
+	try {
+		await setDoc(ref, {
+			customerId: user.uid,
+			customerName: safeTrim(req.customerName || user.displayName || "عميل فرصة", 120),
+			pickupLocation: safeTrim(req.pickupLocation, 220),
+			dropoffLocation: safeTrim(req.dropoffLocation, 220),
+			city: safeTrim(req.city || "طور سيناء", 80),
+			itemDescription: safeTrim(req.itemDescription, 1e3),
+			suggestedPriceEgp: Math.max(1, Number(req.suggestedPriceEgp)),
+			cashOnDeliveryAmountEgp: Math.max(0, Number(req.cashOnDeliveryAmountEgp || 0)),
+			paymentMethod: "نقداً عند الاستلام",
+			status: "مفتوح للعروض",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		});
+		return {
+			...req,
+			id: ref.id,
+			customerId: user.uid,
+			bids: [],
+			postedAt: "الآن"
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `deliveryRequests/${ref.id}`);
+	}
+}
+async function submitFirestoreBid(user, deliveryId, bid) {
+	const bidRef = Ye(collection(db, "deliveryRequests", deliveryId, "bids"));
+	try {
+		await setDoc(bidRef, {
+			courierId: user.uid,
+			courierName: safeTrim(bid.courierName || user.displayName || "مندوب فرصة", 120),
+			courierRating: Math.min(5, Math.max(0, Number(bid.courierRating || 0))),
+			priceEgp: Math.max(1, Number(bid.priceEgp)),
+			distanceKm: Math.max(0, Math.min(500, Number(bid.distanceKm || 1))),
+			etaMinutes: Math.max(1, Math.min(300, Math.round(bid.etaMinutes || 15))),
+			note: safeTrim(bid.note, 400),
+			createdAt: serverTimestamp()
+		});
+		return {
+			...bid,
+			id: bidRef.id,
+			courierId: user.uid,
+			createdAt: "الآن"
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `deliveryRequests/${deliveryId}/bids/${bidRef.id}`);
+	}
+}
+async function acceptFirestoreBid(deliveryId, bidId) {
+	try {
+		await updateDoc(Ye(db, "deliveryRequests", deliveryId), {
+			status: "تم تعيين المندوب",
+			acceptedBidId: bidId,
+			updatedAt: serverTimestamp()
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.UPDATE, `deliveryRequests/${deliveryId}`);
+	}
+}
+async function fetchMyNotifications(uid) {
+	try {
+		return (await getDocs(query(collection(db, "notifications"), where("userId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+			const d = docSnap.data();
+			return {
+				id: docSnap.id,
+				title: String(d.title ?? ""),
+				body: String(d.body ?? ""),
+				time: formatTimestampArabic(d.createdAt),
+				read: Boolean(d.read),
+				targetTab: d.targetTab ?? "account"
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "notifications");
+	}
+}
+async function createFirestoreNotification(user, title, body, targetTab) {
+	const ref = Ye(collection(db, "notifications"));
+	try {
+		await setDoc(ref, {
+			userId: user.uid,
+			title: safeTrim(title, 160),
+			body: safeTrim(body, 600),
+			targetTab,
+			read: false,
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		});
+		return {
+			id: ref.id,
+			title,
+			body,
+			time: "الآن",
+			read: false,
+			targetTab
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `notifications/${ref.id}`);
+	}
+}
+async function markFirestoreNotificationRead(notificationId) {
+	try {
+		await updateDoc(Ye(db, "notifications", notificationId), {
+			read: true,
+			updatedAt: serverTimestamp()
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.UPDATE, `notifications/${notificationId}`);
+	}
+}
+async function fetchJobsNearYou(city, category, pageSize = 20) {
+	const safeCity = safeTrim(city, 80);
+	const safeCategory = safeTrim(category, 80);
+	if (!safeCity || !safeCategory) return { items: [] };
+	const safeSize = Math.min(Math.max(1, pageSize), 40);
+	try {
+		return { items: (await getDocs(query(collection(db, "jobs"), where("status", "==", "active"), where("city", "==", safeCity), where("category", "==", safeCategory), orderBy("createdAt", "desc"), limit(safeSize)))).docs.map(mapJobDoc) };
+	} catch (err) {
+		if (isMissingIndexError(err)) {
+			console.warn("Jobs near you composite index missing; run `firebase deploy --only firestore:indexes`.");
+			return {
+				items: (await getDocs(query(collection(db, "jobs"), where("status", "==", "active"), limit(50)))).docs.map(mapJobDoc).filter((j) => j.city === safeCity && j.category === safeCategory).slice(0, safeSize),
+				indexPending: true
+			};
+		}
+		handleFirestoreError(err, OperationType.LIST, "jobs");
+	}
+}
+function mapVerificationDoc(docSnap) {
+	const d = docSnap.data();
+	const rawType = String(d.accountType ?? "buyer");
+	const accountType = VALID_SINGLE_ACCOUNT_TYPES.has(rawType) ? rawType : "buyer";
+	const rawStatus = String(d.status ?? "pending");
+	const status = rawStatus === "approved" ? "approved" : rawStatus === "rejected" ? "rejected" : "pending";
+	return {
+		uid: String(d.uid ?? docSnap.id),
+		fullName: String(d.fullName ?? "مستخدم فرصة"),
+		email: String(d.email ?? ""),
+		accountType,
+		city: String(d.city ?? ""),
+		jobSpecialty: String(d.jobSpecialty ?? ""),
+		nationalIdUrl: d.nationalIdUrl ? String(d.nationalIdUrl) : void 0,
+		nationalIdData: d.nationalIdData ? String(d.nationalIdData) : void 0,
+		nationalIdFileName: String(d.nationalIdFileName ?? "national_id.jpg"),
+		criminalRecordUrl: d.criminalRecordUrl ? String(d.criminalRecordUrl) : void 0,
+		criminalRecordData: d.criminalRecordData ? String(d.criminalRecordData) : void 0,
+		criminalRecordFileName: d.criminalRecordFileName ? String(d.criminalRecordFileName) : void 0,
+		status,
+		rejectionReason: d.rejectionReason ? String(d.rejectionReason) : void 0,
+		reviewedBy: d.reviewedBy ? String(d.reviewedBy) : void 0,
+		submittedAt: formatTimestampArabic(d.updatedAt ?? d.createdAt),
+		reviewedAt: d.reviewedAt ? formatTimestampArabic(d.reviewedAt) : void 0
+	};
+}
+async function submitVerificationRequest(user, params) {
+	assertValidId(user.uid);
+	if (!params.nationalId.url && !params.nationalId.dataUrl) throw new Error("صورة البطاقة الشخصية مطلوبة لإتمام التسجيل.");
+	if ((params.accountType === "worker" || params.accountType === "delivery") && !params.criminalRecord?.url && !params.criminalRecord?.dataUrl) throw new Error("صورة الفيش الجنائي مطلوبة للعامل ومندوب التوصيل.");
+	const reqRef = Ye(db, "verificationRequests", user.uid);
+	const path = `verificationRequests/${user.uid}`;
+	try {
+		const existing = await getDoc(reqRef);
+		const payload = {
+			uid: user.uid,
+			fullName: safeTrim(params.fullName || user.displayName || "مستخدم فرصة", 120),
+			email: safeTrim(user.email ?? "", 150),
+			accountType: params.accountType,
+			city: safeTrim(params.city, 80),
+			jobSpecialty: safeTrim(params.jobSpecialty ?? "", 80),
+			nationalIdFileName: safeTrim(params.nationalId.fileName, 150) || "national_id.jpg",
+			status: "pending",
+			updatedAt: serverTimestamp()
+		};
+		if (params.nationalId.url) payload.nationalIdUrl = params.nationalId.url;
+		else if (params.nationalId.dataUrl) payload.nationalIdData = params.nationalId.dataUrl;
+		if (params.criminalRecord) {
+			payload.criminalRecordFileName = safeTrim(params.criminalRecord.fileName, 150) || "fish.jpg";
+			if (params.criminalRecord.url) payload.criminalRecordUrl = params.criminalRecord.url;
+			else if (params.criminalRecord.dataUrl) payload.criminalRecordData = params.criminalRecord.dataUrl;
+		}
+		if (existing.exists()) await updateDoc(reqRef, payload);
+		else {
+			payload.createdAt = serverTimestamp();
+			await setDoc(reqRef, payload);
+		}
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function fetchVerificationRequestsForAdmin(statusFilter = "pending") {
+	try {
+		return (await getDocs(statusFilter === "all" ? query(collection(db, "verificationRequests"), limit(50)) : query(collection(db, "verificationRequests"), where("status", "==", statusFilter), limit(50)))).docs.slice().sort((a, b) => toMillis(b.data().updatedAt ?? b.data().createdAt) - toMillis(a.data().updatedAt ?? a.data().createdAt)).map(mapVerificationDoc);
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "verificationRequests");
+	}
+}
+async function reviewVerificationRequest(adminUser, targetUid, decision, rejectionReason = "") {
+	assertValidId(targetUid);
+	const cleanReason = safeTrim(rejectionReason, 500);
+	const reqRef = Ye(db, "verificationRequests", targetUid);
+	const userRef = Ye(db, "users", targetUid);
+	const notifRef = Ye(collection(db, "notifications"));
+	try {
+		const batch = writeBatch(db);
+		const reqUpdate = {
+			status: decision,
+			reviewedBy: adminUser.uid,
+			reviewedAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		};
+		if (decision === "rejected" && cleanReason) reqUpdate.rejectionReason = cleanReason;
+		else if (decision === "approved") reqUpdate.rejectionReason = "";
+		batch.update(reqRef, reqUpdate);
+		if ((await getDoc(userRef)).exists()) batch.update(userRef, {
+			verificationStatus: decision,
+			verificationNote: decision === "rejected" ? cleanReason : "",
+			updatedAt: serverTimestamp()
+		});
+		batch.set(notifRef, {
+			userId: targetUid,
+			title: decision === "approved" ? "تمت الموافقة على حسابك" : "تم رفض طلب توثيق حسابك",
+			body: decision === "approved" ? "تمت مراجعة البطاقة الشخصية والمستندات والموافقة على حسابك في منصة فرصة." : cleanReason ? `سبب الرفض: ${cleanReason}` : "يرجى مراجعة صور البطاقة والفيش وإعادة رفعها بوضوح من صفحة حسابي.",
+			targetTab: "account",
+			read: false,
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		});
+		await batch.commit();
+	} catch (err) {
+		handleFirestoreError(err, OperationType.UPDATE, `verificationRequests/${targetUid}`);
+	}
+}
+// src/pages/AdminPage.tsx
+var FILTER_LABELS = [
+	{
+		id: "pending",
+		label: "قيد المراجعة"
+	},
+	{
+		id: "approved",
+		label: "تمت الموافقة"
+	},
+	{
+		id: "rejected",
+		label: "مرفوض"
+	},
+	{
+		id: "all",
+		label: "الكل"
+	}
+];
+var AdminPage = ({ user, onBack, onToast }) => {
+	const [filter, setFilter] = import_react.useState("pending");
+	const [requests, setRequests] = import_react.useState([]);
+	const [loading, setLoading] = import_react.useState(false);
+	const [error, setError] = import_react.useState(null);
+	const [busyUid, setBusyUid] = import_react.useState(null);
+	const [reasonDrafts, setReasonDrafts] = import_react.useState({});
+	const [previewImage, setPreviewImage] = import_react.useState(null);
+	const [verificationEmailSent, setVerificationEmailSent] = import_react.useState(false);
+	const [emailVerifiedState, setEmailVerifiedState] = import_react.useState(Boolean(user?.emailVerified));
+	const isAdminEmail = Boolean(user?.email && user.email.toLowerCase() === "aabdalwahab983@gmail.com");
+	import_react.useEffect(() => {
+		setEmailVerifiedState(Boolean(user?.emailVerified));
+	}, [user]);
+	const loadRequests = import_react.useCallback(async () => {
+		if (!user || !isAdminEmail || !emailVerifiedState) return;
+		setLoading(true);
+		setError(null);
+		try {
+			const list = await fetchVerificationRequestsForAdmin(filter);
+			setRequests(list);
+		} catch (err) {
+			if ((err instanceof Error ? err.message : "").includes("permission")) setError("تم رفض القراءة من Firestore. تأكد من نشر قواعد firestore.rules وتأكيد بريد الإدارة.");
+			else setError("تعذر تحميل طلبات التوثيق الآن. تأكد من الاتصال وحاول مجدداً.");
+		} finally {
+			setLoading(false);
+		}
+	}, [
+		user,
+		isAdminEmail,
+		emailVerifiedState,
+		filter
+	]);
+	import_react.useEffect(() => {
+		loadRequests();
+	}, [loadRequests]);
+	const handleSendVerifyEmail = async () => {
+		if (!user) return;
+		try {
+			await sendEmailVerification(user);
+			setVerificationEmailSent(true);
+			onToast("تم إرسال رابط تأكيد الإيميل إلى بريدك الإلكتروني", "info");
+		} catch {
+			onToast("تعذر إرسال رابط التأكيد الآن. انتظر قليلاً ثم أعد المحاولة.", "info");
+		}
+	};
+	const handleRefreshVerification = async () => {
+		if (!user) return;
+		try {
+			await user.reload();
+			await user.getIdToken(true);
+			setEmailVerifiedState(Boolean(user.emailVerified));
+			if (user.emailVerified) onToast("تم التحقق من بريد الإدارة بنجاح");
+			else onToast("الإيميل لم يُؤكَّد بعد. اضغط على الرابط المرسل في بريدك أولاً.", "info");
+		} catch {
+			onToast("تعذر تحديث حالة التحقق الآن.", "info");
+		}
+	};
+	const handleDecision = async (uid, decision) => {
+		if (!user || !isAdminEmail) return;
+		const reason = (reasonDrafts[uid] ?? "").trim();
+		setBusyUid(uid);
+		try {
+			await reviewVerificationRequest(user, uid, decision, reason);
+			onToast(decision === "approved" ? "تمت الموافقة على المستخدم بنجاح" : "تم رفض طلب المستخدم بنجاح");
+			setRequests((prev) => {
+				if (filter === "all") return prev.map((r) => r.uid === uid ? {
+					...r,
+					status: decision,
+					rejectionReason: decision === "rejected" ? reason : ""
+				} : r);
+				return prev.filter((r) => r.uid !== uid);
+			});
+		} catch (err) {
+			if ((err instanceof Error ? err.message : "").includes("permission")) onToast("تعذر الحفظ بسبب الصلاحيات. تأكد من تأكيد بريد الإدارة ونشر firestore.rules.", "info");
+			else onToast("تعذر حفظ القرار الآن. حاول مرة أخرى.", "info");
+		} finally {
+			setBusyUid(null);
+		}
+	};
+	if (!user || !isAdminEmail) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "max-w-xl mx-auto py-10 space-y-4 animate-forsa-fade-up",
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-6 h-6" })
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+					className: "font-display text-xl font-extrabold text-[#0B2545]",
+					children: "صفحة مخصصة للإدارة فقط"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-sm text-slate-600",
+					children: "هذه الصفحة متاحة فقط لحساب مدير منصة فرصة لمراجعة مستندات المستخدمين الجدد."
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onBack,
+					className: "min-h-[42px] px-5 rounded-xl bg-[#0B2545] text-white text-xs font-semibold cursor-pointer",
+					children: "رجوع إلى حسابي"
+				})
+			]
+		})
+	});
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-6 animate-forsa-fade-up",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-1",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onBack,
+							className: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284C7] hover:underline mb-1 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رجوع إلى حسابي" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
+							className: "font-display text-2xl font-extrabold text-[#0B2545] flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-6 h-6 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "صفحة الإدارة — مراجعة المستخدمين" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-600",
+							children: "راجع صور البطاقة الشخصية والفيش الجنائي للمستخدمين الجدد ثم اضغط موافقة أو رفض."
+						})
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					disabled: loading || !emailVerifiedState,
+					onClick: () => void loadRequests(),
+					className: "min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-4 h-4 ${loading ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تحديث القائمة" })]
+				})]
+			}),
+			!emailVerifiedState && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-2xl border border-amber-300 p-5 space-y-3",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(MailCheck, { className: "w-6 h-6 text-amber-600 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-base font-bold text-[#0B2545]",
+								children: "تأكيد بريد الإدارة مطلوب لعرض المستندات الحساسة"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xs text-slate-600 leading-relaxed",
+								children: [
+									"لأمان صور البطاقات والفيش، قواعد Firestore تتحقق من أن بريد الإدارة",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										dir: "ltr",
+										className: "font-semibold text-[#0B2545]",
+										children: "aabdalwahab983@gmail.com"
+									}),
+									" ",
+									"مؤكد. اضغط الزر لإرسال رابط التأكيد ثم حدّث الحالة."
+								]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => void handleSendVerifyEmail(),
+							className: "min-h-[40px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold cursor-pointer",
+							children: "إرسال رابط تأكيد الإيميل"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => void handleRefreshVerification(),
+							className: "min-h-[40px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer",
+							children: "تحديث حالة التأكيد"
+						})]
+					}),
+					verificationEmailSent && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs font-semibold text-emerald-700",
+						children: "تم إرسال رابط التأكيد. افتح بريدك واضغط الرابط ثم اضغط \"تحديث حالة التأكيد\"."
+					})
+				]
+			}),
+			emailVerifiedState && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex items-center gap-2 overflow-x-auto pb-1",
+					children: FILTER_LABELS.map((tab) => {
+						const active = filter === tab.id;
+						return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setFilter(tab.id),
+							className: `min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${active ? "bg-[#0B2545] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+							children: tab.label
+						}, tab.id);
+					})
+				}),
+				error && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "rounded-xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-2 text-xs text-rose-800",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "font-semibold",
+						children: error
+					})]
+				}),
+				loading ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500",
+					children: "جاري تحميل طلبات التوثيق..."
+				}) : requests.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "font-display text-base font-bold text-[#0B2545]",
+						children: "لا توجد طلبات في هذا القسم حالياً"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-slate-500",
+						children: "سيظهر هنا كل مستخدم جديد يرفع صورة البطاقة الشخصية والفيش الجنائي."
+					})]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "grid grid-cols-1 gap-5",
+					children: requests.map((req) => {
+						const idSrc = req.nationalIdUrl || req.nationalIdData;
+						const fishSrc = req.criminalRecordUrl || req.criminalRecordData;
+						const safeIdSrc = isSafeVerificationImageSrc(idSrc) ? idSrc : null;
+						const safeFishSrc = isSafeVerificationImageSrc(fishSrc) ? fishSrc : null;
+						const needsFish = req.accountType === "worker" || req.accountType === "delivery";
+						const isBusy = busyUid === req.uid;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 pb-3",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "space-y-1 min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex flex-wrap items-center gap-2",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+													className: "font-display text-lg font-bold text-[#0B2545]",
+													children: req.fullName
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "px-2.5 py-0.5 rounded-lg bg-sky-50 text-[#0284C7] text-xs font-semibold",
+													children: getAccountTypeLabel(req.accountType)
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: `px-2.5 py-0.5 rounded-lg text-xs font-semibold ${req.status === "approved" ? "bg-emerald-50 text-[#15803D]" : req.status === "rejected" ? "bg-rose-50 text-rose-700" : "bg-amber-50 text-amber-800"}`,
+													children: req.status === "approved" ? "مقبول" : req.status === "rejected" ? "مرفوض" : "قيد المراجعة"
+												})
+											]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "text-xs text-slate-600",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													dir: "ltr",
+													className: "inline-block font-medium text-slate-700",
+													children: req.email || req.uid
+												}),
+												req.city ? ` · المدينة: ${req.city}` : "",
+												req.jobSpecialty && req.accountType === "worker" ? ` · نوع الوظيفة: ${req.jobSpecialty}` : "",
+												` · ${req.submittedAt}`
+											]
+										})]
+									})
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "text-xs font-bold text-[#0B2545]",
+											children: [
+												"صورة البطاقة الشخصية (",
+												req.nationalIdFileName,
+												")"
+											]
+										}), safeIdSrc ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setPreviewImage({
+												title: `البطاقة الشخصية — ${req.fullName}`,
+												src: safeIdSrc
+											}),
+											className: "w-full overflow-hidden rounded-lg border border-slate-200 bg-white cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+												src: safeIdSrc,
+												alt: `البطاقة الشخصية للمستخدم ${req.fullName}`,
+												className: "w-full h-44 object-contain bg-slate-100"
+											})
+										}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs text-rose-600 py-6 text-center",
+											children: "لا توجد صورة صالحة مرفقة"
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "text-xs font-bold text-[#0B2545]",
+											children: ["صورة الفيش الجنائي ", needsFish ? "(إجباري)" : "(اختياري لهذا الدور)"]
+										}), safeFishSrc ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setPreviewImage({
+												title: `الفيش الجنائي — ${req.fullName}`,
+												src: safeFishSrc
+											}),
+											className: "w-full overflow-hidden rounded-lg border border-slate-200 bg-white cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+												src: safeFishSrc,
+												alt: `الفيش الجنائي للمستخدم ${req.fullName}`,
+												className: "w-full h-44 object-contain bg-slate-100"
+											})
+										}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs text-slate-500 py-16 text-center",
+											children: needsFish ? "لم يُرفق الفيش بعد" : "غير مطلوب لهذا النوع من الحسابات"
+										})]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "text",
+										value: reasonDrafts[req.uid] ?? req.rejectionReason ?? "",
+										onChange: (e) => setReasonDrafts((prev) => ({
+											...prev,
+											[req.uid]: e.target.value
+										})),
+										placeholder: "سبب الرفض (اختياري — يظهر للمستخدم عند الرفض)",
+										className: "flex-1 min-h-[42px] px-3.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 shrink-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											disabled: isBusy,
+											onClick: () => void handleDecision(req.uid, "approved"),
+											className: "min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "موافقة" })]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											disabled: isBusy,
+											onClick: () => void handleDecision(req.uid, "rejected"),
+											className: "min-h-[42px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رفض" })]
+										})]
+									})]
+								})
+							]
+						}, req.uid);
+					})
+				})
+			] }),
+			previewImage && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "fixed inset-0 z-50 bg-slate-900/75 p-4 flex items-center justify-center",
+				role: "dialog",
+				"aria-modal": "true",
+				onClick: () => setPreviewImage(null),
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-white rounded-2xl max-w-3xl w-full p-4 space-y-3",
+					onClick: (e) => e.stopPropagation(),
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+							className: "font-display text-sm font-bold text-[#0B2545]",
+							children: previewImage.title
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setPreviewImage(null),
+							className: "p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer",
+							"aria-label": "إغلاق المعاينة",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-5 h-5" })
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+						src: previewImage.src,
+						alt: previewImage.title,
+						className: "w-full max-h-[75vh] object-contain rounded-xl bg-slate-100"
+					})]
+				})
 			})
 		]
 	});
@@ -53698,10 +57851,13 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 							]
 						})] })]
 					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 						htmlFor: "job-category",
 						className: "block text-xs font-semibold text-slate-700 mb-1.5",
-						children: "التصنيف"
+						children: ["نوع الوظيفة / التخصص ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-red-600",
+							children: "*"
+						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 						id: "job-category",
 						value: category,
@@ -53749,9 +57905,8 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 								children: "*"
 							})]
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("select", {
 							id: "job-city",
-							type: "text",
 							value: city,
 							onChange: (e) => {
 								setCity(e.target.value);
@@ -53760,8 +57915,11 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 									city: ""
 								}));
 							},
-							placeholder: "طور سيناء",
-							className: `w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9] ${errors.city ? "border-red-400 bg-red-50/40" : "border-slate-200 bg-white"}`
+							className: `w-full min-h-[44px] rounded-xl border px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9] ${errors.city ? "border-red-400 bg-red-50/40" : "border-slate-200 bg-white"}`,
+							children: SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+								value: cityOpt.value,
+								children: cityOpt.label
+							}, cityOpt.value))
 						}),
 						errors.city && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "mt-1 text-xs text-red-600",
@@ -54401,15 +58559,38 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 							htmlFor: "seeker-city",
 							className: "block text-xs font-semibold text-slate-700 mb-1.5",
 							children: "المدينة"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 							id: "seeker-city",
-							type: "text",
 							value: draft.city,
 							onChange: (e) => setDraft({
 								...draft,
 								city: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+							children: [SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+								value: cityOpt.value,
+								children: cityOpt.label
+							}, cityOpt.value)), !SOUTH_SINAI_CITY_OPTIONS.some((c) => c.value === draft.city) && draft.city && /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+								value: draft.city,
+								children: draft.city
+							})]
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "seeker-job-specialty",
+							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							children: "نوع الوظيفة المطلوبة (لوظائف قريبة منك)"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+							id: "seeker-job-specialty",
+							value: draft.jobSpecialty || WORKER_JOB_TYPES[0],
+							onChange: (e) => setDraft({
+								...draft,
+								jobSpecialty: e.target.value
+							}),
+							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+							children: WORKER_JOB_TYPES.map((jt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+								value: jt,
+								children: jt
+							}, jt))
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "seeker-district",
@@ -54679,7 +58860,7 @@ var JOB_TYPE_OPTIONS = [
 	"موسمي",
 	"عن بُعد"
 ];
-var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore, jobsLoadingMore, onLoadMoreJobs, initialSubTab = "browse", initialSearch = "", initialJobId = null, onToggleFavoriteJob, onApplyJob, onCreateJob, onSaveSeekerProfile }) => {
+var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore, jobsLoadingMore, onLoadMoreJobs, initialSubTab = "browse", initialSearch = "", initialJobId = null, onToggleFavoriteJob, onApplyJob, onCreateJob, onSaveSeekerProfile, isWorker = false, isSignedIn = false, workerCity = "طور سيناء", workerJobType = WORKER_JOB_TYPES[0], onSaveWorkerPreferences, onGoToAccount }) => {
 	const [subTab, setSubTab] = import_react.useState(initialSubTab);
 	const [searchQuery, setSearchQuery] = import_react.useState(initialSearch);
 	const [selectedCity, setSelectedCity] = import_react.useState("الكل");
@@ -54688,7 +58869,43 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 	const [minSalary, setMinSalary] = import_react.useState(0);
 	const [sortBy, setSortBy] = import_react.useState("newest");
 	const [activeJobId, setActiveJobId] = import_react.useState(initialJobId);
-	const activeJob = import_react.useMemo(() => activeJobId ? jobs.find((j) => j.id === activeJobId) ?? null : null, [jobs, activeJobId]);
+	const [prefCity, setPrefCity] = import_react.useState(workerCity || "طور سيناء");
+	const [prefJobType, setPrefJobType] = import_react.useState(workerJobType || WORKER_JOB_TYPES[0]);
+	const [nearJobs, setNearJobs] = import_react.useState([]);
+	const [nearLoading, setNearLoading] = import_react.useState(false);
+	import_react.useEffect(() => {
+		setPrefCity(workerCity || "طور سيناء");
+	}, [workerCity]);
+	import_react.useEffect(() => {
+		setPrefJobType(workerJobType || WORKER_JOB_TYPES[0]);
+	}, [workerJobType]);
+	import_react.useEffect(() => {
+		if (subTab !== "near_you" || !isSignedIn || !isWorker) return;
+		let active = true;
+		setNearLoading(true);
+		fetchJobsNearYou(prefCity, prefJobType).then((res) => {
+			if (active) setNearJobs(res.items);
+		}).catch(() => {
+			if (active) setNearJobs([]);
+		}).finally(() => {
+			if (active) setNearLoading(false);
+		});
+		return () => {
+			active = false;
+		};
+	}, [
+		subTab,
+		isSignedIn,
+		isWorker,
+		prefCity,
+		prefJobType,
+		jobs.length
+	]);
+	const activeJob = import_react.useMemo(() => activeJobId ? jobs.find((j) => j.id === activeJobId) ?? nearJobs.find((j) => j.id === activeJobId) ?? null : null, [
+		jobs,
+		nearJobs,
+		activeJobId
+	]);
 	const appliedJobIds = import_react.useMemo(() => new Set(applications.map((a) => a.jobId)), [applications]);
 	const favoriteSet = import_react.useMemo(() => new Set(favoriteJobIds), [favoriteJobIds]);
 	const filteredJobs = import_react.useMemo(() => {
@@ -54774,6 +58991,11 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 						id: "browse",
 						label: `الوظائف المتاحة (${jobs.length})`,
 						Icon: Briefcase
+					},
+					{
+						id: "near_you",
+						label: "Jobs near you · وظائف قريبة منك",
+						Icon: MapPin
 					},
 					{
 						id: "post",
@@ -54968,6 +59190,118 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 						]
 					})
 				]
+			}),
+			subTab === "near_you" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "space-y-5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+					className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+							className: "font-display text-lg font-bold text-[#0B2545] flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-5 h-5 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Jobs near you · وظائف قريبة منك" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-600 mt-1",
+							children: "تظهر هنا فقط الوظائف المطابقة تماماً لنفس مدينتك ونفس نوع الوظيفة."
+						})] }), isSignedIn && isWorker && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-xs font-semibold text-[#15803D] shrink-0",
+							children: [
+								prefCity,
+								" · ",
+								prefJobType
+							]
+						})]
+					}), !isSignedIn ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl bg-slate-50 border border-slate-200 p-6 text-center space-y-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm font-semibold text-[#0B2545]",
+							children: "سجّل الدخول بحساب عامل (Worker) لعرض الوظائف القريبة منك"
+						}), onGoToAccount && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onGoToAccount,
+							className: "min-h-[42px] px-5 rounded-xl bg-[#0B2545] text-white text-xs font-semibold cursor-pointer",
+							children: "الذهاب إلى حسابي"
+						})]
+					}) : !isWorker ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-xl bg-slate-50 border border-slate-200 p-6 text-center space-y-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm font-semibold text-[#0B2545]",
+							children: "هذه الصفحة مخصصة لحسابات العمال (Worker)"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-slate-600",
+							children: "يمكنك اختيار نوع الحساب \"عامل / باحث عن عمل\" من صفحة حسابي لتصلك وظائف مدينتك ونوع وظيفتك هنا."
+						})]
+					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-2 border-t border-slate-100",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								htmlFor: "near-city",
+								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								children: "مدينتك"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								id: "near-city",
+								value: prefCity,
+								onChange: (e) => setPrefCity(e.target.value),
+								className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+								children: SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: cityOpt.value,
+									children: cityOpt.label
+								}, cityOpt.value))
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								htmlFor: "near-job-type",
+								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								children: "نوع الوظيفة"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+								id: "near-job-type",
+								value: prefJobType,
+								onChange: (e) => setPrefJobType(e.target.value),
+								className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+								children: WORKER_JOB_TYPES.map((jt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+									value: jt,
+									children: jt
+								}, jt))
+							})] }),
+							onSaveWorkerPreferences && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => onSaveWorkerPreferences(prefCity, prefJobType),
+								className: "min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer",
+								children: "حفظ المدينة والتخصص"
+							})
+						]
+					})]
+				}), isSignedIn && isWorker && (nearLoading ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500",
+					children: [
+						"جاري البحث عن وظائف مطابقة في ",
+						prefCity,
+						"..."
+					]
+				}) : nearJobs.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+					children: nearJobs.map((job) => /* @__PURE__ */ import_jsx_runtime.jsx(JobCard, {
+						job,
+						isFavorite: favoriteSet.has(job.id),
+						isApplied: appliedJobIds.has(job.id),
+						onToggleFavorite: onToggleFavoriteJob,
+						onOpenDetails: (j) => setActiveJobId(j.id)
+					}, job.id))
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "font-display text-base font-bold text-[#0B2545]",
+						children: [
+							"لا توجد وظائف مطابقة في ",
+							prefCity,
+							" لتخصص \"",
+							prefJobType,
+							"\" حالياً"
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-slate-600",
+						children: "بمجرد نشر صاحب عمل لوظيفة بنفس المدينة ونفس نوع الوظيفة ستظهر لك هنا مباشرة."
+					})]
+				}))]
 			}),
 			subTab === "post" && /* @__PURE__ */ import_jsx_runtime.jsx(EmployerPostJobForm, { onCreateJob: (job) => {
 				onCreateJob(job);
@@ -55696,918 +60030,6 @@ var MarketPage = ({ products, stores, cart, orders, productsHasMore, productsLoa
 		]
 	});
 };
-// src/services/validation.ts
-var EGYPT_PHONE_REGEX = /^01[0125]\d{8}$/;
-var VALID_DOC_ID_REGEX = /^[a-zA-Z0-9_-]+$/;
-var LIMITS = {
-	TITLE_MIN: 3,
-	TITLE_MAX: 150,
-	EMPLOYER_MIN: 2,
-	EMPLOYER_MAX: 120,
-	CITY_MIN: 2,
-	CITY_MAX: 80,
-	DESC_JOB_MIN: 15,
-	DESC_JOB_MAX: 2500,
-	DESC_PRODUCT_MIN: 10,
-	DESC_PRODUCT_MAX: 2e3,
-	NOTE_MAX: 800,
-	CV_SUMMARY_MAX: 2e3
-};
-function normalizeEgyptPhone(raw) {
-	return raw.replace(/[\s-]/g, "");
-}
-function isValidEgyptPhone(raw) {
-	return EGYPT_PHONE_REGEX.test(normalizeEgyptPhone(raw));
-}
-var BOUNDED_QUERY_LIMIT = 40;
-function isMissingIndexError(err) {
-	const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
-	const msg = err instanceof Error ? err.message : String(err);
-	return code === "failed-precondition" || msg.toLowerCase().includes("requires an index");
-}
-function toMillis(ts) {
-	if (!ts) return 0;
-	try {
-		const asTs = ts;
-		if (typeof asTs.toMillis === "function") return asTs.toMillis();
-		const d = new Date(String(ts));
-		return Number.isNaN(d.getTime()) ? 0 : d.getTime();
-	} catch {
-		return 0;
-	}
-}
-function formatTimestampArabic(ts) {
-	if (!ts) return "الآن";
-	try {
-		const asTs = ts;
-		const date = typeof asTs.toDate === "function" ? asTs.toDate() : new Date(String(ts));
-		if (Number.isNaN(date.getTime())) return "الآن";
-		return date.toLocaleDateString("ar-EG", {
-			day: "numeric",
-			month: "short",
-			hour: "2-digit",
-			minute: "2-digit"
-		});
-	} catch {
-		return "الآن";
-	}
-}
-function safeTrim(val, max) {
-	return (val ?? "").trim().slice(0, max);
-}
-function assertValidId(id) {
-	if (!VALID_DOC_ID_REGEX.test(id)) throw new Error("معرّف غير صالح");
-}
-function mapJobDoc(docSnap) {
-	const d = docSnap.data();
-	return {
-		id: docSnap.id,
-		ownerId: String(d.ownerId ?? ""),
-		title: String(d.title ?? ""),
-		employerName: String(d.employerName ?? ""),
-		employerVerified: Boolean(d.employerVerified),
-		employerRating: Number(d.employerRating ?? 0),
-		category: String(d.category ?? ""),
-		jobType: d.jobType ?? "دوام كامل",
-		governorate: String(d.governorate ?? ""),
-		city: String(d.city ?? ""),
-		district: String(d.district ?? ""),
-		salaryEgp: Number(d.salaryEgp ?? 0),
-		salaryPeriod: d.salaryPeriod ?? "شهرياً",
-		workHours: String(d.workHours ?? ""),
-		ageRequirement: String(d.ageRequirement ?? ""),
-		experienceRequired: String(d.experienceRequired ?? ""),
-		workersNeeded: Number(d.workersNeeded ?? 1),
-		description: String(d.description ?? ""),
-		postedAt: formatTimestampArabic(d.createdAt),
-		applicantsCount: Number(d.applicantsCount ?? 0)
-	};
-}
-function mapProductDoc(docSnap) {
-	const d = docSnap.data();
-	return {
-		id: docSnap.id,
-		ownerId: String(d.ownerId ?? ""),
-		storeId: String(d.storeId ?? ""),
-		storeName: String(d.storeName ?? ""),
-		title: String(d.title ?? ""),
-		category: d.category ?? "هدايا",
-		priceEgp: Number(d.priceEgp ?? 0),
-		quantity: Number(d.quantity ?? 1),
-		governorate: String(d.governorate ?? ""),
-		city: String(d.city ?? ""),
-		description: String(d.description ?? ""),
-		rating: Number(d.rating ?? 0),
-		reviewsCount: Number(d.reviewsCount ?? 0),
-		fallbackIcon: d.fallbackIcon ?? "gift",
-		postedAt: formatTimestampArabic(d.createdAt),
-		sellerVerified: Boolean(d.sellerVerified)
-	};
-}
-function mapPostDoc(docSnap) {
-	const d = docSnap.data();
-	return {
-		id: docSnap.id,
-		authorId: String(d.authorId ?? ""),
-		authorName: String(d.authorName ?? "مستخدم فرصة"),
-		authorRole: String(d.authorRole ?? "عضو"),
-		location: String(d.location ?? "طور سيناء"),
-		content: String(d.content ?? ""),
-		postedAt: formatTimestampArabic(d.createdAt),
-		likes: Number(d.likesCount ?? 0),
-		comments: Number(d.commentsCount ?? 0),
-		linkedTab: d.linkedTab,
-		linkedLabel: d.linkedLabel ? String(d.linkedLabel) : void 0
-	};
-}
-async function loadUserPublicAndPrivate(uid) {
-	assertValidId(uid);
-	const userPath = `users/${uid}`;
-	const privatePath = `users/${uid}/private/profile`;
-	let roles = null;
-	let accountType = null;
-	let profile = null;
-	try {
-		const pubSnap = await getDoc(Ye(db, "users", uid));
-		if (pubSnap.exists()) {
-			const data = pubSnap.data();
-			if (Array.isArray(data.roles) && data.roles.length > 0) roles = data.roles;
-			if (data.accountType === "client" || data.accountType === "worker") accountType = data.accountType;
-		}
-	} catch (err) {
-		handleFirestoreError(err, OperationType.GET, userPath);
-	}
-	try {
-		const privSnap = await getDoc(Ye(db, "users", uid, "private", "profile"));
-		if (privSnap.exists()) {
-			const d = privSnap.data();
-			profile = {
-				fullName: String(d.fullName ?? ""),
-				phone: String(d.phone ?? ""),
-				governorate: String(d.governorate ?? "جنوب سيناء"),
-				city: String(d.city ?? "طور سيناء"),
-				district: String(d.district ?? ""),
-				profession: String(d.profession ?? ""),
-				skills: String(d.skills ?? ""),
-				experience: String(d.experience ?? ""),
-				qualification: String(d.qualification ?? ""),
-				cvSummary: String(d.cvSummary ?? ""),
-				cvFileName: d.cvFileName ? String(d.cvFileName) : void 0,
-				hasOptionalPhoto: Boolean(d.hasOptionalPhoto)
-			};
-		}
-	} catch (err) {
-		handleFirestoreError(err, OperationType.GET, privatePath);
-	}
-	return {
-		roles,
-		accountType,
-		profile
-	};
-}
-async function saveUserPublicDoc(user, displayName, roles, governorate, city, accountType) {
-	const path = `users/${user.uid}`;
-	const cleanName = safeTrim(displayName || user.displayName || "مستخدم فرصة", 100);
-	const finalName = cleanName.length >= 2 ? cleanName : "مستخدم فرصة";
-	const validRoles = roles.length > 0 ? roles.slice(0, 5) : ["job_seeker"];
-	try {
-		const ref = Ye(db, "users", user.uid);
-		if ((await getDoc(ref)).exists()) {
-			const updatePayload = {
-				displayName: finalName,
-				governorate: safeTrim(governorate, 80),
-				city: safeTrim(city, 80),
-				roles: validRoles,
-				updatedAt: serverTimestamp()
-			};
-			if (accountType === "client" || accountType === "worker") updatePayload.accountType = accountType;
-			await updateDoc(ref, updatePayload);
-		} else {
-			const createPayload = {
-				uid: user.uid,
-				displayName: finalName,
-				governorate: safeTrim(governorate, 80),
-				city: safeTrim(city, 80),
-				roles: validRoles,
-				createdAt: serverTimestamp(),
-				updatedAt: serverTimestamp()
-			};
-			if (accountType === "client" || accountType === "worker") createPayload.accountType = accountType;
-			await setDoc(ref, createPayload);
-		}
-	} catch (err) {
-		handleFirestoreError(err, OperationType.WRITE, path);
-	}
-}
-async function saveUserPrivateProfile(user, profile, roles, accountType) {
-	const normalizedPhone = normalizeEgyptPhone(profile.phone);
-	if (!isValidEgyptPhone(normalizedPhone)) throw new Error("رقم الهاتف يجب أن يكون مصرياً صحيحاً مكوناً من 11 رقماً ويبدأ بـ 010 أو 011 أو 012 أو 015.");
-	const cleanFullName = safeTrim(profile.fullName, 120);
-	if (cleanFullName.length < 3) throw new Error("الاسم الكامل يجب ألا يقل عن 3 أحرف.");
-	await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city, accountType);
-	const path = `users/${user.uid}/private/profile`;
-	try {
-		const payload = {
-			uid: user.uid,
-			fullName: cleanFullName,
-			phone: normalizedPhone,
-			email: safeTrim(user.email ?? "", 150),
-			governorate: safeTrim(profile.governorate, 80),
-			city: safeTrim(profile.city, 80),
-			district: safeTrim(profile.district, 100),
-			profession: safeTrim(profile.profession, 120),
-			skills: safeTrim(profile.skills, 600),
-			experience: safeTrim(profile.experience, 600),
-			qualification: safeTrim(profile.qualification, 200),
-			cvSummary: safeTrim(profile.cvSummary, LIMITS.CV_SUMMARY_MAX),
-			cvFileName: safeTrim(profile.cvFileName, 200),
-			hasOptionalPhoto: Boolean(profile.hasOptionalPhoto),
-			updatedAt: serverTimestamp()
-		};
-		await setDoc(Ye(db, "users", user.uid, "private", "profile"), payload);
-	} catch (err) {
-		handleFirestoreError(err, OperationType.WRITE, path);
-	}
-}
-async function fetchMyFavoriteJobIds(uid) {
-	assertValidId(uid);
-	try {
-		return (await getDocs(query(collection(db, "users", uid, "favoriteJobs"), limit(100)))).docs.map((d) => d.id);
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, `users/${uid}/favoriteJobs`);
-	}
-}
-async function setFavoriteJobInFirestore(uid, jobId, isFavorite) {
-	assertValidId(uid);
-	assertValidId(jobId);
-	const path = `users/${uid}/favoriteJobs/${jobId}`;
-	try {
-		const ref = Ye(db, "users", uid, "favoriteJobs", jobId);
-		if (isFavorite) await setDoc(ref, {
-			jobId,
-			createdAt: serverTimestamp()
-		});
-		else await deleteDoc(ref);
-	} catch (err) {
-		handleFirestoreError(err, OperationType.WRITE, path);
-	}
-}
-async function fetchMyCart(uid) {
-	assertValidId(uid);
-	try {
-		return (await getDocs(query(collection(db, "users", uid, "cart"), limit(50)))).docs.map((d) => {
-			const data = d.data();
-			return {
-				productId: String(data.productId ?? d.id),
-				quantity: Math.max(1, Math.min(99, Number(data.quantity ?? 1)))
-			};
-		}).filter((item) => Boolean(item.productId));
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, `users/${uid}/cart`);
-	}
-}
-async function setCartItemQtyInFirestore(uid, productId, quantity) {
-	assertValidId(uid);
-	assertValidId(productId);
-	const path = `users/${uid}/cart/${productId}`;
-	try {
-		const ref = Ye(db, "users", uid, "cart", productId);
-		if (quantity <= 0) await deleteDoc(ref);
-		else await setDoc(ref, {
-			productId,
-			quantity: Math.min(99, Math.max(1, Math.round(quantity))),
-			updatedAt: serverTimestamp()
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.WRITE, path);
-	}
-}
-async function clearCartInFirestore(uid, productIds) {
-	assertValidId(uid);
-	if (productIds.length === 0) return;
-	try {
-		const batch = writeBatch(db);
-		for (const productId of productIds.slice(0, 50)) if (VALID_DOC_ID_REGEX.test(productId)) batch.delete(Ye(db, "users", uid, "cart", productId));
-		await batch.commit();
-	} catch (err) {
-		handleFirestoreError(err, OperationType.DELETE, `users/${uid}/cart`);
-	}
-}
-async function fetchJobsPage(pageSize = 10, cursor = null) {
-	const safeSize = Math.min(Math.max(1, pageSize), 30);
-	try {
-		const snap = await getDocs(cursor ? query(collection(db, "jobs"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "jobs"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
-		const hasMore = snap.docs.length > safeSize;
-		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
-		return {
-			items: pageDocs.map(mapJobDoc),
-			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
-			hasMore
-		};
-	} catch (err) {
-		if (isMissingIndexError(err) && !cursor) {
-			console.warn("Jobs composite index missing; run `firebase deploy --only firestore:indexes`.");
-			return {
-				items: (await getDocs(query(collection(db, "jobs"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapJobDoc),
-				lastDoc: null,
-				hasMore: false,
-				indexPending: true
-			};
-		}
-		handleFirestoreError(err, OperationType.LIST, "jobs");
-	}
-}
-async function createFirestoreJob(user, job) {
-	if (!Number.isFinite(job.salaryEgp) || job.salaryEgp <= 0) throw new Error("الراتب حقل إجباري ويجب أن يكون أكبر من صفر.");
-	const title = safeTrim(job.title, LIMITS.TITLE_MAX);
-	const employerName = safeTrim(job.employerName, LIMITS.EMPLOYER_MAX);
-	const description = safeTrim(job.description, LIMITS.DESC_JOB_MAX);
-	if (title.length < LIMITS.TITLE_MIN) throw new Error("المسمى الوظيفي قصير جداً.");
-	if (employerName.length < LIMITS.EMPLOYER_MIN) throw new Error("اسم جهة العمل مطلوب.");
-	if (description.length < LIMITS.DESC_JOB_MIN) throw new Error("تفاصيل الوظيفة يجب ألا تقل عن 15 حرفاً.");
-	const jobRef = Ye(collection(db, "jobs"));
-	try {
-		await setDoc(jobRef, {
-			ownerId: user.uid,
-			title,
-			employerName,
-			employerVerified: false,
-			employerRating: 0,
-			category: safeTrim(job.category || "خدمات", 80),
-			jobType: job.jobType,
-			governorate: safeTrim(job.governorate || "جنوب سيناء", 80),
-			city: safeTrim(job.city || "طور سيناء", LIMITS.CITY_MAX),
-			district: safeTrim(job.district, 100),
-			salaryEgp: Number(job.salaryEgp),
-			salaryPeriod: job.salaryPeriod,
-			workHours: safeTrim(job.workHours, 120),
-			ageRequirement: safeTrim(job.ageRequirement, 100),
-			experienceRequired: safeTrim(job.experienceRequired, 200),
-			workersNeeded: Math.max(1, Math.min(500, Math.round(job.workersNeeded || 1))),
-			description,
-			applicantsCount: 0,
-			status: "active",
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		});
-		return {
-			...job,
-			id: jobRef.id,
-			ownerId: user.uid,
-			employerVerified: false,
-			employerRating: 0,
-			applicantsCount: 0,
-			postedAt: "الآن"
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.CREATE, `jobs/${jobRef.id}`);
-	}
-}
-async function fetchMyApplications(uid) {
-	try {
-		return (await getDocs(query(collection(db, "jobApplications"), where("applicantId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
-			const d = docSnap.data();
-			return {
-				id: docSnap.id,
-				jobId: String(d.jobId ?? ""),
-				jobTitle: String(d.jobTitle ?? ""),
-				employerName: String(d.employerName ?? ""),
-				salaryEgp: Number(d.salaryEgp ?? 0),
-				note: d.note ? String(d.note) : void 0,
-				appliedAt: formatTimestampArabic(d.createdAt),
-				status: d.status ?? "قيد المراجعة"
-			};
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, "jobApplications");
-	}
-}
-async function submitFirestoreApplication(user, job, applicantName, note) {
-	const applicationId = `${job.id}_${user.uid}`;
-	const appRef = Ye(db, "jobApplications", applicationId);
-	const jobRef = Ye(db, "jobs", job.id);
-	const cleanName = safeTrim(applicantName || user.displayName || "متقدم فرصة", 120);
-	const cleanNote = safeTrim(note, LIMITS.NOTE_MAX);
-	try {
-		if ((await getDoc(appRef)).exists()) throw new Error("لقد قمت بالتقديم على هذه الوظيفة مسبقاً.");
-		const batch = writeBatch(db);
-		const payload = {
-			applicantId: user.uid,
-			jobId: job.id,
-			jobOwnerId: job.ownerId,
-			jobTitle: safeTrim(job.title, 150),
-			employerName: safeTrim(job.employerName, 120),
-			salaryEgp: Number(job.salaryEgp),
-			applicantName: cleanName.length >= 2 ? cleanName : "متقدم فرصة",
-			note: cleanNote,
-			status: "قيد المراجعة",
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		};
-		batch.set(appRef, payload);
-		batch.update(jobRef, {
-			applicantsCount: increment(1),
-			updatedAt: serverTimestamp()
-		});
-		await batch.commit();
-		return {
-			id: applicationId,
-			jobId: job.id,
-			jobTitle: job.title,
-			employerName: job.employerName,
-			salaryEgp: job.salaryEgp,
-			note: cleanNote || void 0,
-			appliedAt: "الآن",
-			status: "قيد المراجعة"
-		};
-	} catch (err) {
-		if (err instanceof Error && err.message.includes("مسبقاً")) throw err;
-		handleFirestoreError(err, OperationType.WRITE, `jobApplications/${applicationId}`);
-	}
-}
-async function fetchStores() {
-	try {
-		return (await getDocs(query(collection(db, "stores"), where("ownerId", "!=", ""), limit(BOUNDED_QUERY_LIMIT)))).docs.map((docSnap) => {
-			const d = docSnap.data();
-			return {
-				id: docSnap.id,
-				ownerId: String(d.ownerId ?? ""),
-				name: String(d.name ?? ""),
-				ownerName: String(d.ownerName ?? ""),
-				specialty: d.specialty ?? "متجر متنوع",
-				governorate: String(d.governorate ?? ""),
-				city: String(d.city ?? ""),
-				rating: Number(d.rating ?? 0),
-				reviewsCount: Number(d.reviewsCount ?? 0),
-				verified: Boolean(d.verified),
-				description: String(d.description ?? ""),
-				accentHue: "sky"
-			};
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, "stores");
-	}
-}
-async function ensureUserStorefront(user, storeName, specialty, governorate, city) {
-	const storeId = `store_${user.uid}`;
-	const storeRef = Ye(db, "stores", storeId);
-	try {
-		const snap = await getDoc(storeRef);
-		if (snap.exists()) return {
-			storeId,
-			storeName: String(snap.data().name ?? storeName),
-			isNew: false
-		};
-		const cleanStoreName = safeTrim(storeName || `متجر ${user.displayName ?? "فرصة"}`, 120);
-		const finalName = cleanStoreName.length >= 2 ? cleanStoreName : "متجر فرصة";
-		const ownerName = safeTrim(user.displayName ?? "بائع فرصة", 100);
-		const safeGov = safeTrim(governorate || "جنوب سيناء", 80);
-		const safeCity = safeTrim(city || "طور سيناء", 80);
-		await setDoc(storeRef, {
-			ownerId: user.uid,
-			name: finalName,
-			ownerName: ownerName.length >= 2 ? ownerName : "بائع فرصة",
-			specialty,
-			governorate: safeGov,
-			city: safeCity,
-			description: "متجر عضو مسجل في سوق فرصة.",
-			rating: 0,
-			reviewsCount: 0,
-			verified: false,
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		});
-		return {
-			storeId,
-			storeName: finalName,
-			isNew: true,
-			record: {
-				id: storeId,
-				ownerId: user.uid,
-				name: finalName,
-				ownerName: ownerName.length >= 2 ? ownerName : "بائع فرصة",
-				specialty,
-				governorate: safeGov,
-				city: safeCity,
-				description: "متجر عضو مسجل في سوق فرصة.",
-				rating: 0,
-				reviewsCount: 0,
-				verified: false,
-				accentHue: "sky"
-			}
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.WRITE, `stores/${storeId}`);
-	}
-}
-async function fetchProductsPage(pageSize = 12, cursor = null) {
-	const safeSize = Math.min(Math.max(1, pageSize), 30);
-	try {
-		const snap = await getDocs(cursor ? query(collection(db, "products"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "products"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
-		const hasMore = snap.docs.length > safeSize;
-		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
-		return {
-			items: pageDocs.map(mapProductDoc),
-			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
-			hasMore
-		};
-	} catch (err) {
-		if (isMissingIndexError(err) && !cursor) {
-			console.warn("Products composite index missing; run `firebase deploy --only firestore:indexes`.");
-			return {
-				items: (await getDocs(query(collection(db, "products"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapProductDoc),
-				lastDoc: null,
-				hasMore: false,
-				indexPending: true
-			};
-		}
-		handleFirestoreError(err, OperationType.LIST, "products");
-	}
-}
-async function createFirestoreProduct(user, product) {
-	if (!Number.isFinite(product.priceEgp) || product.priceEgp <= 0) throw new Error("السعر حقل إجباري ويجب أن يكون أكبر من صفر.");
-	const description = safeTrim(product.description, LIMITS.DESC_PRODUCT_MAX);
-	if (description.length < LIMITS.DESC_PRODUCT_MIN) throw new Error("وصف المنتج يجب ألا يقل عن 10 أحرف.");
-	const ensuredStore = await ensureUserStorefront(user, product.storeName, product.category, product.governorate, product.city);
-	const productRef = Ye(collection(db, "products"));
-	try {
-		await setDoc(productRef, {
-			ownerId: user.uid,
-			storeId: ensuredStore.storeId,
-			storeName: ensuredStore.storeName,
-			title: safeTrim(product.title, LIMITS.TITLE_MAX),
-			category: product.category,
-			priceEgp: Number(product.priceEgp),
-			quantity: Math.max(1, Math.min(1e5, Math.round(product.quantity || 1))),
-			governorate: safeTrim(product.governorate || "جنوب سيناء", 80),
-			city: safeTrim(product.city || "طور سيناء", 80),
-			description,
-			rating: 0,
-			reviewsCount: 0,
-			sellerVerified: false,
-			fallbackIcon: product.fallbackIcon || "gift",
-			status: "active",
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		});
-		return {
-			product: {
-				...product,
-				id: productRef.id,
-				ownerId: user.uid,
-				storeId: ensuredStore.storeId,
-				storeName: ensuredStore.storeName,
-				rating: 0,
-				reviewsCount: 0,
-				sellerVerified: false,
-				postedAt: "الآن"
-			},
-			newStore: ensuredStore.isNew ? ensuredStore.record : void 0
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.CREATE, `products/${productRef.id}`);
-	}
-}
-async function fetchPostsPage(pageSize = 8, cursor = null) {
-	const safeSize = Math.min(Math.max(1, pageSize), 25);
-	try {
-		const snap = await getDocs(cursor ? query(collection(db, "posts"), where("status", "==", "active"), orderBy("createdAt", "desc"), startAfter(cursor), limit(safeSize + 1)) : query(collection(db, "posts"), where("status", "==", "active"), orderBy("createdAt", "desc"), limit(safeSize + 1)));
-		const hasMore = snap.docs.length > safeSize;
-		const pageDocs = hasMore ? snap.docs.slice(0, safeSize) : snap.docs;
-		return {
-			items: pageDocs.map(mapPostDoc),
-			lastDoc: pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null,
-			hasMore
-		};
-	} catch (err) {
-		if (isMissingIndexError(err) && !cursor) {
-			console.warn("Posts composite index missing; run `firebase deploy --only firestore:indexes`.");
-			return {
-				items: (await getDocs(query(collection(db, "posts"), where("status", "==", "active"), limit(safeSize)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map(mapPostDoc),
-				lastDoc: null,
-				hasMore: false,
-				indexPending: true
-			};
-		}
-		handleFirestoreError(err, OperationType.LIST, "posts");
-	}
-}
-async function createFirestorePost(user, content, authorName, authorRole, location, linkedTab, linkedLabel) {
-	const cleanContent = safeTrim(content, 1500);
-	if (cleanContent.length < 5) throw new Error("اكتب منشوراً لا يقل عن 5 أحرف.");
-	const cleanAuthor = safeTrim(authorName || user.displayName || "مستخدم فرصة", 120);
-	const cleanRole = safeTrim(authorRole || "عضو", 80);
-	const cleanLocation = safeTrim(location || "طور سيناء", 120);
-	const postRef = Ye(collection(db, "posts"));
-	try {
-		const payload = {
-			authorId: user.uid,
-			authorName: cleanAuthor.length >= 2 ? cleanAuthor : "مستخدم فرصة",
-			authorRole: cleanRole.length >= 2 ? cleanRole : "عضو",
-			location: cleanLocation.length >= 2 ? cleanLocation : "طور سيناء",
-			content: cleanContent,
-			likesCount: 0,
-			commentsCount: 0,
-			status: "active",
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		};
-		if (linkedTab) {
-			payload.linkedTab = linkedTab;
-			payload.linkedLabel = safeTrim(linkedLabel || "فتح القسم", 80);
-		}
-		await setDoc(postRef, payload);
-		return {
-			id: postRef.id,
-			authorId: user.uid,
-			authorName: String(payload.authorName),
-			authorRole: String(payload.authorRole),
-			location: String(payload.location),
-			content: cleanContent,
-			postedAt: "الآن",
-			likes: 0,
-			comments: 0,
-			linkedTab,
-			linkedLabel: linkedTab ? String(payload.linkedLabel) : void 0
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.CREATE, `posts/${postRef.id}`);
-	}
-}
-async function fetchMyLikedPostIdsForPage(uid, postIds) {
-	assertValidId(uid);
-	if (postIds.length === 0) return [];
-	return (await Promise.allSettled(postIds.slice(0, 25).map(async (postId) => {
-		if (!VALID_DOC_ID_REGEX.test(postId)) return null;
-		return (await getDoc(Ye(db, "posts", postId, "likes", uid))).exists() ? postId : null;
-	}))).filter((r) => r.status === "fulfilled").map((r) => r.value).filter((id) => Boolean(id));
-}
-async function togglePostLikeAtomic(user, postId, currentlyLiked) {
-	assertValidId(postId);
-	const postRef = Ye(db, "posts", postId);
-	const likeRef = Ye(db, "posts", postId, "likes", user.uid);
-	try {
-		const batch = writeBatch(db);
-		if (currentlyLiked) {
-			batch.delete(likeRef);
-			batch.update(postRef, {
-				likesCount: increment(-1),
-				updatedAt: serverTimestamp()
-			});
-		} else {
-			batch.set(likeRef, {
-				userId: user.uid,
-				createdAt: serverTimestamp()
-			});
-			batch.update(postRef, {
-				likesCount: increment(1),
-				updatedAt: serverTimestamp()
-			});
-		}
-		await batch.commit();
-	} catch (err) {
-		handleFirestoreError(err, OperationType.WRITE, `posts/${postId}/likes/${user.uid}`);
-	}
-}
-async function fetchMyOrders(uid) {
-	try {
-		return (await getDocs(query(collection(db, "orders"), where("buyerId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
-			const d = docSnap.data();
-			const rawStatus = String(d.status ?? "تم استلام الطلب");
-			const status = rawStatus === "جاري التجهيز" ? "جاري التجهيز" : rawStatus === "تم التسليم" ? "تم التسليم" : rawStatus === "ملغي" ? "ملغي" : "تم استلام الطلب";
-			return {
-				id: docSnap.id,
-				items: [{
-					productId: docSnap.id,
-					title: String(d.summary ?? "طلب شراء"),
-					priceEgp: Number(d.totalEgp ?? 0),
-					quantity: 1
-				}],
-				totalEgp: Number(d.totalEgp ?? 0),
-				paymentMethod: "نقداً عند الاستلام",
-				status,
-				createdAt: formatTimestampArabic(d.createdAt),
-				deliveryCity: String(d.deliveryCity ?? "")
-			};
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, "orders");
-	}
-}
-async function createFirestoreOrder(user, items, deliveryCity) {
-	const totalEgp = items.reduce((sum, i) => sum + i.priceEgp * i.quantity, 0);
-	const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
-	const summary = safeTrim(items.map((i) => `${i.title} ×${i.quantity}`).join("، "), 500);
-	const orderRef = Ye(collection(db, "orders"));
-	try {
-		await setDoc(orderRef, {
-			buyerId: user.uid,
-			itemCount: Math.max(1, Math.min(100, itemCount)),
-			summary: summary || "طلب شراء من سوق فرصة",
-			totalEgp: Number(totalEgp),
-			paymentMethod: "نقداً عند الاستلام",
-			status: "تم استلام الطلب",
-			deliveryCity: safeTrim(deliveryCity || "طور سيناء", 150),
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		});
-		return {
-			id: orderRef.id,
-			items,
-			totalEgp,
-			paymentMethod: "نقداً عند الاستلام",
-			status: "تم استلام الطلب",
-			createdAt: "الآن",
-			deliveryCity
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.CREATE, `orders/${orderRef.id}`);
-	}
-}
-async function fetchAvailableCouriers() {
-	try {
-		return (await getDocs(query(collection(db, "couriers"), where("available", "==", true), limit(30)))).docs.map((docSnap) => {
-			const d = docSnap.data();
-			return {
-				id: docSnap.id,
-				name: String(d.name ?? "مندوب فرصة"),
-				phoneMasked: "متاح بعد قبول العرض",
-				city: String(d.city ?? ""),
-				rating: Number(d.rating ?? 0),
-				completedTrips: Number(d.completedTrips ?? 0),
-				motorcycleModel: String(d.motorcycleModel ?? ""),
-				motorcycleColor: String(d.motorcycleColor ?? ""),
-				plateNumber: String(d.plateNumber ?? ""),
-				licenseVerified: Boolean(d.licenseVerified),
-				criminalRecordVerified: Boolean(d.criminalRecordVerified),
-				phoneVerified: true,
-				available: Boolean(d.available)
-			};
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, "couriers");
-	}
-}
-async function fetchOpenDeliveryRequests() {
-	try {
-		const sortedDocs = (await getDocs(query(collection(db, "deliveryRequests"), where("status", "==", "مفتوح للعروض"), limit(20)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt));
-		const results = [];
-		for (const docSnap of sortedDocs) {
-			const d = docSnap.data();
-			let bids = [];
-			try {
-				bids = (await getDocs(query(collection(db, "deliveryRequests", docSnap.id, "bids"), limit(15)))).docs.map((bSnap) => {
-					const bd = bSnap.data();
-					return {
-						id: bSnap.id,
-						courierId: String(bd.courierId ?? ""),
-						courierName: String(bd.courierName ?? ""),
-						courierRating: Number(bd.courierRating ?? 0),
-						priceEgp: Number(bd.priceEgp ?? 0),
-						distanceKm: Number(bd.distanceKm ?? 0),
-						etaMinutes: Number(bd.etaMinutes ?? 15),
-						note: String(bd.note ?? ""),
-						createdAt: formatTimestampArabic(bd.createdAt)
-					};
-				});
-			} catch (bidErr) {
-				handleFirestoreError(bidErr, OperationType.LIST, `deliveryRequests/${docSnap.id}/bids`);
-			}
-			results.push({
-				id: docSnap.id,
-				customerId: String(d.customerId ?? ""),
-				customerName: String(d.customerName ?? ""),
-				pickupLocation: String(d.pickupLocation ?? ""),
-				dropoffLocation: String(d.dropoffLocation ?? ""),
-				city: String(d.city ?? ""),
-				itemDescription: String(d.itemDescription ?? ""),
-				suggestedPriceEgp: Number(d.suggestedPriceEgp ?? 0),
-				cashOnDeliveryAmountEgp: Number(d.cashOnDeliveryAmountEgp ?? 0),
-				paymentMethod: "نقداً عند الاستلام",
-				status: d.status === "تم تعيين المندوب" ? "تم تعيين المندوب" : "مفتوح للعروض",
-				acceptedBidId: d.acceptedBidId ? String(d.acceptedBidId) : void 0,
-				bids,
-				postedAt: formatTimestampArabic(d.createdAt)
-			});
-		}
-		return results;
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, "deliveryRequests");
-	}
-}
-async function createFirestoreDeliveryRequest(user, req) {
-	const ref = Ye(collection(db, "deliveryRequests"));
-	try {
-		await setDoc(ref, {
-			customerId: user.uid,
-			customerName: safeTrim(req.customerName || user.displayName || "عميل فرصة", 120),
-			pickupLocation: safeTrim(req.pickupLocation, 220),
-			dropoffLocation: safeTrim(req.dropoffLocation, 220),
-			city: safeTrim(req.city || "طور سيناء", 80),
-			itemDescription: safeTrim(req.itemDescription, 1e3),
-			suggestedPriceEgp: Math.max(1, Number(req.suggestedPriceEgp)),
-			cashOnDeliveryAmountEgp: Math.max(0, Number(req.cashOnDeliveryAmountEgp || 0)),
-			paymentMethod: "نقداً عند الاستلام",
-			status: "مفتوح للعروض",
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		});
-		return {
-			...req,
-			id: ref.id,
-			customerId: user.uid,
-			bids: [],
-			postedAt: "الآن"
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.CREATE, `deliveryRequests/${ref.id}`);
-	}
-}
-async function submitFirestoreBid(user, deliveryId, bid) {
-	const bidRef = Ye(collection(db, "deliveryRequests", deliveryId, "bids"));
-	try {
-		await setDoc(bidRef, {
-			courierId: user.uid,
-			courierName: safeTrim(bid.courierName || user.displayName || "مندوب فرصة", 120),
-			courierRating: Math.min(5, Math.max(0, Number(bid.courierRating || 0))),
-			priceEgp: Math.max(1, Number(bid.priceEgp)),
-			distanceKm: Math.max(0, Math.min(500, Number(bid.distanceKm || 1))),
-			etaMinutes: Math.max(1, Math.min(300, Math.round(bid.etaMinutes || 15))),
-			note: safeTrim(bid.note, 400),
-			createdAt: serverTimestamp()
-		});
-		return {
-			...bid,
-			id: bidRef.id,
-			courierId: user.uid,
-			createdAt: "الآن"
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.CREATE, `deliveryRequests/${deliveryId}/bids/${bidRef.id}`);
-	}
-}
-async function acceptFirestoreBid(deliveryId, bidId) {
-	try {
-		await updateDoc(Ye(db, "deliveryRequests", deliveryId), {
-			status: "تم تعيين المندوب",
-			acceptedBidId: bidId,
-			updatedAt: serverTimestamp()
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.UPDATE, `deliveryRequests/${deliveryId}`);
-	}
-}
-async function fetchMyNotifications(uid) {
-	try {
-		return (await getDocs(query(collection(db, "notifications"), where("userId", "==", uid), limit(BOUNDED_QUERY_LIMIT)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
-			const d = docSnap.data();
-			return {
-				id: docSnap.id,
-				title: String(d.title ?? ""),
-				body: String(d.body ?? ""),
-				time: formatTimestampArabic(d.createdAt),
-				read: Boolean(d.read),
-				targetTab: d.targetTab ?? "account"
-			};
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.LIST, "notifications");
-	}
-}
-async function createFirestoreNotification(user, title, body, targetTab) {
-	const ref = Ye(collection(db, "notifications"));
-	try {
-		await setDoc(ref, {
-			userId: user.uid,
-			title: safeTrim(title, 160),
-			body: safeTrim(body, 600),
-			targetTab,
-			read: false,
-			createdAt: serverTimestamp(),
-			updatedAt: serverTimestamp()
-		});
-		return {
-			id: ref.id,
-			title,
-			body,
-			time: "الآن",
-			read: false,
-			targetTab
-		};
-	} catch (err) {
-		handleFirestoreError(err, OperationType.CREATE, `notifications/${ref.id}`);
-	}
-}
-async function markFirestoreNotificationRead(notificationId) {
-	try {
-		await updateDoc(Ye(db, "notifications", notificationId), {
-			read: true,
-			updatedAt: serverTimestamp()
-		});
-	} catch (err) {
-		handleFirestoreError(err, OperationType.UPDATE, `notifications/${notificationId}`);
-	}
-}
 // src/App.tsx
 function extractSafeErrorMessage(err, fallback) {
 	if (err instanceof Error) try {
@@ -56623,6 +60045,7 @@ function App() {
 	const { user, authReady, authLoading, authError, signInWithEmail, signUpWithEmail, resetPasswordByEmail, signOutUser, clearAuthError } = useAuth();
 	const [showSplash, setShowSplash] = import_react.useState(true);
 	const [activeTab, setActiveTab] = import_react.useState("home");
+	const [showAdminView, setShowAdminView] = import_react.useState(false);
 	const [jobsInitialSubTab, setJobsInitialSubTab] = import_react.useState("browse");
 	const [jobsInitialSearch, setJobsInitialSearch] = import_react.useState("");
 	const [jobsInitialJobId, setJobsInitialJobId] = import_react.useState(null);
@@ -56648,6 +60071,10 @@ function App() {
 	const [couriers, setCouriers] = import_react.useState([]);
 	const [deliveries, setDeliveries] = import_react.useState([]);
 	const [accountType, setAccountType] = import_react.useState(null);
+	const [verificationStatus, setVerificationStatus] = import_react.useState(null);
+	const [verificationNote, setVerificationNote] = import_react.useState(null);
+	const [userCity, setUserCity] = import_react.useState("طور سيناء");
+	const [userJobSpecialty, setUserJobSpecialty] = import_react.useState(WORKER_JOB_TYPES[0]);
 	const [activeRoles, setActiveRoles] = import_react.useState(["buyer"]);
 	const [seekerProfile, setSeekerProfile] = import_react.useState(EMPTY_SEEKER_PROFILE);
 	const [favoriteJobIds, setFavoriteJobIds] = import_react.useState([]);
@@ -56731,9 +60158,17 @@ function App() {
 			]);
 			const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes] = results;
 			if (userDocsRes.status === "fulfilled") {
-				if (userDocsRes.value.roles) setActiveRoles(userDocsRes.value.roles);
+				if (userDocsRes.value.roles) setActiveRoles([userDocsRes.value.roles[0]]);
 				if (userDocsRes.value.accountType) setAccountType(userDocsRes.value.accountType);
-				if (userDocsRes.value.profile) setSeekerProfile(userDocsRes.value.profile);
+				if (userDocsRes.value.city) setUserCity(userDocsRes.value.city);
+				if (userDocsRes.value.jobSpecialty) setUserJobSpecialty(userDocsRes.value.jobSpecialty);
+				setVerificationStatus(userDocsRes.value.verificationStatus);
+				setVerificationNote(userDocsRes.value.verificationNote);
+				if (userDocsRes.value.profile) {
+					setSeekerProfile(userDocsRes.value.profile);
+					if (userDocsRes.value.profile.city) setUserCity(userDocsRes.value.profile.city);
+					if (userDocsRes.value.profile.jobSpecialty) setUserJobSpecialty(userDocsRes.value.profile.jobSpecialty);
+				}
 			}
 			if (favsRes.status === "fulfilled") setFavoriteJobIds(favsRes.value);
 			if (cartRes.status === "fulfilled") setCart(cartRes.value);
@@ -56764,7 +60199,12 @@ function App() {
 		if (!authReady) return;
 		if (user) loadUserCloudData();
 		else {
+			setShowAdminView(false);
 			setAccountType(null);
+			setVerificationStatus(null);
+			setVerificationNote(null);
+			setUserCity("طور سيناء");
+			setUserJobSpecialty(WORKER_JOB_TYPES[0]);
 			setActiveRoles(["buyer"]);
 			setSeekerProfile(EMPTY_SEEKER_PROFILE);
 			setFavoriteJobIds([]);
@@ -56856,6 +60296,7 @@ function App() {
 	const unreadCount = import_react.useMemo(() => notifications.filter((n) => !n.read).length, [notifications]);
 	const totalCartItems = import_react.useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
 	const handleNavigate = import_react.useCallback((tab, options) => {
+		setShowAdminView(false);
 		if (tab === "jobs") {
 			setJobsInitialSubTab(options?.jobsSubTab ?? "browse");
 			setJobsInitialSearch(options?.search ?? "");
@@ -56929,6 +60370,8 @@ function App() {
 		if (!requireAuth("حفظ ملف الباحث عن عمل") || !user) return;
 		saveUserPrivateProfile(user, profile, activeRoles, accountType).then(() => {
 			setSeekerProfile(profile);
+			if (profile.city) setUserCity(profile.city);
+			if (profile.jobSpecialty) setUserJobSpecialty(profile.jobSpecialty);
 			showToast("تم حفظ ملفك وسيرتك الذاتية بشكل خاص وآمن على Firebase");
 		}).catch((err) => {
 			showToast(extractSafeErrorMessage(err, "تعذر حفظ ملف الباحث الآن."), "info");
@@ -56936,6 +60379,29 @@ function App() {
 	}, [
 		requireAuth,
 		user,
+		activeRoles,
+		accountType,
+		showToast
+	]);
+	const handleSaveWorkerPreferences = import_react.useCallback((city, jobType) => {
+		if (!requireAuth("حفظ المدينة ونوع الوظيفة") || !user) return;
+		setUserCity(city);
+		setUserJobSpecialty(jobType);
+		setSeekerProfile((prev) => ({
+			...prev,
+			city,
+			jobSpecialty: jobType
+		}));
+		saveUserPublicDoc(user, seekerProfile.fullName || user.displayName || "مستخدم فرصة", activeRoles, seekerProfile.governorate, city, accountType, { jobSpecialty: jobType }).then(() => {
+			showToast("تم حفظ مدينتك ونوع الوظيفة بنجاح");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ التفضيلات الآن."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
+		seekerProfile.fullName,
+		seekerProfile.governorate,
 		activeRoles,
 		accountType,
 		showToast
@@ -57109,26 +60575,118 @@ function App() {
 		user,
 		showToast
 	]);
-	const handleToggleRole = import_react.useCallback((role) => {
-		if (!requireAuth("تعديل أدوار حسابك") || !user) return;
-		if (activeRoles.includes(role) && activeRoles.length === 1) {
-			showToast("يجب الإبقاء على دور واحد مفعل على الأقل", "info");
-			return;
-		}
-		const next = activeRoles.includes(role) ? activeRoles.filter((r) => r !== role) : [...activeRoles, role];
-		setActiveRoles(next);
-		saveUserPublicDoc(user, seekerProfile.fullName || user.displayName || "مستخدم فرصة", next, seekerProfile.governorate, seekerProfile.city, accountType).catch((err) => {
-			showToast(extractSafeErrorMessage(err, "تعذر حفظ الأدوار في Firebase."), "info");
+	const handleSelectSingleRole = import_react.useCallback((type) => {
+		if (!requireAuth("تعديل نوع حسابك") || !user) return;
+		const singleRole = accountTypeToRole(type);
+		setAccountType(type);
+		setActiveRoles([singleRole]);
+		saveUserPublicDoc(user, seekerProfile.fullName || user.displayName || "مستخدم فرصة", [singleRole], seekerProfile.governorate, userCity || seekerProfile.city, type, { jobSpecialty: userJobSpecialty }).then(() => {
+			showToast("تم تحديث نوع حسابك بنجاح");
+		}).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ نوع الحساب في Firebase."), "info");
 		});
 	}, [
 		requireAuth,
 		user,
-		activeRoles,
+		seekerProfile.fullName,
+		seekerProfile.governorate,
+		seekerProfile.city,
+		userCity,
+		userJobSpecialty,
+		showToast
+	]);
+	const handleToggleRole = import_react.useCallback((role) => {
+		if (!requireAuth("تعديل نوع حسابك") || !user) return;
+		setActiveRoles([role]);
+		saveUserPublicDoc(user, seekerProfile.fullName || user.displayName || "مستخدم فرصة", [role], seekerProfile.governorate, seekerProfile.city, accountType).catch((err) => {
+			showToast(extractSafeErrorMessage(err, "تعذر حفظ نوع الحساب في Firebase."), "info");
+		});
+	}, [
+		requireAuth,
+		user,
 		showToast,
 		seekerProfile.fullName,
 		seekerProfile.governorate,
 		seekerProfile.city,
 		accountType
+	]);
+	const handleResubmitVerificationDocs = import_react.useCallback(async (chosenType, city, jobSpecialty, nationalIdDoc, criminalRecordDoc) => {
+		if (!requireAuth("رفع مستندات التوثيق") || !user) return false;
+		try {
+			const uploadedId = await uploadVerificationDocument(user.uid, "national_id", nationalIdDoc);
+			const uploadedFish = criminalRecordDoc ? await uploadVerificationDocument(user.uid, "criminal_record", criminalRecordDoc) : null;
+			await submitVerificationRequest(user, {
+				fullName: seekerProfile.fullName || user.displayName || "مستخدم فرصة",
+				accountType: chosenType,
+				city,
+				jobSpecialty: chosenType === "worker" ? jobSpecialty : "",
+				nationalId: uploadedId,
+				criminalRecord: uploadedFish
+			});
+			await saveUserPublicDoc(user, seekerProfile.fullName || user.displayName || "مستخدم فرصة", [accountTypeToRole(chosenType)], seekerProfile.governorate, city, chosenType, {
+				jobSpecialty: chosenType === "worker" ? jobSpecialty : void 0,
+				verificationStatus: "pending",
+				hasNationalId: true,
+				hasCriminalRecord: Boolean(uploadedFish)
+			});
+			setVerificationStatus("pending");
+			setVerificationNote(null);
+			showToast("تم رفع المستندات بنجاح وهي الآن قيد مراجعة الإدارة");
+			return true;
+		} catch (err) {
+			showToast(extractSafeErrorMessage(err, "تعذر رفع المستندات الآن."), "info");
+			return false;
+		}
+	}, [
+		requireAuth,
+		user,
+		seekerProfile.fullName,
+		seekerProfile.governorate,
+		showToast
+	]);
+	const handleSignUpWithDocs = import_react.useCallback(async (payload) => {
+		const createdUser = await signUpWithEmail(payload.name, payload.email, payload.password, payload.accountType);
+		if (!createdUser) return;
+		const singleRole = accountTypeToRole(payload.accountType);
+		setAccountType(payload.accountType);
+		setActiveRoles([singleRole]);
+		setUserCity(payload.city);
+		setUserJobSpecialty(payload.jobSpecialty);
+		setVerificationStatus("pending");
+		setVerificationNote(null);
+		setSeekerProfile((prev) => ({
+			...prev,
+			fullName: payload.name.trim() || prev.fullName,
+			city: payload.city,
+			jobSpecialty: payload.jobSpecialty
+		}));
+		try {
+			const uploadedId = await uploadVerificationDocument(createdUser.uid, "national_id", payload.nationalIdDoc);
+			const uploadedFish = payload.criminalRecordDoc ? await uploadVerificationDocument(createdUser.uid, "criminal_record", payload.criminalRecordDoc) : null;
+			await saveUserPublicDoc(createdUser, payload.name.trim(), [singleRole], seekerProfile.governorate, payload.city, payload.accountType, {
+				jobSpecialty: payload.accountType === "worker" ? payload.jobSpecialty : void 0,
+				verificationStatus: "pending",
+				hasNationalId: true,
+				hasCriminalRecord: Boolean(uploadedFish)
+			});
+			await submitVerificationRequest(createdUser, {
+				fullName: payload.name.trim(),
+				accountType: payload.accountType,
+				city: payload.city,
+				jobSpecialty: payload.accountType === "worker" ? payload.jobSpecialty : "",
+				nationalId: uploadedId,
+				criminalRecord: uploadedFish
+			});
+			showToast("تم إنشاء حسابك وإرسال البطاقة والمستندات لمراجعة الإدارة");
+		} catch (err) {
+			showToast(extractSafeErrorMessage(err, "تم إنشاء الحساب، ولكن تعذر حفظ المستندات الآن. يمكنك إعادة رفعها من صفحة حسابي."), "info");
+		}
+		handleNavigate("home");
+	}, [
+		signUpWithEmail,
+		seekerProfile.governorate,
+		showToast,
+		handleNavigate
 	]);
 	const handleMarkAllRead = import_react.useCallback(() => {
 		if (!user) return;
@@ -57165,9 +60723,13 @@ function App() {
 				onQuickSearch: () => handleNavigate("jobs", { jobsSubTab: "browse" }),
 				onQuickPostJob: () => handleNavigate("jobs", { jobsSubTab: "post" })
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("main", {
 				className: "flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-24 lg:pb-12",
-				children: [
+				children: showAdminView ? /* @__PURE__ */ import_jsx_runtime.jsx(AdminPage, {
+					user,
+					onBack: () => setShowAdminView(false),
+					onToast: showToast
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 					activeTab === "home" && /* @__PURE__ */ import_jsx_runtime.jsx(HomePage, {
 						posts,
 						jobs,
@@ -57200,7 +60762,13 @@ function App() {
 						onToggleFavoriteJob: handleToggleFavoriteJob,
 						onApplyJob: handleApplyJob,
 						onCreateJob: handleCreateJob,
-						onSaveSeekerProfile: handleSaveSeekerProfile
+						onSaveSeekerProfile: handleSaveSeekerProfile,
+						isSignedIn: Boolean(user),
+						isWorker: accountType === "worker" || activeRoles.includes("job_seeker"),
+						workerCity: userCity || seekerProfile.city,
+						workerJobType: userJobSpecialty || seekerProfile.jobSpecialty || WORKER_JOB_TYPES[0],
+						onSaveWorkerPreferences: handleSaveWorkerPreferences,
+						onGoToAccount: () => handleNavigate("account")
 					}, jobsMountKey),
 					activeTab === "market" && /* @__PURE__ */ import_jsx_runtime.jsx(MarketPage, {
 						products,
@@ -57230,6 +60798,8 @@ function App() {
 						authLoading,
 						authError,
 						accountType,
+						verificationStatus,
+						verificationNote,
 						cloudConnected,
 						cloudSyncing,
 						cloudSyncedStats: {
@@ -57245,24 +60815,8 @@ function App() {
 								}
 							});
 						},
-						onSignUpEmail: (name, email, password, chosenType) => {
-							signUpWithEmail(name, email, password, chosenType).then((createdUser) => {
-								if (createdUser) {
-									const mappedRoles = chosenType === "worker" ? ["job_seeker", "seller"] : ["buyer"];
-									setAccountType(chosenType);
-									setActiveRoles(mappedRoles);
-									setSeekerProfile((prev) => ({
-										...prev,
-										fullName: name.trim() || prev.fullName
-									}));
-									saveUserPublicDoc(createdUser, name.trim(), mappedRoles, seekerProfile.governorate, seekerProfile.city, chosenType).catch((err) => {
-										showToast(extractSafeErrorMessage(err, "تم إنشاء الحساب، وتأكد من نشر Firestore Rules."), "info");
-									});
-									showToast("تم إنشاء حسابك وتسجيل الدخول بنجاح");
-									handleNavigate("home");
-								}
-							});
-						},
+						onSignUpEmail: handleSignUpWithDocs,
+						onResubmitDocs: handleResubmitVerificationDocs,
 						onResetPassword: async (email) => {
 							const sent = await resetPasswordByEmail(email);
 							if (sent) showToast("تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك", "info");
@@ -57282,12 +60836,20 @@ function App() {
 						orders,
 						applications,
 						onToggleRole: handleToggleRole,
+						onSelectSingleRole: handleSelectSingleRole,
+						onOpenAdminPage: () => {
+							setShowAdminView(true);
+							window.scrollTo({
+								top: 0,
+								behavior: "smooth"
+							});
+						},
 						onMarkAllRead: handleMarkAllRead,
 						onMarkRead: handleMarkRead,
 						onNavigate: (tab, options) => handleNavigate(tab, options),
 						onReplaySplash: () => setShowSplash(true)
 					})
-				]
+				] })
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
 				className: "hidden lg:block border-t border-slate-200 bg-white mt-auto",

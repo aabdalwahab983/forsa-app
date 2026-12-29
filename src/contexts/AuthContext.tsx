@@ -1,125 +1,198 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { createUserWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, updateProfile, type User } from 'firebase/auth';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
+  type User,
+} from 'firebase/auth';
 import { auth } from '../firebase';
 
-export const ADMIN_EMAIL = 'aabdalwahab983@gmail.com';
-export type AccountType = 'employer' | 'job_seeker' | 'seller' | 'buyer' | 'delivery';
-export const ROLE_LABELS: Record<AccountType, string> = {
-  employer: 'صاحب عمل',
-  job_seeker: 'بيدور على عمل',
-  seller: 'بائع',
-  buyer: 'مشتري',
-  delivery: 'مندوب توصيل',
-};
-
-export interface UserProfile {
-  uid: string; name: string; email: string;
-  role: AccountType; avatarUrl: string;
-  status: 'pending' | 'approved' | 'rejected';
-  isAdmin: boolean; createdAt: number;
-}
+export type AccountType = 'worker' | 'employer' | 'seller' | 'buyer' | 'delivery' | 'client';
 
 interface AuthContextValue {
-  user: User | null; profile: UserProfile | null;
-  authReady: boolean; authLoading: boolean; authError: string | null;
+  user: User | null;
+  authReady: boolean;
+  authLoading: boolean;
+  authError: string | null;
   signInWithEmail: (email: string, password: string) => Promise<User | null>;
-  signUpWithEmail: (name: string, email: string, password: string, accountType: AccountType, avatarUrl?: string) => Promise<User | null>;
-  updateAvatar: (url: string) => void;
+  signUpWithEmail: (
+    name: string,
+    email: string,
+    password: string,
+    accountType: AccountType
+  ) => Promise<User | null>;
   resetPasswordByEmail: (email: string) => Promise<boolean>;
-  signOutUser: () => Promise<void>; clearAuthError: () => void;
+  signOutUser: () => Promise<void>;
+  clearAuthError: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-const profileKey = (uid: string) => `forsa_profile_${uid}`;
-const usersKey = 'forsa_all_users';
 
-function getProfile(uid: string): UserProfile | null {
-  try { return JSON.parse(localStorage.getItem(profileKey(uid)) || 'null'); } catch { return null; }
-}
-function saveProfile(p: UserProfile) {
-  localStorage.setItem(profileKey(p.uid), JSON.stringify(p));
-  const all: UserProfile[] = JSON.parse(localStorage.getItem(usersKey) || '[]');
-  const i = all.findIndex(x => x.uid === p.uid);
-  if (i >= 0) all[i] = p; else all.push(p);
-  localStorage.setItem(usersKey, JSON.stringify(all));
-}
-function mapError(err: unknown): string {
-  const code = typeof err === 'object' && err !== null && 'code' in err ? String((err as any).code) : '';
-  if (code === 'auth/email-already-in-use') return 'الإيميل ده مسجل قبل كده. سجل دخول.';
-  if (code === 'auth/invalid-credential') return 'الإيميل أو كلمة السر غلط.';
-  if (code === 'auth/weak-password') return 'كلمة السر لازم 6 حروف على الأقل.';
-  return 'حصل مشكلة. حاول تاني.';
+function mapEmailAuthErrorToArabic(err: unknown): string {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code)
+      : '';
+  switch (code) {
+    case 'auth/invalid-email':
+      return 'البريد الإلكتروني غير صحيح.';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+      return 'الإيميل أو كلمة السر غير صحيحة.';
+    case 'auth/email-already-in-use':
+      return 'هذا البريد الإلكتروني مسجل بالفعل. سجّل الدخول بدلاً من ذلك.';
+    case 'auth/weak-password':
+      return 'كلمة السر ضعيفة. يجب ألا تقل عن 6 أحرف أو أرقام.';
+    case 'auth/too-many-requests':
+      return 'تمت محاولات كثيرة مؤقتاً. انتظر قليلاً ثم أعد المحاولة.';
+    case 'auth/operation-not-allowed':
+      return 'تسجيل الدخول بالإيميل وكلمة السر غير مفعّل في Firebase Console. فعّل خيار Email/Password من Authentication → Sign-in method.';
+    case 'auth/network-request-failed':
+      return 'تعذر الاتصال بالإنترنت. تأكد من الاتصال ثم أعد المحاولة.';
+    default:
+      return 'تعذر إتمام العملية الآن. يرجى المحاولة مرة أخرى.';
+  }
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      setUser(u);
-      if (u) setProfile(getProfile(u.uid));
-      else setProfile(null);
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser);
       setAuthReady(true);
     });
-    return () => unsub();
+    return () => unsubscribe();
   }, []);
 
-  const signInWithEmail = useCallback(async (email: string, password: string) => {
-    setAuthLoading(true); setAuthError(null);
-    try {
-      const r = await signInWithEmailAndPassword(auth, email.trim(), password);
-      let p = getProfile(r.user.uid);
-      if (!p) {
-        p = { uid: r.user.uid, name: r.user.displayName || 'مستخدم', email: email.trim().toLowerCase(), role: 'buyer', avatarUrl: '', status: r.user.email?.toLowerCase() === ADMIN_EMAIL ? 'approved' : 'pending', isAdmin: email.trim().toLowerCase() === ADMIN_EMAIL, createdAt: Date.now() };
-        saveProfile(p);
+  const signInWithEmail = useCallback(
+    async (email: string, password: string): Promise<User | null> => {
+      const cleanEmail = email.trim();
+      if (!cleanEmail || !password) {
+        setAuthError('أدخل البريد الإلكتروني وكلمة السر.');
+        return null;
       }
-      setUser(r.user); setProfile(p);
-      if (p.status === 'pending' && !p.isAdmin) setAuthError('حسابك لسه مستني موافقة المدير.');
-      if (p.status === 'rejected') setAuthError('تم رفض حسابك من المدير.');
-      return r.user;
-    } catch (e) { setAuthError(mapError(e)); return null; } finally { setAuthLoading(false); }
-  }, []);
 
-  const signUpWithEmail = useCallback(async (name: string, email: string, password: string, accountType: AccountType, avatarUrl = '') => {
-    if (name.trim().length < 2) { setAuthError('اكتب اسمك الكامل.'); return null; }
-    if (password.length < 6) { setAuthError('كلمة السر 6 حروف على الأقل.'); return null; }
-    setAuthLoading(true); setAuthError(null);
+      setAuthLoading(true);
+      setAuthError(null);
+      try {
+        const result = await signInWithEmailAndPassword(auth, cleanEmail, password);
+        setUser(result.user);
+        return result.user;
+      } catch (err) {
+        setAuthError(mapEmailAuthErrorToArabic(err));
+        return null;
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    []
+  );
+
+  const signUpWithEmail = useCallback(
+    async (
+      name: string,
+      email: string,
+      password: string,
+      _accountType: AccountType
+    ): Promise<User | null> => {
+      const cleanName = name.trim();
+      const cleanEmail = email.trim();
+      if (cleanName.length < 2) {
+        setAuthError('أدخل اسمك الكامل (حرفين على الأقل).');
+        return null;
+      }
+      if (!cleanEmail) {
+        setAuthError('أدخل البريد الإلكتروني.');
+        return null;
+      }
+      if (password.length < 6) {
+        setAuthError('كلمة السر يجب ألا تقل عن 6 أحرف أو أرقام.');
+        return null;
+      }
+
+      setAuthLoading(true);
+      setAuthError(null);
+      try {
+        const result = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+        await updateProfile(result.user, { displayName: cleanName });
+        setUser(result.user);
+        return result.user;
+      } catch (err) {
+        setAuthError(mapEmailAuthErrorToArabic(err));
+        return null;
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    []
+  );
+
+  const resetPasswordByEmail = useCallback(async (email: string): Promise<boolean> => {
+    const cleanEmail = email.trim();
+    if (!cleanEmail) {
+      setAuthError('أدخل بريدك الإلكتروني أولاً لإرسال رابط استعادة كلمة السر.');
+      return false;
+    }
+
+    setAuthLoading(true);
+    setAuthError(null);
     try {
-      const r = await createUserWithEmailAndPassword(auth, email.trim(), password);
-      await updateProfile(r.user, { displayName: name.trim(), photoURL: avatarUrl || undefined });
-      const isAdmin = email.trim().toLowerCase() === ADMIN_EMAIL;
-      const p: UserProfile = { uid: r.user.uid, name: name.trim(), email: email.trim().toLowerCase(), role: accountType, avatarUrl, status: isAdmin ? 'approved' : 'pending', isAdmin, createdAt: Date.now() };
-      saveProfile(p); setUser(r.user); setProfile(p);
-      return r.user;
-    } catch (e) { setAuthError(mapError(e)); return null; } finally { setAuthLoading(false); }
+      await sendPasswordResetEmail(auth, cleanEmail);
+      return true;
+    } catch (err) {
+      setAuthError(mapEmailAuthErrorToArabic(err));
+      return false;
+    } finally {
+      setAuthLoading(false);
+    }
   }, []);
 
-  const updateAvatar = useCallback((url: string) => {
-    setProfile(prev => {
-      if (!prev) return prev;
-      const next = { ...prev, avatarUrl: url };
-      saveProfile(next);
-      return next;
-    });
+  const signOutUser = useCallback(async () => {
+    setAuthLoading(true);
+    setAuthError(null);
+    try {
+      await signOut(auth);
+      setUser(null);
+    } catch {
+      setAuthError('حدث خطأ أثناء تسجيل الخروج. حاول مرة أخرى.');
+    } finally {
+      setAuthLoading(false);
+    }
   }, []);
 
-  const resetPasswordByEmail = useCallback(async (email: string) => {
-    try { await sendPasswordResetEmail(auth, email.trim()); return true; }
-    catch (e) { setAuthError(mapError(e)); return false; }
-  }, []);
-
-  const signOutUser = useCallback(async () => { await signOut(auth); setUser(null); setProfile(null); }, []);
   const clearAuthError = useCallback(() => setAuthError(null), []);
 
-  return <AuthContext.Provider value={{ user, profile, authReady, authLoading, authError, signInWithEmail, signUpWithEmail, updateAvatar, resetPasswordByEmail, signOutUser, clearAuthError }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        authReady,
+        authLoading,
+        authError,
+        signInWithEmail,
+        signUpWithEmail,
+        resetPasswordByEmail,
+        signOutUser,
+        clearAuthError,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
+  if (!ctx) {
+    throw new Error('useAuth must be used inside AuthProvider');
+  }
   return ctx;
 }

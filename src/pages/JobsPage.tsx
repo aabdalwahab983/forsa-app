@@ -1,14 +1,21 @@
-import React, { useMemo, useState } from 'react';
-import { Bookmark, Briefcase, FilePlus2, RotateCcw, Search, UserSquare2 } from 'lucide-react';
-import { JOB_CATEGORIES, LOCATIONS, PLATFORM_FEES } from '../data/constants';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Bookmark, Briefcase, FilePlus2, MapPin, RotateCcw, Search, UserSquare2 } from 'lucide-react';
+import {
+  JOB_CATEGORIES,
+  LOCATIONS,
+  PLATFORM_FEES,
+  SOUTH_SINAI_CITY_OPTIONS,
+  WORKER_JOB_TYPES,
+} from '../data/constants';
 import { formatEgp } from '../lib/format';
+import { fetchJobsNearYou, type FirestoreJobRecord } from '../services/forsaFirestore';
 import type { JobApplication, JobListing, JobSeekerProfile, JobType } from '../types/forsa';
 import { EmployerPostJobForm } from '../components/jobs/EmployerPostJobForm';
 import { JobCard } from '../components/jobs/JobCard';
 import { JobDetailModal } from '../components/jobs/JobDetailModal';
 import { JobSeekerProfileForm } from '../components/jobs/JobSeekerProfileForm';
 
-type JobsSubTab = 'browse' | 'post' | 'profile' | 'saved';
+type JobsSubTab = 'browse' | 'near_you' | 'post' | 'profile' | 'saved';
 
 interface JobsPageProps {
   jobs: JobListing[];
@@ -25,6 +32,12 @@ interface JobsPageProps {
   onApplyJob: (job: JobListing, note: string) => void;
   onCreateJob: (job: JobListing) => void;
   onSaveSeekerProfile: (profile: JobSeekerProfile) => void;
+  isWorker?: boolean;
+  isSignedIn?: boolean;
+  workerCity?: string;
+  workerJobType?: string;
+  onSaveWorkerPreferences?: (city: string, jobType: string) => void;
+  onGoToAccount?: () => void;
 }
 
 const JOB_TYPE_OPTIONS: ('الكل' | JobType)[] = ['الكل', 'دوام كامل', 'دوام جزئي', 'موسمي', 'عن بُعد'];
@@ -44,6 +57,12 @@ export const JobsPage: React.FC<JobsPageProps> = ({
   onApplyJob,
   onCreateJob,
   onSaveSeekerProfile,
+  isWorker = false,
+  isSignedIn = false,
+  workerCity = 'طور سيناء',
+  workerJobType = WORKER_JOB_TYPES[0],
+  onSaveWorkerPreferences,
+  onGoToAccount,
 }) => {
   const [subTab, setSubTab] = useState<JobsSubTab>(initialSubTab);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
@@ -54,9 +73,44 @@ export const JobsPage: React.FC<JobsPageProps> = ({
   const [sortBy, setSortBy] = useState<'newest' | 'salary_desc' | 'fewest_applicants'>('newest');
   const [activeJobId, setActiveJobId] = useState<string | null>(initialJobId);
 
+  const [prefCity, setPrefCity] = useState(workerCity || 'طور سيناء');
+  const [prefJobType, setPrefJobType] = useState(workerJobType || WORKER_JOB_TYPES[0]);
+  const [nearJobs, setNearJobs] = useState<FirestoreJobRecord[]>([]);
+  const [nearLoading, setNearLoading] = useState(false);
+
+  useEffect(() => {
+    setPrefCity(workerCity || 'طور سيناء');
+  }, [workerCity]);
+
+  useEffect(() => {
+    setPrefJobType(workerJobType || WORKER_JOB_TYPES[0]);
+  }, [workerJobType]);
+
+  useEffect(() => {
+    if (subTab !== 'near_you' || !isSignedIn || !isWorker) return;
+    let active = true;
+    setNearLoading(true);
+    void fetchJobsNearYou(prefCity, prefJobType)
+      .then((res) => {
+        if (active) setNearJobs(res.items);
+      })
+      .catch(() => {
+        if (active) setNearJobs([]);
+      })
+      .finally(() => {
+        if (active) setNearLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [subTab, isSignedIn, isWorker, prefCity, prefJobType, jobs.length]);
+
   const activeJob = useMemo(
-    () => (activeJobId ? jobs.find((j) => j.id === activeJobId) ?? null : null),
-    [jobs, activeJobId]
+    () =>
+      activeJobId
+        ? jobs.find((j) => j.id === activeJobId) ?? nearJobs.find((j) => j.id === activeJobId) ?? null
+        : null,
+    [jobs, nearJobs, activeJobId]
   );
 
   const appliedJobIds = useMemo(() => new Set(applications.map((a) => a.jobId)), [applications]);
@@ -141,6 +195,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
       >
         {[
           { id: 'browse' as const, label: `الوظائف المتاحة (${jobs.length})`, Icon: Briefcase },
+          { id: 'near_you' as const, label: 'Jobs near you · وظائف قريبة منك', Icon: MapPin },
           { id: 'post' as const, label: 'نشر وظيفة', Icon: FilePlus2 },
           { id: 'profile' as const, label: 'ملف الباحث والسيرة الذاتية', Icon: UserSquare2 },
           { id: 'saved' as const, label: `طلباتي والمفضلة (${applications.length + favoriteJobs.length})`, Icon: Bookmark },
@@ -321,6 +376,133 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 عرض جميع الوظائف
               </button>
             </div>
+          )}
+        </div>
+      )}
+
+      {subTab === 'near_you' && (
+        <div className="space-y-5">
+          <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display text-lg font-bold text-[#0B2545] flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-[#0284C7]" />
+                  <span>Jobs near you · وظائف قريبة منك</span>
+                </h2>
+                <p className="text-xs text-slate-600 mt-1">
+                  تظهر هنا فقط الوظائف المطابقة تماماً لنفس مدينتك ونفس نوع الوظيفة.
+                </p>
+              </div>
+              {isSignedIn && isWorker && (
+                <span className="text-xs font-semibold text-[#15803D] shrink-0">
+                  {prefCity} · {prefJobType}
+                </span>
+              )}
+            </div>
+
+            {!isSignedIn ? (
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-6 text-center space-y-3">
+                <p className="text-sm font-semibold text-[#0B2545]">
+                  سجّل الدخول بحساب عامل (Worker) لعرض الوظائف القريبة منك
+                </p>
+                {onGoToAccount && (
+                  <button
+                    type="button"
+                    onClick={onGoToAccount}
+                    className="min-h-[42px] px-5 rounded-xl bg-[#0B2545] text-white text-xs font-semibold cursor-pointer"
+                  >
+                    الذهاب إلى حسابي
+                  </button>
+                )}
+              </div>
+            ) : !isWorker ? (
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-6 text-center space-y-2">
+                <p className="text-sm font-semibold text-[#0B2545]">
+                  هذه الصفحة مخصصة لحسابات العمال (Worker)
+                </p>
+                <p className="text-xs text-slate-600">
+                  يمكنك اختيار نوع الحساب "عامل / باحث عن عمل" من صفحة حسابي لتصلك وظائف مدينتك ونوع وظيفتك هنا.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-2 border-t border-slate-100">
+                <div>
+                  <label htmlFor="near-city" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    مدينتك
+                  </label>
+                  <select
+                    id="near-city"
+                    value={prefCity}
+                    onChange={(e) => setPrefCity(e.target.value)}
+                    className="w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+                  >
+                    {SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => (
+                      <option key={cityOpt.value} value={cityOpt.value}>
+                        {cityOpt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="near-job-type" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    نوع الوظيفة
+                  </label>
+                  <select
+                    id="near-job-type"
+                    value={prefJobType}
+                    onChange={(e) => setPrefJobType(e.target.value)}
+                    className="w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+                  >
+                    {WORKER_JOB_TYPES.map((jt) => (
+                      <option key={jt} value={jt}>
+                        {jt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {onSaveWorkerPreferences && (
+                  <button
+                    type="button"
+                    onClick={() => onSaveWorkerPreferences(prefCity, prefJobType)}
+                    className="min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer"
+                  >
+                    حفظ المدينة والتخصص
+                  </button>
+                )}
+              </div>
+            )}
+          </section>
+
+          {isSignedIn && isWorker && (
+            nearLoading ? (
+              <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                جاري البحث عن وظائف مطابقة في {prefCity}...
+              </div>
+            ) : nearJobs.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {nearJobs.map((job) => (
+                  <JobCard
+                    key={job.id}
+                    job={job}
+                    isFavorite={favoriteSet.has(job.id)}
+                    isApplied={appliedJobIds.has(job.id)}
+                    onToggleFavorite={onToggleFavoriteJob}
+                    onOpenDetails={(j) => setActiveJobId(j.id)}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+                <p className="font-display text-base font-bold text-[#0B2545]">
+                  لا توجد وظائف مطابقة في {prefCity} لتخصص "{prefJobType}" حالياً
+                </p>
+                <p className="text-xs text-slate-600">
+                  بمجرد نشر صاحب عمل لوظيفة بنفس المدينة ونفس نوع الوظيفة ستظهر لك هنا مباشرة.
+                </p>
+              </div>
+            )
           )}
         </div>
       )}

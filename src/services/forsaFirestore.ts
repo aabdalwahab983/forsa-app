@@ -34,11 +34,32 @@ import type {
   MarketOrder,
   MarketProduct,
   ProductCategory,
+  SingleAccountType,
   SocialPost,
   Storefront,
   UserRole,
+  VerificationRequestRecord,
+  VerificationStatus,
 } from '../types/forsa';
 import type { AccountType } from '../contexts/AuthContext';
+import type { UploadedVerificationResult } from './verificationDocs';
+
+const VALID_ACCOUNT_TYPES = new Set<AccountType>([
+  'worker',
+  'employer',
+  'seller',
+  'buyer',
+  'delivery',
+  'client',
+]);
+
+const VALID_SINGLE_ACCOUNT_TYPES = new Set<SingleAccountType>([
+  'worker',
+  'employer',
+  'seller',
+  'buyer',
+  'delivery',
+]);
 
 export const JOBS_PAGE_SIZE = 10;
 export const PRODUCTS_PAGE_SIZE = 12;
@@ -189,6 +210,10 @@ function mapPostDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestorePost
 export async function loadUserPublicAndPrivate(uid: string): Promise<{
   roles: UserRole[] | null;
   accountType: AccountType | null;
+  city: string | null;
+  jobSpecialty: string | null;
+  verificationStatus: VerificationStatus | null;
+  verificationNote: string | null;
   profile: JobSeekerProfile | null;
 }> {
   assertValidId(uid);
@@ -197,6 +222,10 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
 
   let roles: UserRole[] | null = null;
   let accountType: AccountType | null = null;
+  let city: string | null = null;
+  let jobSpecialty: string | null = null;
+  let verificationStatus: VerificationStatus | null = null;
+  let verificationNote: string | null = null;
   let profile: JobSeekerProfile | null = null;
 
   try {
@@ -206,8 +235,24 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
       if (Array.isArray(data.roles) && data.roles.length > 0) {
         roles = data.roles as UserRole[];
       }
-      if (data.accountType === 'client' || data.accountType === 'worker') {
-        accountType = data.accountType;
+      if (typeof data.accountType === 'string' && VALID_ACCOUNT_TYPES.has(data.accountType as AccountType)) {
+        accountType = data.accountType as AccountType;
+      }
+      if (typeof data.city === 'string' && data.city.trim()) {
+        city = data.city.trim();
+      }
+      if (typeof data.jobSpecialty === 'string' && data.jobSpecialty.trim()) {
+        jobSpecialty = data.jobSpecialty.trim();
+      }
+      if (
+        data.verificationStatus === 'pending' ||
+        data.verificationStatus === 'approved' ||
+        data.verificationStatus === 'rejected'
+      ) {
+        verificationStatus = data.verificationStatus;
+      }
+      if (typeof data.verificationNote === 'string' && data.verificationNote.trim()) {
+        verificationNote = data.verificationNote.trim();
       }
     }
   } catch (err) {
@@ -222,7 +267,7 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
         fullName: String(d.fullName ?? ''),
         phone: String(d.phone ?? ''),
         governorate: String(d.governorate ?? 'جنوب سيناء'),
-        city: String(d.city ?? 'طور سيناء'),
+        city: String(d.city ?? city ?? 'طور سيناء'),
         district: String(d.district ?? ''),
         profession: String(d.profession ?? ''),
         skills: String(d.skills ?? ''),
@@ -231,13 +276,14 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
         cvSummary: String(d.cvSummary ?? ''),
         cvFileName: d.cvFileName ? String(d.cvFileName) : undefined,
         hasOptionalPhoto: Boolean(d.hasOptionalPhoto),
+        jobSpecialty: d.jobSpecialty ? String(d.jobSpecialty) : jobSpecialty ?? 'سياحة وفنادق',
       };
     }
   } catch (err) {
     handleFirestoreError(err, OperationType.GET, privatePath);
   }
 
-  return { roles, accountType, profile };
+  return { roles, accountType, city, jobSpecialty, verificationStatus, verificationNote, profile };
 }
 
 export async function saveUserPublicDoc(
@@ -246,12 +292,18 @@ export async function saveUserPublicDoc(
   roles: UserRole[],
   governorate: string,
   city: string,
-  accountType?: AccountType | null
+  accountType?: AccountType | null,
+  extras?: {
+    jobSpecialty?: string;
+    verificationStatus?: 'pending';
+    hasNationalId?: boolean;
+    hasCriminalRecord?: boolean;
+  }
 ): Promise<void> {
   const path = `users/${user.uid}`;
   const cleanName = safeTrim(displayName || user.displayName || 'مستخدم فرصة', 100);
   const finalName = cleanName.length >= 2 ? cleanName : 'مستخدم فرصة';
-  const validRoles: UserRole[] = roles.length > 0 ? roles.slice(0, 5) : ['job_seeker'];
+  const validRoles: UserRole[] = roles.length > 0 ? [roles[0]] : ['buyer'];
 
   try {
     const ref = doc(db, 'users', user.uid);
@@ -264,8 +316,20 @@ export async function saveUserPublicDoc(
         roles: validRoles,
         updatedAt: serverTimestamp(),
       };
-      if (accountType === 'client' || accountType === 'worker') {
+      if (accountType && VALID_ACCOUNT_TYPES.has(accountType)) {
         updatePayload.accountType = accountType;
+      }
+      if (extras?.jobSpecialty) {
+        updatePayload.jobSpecialty = safeTrim(extras.jobSpecialty, 80);
+      }
+      if (extras?.verificationStatus === 'pending') {
+        updatePayload.verificationStatus = 'pending';
+      }
+      if (typeof extras?.hasNationalId === 'boolean') {
+        updatePayload.hasNationalId = extras.hasNationalId;
+      }
+      if (typeof extras?.hasCriminalRecord === 'boolean') {
+        updatePayload.hasCriminalRecord = extras.hasCriminalRecord;
       }
       await updateDoc(ref, updatePayload);
     } else {
@@ -278,8 +342,20 @@ export async function saveUserPublicDoc(
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       };
-      if (accountType === 'client' || accountType === 'worker') {
+      if (accountType && VALID_ACCOUNT_TYPES.has(accountType)) {
         createPayload.accountType = accountType;
+      }
+      if (extras?.jobSpecialty) {
+        createPayload.jobSpecialty = safeTrim(extras.jobSpecialty, 80);
+      }
+      if (extras?.verificationStatus === 'pending') {
+        createPayload.verificationStatus = 'pending';
+      }
+      if (typeof extras?.hasNationalId === 'boolean') {
+        createPayload.hasNationalId = extras.hasNationalId;
+      }
+      if (typeof extras?.hasCriminalRecord === 'boolean') {
+        createPayload.hasCriminalRecord = extras.hasCriminalRecord;
       }
       await setDoc(ref, createPayload);
     }
@@ -303,7 +379,9 @@ export async function saveUserPrivateProfile(
     throw new Error('الاسم الكامل يجب ألا يقل عن 3 أحرف.');
   }
 
-  await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city, accountType);
+  await saveUserPublicDoc(user, cleanFullName, roles, profile.governorate, profile.city, accountType, {
+    jobSpecialty: profile.jobSpecialty,
+  });
 
   const path = `users/${user.uid}/private/profile`;
   try {
@@ -322,6 +400,7 @@ export async function saveUserPrivateProfile(
       cvSummary: safeTrim(profile.cvSummary, LIMITS.CV_SUMMARY_MAX),
       cvFileName: safeTrim(profile.cvFileName, 200),
       hasOptionalPhoto: Boolean(profile.hasOptionalPhoto),
+      jobSpecialty: safeTrim(profile.jobSpecialty, 80),
       updatedAt: serverTimestamp(),
     };
     await setDoc(doc(db, 'users', user.uid, 'private', 'profile'), payload);
@@ -1272,5 +1351,211 @@ export async function markFirestoreNotificationRead(notificationId: string): Pro
     });
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, `notifications/${notificationId}`);
+  }
+}
+
+// ---- Jobs Near You (exact match by city + job category/type) ----
+export async function fetchJobsNearYou(
+  city: string,
+  category: string,
+  pageSize = 20
+): Promise<{ items: FirestoreJobRecord[]; indexPending?: boolean }> {
+  const safeCity = safeTrim(city, 80);
+  const safeCategory = safeTrim(category, 80);
+  if (!safeCity || !safeCategory) {
+    return { items: [] };
+  }
+  const safeSize = Math.min(Math.max(1, pageSize), 40);
+  try {
+    const q = query(
+      collection(db, 'jobs'),
+      where('status', '==', 'active'),
+      where('city', '==', safeCity),
+      where('category', '==', safeCategory),
+      orderBy('createdAt', 'desc'),
+      limit(safeSize)
+    );
+    const snap = await getDocs(q);
+    return { items: snap.docs.map(mapJobDoc) };
+  } catch (err) {
+    if (isMissingIndexError(err)) {
+      console.warn('Jobs near you composite index missing; run `firebase deploy --only firestore:indexes`.');
+      const fallbackSnap = await getDocs(
+        query(collection(db, 'jobs'), where('status', '==', 'active'), limit(50))
+      );
+      const matched = fallbackSnap.docs
+        .map(mapJobDoc)
+        .filter((j) => j.city === safeCity && j.category === safeCategory)
+        .slice(0, safeSize);
+      return { items: matched, indexPending: true };
+    }
+    handleFirestoreError(err, OperationType.LIST, 'jobs');
+  }
+}
+
+// ---- Verification Requests (National ID & Criminal Record / Fish) ----
+function mapVerificationDoc(docSnap: QueryDocumentSnapshot<DocumentData>): VerificationRequestRecord {
+  const d = docSnap.data();
+  const rawType = String(d.accountType ?? 'buyer') as SingleAccountType;
+  const accountType: SingleAccountType = VALID_SINGLE_ACCOUNT_TYPES.has(rawType) ? rawType : 'buyer';
+  const rawStatus = String(d.status ?? 'pending');
+  const status: VerificationStatus =
+    rawStatus === 'approved' ? 'approved' : rawStatus === 'rejected' ? 'rejected' : 'pending';
+  return {
+    uid: String(d.uid ?? docSnap.id),
+    fullName: String(d.fullName ?? 'مستخدم فرصة'),
+    email: String(d.email ?? ''),
+    accountType,
+    city: String(d.city ?? ''),
+    jobSpecialty: String(d.jobSpecialty ?? ''),
+    nationalIdUrl: d.nationalIdUrl ? String(d.nationalIdUrl) : undefined,
+    nationalIdData: d.nationalIdData ? String(d.nationalIdData) : undefined,
+    nationalIdFileName: String(d.nationalIdFileName ?? 'national_id.jpg'),
+    criminalRecordUrl: d.criminalRecordUrl ? String(d.criminalRecordUrl) : undefined,
+    criminalRecordData: d.criminalRecordData ? String(d.criminalRecordData) : undefined,
+    criminalRecordFileName: d.criminalRecordFileName ? String(d.criminalRecordFileName) : undefined,
+    status,
+    rejectionReason: d.rejectionReason ? String(d.rejectionReason) : undefined,
+    reviewedBy: d.reviewedBy ? String(d.reviewedBy) : undefined,
+    submittedAt: formatTimestampArabic(d.updatedAt ?? d.createdAt),
+    reviewedAt: d.reviewedAt ? formatTimestampArabic(d.reviewedAt) : undefined,
+  };
+}
+
+export async function submitVerificationRequest(
+  user: User,
+  params: {
+    fullName: string;
+    accountType: SingleAccountType;
+    city: string;
+    jobSpecialty?: string;
+    nationalId: UploadedVerificationResult;
+    criminalRecord?: UploadedVerificationResult | null;
+  }
+): Promise<void> {
+  assertValidId(user.uid);
+  if (!params.nationalId.url && !params.nationalId.dataUrl) {
+    throw new Error('صورة البطاقة الشخصية مطلوبة لإتمام التسجيل.');
+  }
+  const needsFish = params.accountType === 'worker' || params.accountType === 'delivery';
+  if (needsFish && !params.criminalRecord?.url && !params.criminalRecord?.dataUrl) {
+    throw new Error('صورة الفيش الجنائي مطلوبة للعامل ومندوب التوصيل.');
+  }
+
+  const reqRef = doc(db, 'verificationRequests', user.uid);
+  const path = `verificationRequests/${user.uid}`;
+  try {
+    const existing = await getDoc(reqRef);
+    const payload: Record<string, unknown> = {
+      uid: user.uid,
+      fullName: safeTrim(params.fullName || user.displayName || 'مستخدم فرصة', 120),
+      email: safeTrim(user.email ?? '', 150),
+      accountType: params.accountType,
+      city: safeTrim(params.city, 80),
+      jobSpecialty: safeTrim(params.jobSpecialty ?? '', 80),
+      nationalIdFileName: safeTrim(params.nationalId.fileName, 150) || 'national_id.jpg',
+      status: 'pending',
+      updatedAt: serverTimestamp(),
+    };
+    if (params.nationalId.url) {
+      payload.nationalIdUrl = params.nationalId.url;
+    } else if (params.nationalId.dataUrl) {
+      payload.nationalIdData = params.nationalId.dataUrl;
+    }
+    if (params.criminalRecord) {
+      payload.criminalRecordFileName = safeTrim(params.criminalRecord.fileName, 150) || 'fish.jpg';
+      if (params.criminalRecord.url) {
+        payload.criminalRecordUrl = params.criminalRecord.url;
+      } else if (params.criminalRecord.dataUrl) {
+        payload.criminalRecordData = params.criminalRecord.dataUrl;
+      }
+    }
+
+    if (existing.exists()) {
+      await updateDoc(reqRef, payload);
+    } else {
+      payload.createdAt = serverTimestamp();
+      await setDoc(reqRef, payload);
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function fetchVerificationRequestsForAdmin(
+  statusFilter: 'all' | VerificationStatus = 'pending'
+): Promise<VerificationRequestRecord[]> {
+  try {
+    const q =
+      statusFilter === 'all'
+        ? query(collection(db, 'verificationRequests'), limit(50))
+        : query(
+            collection(db, 'verificationRequests'),
+            where('status', '==', statusFilter),
+            limit(50)
+          );
+    const snap = await getDocs(q);
+    return snap.docs
+      .slice()
+      .sort((a, b) => toMillis(b.data().updatedAt ?? b.data().createdAt) - toMillis(a.data().updatedAt ?? a.data().createdAt))
+      .map(mapVerificationDoc);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'verificationRequests');
+  }
+}
+
+export async function reviewVerificationRequest(
+  adminUser: User,
+  targetUid: string,
+  decision: 'approved' | 'rejected',
+  rejectionReason = ''
+): Promise<void> {
+  assertValidId(targetUid);
+  const cleanReason = safeTrim(rejectionReason, 500);
+  const reqRef = doc(db, 'verificationRequests', targetUid);
+  const userRef = doc(db, 'users', targetUid);
+  const notifRef = doc(collection(db, 'notifications'));
+  try {
+    const batch = writeBatch(db);
+    const reqUpdate: Record<string, unknown> = {
+      status: decision,
+      reviewedBy: adminUser.uid,
+      reviewedAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (decision === 'rejected' && cleanReason) {
+      reqUpdate.rejectionReason = cleanReason;
+    } else if (decision === 'approved') {
+      reqUpdate.rejectionReason = '';
+    }
+    batch.update(reqRef, reqUpdate);
+
+    const userSnap = await getDoc(userRef);
+    if (userSnap.exists()) {
+      batch.update(userRef, {
+        verificationStatus: decision,
+        verificationNote: decision === 'rejected' ? cleanReason : '',
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    batch.set(notifRef, {
+      userId: targetUid,
+      title: decision === 'approved' ? 'تمت الموافقة على حسابك' : 'تم رفض طلب توثيق حسابك',
+      body:
+        decision === 'approved'
+          ? 'تمت مراجعة البطاقة الشخصية والمستندات والموافقة على حسابك في منصة فرصة.'
+          : cleanReason
+          ? `سبب الرفض: ${cleanReason}`
+          : 'يرجى مراجعة صور البطاقة والفيش وإعادة رفعها بوضوح من صفحة حسابي.',
+      targetTab: 'account',
+      read: false,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `verificationRequests/${targetUid}`);
   }
 }
