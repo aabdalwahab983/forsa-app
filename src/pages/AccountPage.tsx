@@ -1,299 +1,54 @@
 import React, { useEffect, useState } from 'react';
-import {
-  AlertCircle,
-  ArrowRight,
-  Bell,
-  CheckCircle2,
-  Cloud,
-  CloudOff,
-  KeyRound,
-  LogIn,
-  LogOut,
-  Mail,
-  RefreshCw,
-  RotateCcw,
-  Shield,
-  UserCheck,
-  UserPlus,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, KeyRound, LogIn, LogOut, Mail, RotateCcw, UserCheck, UserPlus, AlertCircle } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { AccountType } from '../contexts/AuthContext';
-import { ROLE_LABELS } from '../data/constants';
-import type {
-  AppNotification,
-  AppTab,
-  JobApplication,
-  MarketOrder,
-  UserRole,
-} from '../types/forsa';
+import type { AppNotification, AppTab, JobApplication, MarketOrder, UserRole } from '../types/forsa';
 
 type AuthScreenMode = 'closed' | 'login' | 'signup' | 'reset';
 
 interface AccountPageProps {
-  userName: string;
-  user: User | null;
-  authLoading: boolean;
-  authError: string | null;
-  accountType: AccountType | null;
-  cloudConnected: boolean | null;
-  cloudSyncing: boolean;
-  cloudSyncedStats: {
-    jobs: number;
-    products: number;
-    deliveries: number;
-  };
+  userName: string; user: User | null; authLoading: boolean; authError: string | null;
+  accountType: AccountType | null; cloudConnected: boolean | null; cloudSyncing: boolean;
+  cloudSyncedStats: { jobs: number; products: number; deliveries: number };
   onSignInEmail: (email: string, password: string) => void;
   onSignUpEmail: (name: string, email: string, password: string, accountType: AccountType) => void;
   onResetPassword: (email: string) => Promise<boolean>;
-  onSignOut: () => void;
-  onClearAuthError: () => void;
-  onRefreshCloud: () => void;
-  activeRoles: UserRole[];
-  notifications: AppNotification[];
-  applicationsCount: number;
-  favoriteJobsCount: number;
-  orders: MarketOrder[];
-  applications: JobApplication[];
-  onToggleRole: (role: UserRole) => void;
-  onMarkAllRead: () => void;
-  onMarkRead: (notifId: string) => void;
-  onNavigate: (
-    tab: AppTab,
-    options?: { jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved' }
-  ) => void;
+  onSignOut: () => void; onClearAuthError: () => void; onRefreshCloud: () => void;
+  activeRoles: UserRole[]; notifications: AppNotification[]; applicationsCount: number;
+  favoriteJobsCount: number; orders: MarketOrder[]; applications: JobApplication[];
+  onToggleRole: (role: UserRole) => void; onMarkAllRead: () => void; onMarkRead: (notifId: string) => void;
+  onNavigate: (tab: AppTab, options?: { jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved' }) => void;
   onReplaySplash: () => void;
 }
 
-const ALL_ROLES: UserRole[] = ['job_seeker', 'employer', 'seller', 'buyer', 'courier'];
+const ROLE_OPTIONS: { value: AccountType; label: string }[] = [
+  { value: 'employer', label: 'صاحب عمل' },
+  { value: 'job_seeker', label: 'بيدور على عمل' },
+  { value: 'seller', label: 'بائع' },
+  { value: 'buyer', label: 'مشتري' },
+  { value: 'delivery', label: 'مندوب توصيل' },
+];
 
-export const AccountPage: React.FC<AccountPageProps> = ({
-  userName,
-  user,
-  authLoading,
-  authError,
-  accountType,
-  cloudConnected,
-  cloudSyncing,
-  cloudSyncedStats,
-  onSignInEmail,
-  onSignUpEmail,
-  onResetPassword,
-  onSignOut,
-  onClearAuthError,
-  onRefreshCloud,
-  activeRoles,
-  notifications,
-  applicationsCount,
-  favoriteJobsCount,
-  orders,
-  applications,
-  onToggleRole,
-  onMarkAllRead,
-  onMarkRead,
-  onNavigate,
-  onReplaySplash,
-}) => {
+const ROLE_AR: Record<string, string> = { employer: 'صاحب عمل', job_seeker: 'بيدور على عمل', seller: 'بائع', buyer: 'مشتري', delivery: 'مندوب توصيل', courier: 'مندوب توصيل' };
+
+export const AccountPage: React.FC<AccountPageProps> = ({ userName, user, authLoading, authError, accountType, onSignInEmail, onSignUpEmail, onResetPassword, onSignOut, onClearAuthError, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onToggleRole, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
   const [authMode, setAuthMode] = useState<AuthScreenMode>('closed');
   const [nameInput, setNameInput] = useState('');
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
-  const [selectedType, setSelectedType] = useState<AccountType>('client');
+  const [avatarInput, setAvatarInput] = useState('');
+  const [selectedType, setSelectedType] = useState<AccountType>('job_seeker');
   const [resetSent, setResetSent] = useState(false);
 
-  useEffect(() => {
-    if (user) {
-      setAuthMode('closed');
-      setPasswordInput('');
-      setResetSent(false);
-    }
-  }, [user]);
-
+  useEffect(() => { if (user) { setAuthMode('closed'); setPasswordInput(''); setResetSent(false); } }, [user]);
   const displayTitle = user ? user.displayName || userName || 'مستخدم فرصة' : 'حسابي في فرصة';
+  const openMode = (mode: AuthScreenMode) => { onClearAuthError(); setResetSent(false); setAuthMode(mode); };
+  const inputCls = "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50";
 
-  const openMode = (mode: AuthScreenMode) => {
-    onClearAuthError();
-    setResetSent(false);
-    setAuthMode(mode);
-  };
-
-  const handleLoginSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSignInEmail(emailInput, passwordInput);
-  };
-
-  const handleSignupSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSignUpEmail(nameInput, emailInput, passwordInput, selectedType);
-  };
-
-  const handleResetSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setResetSent(false);
-    const ok = await onResetPassword(emailInput);
-    if (ok) {
-      setResetSent(true);
-    }
-  };
-
-  // Dedicated Email/Password Login, Sign Up, and Password Reset views
   if (!user && authMode !== 'closed') {
     return (
-      <div className="max-w-lg mx-auto py-4 space-y-5 animate-forsa-fade-up">
-        <button
-          type="button"
-          onClick={() => openMode('closed')}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2545] hover:text-[#0284C7] cursor-pointer"
-        >
-          <ArrowRight className="w-4 h-4" />
-          <span>رجوع إلى حسابي</span>
-        </button>
-
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5 shadow-sm">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0">
-              {authMode === 'signup' ? (
-                <UserPlus className="w-6 h-6" />
-              ) : authMode === 'reset' ? (
-                <KeyRound className="w-6 h-6" />
-              ) : (
-                <LogIn className="w-6 h-6" />
-              )}
-            </div>
-            <div>
-              <h1 className="font-display text-xl font-extrabold text-[#0B2545]">
-                {authMode === 'signup'
-                  ? 'إنشاء حساب جديد'
-                  : authMode === 'reset'
-                  ? 'نسيت كلمة السر'
-                  : 'تسجيل الدخول'}
-              </h1>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                {authMode === 'signup'
-                  ? 'أنشئ حسابك الجديد بالإيميل وكلمة السر وحدد نوع الحساب.'
-                  : authMode === 'reset'
-                  ? 'أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة السر.'
-                  : 'أدخل بريدك الإلكتروني وكلمة السر للدخول إلى حسابك.'}
-              </p>
-            </div>
-          </div>
-
-          {authMode === 'login' && (
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="forsa-login-email"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  الإيميل
-                </label>
-                <input
-                  id="forsa-login-email"
-                  type="email"
-                  dir="ltr"
-                  autoComplete="email"
-                  required
-                  value={emailInput}
-                  onChange={(e) => setEmailInput(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="forsa-login-password"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  كلمة السر
-                </label>
-                <input
-                  id="forsa-login-password"
-                  type="password"
-                  dir="ltr"
-                  autoComplete="current-password"
-                  required
-                  value={passwordInput}
-                  onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={authLoading}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>{authLoading ? 'جاري الدخول...' : 'تسجيل الدخول'}</span>
-              </button>
-
-              <div className="flex items-center justify-between gap-2 pt-1 text-xs">
-                <button
-                  type="button"
-                  onClick={() => openMode('reset')}
-                  className="font-semibold text-[#0284C7] hover:underline cursor-pointer"
-                >
-                  نسيت كلمة السر؟
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openMode('signup')}
-                  className="font-semibold text-[#15803D] hover:underline cursor-pointer"
-                >
-                  إنشاء حساب جديد
-                </button>
-              </div>
-            </form>
-          )}
-
-          {authMode === 'signup' && (
-            <form onSubmit={handleSignupSubmit} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="forsa-signup-name"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  الاسم
-                </label>
-                <input
-                  id="forsa-signup-name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  value={nameInput}
-                  onChange={(e) => setNameInput(e.target.value)}
-                  placeholder="اكتب اسمك الكامل"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="forsa-signup-email"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  الإيميل
-                </label>
-                <input
-                  id="forsa-signup-email"
-                  type="email"
-                  dir="ltr"
-                  autoComplete="email"
-                  required
-                  value={emailInput}
-                  onChange={(e) => setEmailInput(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="forsa-signup-password"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
-                >
-                  كلمة السر
+      <div className="max-w-lg mx-auto py-4 space-y-5">
+        <button type="button" onClick={() => openMode('closed')} className="inline               كلمة السر
                 </label>
                 <input
                   id="forsa-signup-password"
