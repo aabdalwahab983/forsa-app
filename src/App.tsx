@@ -132,6 +132,9 @@ export default function App() {
 
   // Authenticated user state (strictly from Firebase Auth + Firestore)
   const [accountType, setAccountType] = useState<AccountType | null>(null);
+    useEffect(() => {
+    if (profile) setAccountType(profile.role);
+  }, [profile]);
   const [activeRoles, setActiveRoles] = useState<UserRole[]>(['buyer']);
   const [seekerProfile, setSeekerProfile] = useState<JobSeekerProfile>(EMPTY_SEEKER_PROFILE);
   const [favoriteJobIds, setFavoriteJobIds] = useState<string[]>([]);
