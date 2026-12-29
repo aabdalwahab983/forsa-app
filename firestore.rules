@@ -22,11 +22,10 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() &&
-        request.auth.token.email_verified == true && (
-          request.auth.token.email == 'aabdalwahab983@gmail.com' ||
-          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-        );
+      return isSignedIn() && (
+        request.auth.token.email == 'aabdalwahab983@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
     }
 
     function isValidId(id) {

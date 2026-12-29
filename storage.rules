@@ -29,7 +29,6 @@ service firebase.storage {
     // عند إضافة custom claims لاحقاً يمكنك إضافة: || request.auth.token.admin == true
     function isAdmin() {
       return isSignedIn() &&
-        request.auth.token.email_verified == true &&
         request.auth.token.email == 'aabdalwahab983@gmail.com';
     }
 

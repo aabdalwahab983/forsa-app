@@ -11680,26 +11680,6 @@ var LogOut = createLucideIcon("log-out", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var MailCheck = createLucideIcon("mail-check", [
-	["path", {
-		d: "M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8",
-		key: "12jkf8"
-	}],
-	["path", {
-		d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7",
-		key: "1ocrg3"
-	}],
-	["path", {
-		d: "m16 19 2 2 4-4",
-		key: "1b14m6"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Mail = createLucideIcon("mail", [["path", {
 	d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7",
 	key: "132q7q"
@@ -18088,9 +18068,6 @@ async function signInWithPassword(auth, request) {
 async function sendOobCode(auth, request) {
 	return _performApiRequest(auth, "POST", "/v1/accounts:sendOobCode", _addTidIfNecessary(auth, request));
 }
-async function sendEmailVerification$1(auth, request) {
-	return sendOobCode(auth, request);
-}
 async function sendPasswordResetEmail$1(auth, request) {
 	return sendOobCode(auth, request);
 }
@@ -19739,46 +19716,6 @@ function signInWithEmailAndPassword(auth, email, password) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-/**
-* Sends a verification email to a user.
-*
-* @remarks
-* The verification process is completed by calling {@link applyActionCode}.
-*
-* @example
-* ```javascript
-* const actionCodeSettings = {
-*   url: 'https://www.example.com/?email=user@example.com',
-*   iOS: {
-*      bundleId: 'com.example.ios'
-*   },
-*   android: {
-*     packageName: 'com.example.android',
-*     installApp: true,
-*     minimumVersion: '12'
-*   },
-*   handleCodeInApp: true
-* };
-* await sendEmailVerification(user, actionCodeSettings);
-* // Obtain code from the user.
-* await applyActionCode(auth, code);
-* ```
-*
-* @param user - The user.
-* @param actionCodeSettings - The {@link ActionCodeSettings}.
-*
-* @public
-*/
-async function sendEmailVerification(user, actionCodeSettings) {
-	const userInternal = getModularInstance(user);
-	const request = {
-		requestType: "VERIFY_EMAIL",
-		idToken: await user.getIdToken()
-	};
-	if (actionCodeSettings) _setActionCodeSettingsOnRequest(userInternal.auth, request, actionCodeSettings);
-	const { email } = await sendEmailVerification$1(userInternal.auth, request);
-	if (email !== user.email) await user.reload();
-}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -56128,21 +56065,16 @@ var AdminPage = ({ user, onBack, onToast }) => {
 	const [busyUid, setBusyUid] = import_react.useState(null);
 	const [reasonDrafts, setReasonDrafts] = import_react.useState({});
 	const [previewImage, setPreviewImage] = import_react.useState(null);
-	const [verificationEmailSent, setVerificationEmailSent] = import_react.useState(false);
-	const [emailVerifiedState, setEmailVerifiedState] = import_react.useState(Boolean(user?.emailVerified));
 	const isAdminEmail = Boolean(user?.email && user.email.toLowerCase() === "aabdalwahab983@gmail.com");
-	import_react.useEffect(() => {
-		setEmailVerifiedState(Boolean(user?.emailVerified));
-	}, [user]);
 	const loadRequests = import_react.useCallback(async () => {
-		if (!user || !isAdminEmail || !emailVerifiedState) return;
+		if (!user || !isAdminEmail) return;
 		setLoading(true);
 		setError(null);
 		try {
 			const list = await fetchVerificationRequestsForAdmin(filter);
 			setRequests(list);
 		} catch (err) {
-			if ((err instanceof Error ? err.message : "").includes("permission")) setError("تم رفض القراءة من Firestore. تأكد من نشر قواعد firestore.rules وتأكيد بريد الإدارة.");
+			if ((err instanceof Error ? err.message : "").includes("permission")) setError("تم رفض القراءة من Firestore. تأكد من نشر قواعد firestore.rules المحدّثة في Firebase Console.");
 			else setError("تعذر تحميل طلبات التوثيق الآن. تأكد من الاتصال وحاول مجدداً.");
 		} finally {
 			setLoading(false);
@@ -56150,34 +56082,11 @@ var AdminPage = ({ user, onBack, onToast }) => {
 	}, [
 		user,
 		isAdminEmail,
-		emailVerifiedState,
 		filter
 	]);
 	import_react.useEffect(() => {
 		loadRequests();
 	}, [loadRequests]);
-	const handleSendVerifyEmail = async () => {
-		if (!user) return;
-		try {
-			await sendEmailVerification(user);
-			setVerificationEmailSent(true);
-			onToast("تم إرسال رابط تأكيد الإيميل إلى بريدك الإلكتروني", "info");
-		} catch {
-			onToast("تعذر إرسال رابط التأكيد الآن. انتظر قليلاً ثم أعد المحاولة.", "info");
-		}
-	};
-	const handleRefreshVerification = async () => {
-		if (!user) return;
-		try {
-			await user.reload();
-			await user.getIdToken(true);
-			setEmailVerifiedState(Boolean(user.emailVerified));
-			if (user.emailVerified) onToast("تم التحقق من بريد الإدارة بنجاح");
-			else onToast("الإيميل لم يُؤكَّد بعد. اضغط على الرابط المرسل في بريدك أولاً.", "info");
-		} catch {
-			onToast("تعذر تحديث حالة التحقق الآن.", "info");
-		}
-	};
 	const handleDecision = async (uid, decision) => {
 		if (!user || !isAdminEmail) return;
 		const reason = (reasonDrafts[uid] ?? "").trim();
@@ -56194,7 +56103,7 @@ var AdminPage = ({ user, onBack, onToast }) => {
 				return prev.filter((r) => r.uid !== uid);
 			});
 		} catch (err) {
-			if ((err instanceof Error ? err.message : "").includes("permission")) onToast("تعذر الحفظ بسبب الصلاحيات. تأكد من تأكيد بريد الإدارة ونشر firestore.rules.", "info");
+			if ((err instanceof Error ? err.message : "").includes("permission")) onToast("تعذر الحفظ بسبب الصلاحيات. تأكد من نشر قواعد firestore.rules المحدّثة في Firebase Console.", "info");
 			else onToast("تعذر حفظ القرار الآن. حاول مرة أخرى.", "info");
 		} finally {
 			setBusyUid(null);
@@ -56251,59 +56160,13 @@ var AdminPage = ({ user, onBack, onToast }) => {
 					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
-					disabled: loading || !emailVerifiedState,
+					disabled: loading,
 					onClick: () => void loadRequests(),
 					className: "min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-4 h-4 ${loading ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تحديث القائمة" })]
 				})]
 			}),
-			!emailVerifiedState && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "bg-white rounded-2xl border border-amber-300 p-5 space-y-3",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-start gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(MailCheck, { className: "w-6 h-6 text-amber-600 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-1",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "font-display text-base font-bold text-[#0B2545]",
-								children: "تأكيد بريد الإدارة مطلوب لعرض المستندات الحساسة"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-slate-600 leading-relaxed",
-								children: [
-									"لأمان صور البطاقات والفيش، قواعد Firestore تتحقق من أن بريد الإدارة",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										dir: "ltr",
-										className: "font-semibold text-[#0B2545]",
-										children: "aabdalwahab983@gmail.com"
-									}),
-									" ",
-									"مؤكد. اضغط الزر لإرسال رابط التأكيد ثم حدّث الحالة."
-								]
-							})]
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-wrap gap-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: () => void handleSendVerifyEmail(),
-							className: "min-h-[40px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold cursor-pointer",
-							children: "إرسال رابط تأكيد الإيميل"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: () => void handleRefreshVerification(),
-							className: "min-h-[40px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer",
-							children: "تحديث حالة التأكيد"
-						})]
-					}),
-					verificationEmailSent && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-semibold text-emerald-700",
-						children: "تم إرسال رابط التأكيد. افتح بريدك واضغط الرابط ثم اضغط \"تحديث حالة التأكيد\"."
-					})
-				]
-			}),
-			emailVerifiedState && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "flex items-center gap-2 overflow-x-auto pb-1",
 					children: FILTER_LABELS.map((tab) => {

@@ -3,13 +3,12 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  MailCheck,
   RefreshCw,
   ShieldCheck,
   X,
   XCircle,
 } from 'lucide-react';
-import { sendEmailVerification, type User } from 'firebase/auth';
+import type { User } from 'firebase/auth';
 import { ADMIN_EMAIL, getAccountTypeLabel } from '../data/constants';
 import {
   fetchVerificationRequestsForAdmin,
@@ -41,17 +40,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
   const [busyUid, setBusyUid] = useState<string | null>(null);
   const [reasonDrafts, setReasonDrafts] = useState<Record<string, string>>({});
   const [previewImage, setPreviewImage] = useState<{ title: string; src: string } | null>(null);
-  const [verificationEmailSent, setVerificationEmailSent] = useState(false);
-  const [emailVerifiedState, setEmailVerifiedState] = useState(Boolean(user?.emailVerified));
 
   const isAdminEmail = Boolean(user?.email && user.email.toLowerCase() === ADMIN_EMAIL);
 
-  useEffect(() => {
-    setEmailVerifiedState(Boolean(user?.emailVerified));
-  }, [user]);
-
   const loadRequests = useCallback(async () => {
-    if (!user || !isAdminEmail || !emailVerifiedState) return;
+    if (!user || !isAdminEmail) return;
     setLoading(true);
     setError(null);
     try {
@@ -60,45 +53,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       if (msg.includes('permission')) {
-        setError('تم رفض القراءة من Firestore. تأكد من نشر قواعد firestore.rules وتأكيد بريد الإدارة.');
+        setError('تم رفض القراءة من Firestore. تأكد من نشر قواعد firestore.rules المحدّثة في Firebase Console.');
       } else {
         setError('تعذر تحميل طلبات التوثيق الآن. تأكد من الاتصال وحاول مجدداً.');
       }
     } finally {
       setLoading(false);
     }
-  }, [user, isAdminEmail, emailVerifiedState, filter]);
+  }, [user, isAdminEmail, filter]);
 
   useEffect(() => {
     void loadRequests();
   }, [loadRequests]);
-
-  const handleSendVerifyEmail = async () => {
-    if (!user) return;
-    try {
-      await sendEmailVerification(user);
-      setVerificationEmailSent(true);
-      onToast('تم إرسال رابط تأكيد الإيميل إلى بريدك الإلكتروني', 'info');
-    } catch {
-      onToast('تعذر إرسال رابط التأكيد الآن. انتظر قليلاً ثم أعد المحاولة.', 'info');
-    }
-  };
-
-  const handleRefreshVerification = async () => {
-    if (!user) return;
-    try {
-      await user.reload();
-      await user.getIdToken(true);
-      setEmailVerifiedState(Boolean(user.emailVerified));
-      if (user.emailVerified) {
-        onToast('تم التحقق من بريد الإدارة بنجاح');
-      } else {
-        onToast('الإيميل لم يُؤكَّد بعد. اضغط على الرابط المرسل في بريدك أولاً.', 'info');
-      }
-    } catch {
-      onToast('تعذر تحديث حالة التحقق الآن.', 'info');
-    }
-  };
 
   const handleDecision = async (uid: string, decision: 'approved' | 'rejected') => {
     if (!user || !isAdminEmail) return;
@@ -122,7 +88,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       if (msg.includes('permission')) {
-        onToast('تعذر الحفظ بسبب الصلاحيات. تأكد من تأكيد بريد الإدارة ونشر firestore.rules.', 'info');
+        onToast('تعذر الحفظ بسبب الصلاحيات. تأكد من نشر قواعد firestore.rules المحدّثة في Firebase Console.', 'info');
       } else {
         onToast('تعذر حفظ القرار الآن. حاول مرة أخرى.', 'info');
       }
@@ -181,7 +147,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
 
         <button
           type="button"
-          disabled={loading || !emailVerifiedState}
+          disabled={loading}
           onClick={() => void loadRequests()}
           className="min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
         >
@@ -190,49 +156,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
         </button>
       </section>
 
-      {/* Admin email verification prompt if needed by Firestore Rules */}
-      {!emailVerifiedState && (
-        <section className="bg-white rounded-2xl border border-amber-300 p-5 space-y-3">
-          <div className="flex items-start gap-3">
-            <MailCheck className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <h2 className="font-display text-base font-bold text-[#0B2545]">
-                تأكيد بريد الإدارة مطلوب لعرض المستندات الحساسة
-              </h2>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                لأمان صور البطاقات والفيش، قواعد Firestore تتحقق من أن بريد الإدارة{' '}
-                <span dir="ltr" className="font-semibold text-[#0B2545]">{ADMIN_EMAIL}</span>{' '}
-                مؤكد. اضغط الزر لإرسال رابط التأكيد ثم حدّث الحالة.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => void handleSendVerifyEmail()}
-              className="min-h-[40px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold cursor-pointer"
-            >
-              إرسال رابط تأكيد الإيميل
-            </button>
-            <button
-              type="button"
-              onClick={() => void handleRefreshVerification()}
-              className="min-h-[40px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer"
-            >
-              تحديث حالة التأكيد
-            </button>
-          </div>
-          {verificationEmailSent && (
-            <p className="text-xs font-semibold text-emerald-700">
-              تم إرسال رابط التأكيد. افتح بريدك واضغط الرابط ثم اضغط "تحديث حالة التأكيد".
-            </p>
-          )}
-        </section>
-      )}
-
       {/* Filter tabs */}
-      {emailVerifiedState && (
-        <>
+      <>
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
             {FILTER_LABELS.map((tab) => {
               const active = filter === tab.id;
@@ -422,8 +347,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
               })}
             </div>
           )}
-        </>
-      )}
+      </>
 
       {/* Lightbox modal for full-size document review */}
       {previewImage && (
