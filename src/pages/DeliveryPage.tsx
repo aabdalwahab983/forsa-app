@@ -104,7 +104,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
             اقترح السعر وقارن عروض المناديب بنفسك
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
-            أنشئ طلبك واقترح السعر (مثال: 50 ج.م)، وتصلك عروض مختلفة من المناديب المعتمدين (60 أو 70 أو 100 ج.م) لتختار الأنسب حسب السعر والمسافة والتقييم. الدفع نقداً عند الاستلام هو الخيار الأساسي.
+            أنشئ طلبك واقترح السعر (مثال: 50 ج.م)، وتصلك عروض مختلفة من المناديب المعتمدين (60 أو 70 أو 100 ج.م) لتختار الأنسب حسب السعر والمسافة والتقييم.
           </p>
         </div>
         <div className="lg:col-span-5 h-44 lg:h-auto bg-slate-100 overflow-hidden">
@@ -148,7 +148,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <p className="text-xs text-slate-500">
-                      {del.customerName} · {del.city} · {del.postedAt} · {del.paymentMethod}
+                      {del.customerName} · {del.city} · {del.postedAt}
                     </p>
                     <h2 className="font-display text-base sm:text-lg font-bold text-[#0B2545] flex items-start gap-2 leading-snug">
                       <MapPin className="w-4 h-4 text-[#0284C7] shrink-0 mt-1" />
@@ -165,12 +165,6 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                 </div>
 
                 <p className="text-sm text-slate-600">{del.itemDescription}</p>
-                {del.cashOnDeliveryAmountEgp > 0 && (
-                  <p className="text-xs text-slate-600">
-                    تحصيل قيمة المنتجات نقداً عند الاستلام:{' '}
-                    <strong className="text-[#0B2545] tabular-nums">{formatEgp(del.cashOnDeliveryAmountEgp)}</strong>
-                  </p>
-                )}
 
                 {accepted ? (
                   <div className="rounded-xl bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-3">
@@ -326,19 +320,6 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                 className="w-full min-h-[44px] rounded-xl border border-emerald-300 bg-emerald-50/40 px-3.5 text-base font-bold tabular-nums focus:outline-none focus:border-[#16A34A]"
               />
             </div>
-            <div>
-              <label htmlFor="del-cod" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                قيمة المنتج نقداً عند الاستلام (إن وجدت)
-              </label>
-              <input
-                id="del-cod"
-                type="number"
-                min="0"
-                value={codAmount}
-                onChange={(e) => setCodAmount(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm tabular-nums focus:outline-none focus:border-[#0EA5E9]"
-              />
-            </div>
             <div className="md:col-span-2">
               <label htmlFor="del-desc" className="block text-xs font-semibold text-slate-700 mb-1.5">وصف الطلب *</label>
               <textarea
@@ -365,7 +346,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
       {tab === 'couriers' && (
         <div className="space-y-4">
           <div className="rounded-2xl bg-slate-100 p-4 text-xs text-slate-700 leading-relaxed">
-            <strong>خصوصية وأمان المستندات:</strong> بيانات رخصة القيادة ومستند الفيش الجنائي تخضع لمراجعة الإدارة المخولة فقط، ولا تظهر المستندات للعامة إطلاقاً.
+            <strong>خصوصية وأمان المستندات:</strong> بيانات البطاقة الشخصية ورخصة القيادة تخضع لمراجعة الإدارة المخولة فقط، ولا تظهر المستندات للعامة إطلاقاً.
           </div>
           {couriers.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -395,7 +376,6 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
 
                   <div className="border-t border-slate-100 pt-3 space-y-1 text-xs text-[#15803D] font-medium">
                     <p>{courier.licenseVerified ? '✓ رخصة القيادة: مُراجعة' : 'رخصة القيادة: قيد المراجعة'}</p>
-                    <p>{courier.criminalRecordVerified ? '✓ الفيش الجنائي: مُراجع' : 'الفيش الجنائي: قيد المراجعة'}</p>
                   </div>
                 </article>
               ))}
@@ -403,7 +383,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
           ) : (
             <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
               <p className="font-display text-lg font-bold text-[#0B2545]">لا يوجد مناديب متاحون حالياً</p>
-              <p className="text-sm text-slate-600">يمكنك تفعيل دور «مندوب توصيل» من صفحة حسابي لاستقبال الطلبات.</p>
+              <p className="text-sm text-slate-600">يمكنك اختيار فئة «مندوب توصيل» عند إنشاء الحساب أو إرسال طلب تغيير الفئة لفريق الدعم من صفحة حسابي.</p>
             </div>
           )}
         </div>

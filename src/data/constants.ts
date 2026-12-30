@@ -1,6 +1,5 @@
 import type {
   JobSeekerProfile,
-  PlatformFeeConfig,
   ProductCategory,
   UserRole,
 } from '../types/forsa';
@@ -64,18 +63,12 @@ export const ROLE_LABELS: Record<UserRole, { title: string; summary: string }> =
   },
   buyer: {
     title: 'مشتري',
-    summary: 'تصفح السوق والدفع عند الاستلام',
+    summary: 'تصفح السوق وطلب المنتجات',
   },
   courier: {
     title: 'مندوب توصيل',
     summary: 'تقديم عروض أسعار للتوصيل بالموتوسيكل',
   },
-};
-
-export const PLATFORM_FEES: PlatformFeeConfig = {
-  jobSeekerOneTimeFeeEgp: 20,
-  employerPerPostFeeEgp: 20,
-  storeFeeLabel: 'قابلة للتحديد والتعديل من لوحة الإدارة',
 };
 
 export const EMPTY_SEEKER_PROFILE: JobSeekerProfile = {
@@ -121,15 +114,13 @@ export const ACCOUNT_TYPE_OPTIONS: {
   title: string;
   englishLabel: string;
   summary: string;
-  requiresFish: boolean;
 }[] = [
   {
     value: 'worker',
     role: 'job_seeker',
-    title: 'عامل / باحث عن عمل',
+    title: 'باحث عن عمل',
     englishLabel: 'Worker',
     summary: 'استعراض وظائف قريبة منك والتقديم عليها',
-    requiresFish: true,
   },
   {
     value: 'employer',
@@ -137,23 +128,20 @@ export const ACCOUNT_TYPE_OPTIONS: {
     title: 'صاحب عمل',
     englishLabel: 'Employer',
     summary: 'نشر إعلانات وظائف حسب المدينة ونوع الوظيفة',
-    requiresFish: false,
   },
   {
     value: 'seller',
     role: 'seller',
     title: 'بائع / صاحب متجر',
     englishLabel: 'Seller',
-    summary: 'عرض المنتجات وإدارة الطلبات',
-    requiresFish: false,
+    summary: 'عرض المنتجات ونشر عروض بالصور والفيديو',
   },
   {
     value: 'buyer',
     role: 'buyer',
     title: 'مشتري',
     englishLabel: 'Buyer',
-    summary: 'تصفح السوق والدفع عند الاستلام',
-    requiresFish: false,
+    summary: 'تصفح السوق وطلب المنتجات',
   },
   {
     value: 'delivery',
@@ -161,7 +149,6 @@ export const ACCOUNT_TYPE_OPTIONS: {
     title: 'مندوب توصيل',
     englishLabel: 'Delivery',
     summary: 'تقديم عروض أسعار للتوصيل بالموتوسيكل',
-    requiresFish: true,
   },
 ];
 
@@ -182,8 +169,4 @@ export function getAccountTypeLabel(type: string | null | undefined): string {
   if (match) return match.title;
   if (type === 'client') return 'عميل';
   return 'عضو فرصة';
-}
-
-export function requiresCriminalRecord(type: string | null | undefined): boolean {
-  return type === 'worker' || type === 'delivery';
 }

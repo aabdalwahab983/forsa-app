@@ -34,6 +34,7 @@ import type {
   MarketOrder,
   MarketProduct,
   ProductCategory,
+  RoleChangeRequestRecord,
   SingleAccountType,
   SocialPost,
   Storefront,
@@ -41,6 +42,7 @@ import type {
   VerificationRequestRecord,
   VerificationStatus,
 } from '../types/forsa';
+import { accountTypeToRole, getAccountTypeLabel } from '../data/constants';
 import type { AccountType } from '../contexts/AuthContext';
 import type { UploadedVerificationResult } from './verificationDocs';
 
@@ -191,16 +193,23 @@ function mapProductDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestoreP
 
 function mapPostDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestorePostRecord {
   const d = docSnap.data();
+  const rawPrice = Number(d.priceEgp ?? 0);
   return {
     id: docSnap.id,
     authorId: String(d.authorId ?? ''),
     authorName: String(d.authorName ?? 'مستخدم فرصة'),
+    authorAvatar: d.authorAvatar ? String(d.authorAvatar) : undefined,
     authorRole: String(d.authorRole ?? 'عضو'),
     location: String(d.location ?? 'طور سيناء'),
     content: String(d.content ?? ''),
     postedAt: formatTimestampArabic(d.createdAt),
     likes: Number(d.likesCount ?? 0),
     comments: Number(d.commentsCount ?? 0),
+    postType: d.postType === 'seller' ? 'seller' : 'general',
+    mediaType: d.mediaType === 'video' ? 'video' : d.mediaType === 'image' ? 'image' : undefined,
+    mediaUrl: d.mediaUrl ? String(d.mediaUrl) : undefined,
+    priceEgp: Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : undefined,
+    contactPhone: d.contactPhone ? String(d.contactPhone) : undefined,
     linkedTab: d.linkedTab as AppTab | undefined,
     linkedLabel: d.linkedLabel ? String(d.linkedLabel) : undefined,
   };
@@ -208,10 +217,12 @@ function mapPostDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestorePost
 
 // ---- User Public & Private Profile ----
 export async function loadUserPublicAndPrivate(uid: string): Promise<{
+  exists: boolean;
   roles: UserRole[] | null;
   accountType: AccountType | null;
   city: string | null;
   jobSpecialty: string | null;
+  photoUrl: string | null;
   verificationStatus: VerificationStatus | null;
   verificationNote: string | null;
   profile: JobSeekerProfile | null;
@@ -220,10 +231,12 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
   const userPath = `users/${uid}`;
   const privatePath = `users/${uid}/private/profile`;
 
+  let exists = false;
   let roles: UserRole[] | null = null;
   let accountType: AccountType | null = null;
   let city: string | null = null;
   let jobSpecialty: string | null = null;
+  let photoUrl: string | null = null;
   let verificationStatus: VerificationStatus | null = null;
   let verificationNote: string | null = null;
   let profile: JobSeekerProfile | null = null;
@@ -231,6 +244,7 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
   try {
     const pubSnap = await getDoc(doc(db, 'users', uid));
     if (pubSnap.exists()) {
+      exists = true;
       const data = pubSnap.data();
       if (Array.isArray(data.roles) && data.roles.length > 0) {
         roles = data.roles as UserRole[];
@@ -243,6 +257,9 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
       }
       if (typeof data.jobSpecialty === 'string' && data.jobSpecialty.trim()) {
         jobSpecialty = data.jobSpecialty.trim();
+      }
+      if (typeof data.photoUrl === 'string' && data.photoUrl.trim()) {
+        photoUrl = data.photoUrl.trim();
       }
       if (
         data.verificationStatus === 'pending' ||
@@ -283,7 +300,17 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
     handleFirestoreError(err, OperationType.GET, privatePath);
   }
 
-  return { roles, accountType, city, jobSpecialty, verificationStatus, verificationNote, profile };
+  return {
+    exists,
+    roles,
+    accountType,
+    city,
+    jobSpecialty,
+    photoUrl,
+    verificationStatus,
+    verificationNote,
+    profile,
+  };
 }
 
 export async function saveUserPublicDoc(
@@ -297,7 +324,7 @@ export async function saveUserPublicDoc(
     jobSpecialty?: string;
     verificationStatus?: 'pending';
     hasNationalId?: boolean;
-    hasCriminalRecord?: boolean;
+    photoUrl?: string;
   }
 ): Promise<void> {
   const path = `users/${user.uid}`;
@@ -309,16 +336,13 @@ export async function saveUserPublicDoc(
     const ref = doc(db, 'users', user.uid);
     const snap = await getDoc(ref);
     if (snap.exists()) {
+      // Never mutate roles/accountType from non-admin client flows (locked after registration).
       const updatePayload: Record<string, unknown> = {
         displayName: finalName,
         governorate: safeTrim(governorate, 80),
         city: safeTrim(city, 80),
-        roles: validRoles,
         updatedAt: serverTimestamp(),
       };
-      if (accountType && VALID_ACCOUNT_TYPES.has(accountType)) {
-        updatePayload.accountType = accountType;
-      }
       if (extras?.jobSpecialty) {
         updatePayload.jobSpecialty = safeTrim(extras.jobSpecialty, 80);
       }
@@ -328,8 +352,8 @@ export async function saveUserPublicDoc(
       if (typeof extras?.hasNationalId === 'boolean') {
         updatePayload.hasNationalId = extras.hasNationalId;
       }
-      if (typeof extras?.hasCriminalRecord === 'boolean') {
-        updatePayload.hasCriminalRecord = extras.hasCriminalRecord;
+      if (extras?.photoUrl) {
+        updatePayload.photoUrl = extras.photoUrl;
       }
       await updateDoc(ref, updatePayload);
     } else {
@@ -339,6 +363,7 @@ export async function saveUserPublicDoc(
         governorate: safeTrim(governorate, 80),
         city: safeTrim(city, 80),
         roles: validRoles,
+        verificationStatus: 'pending',
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       };
@@ -348,16 +373,46 @@ export async function saveUserPublicDoc(
       if (extras?.jobSpecialty) {
         createPayload.jobSpecialty = safeTrim(extras.jobSpecialty, 80);
       }
-      if (extras?.verificationStatus === 'pending') {
-        createPayload.verificationStatus = 'pending';
-      }
       if (typeof extras?.hasNationalId === 'boolean') {
         createPayload.hasNationalId = extras.hasNationalId;
       }
-      if (typeof extras?.hasCriminalRecord === 'boolean') {
-        createPayload.hasCriminalRecord = extras.hasCriminalRecord;
+      if (extras?.photoUrl) {
+        createPayload.photoUrl = extras.photoUrl;
       }
       await setDoc(ref, createPayload);
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function saveUserAvatarUrl(
+  user: User,
+  photoUrl: string,
+  fallbackDisplayName: string,
+  fallbackRoles: UserRole[],
+  fallbackCity: string,
+  accountType?: AccountType | null
+): Promise<void> {
+  const path = `users/${user.uid}`;
+  try {
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      await updateDoc(ref, {
+        photoUrl,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await saveUserPublicDoc(
+        user,
+        fallbackDisplayName || user.displayName || 'مستخدم فرصة',
+        fallbackRoles,
+        'جنوب سيناء',
+        fallbackCity || 'طور سيناء',
+        accountType ?? 'buyer',
+        { photoUrl, verificationStatus: 'pending' }
+      );
     }
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, path);
@@ -937,14 +992,24 @@ export async function fetchPostsPage(
   }
 }
 
+export interface CreatePostOptions {
+  authorAvatar?: string | null;
+  postType?: 'general' | 'seller';
+  mediaType?: 'image' | 'video';
+  mediaUrl?: string;
+  priceEgp?: number;
+  contactPhone?: string;
+  linkedTab?: AppTab;
+  linkedLabel?: string;
+}
+
 export async function createFirestorePost(
   user: User,
   content: string,
   authorName: string,
   authorRole: string,
   location: string,
-  linkedTab?: AppTab,
-  linkedLabel?: string
+  options?: CreatePostOptions
 ): Promise<FirestorePostRecord> {
   const cleanContent = safeTrim(content, 1500);
   if (cleanContent.length < 5) {
@@ -953,6 +1018,12 @@ export async function createFirestorePost(
   const cleanAuthor = safeTrim(authorName || user.displayName || 'مستخدم فرصة', 120);
   const cleanRole = safeTrim(authorRole || 'عضو', 80);
   const cleanLocation = safeTrim(location || 'طور سيناء', 120);
+  const postType: 'general' | 'seller' = options?.postType === 'seller' ? 'seller' : 'general';
+  const cleanPhone = options?.contactPhone ? safeTrim(options.contactPhone, 25) : undefined;
+  const cleanPrice =
+    options?.priceEgp && Number.isFinite(options.priceEgp) && options.priceEgp > 0
+      ? Math.round(options.priceEgp)
+      : undefined;
   const postRef = doc(collection(db, 'posts'));
   try {
     const payload: Record<string, unknown> = {
@@ -961,29 +1032,49 @@ export async function createFirestorePost(
       authorRole: cleanRole.length >= 2 ? cleanRole : 'عضو',
       location: cleanLocation.length >= 2 ? cleanLocation : 'طور سيناء',
       content: cleanContent,
+      postType,
       likesCount: 0,
       commentsCount: 0,
       status: 'active',
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     };
-    if (linkedTab) {
-      payload.linkedTab = linkedTab;
-      payload.linkedLabel = safeTrim(linkedLabel || 'فتح القسم', 80);
+    if (options?.authorAvatar) {
+      payload.authorAvatar = options.authorAvatar;
+    }
+    if (options?.mediaType && options?.mediaUrl) {
+      payload.mediaType = options.mediaType;
+      payload.mediaUrl = options.mediaUrl;
+    }
+    if (cleanPrice) {
+      payload.priceEgp = cleanPrice;
+    }
+    if (cleanPhone) {
+      payload.contactPhone = cleanPhone;
+    }
+    if (options?.linkedTab) {
+      payload.linkedTab = options.linkedTab;
+      payload.linkedLabel = safeTrim(options.linkedLabel || 'فتح القسم', 80);
     }
     await setDoc(postRef, payload);
     return {
       id: postRef.id,
       authorId: user.uid,
       authorName: String(payload.authorName),
+      authorAvatar: options?.authorAvatar || undefined,
       authorRole: String(payload.authorRole),
       location: String(payload.location),
       content: cleanContent,
       postedAt: 'الآن',
       likes: 0,
       comments: 0,
-      linkedTab,
-      linkedLabel: linkedTab ? String(payload.linkedLabel) : undefined,
+      postType,
+      mediaType: options?.mediaType,
+      mediaUrl: options?.mediaUrl,
+      priceEgp: cleanPrice,
+      contactPhone: cleanPhone,
+      linkedTab: options?.linkedTab,
+      linkedLabel: options?.linkedTab ? String(payload.linkedLabel) : undefined,
     };
   } catch (err) {
     handleFirestoreError(err, OperationType.CREATE, `posts/${postRef.id}`);
@@ -1143,7 +1234,6 @@ export async function fetchAvailableCouriers(): Promise<CourierProfile[]> {
         motorcycleColor: String(d.motorcycleColor ?? ''),
         plateNumber: String(d.plateNumber ?? ''),
         licenseVerified: Boolean(d.licenseVerified),
-        criminalRecordVerified: Boolean(d.criminalRecordVerified),
         phoneVerified: true,
         available: Boolean(d.available),
       };
@@ -1393,7 +1483,7 @@ export async function fetchJobsNearYou(
   }
 }
 
-// ---- Verification Requests (National ID & Criminal Record / Fish) ----
+// ---- Verification Requests (National ID Only) ----
 function mapVerificationDoc(docSnap: QueryDocumentSnapshot<DocumentData>): VerificationRequestRecord {
   const d = docSnap.data();
   const rawType = String(d.accountType ?? 'buyer') as SingleAccountType;
@@ -1411,9 +1501,6 @@ function mapVerificationDoc(docSnap: QueryDocumentSnapshot<DocumentData>): Verif
     nationalIdUrl: d.nationalIdUrl ? String(d.nationalIdUrl) : undefined,
     nationalIdData: d.nationalIdData ? String(d.nationalIdData) : undefined,
     nationalIdFileName: String(d.nationalIdFileName ?? 'national_id.jpg'),
-    criminalRecordUrl: d.criminalRecordUrl ? String(d.criminalRecordUrl) : undefined,
-    criminalRecordData: d.criminalRecordData ? String(d.criminalRecordData) : undefined,
-    criminalRecordFileName: d.criminalRecordFileName ? String(d.criminalRecordFileName) : undefined,
     status,
     rejectionReason: d.rejectionReason ? String(d.rejectionReason) : undefined,
     reviewedBy: d.reviewedBy ? String(d.reviewedBy) : undefined,
@@ -1430,16 +1517,11 @@ export async function submitVerificationRequest(
     city: string;
     jobSpecialty?: string;
     nationalId: UploadedVerificationResult;
-    criminalRecord?: UploadedVerificationResult | null;
   }
 ): Promise<void> {
   assertValidId(user.uid);
   if (!params.nationalId.url && !params.nationalId.dataUrl) {
     throw new Error('صورة البطاقة الشخصية مطلوبة لإتمام التسجيل.');
-  }
-  const needsFish = params.accountType === 'worker' || params.accountType === 'delivery';
-  if (needsFish && !params.criminalRecord?.url && !params.criminalRecord?.dataUrl) {
-    throw new Error('صورة الفيش الجنائي مطلوبة للعامل ومندوب التوصيل.');
   }
 
   const reqRef = doc(db, 'verificationRequests', user.uid);
@@ -1450,7 +1532,6 @@ export async function submitVerificationRequest(
       uid: user.uid,
       fullName: safeTrim(params.fullName || user.displayName || 'مستخدم فرصة', 120),
       email: safeTrim(user.email ?? '', 150),
-      accountType: params.accountType,
       city: safeTrim(params.city, 80),
       jobSpecialty: safeTrim(params.jobSpecialty ?? '', 80),
       nationalIdFileName: safeTrim(params.nationalId.fileName, 150) || 'national_id.jpg',
@@ -1462,18 +1543,11 @@ export async function submitVerificationRequest(
     } else if (params.nationalId.dataUrl) {
       payload.nationalIdData = params.nationalId.dataUrl;
     }
-    if (params.criminalRecord) {
-      payload.criminalRecordFileName = safeTrim(params.criminalRecord.fileName, 150) || 'fish.jpg';
-      if (params.criminalRecord.url) {
-        payload.criminalRecordUrl = params.criminalRecord.url;
-      } else if (params.criminalRecord.dataUrl) {
-        payload.criminalRecordData = params.criminalRecord.dataUrl;
-      }
-    }
 
     if (existing.exists()) {
       await updateDoc(reqRef, payload);
     } else {
+      payload.accountType = params.accountType;
       payload.createdAt = serverTimestamp();
       await setDoc(reqRef, payload);
     }
@@ -1485,6 +1559,9 @@ export async function submitVerificationRequest(
 export async function fetchVerificationRequestsForAdmin(
   statusFilter: 'all' | VerificationStatus = 'pending'
 ): Promise<VerificationRequestRecord[]> {
+  const byUid = new Map<string, VerificationRequestRecord>();
+  let reqError: unknown = null;
+
   try {
     const q =
       statusFilter === 'all'
@@ -1495,13 +1572,60 @@ export async function fetchVerificationRequestsForAdmin(
             limit(50)
           );
     const snap = await getDocs(q);
-    return snap.docs
+    const sorted = snap.docs
       .slice()
-      .sort((a, b) => toMillis(b.data().updatedAt ?? b.data().createdAt) - toMillis(a.data().updatedAt ?? a.data().createdAt))
-      .map(mapVerificationDoc);
+      .sort(
+        (a, b) =>
+          toMillis(b.data().updatedAt ?? b.data().createdAt) -
+          toMillis(a.data().updatedAt ?? a.data().createdAt)
+      );
+    for (const docSnap of sorted) {
+      const mapped = mapVerificationDoc(docSnap);
+      byUid.set(mapped.uid, mapped);
+    }
   } catch (err) {
-    handleFirestoreError(err, OperationType.LIST, 'verificationRequests');
+    reqError = err;
   }
+
+  try {
+    const usersQuery =
+      statusFilter === 'all'
+        ? query(collection(db, 'users'), limit(50))
+        : query(
+            collection(db, 'users'),
+            where('verificationStatus', '==', statusFilter),
+            limit(50)
+          );
+    const usersSnap = await getDocs(usersQuery);
+    for (const uSnap of usersSnap.docs) {
+      const d = uSnap.data();
+      const uid = String(d.uid ?? uSnap.id);
+      if (byUid.has(uid)) continue;
+      const rawType = String(d.accountType ?? 'buyer') as SingleAccountType;
+      const accountType: SingleAccountType = VALID_SINGLE_ACCOUNT_TYPES.has(rawType) ? rawType : 'buyer';
+      const rawStatus = String(d.verificationStatus ?? 'pending');
+      const status: VerificationStatus =
+        rawStatus === 'approved' ? 'approved' : rawStatus === 'rejected' ? 'rejected' : 'pending';
+      byUid.set(uid, {
+        uid,
+        fullName: String(d.displayName ?? 'مستخدم فرصة'),
+        email: '',
+        accountType,
+        city: String(d.city ?? ''),
+        jobSpecialty: String(d.jobSpecialty ?? ''),
+        nationalIdFileName: d.hasNationalId ? 'national_id.jpg' : 'لم يتم رفع البطاقة بعد',
+        status,
+        rejectionReason: d.verificationNote ? String(d.verificationNote) : undefined,
+        submittedAt: formatTimestampArabic(d.updatedAt ?? d.createdAt),
+      });
+    }
+  } catch (usersErr) {
+    if (reqError) {
+      handleFirestoreError(usersErr, OperationType.LIST, 'users');
+    }
+  }
+
+  return Array.from(byUid.values());
 }
 
 export async function reviewVerificationRequest(
@@ -1516,21 +1640,23 @@ export async function reviewVerificationRequest(
   const userRef = doc(db, 'users', targetUid);
   const notifRef = doc(collection(db, 'notifications'));
   try {
+    const [reqSnap, userSnap] = await Promise.all([getDoc(reqRef), getDoc(userRef)]);
     const batch = writeBatch(db);
-    const reqUpdate: Record<string, unknown> = {
-      status: decision,
-      reviewedBy: adminUser.uid,
-      reviewedAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    };
-    if (decision === 'rejected' && cleanReason) {
-      reqUpdate.rejectionReason = cleanReason;
-    } else if (decision === 'approved') {
-      reqUpdate.rejectionReason = '';
+    if (reqSnap.exists()) {
+      const reqUpdate: Record<string, unknown> = {
+        status: decision,
+        reviewedBy: adminUser.uid,
+        reviewedAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      if (decision === 'rejected' && cleanReason) {
+        reqUpdate.rejectionReason = cleanReason;
+      } else if (decision === 'approved') {
+        reqUpdate.rejectionReason = '';
+      }
+      batch.update(reqRef, reqUpdate);
     }
-    batch.update(reqRef, reqUpdate);
 
-    const userSnap = await getDoc(userRef);
     if (userSnap.exists()) {
       batch.update(userRef, {
         verificationStatus: decision,
@@ -1544,10 +1670,10 @@ export async function reviewVerificationRequest(
       title: decision === 'approved' ? 'تمت الموافقة على حسابك' : 'تم رفض طلب توثيق حسابك',
       body:
         decision === 'approved'
-          ? 'تمت مراجعة البطاقة الشخصية والمستندات والموافقة على حسابك في منصة فرصة.'
+          ? 'تمت مراجعة صورة البطاقة الشخصية والموافقة على حسابك في منصة فرصة.'
           : cleanReason
           ? `سبب الرفض: ${cleanReason}`
-          : 'يرجى مراجعة صور البطاقة والفيش وإعادة رفعها بوضوح من صفحة حسابي.',
+          : 'يرجى مراجعة صورة البطاقة الشخصية وإعادة رفعها بوضوح من صفحة حسابي.',
       targetTab: 'account',
       read: false,
       createdAt: serverTimestamp(),
@@ -1557,5 +1683,165 @@ export async function reviewVerificationRequest(
     await batch.commit();
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, `verificationRequests/${targetUid}`);
+  }
+}
+
+// ---- Role Change Support Requests ----
+function mapRoleChangeDoc(id: string, d: DocumentData): RoleChangeRequestRecord {
+  const rawCurrent = String(d.currentType ?? 'buyer') as SingleAccountType;
+  const rawRequested = String(d.requestedType ?? 'buyer') as SingleAccountType;
+  const rawStatus = String(d.status ?? 'pending');
+  return {
+    uid: String(d.uid ?? id),
+    fullName: String(d.fullName ?? 'مستخدم فرصة'),
+    email: String(d.email ?? ''),
+    currentType: VALID_SINGLE_ACCOUNT_TYPES.has(rawCurrent) ? rawCurrent : 'buyer',
+    requestedType: VALID_SINGLE_ACCOUNT_TYPES.has(rawRequested) ? rawRequested : 'buyer',
+    reason: String(d.reason ?? ''),
+    status: rawStatus === 'approved' ? 'approved' : rawStatus === 'rejected' ? 'rejected' : 'pending',
+    adminNote: d.adminNote ? String(d.adminNote) : undefined,
+    reviewedBy: d.reviewedBy ? String(d.reviewedBy) : undefined,
+    submittedAt: formatTimestampArabic(d.updatedAt ?? d.createdAt),
+    reviewedAt: d.reviewedAt ? formatTimestampArabic(d.reviewedAt) : undefined,
+  };
+}
+
+export async function fetchMyRoleChangeRequest(uid: string): Promise<RoleChangeRequestRecord | null> {
+  assertValidId(uid);
+  try {
+    const snap = await getDoc(doc(db, 'roleChangeRequests', uid));
+    if (!snap.exists()) return null;
+    return mapRoleChangeDoc(snap.id, snap.data());
+  } catch {
+    return null;
+  }
+}
+
+export async function submitRoleChangeRequest(
+  user: User,
+  params: {
+    fullName: string;
+    currentType: SingleAccountType;
+    requestedType: SingleAccountType;
+    reason: string;
+  }
+): Promise<RoleChangeRequestRecord> {
+  assertValidId(user.uid);
+  if (params.currentType === params.requestedType) {
+    throw new Error('يرجى اختيار فئة مختلفة عن فئتك الحالية.');
+  }
+  const ref = doc(db, 'roleChangeRequests', user.uid);
+  const path = `roleChangeRequests/${user.uid}`;
+  const cleanName = safeTrim(params.fullName || user.displayName || 'مستخدم فرصة', 120);
+  const cleanReason = safeTrim(params.reason, 500);
+  try {
+    const existing = await getDoc(ref);
+    const payload: Record<string, unknown> = {
+      uid: user.uid,
+      fullName: cleanName.length >= 2 ? cleanName : 'مستخدم فرصة',
+      email: safeTrim(user.email ?? '', 150),
+      currentType: params.currentType,
+      requestedType: params.requestedType,
+      reason: cleanReason,
+      status: 'pending',
+      updatedAt: serverTimestamp(),
+    };
+    if (existing.exists()) {
+      await updateDoc(ref, payload);
+    } else {
+      payload.createdAt = serverTimestamp();
+      await setDoc(ref, payload);
+    }
+    return {
+      uid: user.uid,
+      fullName: String(payload.fullName),
+      email: String(payload.email),
+      currentType: params.currentType,
+      requestedType: params.requestedType,
+      reason: cleanReason,
+      status: 'pending',
+      submittedAt: 'الآن',
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function fetchRoleChangeRequestsForAdmin(
+  statusFilter: 'all' | VerificationStatus = 'pending'
+): Promise<RoleChangeRequestRecord[]> {
+  try {
+    const q =
+      statusFilter === 'all'
+        ? query(collection(db, 'roleChangeRequests'), limit(50))
+        : query(
+            collection(db, 'roleChangeRequests'),
+            where('status', '==', statusFilter),
+            limit(50)
+          );
+    const snap = await getDocs(q);
+    return snap.docs
+      .slice()
+      .sort(
+        (a, b) =>
+          toMillis(b.data().updatedAt ?? b.data().createdAt) -
+          toMillis(a.data().updatedAt ?? a.data().createdAt)
+      )
+      .map((docSnap) => mapRoleChangeDoc(docSnap.id, docSnap.data()));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'roleChangeRequests');
+  }
+}
+
+export async function reviewRoleChangeRequest(
+  adminUser: User,
+  req: RoleChangeRequestRecord,
+  decision: 'approved' | 'rejected',
+  adminNote = ''
+): Promise<void> {
+  assertValidId(req.uid);
+  const cleanNote = safeTrim(adminNote, 500);
+  const reqRef = doc(db, 'roleChangeRequests', req.uid);
+  const userRef = doc(db, 'users', req.uid);
+  const notifRef = doc(collection(db, 'notifications'));
+  try {
+    const [reqSnap, userSnap] = await Promise.all([getDoc(reqRef), getDoc(userRef)]);
+    const batch = writeBatch(db);
+    if (reqSnap.exists()) {
+      batch.update(reqRef, {
+        status: decision,
+        adminNote: cleanNote,
+        reviewedBy: adminUser.uid,
+        reviewedAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+    if (decision === 'approved' && userSnap.exists()) {
+      batch.update(userRef, {
+        accountType: req.requestedType,
+        roles: [accountTypeToRole(req.requestedType)],
+        updatedAt: serverTimestamp(),
+      });
+    }
+    batch.set(notifRef, {
+      userId: req.uid,
+      title:
+        decision === 'approved'
+          ? 'تم تغيير فئة حسابك'
+          : 'تم رفض طلب تغيير الفئة',
+      body:
+        decision === 'approved'
+          ? `تمت الموافقة على طلبك وتغيير فئة حسابك إلى «${getAccountTypeLabel(req.requestedType)}».`
+          : cleanNote
+          ? `ملاحظة فريق الدعم: ${cleanNote}`
+          : 'تعذر تغيير فئة حسابك حالياً. يمكنك التواصل مع فريق الدعم لمزيد من التفاصيل.',
+      targetTab: 'account',
+      read: false,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `roleChangeRequests/${req.uid}`);
   }
 }

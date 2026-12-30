@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { updateProfile } from 'firebase/auth';
 import type { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
+import type { PostSubmitPayload } from './components/SellerPostComposer';
 import { SplashScreen } from './components/SplashScreen';
 import { Toast, type ToastMessage } from './components/Toast';
 import { useAuth, type AccountType } from './contexts/AuthContext';
@@ -35,6 +37,7 @@ import {
   fetchMyLikedPostIdsForPage,
   fetchMyNotifications,
   fetchMyOrders,
+  fetchMyRoleChangeRequest,
   fetchOpenDeliveryRequests,
   fetchPostsPage,
   fetchProductsPage,
@@ -44,12 +47,14 @@ import {
   markFirestoreNotificationRead,
   POSTS_PAGE_SIZE,
   PRODUCTS_PAGE_SIZE,
+  saveUserAvatarUrl,
   saveUserPrivateProfile,
   saveUserPublicDoc,
   setCartItemQtyInFirestore,
   setFavoriteJobInFirestore,
   submitFirestoreApplication,
   submitFirestoreBid,
+  submitRoleChangeRequest,
   submitVerificationRequest,
   togglePostLikeAtomic,
   type FirestoreDeliveryRecord,
@@ -58,6 +63,7 @@ import {
   type FirestoreProductRecord,
   type FirestoreStoreRecord,
 } from './services/forsaFirestore';
+import { uploadSellerPostMedia, uploadUserAvatar } from './services/mediaUpload';
 import {
   uploadVerificationDocument,
   type ProcessedVerificationDoc,
@@ -74,6 +80,7 @@ import type {
   JobSeekerProfile,
   MarketOrder,
   MarketProduct,
+  RoleChangeRequestRecord,
   SingleAccountType,
   UserRole,
   VerificationStatus,
@@ -146,8 +153,11 @@ export default function App() {
   const [accountType, setAccountType] = useState<AccountType | null>(null);
   const [verificationStatus, setVerificationStatus] = useState<VerificationStatus | null>(null);
   const [verificationNote, setVerificationNote] = useState<string | null>(null);
+  const [myRoleChangeRequest, setMyRoleChangeRequest] = useState<RoleChangeRequestRecord | null>(null);
   const [userCity, setUserCity] = useState<string>('طور سيناء');
   const [userJobSpecialty, setUserJobSpecialty] = useState<string>(WORKER_JOB_TYPES[0]);
+  const [userPhotoUrl, setUserPhotoUrl] = useState<string | null>(null);
+  const [avatarUploading, setAvatarUploading] = useState(false);
   const [activeRoles, setActiveRoles] = useState<UserRole[]>(['buyer']);
   const [seekerProfile, setSeekerProfile] = useState<JobSeekerProfile>(EMPTY_SEEKER_PROFILE);
   const [favoriteJobIds, setFavoriteJobIds] = useState<string[]>([]);
@@ -239,15 +249,19 @@ export default function App() {
         fetchMyOrders(user.uid),
         fetchMyNotifications(user.uid),
         fetchOpenDeliveryRequests(),
+        fetchMyRoleChangeRequest(user.uid),
       ]);
 
-      const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes] = results;
+      const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes, roleReqRes] = results;
+
+      if (roleReqRes.status === 'fulfilled') setMyRoleChangeRequest(roleReqRes.value);
 
       if (userDocsRes.status === 'fulfilled') {
         if (userDocsRes.value.roles) setActiveRoles([userDocsRes.value.roles[0]]);
         if (userDocsRes.value.accountType) setAccountType(userDocsRes.value.accountType);
         if (userDocsRes.value.city) setUserCity(userDocsRes.value.city);
         if (userDocsRes.value.jobSpecialty) setUserJobSpecialty(userDocsRes.value.jobSpecialty);
+        setUserPhotoUrl(userDocsRes.value.photoUrl || user.photoURL || null);
         setVerificationStatus(userDocsRes.value.verificationStatus);
         setVerificationNote(userDocsRes.value.verificationNote);
         if (userDocsRes.value.profile) {
@@ -256,6 +270,21 @@ export default function App() {
           if (userDocsRes.value.profile.jobSpecialty) {
             setUserJobSpecialty(userDocsRes.value.profile.jobSpecialty);
           }
+        }
+        // Auto-create users/{uid} with pending status if the database was empty
+        if (!userDocsRes.value.exists) {
+          setVerificationStatus('pending');
+          void saveUserPublicDoc(
+            user,
+            user.displayName || 'مستخدم فرصة',
+            ['buyer'],
+            'جنوب سيناء',
+            'طور سيناء',
+            'buyer',
+            { verificationStatus: 'pending' }
+          ).catch(() => {
+            // Keep UI responsive; signup flow also creates the document.
+          });
         }
       }
       if (favsRes.status === 'fulfilled') setFavoriteJobIds(favsRes.value);
@@ -297,8 +326,10 @@ export default function App() {
       setAccountType(null);
       setVerificationStatus(null);
       setVerificationNote(null);
+      setMyRoleChangeRequest(null);
       setUserCity('طور سيناء');
       setUserJobSpecialty(WORKER_JOB_TYPES[0]);
+      setUserPhotoUrl(null);
       setActiveRoles(['buyer']);
       setSeekerProfile(EMPTY_SEEKER_PROFILE);
       setFavoriteJobIds([]);
@@ -589,7 +620,7 @@ export default function App() {
           const cartIds = cart.map((i) => i.productId);
           setCart([]);
           await clearCartInFirestore(user.uid, cartIds);
-          showToast('تم تسجيل طلب الشراء في Cloud Firestore (الدفع نقداً عند الاستلام)');
+          showToast('تم تسجيل طلب الشراء بنجاح');
         })
         .catch((err) => {
           showToast(extractSafeErrorMessage(err, 'تعذر تسجيل الطلب في قاعدة البيانات.'), 'info');
@@ -616,27 +647,86 @@ export default function App() {
     [requireAuth, user, showToast]
   );
 
+  const handleUploadAvatar = useCallback(
+    async (file: File) => {
+      if (!requireAuth('تغيير الصورة الشخصية') || !user) return;
+      setAvatarUploading(true);
+      try {
+        const uploaded = await uploadUserAvatar(user.uid, file);
+        await saveUserAvatarUrl(
+          user,
+          uploaded.photoUrl,
+          seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+          activeRoles,
+          userCity || seekerProfile.city,
+          accountType
+        );
+        if (uploaded.storageMode === 'storage') {
+          try {
+            await updateProfile(user, { photoURL: uploaded.photoUrl });
+          } catch {
+            // Firestore already stores the URL.
+          }
+        }
+        setUserPhotoUrl(uploaded.photoUrl);
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.authorId === user.uid ? { ...p, authorAvatar: uploaded.photoUrl } : p
+          )
+        );
+        showToast('تم تحديث صورتك الشخصية بنجاح في حسابك وفي كل مكان');
+      } catch (err) {
+        showToast(extractSafeErrorMessage(err, 'تعذر تحديث الصورة الشخصية الآن.'), 'info');
+      } finally {
+        setAvatarUploading(false);
+      }
+    },
+    [requireAuth, user, seekerProfile.fullName, seekerProfile.city, activeRoles, userCity, accountType, showToast]
+  );
+
   const handleCreatePost = useCallback(
-    async (content: string): Promise<boolean> => {
+    async (payload: PostSubmitPayload): Promise<boolean> => {
       if (!requireAuth('نشر منشور جديد') || !user) return false;
       try {
-        const authorRole = accountType === 'worker' ? 'صنايعي / مقدم خدمة' : 'عضو فرصة';
+        let mediaType: 'image' | 'video' | undefined;
+        let mediaUrl: string | undefined;
+        if (payload.mediaFile) {
+          const uploaded = await uploadSellerPostMedia(user.uid, payload.mediaFile);
+          mediaType = uploaded.mediaType;
+          mediaUrl = uploaded.mediaUrl;
+        }
+
+        const isSellerPost = payload.postType === 'seller';
+        const authorRole = isSellerPost
+          ? 'بائع / صاحب متجر'
+          : accountType === 'worker'
+          ? 'صنايعي / مقدم خدمة'
+          : 'عضو فرصة';
+
         const saved = await createFirestorePost(
           user,
-          content,
+          payload.content,
           seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
           authorRole,
-          seekerProfile.city || 'طور سيناء'
+          userCity || seekerProfile.city || 'طور سيناء',
+          {
+            authorAvatar: userPhotoUrl,
+            postType: payload.postType,
+            mediaType,
+            mediaUrl,
+            priceEgp: payload.priceEgp,
+            contactPhone: payload.contactPhone,
+          }
         );
         setPosts((prev) => [saved, ...prev]);
-        showToast('تم نشر المنشور بنجاح');
+        showToast(isSellerPost ? 'تم نشر إعلان المتجر لجميع المستخدمين بنجاح' : 'تم نشر المنشور بنجاح');
         return true;
       } catch (err) {
         showToast(extractSafeErrorMessage(err, 'تعذر نشر المنشور الآن.'), 'info');
         return false;
       }
     },
-    [requireAuth, user, accountType, seekerProfile.fullName, seekerProfile.city, showToast]
+    [requireAuth, user, accountType, seekerProfile.fullName, seekerProfile.city, userCity, userPhotoUrl, showToast]
   );
 
   const handleToggleLikePost = useCallback(
@@ -721,47 +811,27 @@ export default function App() {
     [requireAuth, user, showToast]
   );
 
-  const handleSelectSingleRole = useCallback(
-    (type: SingleAccountType) => {
-      if (!requireAuth('تعديل نوع حسابك') || !user) return;
-      const singleRole = accountTypeToRole(type);
-      setAccountType(type);
-      setActiveRoles([singleRole]);
-      void saveUserPublicDoc(
-        user,
-        seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
-        [singleRole],
-        seekerProfile.governorate,
-        userCity || seekerProfile.city,
-        type,
-        { jobSpecialty: userJobSpecialty }
-      )
-        .then(() => {
-          showToast('تم تحديث نوع حسابك بنجاح');
-        })
-        .catch((err) => {
-          showToast(extractSafeErrorMessage(err, 'تعذر حفظ نوع الحساب في Firebase.'), 'info');
+  const handleRequestRoleChange = useCallback(
+    async (requestedType: SingleAccountType, reason: string): Promise<boolean> => {
+      if (!requireAuth('إرسال طلب تغيير الفئة') || !user) return false;
+      const currentType: SingleAccountType =
+        accountType && accountType !== 'client' ? accountType : 'buyer';
+      try {
+        const saved = await submitRoleChangeRequest(user, {
+          fullName: seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+          currentType,
+          requestedType,
+          reason,
         });
+        setMyRoleChangeRequest(saved);
+        showToast('تم إرسال طلب تغيير الفئة لفريق الدعم بنجاح');
+        return true;
+      } catch (err) {
+        showToast(extractSafeErrorMessage(err, 'تعذر إرسال طلب تغيير الفئة الآن.'), 'info');
+        return false;
+      }
     },
-    [requireAuth, user, seekerProfile.fullName, seekerProfile.governorate, seekerProfile.city, userCity, userJobSpecialty, showToast]
-  );
-
-  const handleToggleRole = useCallback(
-    (role: UserRole) => {
-      if (!requireAuth('تعديل نوع حسابك') || !user) return;
-      setActiveRoles([role]);
-      void saveUserPublicDoc(
-        user,
-        seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
-        [role],
-        seekerProfile.governorate,
-        seekerProfile.city,
-        accountType
-      ).catch((err) => {
-        showToast(extractSafeErrorMessage(err, 'تعذر حفظ نوع الحساب في Firebase.'), 'info');
-      });
-    },
-    [requireAuth, user, showToast, seekerProfile.fullName, seekerProfile.governorate, seekerProfile.city, accountType]
+    [requireAuth, user, accountType, seekerProfile.fullName, showToast]
   );
 
   const handleResubmitVerificationDocs = useCallback(
@@ -769,22 +839,17 @@ export default function App() {
       chosenType: SingleAccountType,
       city: string,
       jobSpecialty: string,
-      nationalIdDoc: ProcessedVerificationDoc,
-      criminalRecordDoc: ProcessedVerificationDoc | null
+      nationalIdDoc: ProcessedVerificationDoc
     ): Promise<boolean> => {
       if (!requireAuth('رفع مستندات التوثيق') || !user) return false;
       try {
         const uploadedId = await uploadVerificationDocument(user.uid, 'national_id', nationalIdDoc);
-        const uploadedFish = criminalRecordDoc
-          ? await uploadVerificationDocument(user.uid, 'criminal_record', criminalRecordDoc)
-          : null;
         await submitVerificationRequest(user, {
           fullName: seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
           accountType: chosenType,
           city,
           jobSpecialty: chosenType === 'worker' ? jobSpecialty : '',
           nationalId: uploadedId,
-          criminalRecord: uploadedFish,
         });
         await saveUserPublicDoc(
           user,
@@ -797,15 +862,14 @@ export default function App() {
             jobSpecialty: chosenType === 'worker' ? jobSpecialty : undefined,
             verificationStatus: 'pending',
             hasNationalId: true,
-            hasCriminalRecord: Boolean(uploadedFish),
           }
         );
         setVerificationStatus('pending');
         setVerificationNote(null);
-        showToast('تم رفع المستندات بنجاح وهي الآن قيد مراجعة الإدارة');
+        showToast('تم رفع صورة البطاقة بنجاح وهي الآن قيد مراجعة الإدارة');
         return true;
       } catch (err) {
-        showToast(extractSafeErrorMessage(err, 'تعذر رفع المستندات الآن.'), 'info');
+        showToast(extractSafeErrorMessage(err, 'تعذر رفع صورة البطاقة الآن.'), 'info');
         return false;
       }
     },
@@ -836,19 +900,37 @@ export default function App() {
         jobSpecialty: payload.jobSpecialty,
       }));
 
+      // Immediately create users/{uid} with pending status before slow uploads
+      try {
+        await saveUserPublicDoc(
+          createdUser,
+          payload.name.trim(),
+          [singleRole],
+          seekerProfile.governorate,
+          payload.city,
+          payload.accountType,
+          {
+            jobSpecialty: payload.accountType === 'worker' ? payload.jobSpecialty : undefined,
+            verificationStatus: 'pending',
+            hasNationalId: false,
+          }
+        );
+      } catch (err) {
+        showToast(
+          extractSafeErrorMessage(
+            err,
+            'تعذر إنشاء سجل حسابك في قاعدة البيانات الآن. تأكد من نشر firestore.rules.'
+          ),
+          'info'
+        );
+      }
+
       try {
         const uploadedId = await uploadVerificationDocument(
           createdUser.uid,
           'national_id',
           payload.nationalIdDoc
         );
-        const uploadedFish = payload.criminalRecordDoc
-          ? await uploadVerificationDocument(
-              createdUser.uid,
-              'criminal_record',
-              payload.criminalRecordDoc
-            )
-          : null;
 
         await saveUserPublicDoc(
           createdUser,
@@ -861,7 +943,6 @@ export default function App() {
             jobSpecialty: payload.accountType === 'worker' ? payload.jobSpecialty : undefined,
             verificationStatus: 'pending',
             hasNationalId: true,
-            hasCriminalRecord: Boolean(uploadedFish),
           }
         );
 
@@ -871,15 +952,14 @@ export default function App() {
           city: payload.city,
           jobSpecialty: payload.accountType === 'worker' ? payload.jobSpecialty : '',
           nationalId: uploadedId,
-          criminalRecord: uploadedFish,
         });
 
-        showToast('تم إنشاء حسابك وإرسال البطاقة والمستندات لمراجعة الإدارة');
+        showToast('تم إنشاء حسابك وإرسال صورة البطاقة الشخصية لمراجعة الإدارة');
       } catch (err) {
         showToast(
           extractSafeErrorMessage(
             err,
-            'تم إنشاء الحساب، ولكن تعذر حفظ المستندات الآن. يمكنك إعادة رفعها من صفحة حسابي.'
+            'تم إنشاء الحساب، ولكن تعذر حفظ صورة البطاقة الآن. يمكنك إعادة رفعها من صفحة حسابي.'
           ),
           'info'
         );
@@ -921,6 +1001,9 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={(tab) => handleNavigate(tab)}
         unreadNotifications={unreadCount}
+        userPhotoUrl={userPhotoUrl}
+        userName={seekerProfile.fullName || user?.displayName || ''}
+        isSignedIn={Boolean(user)}
         onOpenNotifications={() => handleNavigate('account')}
         onQuickSearch={() => handleNavigate('jobs', { jobsSubTab: 'browse' })}
         onQuickPostJob={() => handleNavigate('jobs', { jobsSubTab: 'post' })}
@@ -945,6 +1028,10 @@ export default function App() {
                 favoriteJobIds={favoriteJobIds}
                 likedPostIds={likedPostIds}
                 isSignedIn={Boolean(user)}
+                isSeller={accountType === 'seller' || activeRoles.includes('seller')}
+                userPhotoUrl={userPhotoUrl}
+                userName={seekerProfile.fullName || user?.displayName || ''}
+                userPhone={seekerProfile.phone}
                 postsHasMore={postsHasMore}
                 postsLoadingMore={postsLoadingMore}
                 onLoadMorePosts={handleLoadMorePosts}
@@ -987,6 +1074,13 @@ export default function App() {
                 key={marketMountKey}
                 products={products}
                 stores={stores}
+                posts={posts}
+                likedPostIds={likedPostIds}
+                isSignedIn={Boolean(user)}
+                isSeller={accountType === 'seller' || activeRoles.includes('seller')}
+                userPhotoUrl={userPhotoUrl}
+                userName={seekerProfile.fullName || user?.displayName || ''}
+                userPhone={seekerProfile.phone}
                 cart={cart}
                 orders={orders}
                 productsHasMore={productsHasMore}
@@ -997,6 +1091,9 @@ export default function App() {
                 onUpdateCartQty={handleUpdateCartQty}
                 onPlaceOrder={handlePlaceOrder}
                 onCreateProduct={handleCreateProduct}
+                onCreatePost={handleCreatePost}
+                onToggleLikePost={handleToggleLikePost}
+                onGoToAccount={() => handleNavigate('account')}
               />
             )}
 
@@ -1015,11 +1112,16 @@ export default function App() {
               <AccountPage
                 userName={seekerProfile.fullName || user?.displayName || ''}
                 user={user}
+                userPhotoUrl={userPhotoUrl}
+                avatarUploading={avatarUploading}
+                onUploadAvatar={(file) => void handleUploadAvatar(file)}
                 authLoading={authLoading}
                 authError={authError}
                 accountType={accountType}
                 verificationStatus={verificationStatus}
                 verificationNote={verificationNote}
+                myRoleChangeRequest={myRoleChangeRequest}
+                onRequestRoleChange={handleRequestRoleChange}
                 cloudConnected={cloudConnected}
                 cloudSyncing={cloudSyncing}
                 cloudSyncedStats={{
@@ -1057,8 +1159,6 @@ export default function App() {
                 favoriteJobsCount={favoriteJobIds.length}
                 orders={orders}
                 applications={applications}
-                onToggleRole={handleToggleRole}
-                onSelectSingleRole={handleSelectSingleRole}
                 onOpenAdminPage={() => {
                   setShowAdminView(true);
                   window.scrollTo({ top: 0, behavior: 'smooth' });

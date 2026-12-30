@@ -1,12 +1,16 @@
 import React from 'react';
-import { Bell, Plus, Search, User } from 'lucide-react';
+import { Bell, Plus, Search } from 'lucide-react';
 import type { AppTab } from '../types/forsa';
 import { ForsaLogo } from './ForsaLogo';
+import { UserAvatar } from './UserAvatar';
 
 interface AppHeaderProps {
   activeTab: AppTab;
   onSelectTab: (tab: AppTab) => void;
   unreadNotifications: number;
+  userPhotoUrl?: string | null;
+  userName?: string;
+  isSignedIn?: boolean;
   onOpenNotifications: () => void;
   onQuickSearch: () => void;
   onQuickPostJob: () => void;
@@ -24,6 +28,9 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   activeTab,
   onSelectTab,
   unreadNotifications,
+  userPhotoUrl,
+  userName,
+  isSignedIn = false,
   onOpenNotifications,
   onQuickSearch,
   onQuickPostJob,
@@ -53,13 +60,16 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2 ${
                   isActive
                     ? 'text-[#0B2545] font-semibold'
                     : 'text-slate-600 hover:text-[#0B2545]'
                 }`}
               >
-                {item.label}
+                {item.id === 'account' && isSignedIn && userPhotoUrl && (
+                  <UserAvatar src={userPhotoUrl} name={userName} sizeClass="w-5 h-5" iconClass="w-3 h-3" />
+                )}
+                <span>{item.label}</span>
                 {isActive && (
                   <span className="absolute bottom-0 right-0 left-0 h-0.5 rounded-full bg-[#0EA5E9]" />
                 )}
@@ -99,9 +109,12 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#0B2545] hover:bg-slate-100 transition-colors cursor-pointer"
             aria-label="حسابي"
           >
-            <span className="w-8 h-8 rounded-full bg-[#0B2545] text-white flex items-center justify-center">
-              <User className="w-4 h-4" />
-            </span>
+            <UserAvatar
+              src={isSignedIn ? userPhotoUrl : null}
+              name={userName}
+              sizeClass="w-8 h-8"
+              iconClass="w-4 h-4"
+            />
           </button>
 
           <button

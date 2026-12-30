@@ -61,11 +61,22 @@ export interface VerificationRequestRecord {
   nationalIdUrl?: string;
   nationalIdData?: string;
   nationalIdFileName: string;
-  criminalRecordUrl?: string;
-  criminalRecordData?: string;
-  criminalRecordFileName?: string;
   status: VerificationStatus;
   rejectionReason?: string;
+  reviewedBy?: string;
+  submittedAt: string;
+  reviewedAt?: string;
+}
+
+export interface RoleChangeRequestRecord {
+  uid: string;
+  fullName: string;
+  email: string;
+  currentType: SingleAccountType;
+  requestedType: SingleAccountType;
+  reason: string;
+  status: VerificationStatus;
+  adminNote?: string;
   reviewedBy?: string;
   submittedAt: string;
   reviewedAt?: string;
@@ -150,7 +161,6 @@ export interface CourierProfile {
   motorcycleColor: string;
   plateNumber: string;
   licenseVerified: boolean;
-  criminalRecordVerified: boolean;
   phoneVerified: boolean;
   available: boolean;
 }
@@ -187,6 +197,7 @@ export interface SocialPost {
   id: string;
   authorId?: string;
   authorName: string;
+  authorAvatar?: string;
   authorRole: string;
   location: string;
   content: string;
@@ -194,6 +205,11 @@ export interface SocialPost {
   likes: number;
   comments: number;
   image?: string;
+  postType?: 'general' | 'seller';
+  mediaType?: 'image' | 'video';
+  mediaUrl?: string;
+  priceEgp?: number;
+  contactPhone?: string;
   linkedTab?: AppTab;
   linkedLabel?: string;
 }
@@ -205,10 +221,4 @@ export interface AppNotification {
   time: string;
   read: boolean;
   targetTab: AppTab;
-}
-
-export interface PlatformFeeConfig {
-  jobSeekerOneTimeFeeEgp: number;
-  employerPerPostFeeEgp: number;
-  storeFeeLabel: string;
 }

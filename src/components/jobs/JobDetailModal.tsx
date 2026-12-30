@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Bookmark, CheckCircle2, Clock, MapPin, Star, Users, X } from 'lucide-react';
-import { PLATFORM_FEES } from '../../data/constants';
 import { formatEgp } from '../../lib/format';
 import type { JobListing } from '../../types/forsa';
 
@@ -152,14 +151,6 @@ export const JobDetailModal: React.FC<JobDetailModalProps> = ({
             <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
               {job.description}
             </p>
-          </div>
-
-          <div className="bg-slate-50 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed">
-            تنويه الرسوم (سيُربط بالدفع الإلكتروني في مرحلة لاحقة): رسوم الباحث عن عمل{' '}
-            <strong className="text-[#0B2545] tabular-nums">
-              {formatEgp(PLATFORM_FEES.jobSeekerOneTimeFeeEgp)}
-            </strong>{' '}
-            مرة واحدة فقط، ولا يتم خصم أي مبلغ إلكترونياً من التطبيق حالياً.
           </div>
 
           {!isApplied ? (

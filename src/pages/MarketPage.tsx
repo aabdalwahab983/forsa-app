@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  Megaphone,
   Plus,
   Search,
   ShoppingBag,
@@ -10,20 +11,30 @@ import {
   Store,
   Trash2,
 } from 'lucide-react';
+import { PostCard } from '../components/PostCard';
 import { SafeImage } from '../components/SafeImage';
-import { LOCATIONS, PLATFORM_FEES, PRODUCT_CATEGORIES } from '../data/constants';
+import { SellerPostComposer, type PostSubmitPayload } from '../components/SellerPostComposer';
+import { LOCATIONS, PRODUCT_CATEGORIES } from '../data/constants';
 import { createId, formatEgp } from '../lib/format';
 import type {
   CartItem,
   MarketOrder,
   MarketProduct,
   ProductCategory,
+  SocialPost,
   Storefront,
 } from '../types/forsa';
 
 interface MarketPageProps {
   products: MarketProduct[];
   stores: Storefront[];
+  posts: SocialPost[];
+  likedPostIds: string[];
+  isSignedIn: boolean;
+  isSeller: boolean;
+  userPhotoUrl?: string | null;
+  userName?: string;
+  userPhone?: string;
   cart: CartItem[];
   orders: MarketOrder[];
   productsHasMore: boolean;
@@ -34,13 +45,23 @@ interface MarketPageProps {
   onUpdateCartQty: (productId: string, delta: number) => void;
   onPlaceOrder: (deliveryCity: string) => void;
   onCreateProduct: (product: MarketProduct) => void;
+  onCreatePost: (payload: PostSubmitPayload) => Promise<boolean>;
+  onToggleLikePost: (postId: string) => void;
+  onGoToAccount: () => void;
 }
 
-type MarketTab = 'products' | 'stores' | 'cart' | 'add';
+type MarketTab = 'products' | 'seller_posts' | 'stores' | 'cart' | 'add';
 
 export const MarketPage: React.FC<MarketPageProps> = ({
   products,
   stores,
+  posts,
+  likedPostIds,
+  isSignedIn,
+  isSeller,
+  userPhotoUrl,
+  userName,
+  userPhone,
   cart,
   orders,
   productsHasMore,
@@ -51,8 +72,19 @@ export const MarketPage: React.FC<MarketPageProps> = ({
   onUpdateCartQty,
   onPlaceOrder,
   onCreateProduct,
+  onCreatePost,
+  onToggleLikePost,
+  onGoToAccount,
 }) => {
   const [tab, setTab] = useState<MarketTab>('products');
+  const likedSet = useMemo(() => new Set(likedPostIds), [likedPostIds]);
+  const sellerPosts = useMemo(
+    () =>
+      posts.filter(
+        (p) => p.postType === 'seller' || Boolean(p.priceEgp) || Boolean(p.contactPhone)
+      ),
+    [posts]
+  );
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<'الكل' | ProductCategory>('الكل');
   const [city, setCity] = useState('الكل');
@@ -168,18 +200,16 @@ export const MarketPage: React.FC<MarketPageProps> = ({
             منتجات محلية بأسعار واضحة بالجنيه المصري
           </h1>
           <p className="mt-2 text-sm text-slate-600 max-w-2xl">
-            ملابس، عطور، إكسسوارات، مشغولات يدوية، منتجات منزلية وهدايا مع خيار الدفع نقداً عند الاستلام.
+            ملابس، عطور، إكسسوارات، مشغولات يدوية، منتجات منزلية وهدايا مع التواصل المباشر مع البائعين.
           </p>
         </div>
-        <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
-          رسوم المتاجر: {PLATFORM_FEES.storeFeeLabel}.
-        </p>
       </div>
 
       {/* Sub-navigation */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {[
           { id: 'products' as const, label: `المنتجات (${products.length})`, Icon: ShoppingBag },
+          { id: 'seller_posts' as const, label: `منشورات البائعين (${sellerPosts.length})`, Icon: Megaphone },
           { id: 'stores' as const, label: `المتاجر (${stores.length})`, Icon: Store },
           { id: 'cart' as const, label: `السلة والطلبات (${totalCartItems})`, Icon: ShoppingCart },
           { id: 'add' as const, label: 'إضافة منتج', Icon: Plus },
@@ -349,6 +379,47 @@ export const MarketPage: React.FC<MarketPageProps> = ({
         </div>
       )}
 
+      {tab === 'seller_posts' && (
+        <div className="space-y-5">
+          {isSeller || !isSignedIn ? (
+            <SellerPostComposer
+              isSignedIn={isSignedIn}
+              isSeller={isSeller}
+              forceSellerMode={isSeller}
+              userPhotoUrl={userPhotoUrl}
+              userName={userName}
+              defaultPhone={userPhone}
+              onSubmitPost={onCreatePost}
+              onRequireSignIn={onGoToAccount}
+            />
+          ) : (
+            <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-slate-700 leading-relaxed">
+              منشورات البائعين متاحة للمشاهدة والتواصل لكل المستخدمين. لنشر منشور متجر بصورة أو فيديو، اختر نوع الحساب <strong>«بائع / صاحب متجر»</strong> من صفحة حسابي.
+            </div>
+          )}
+
+          {sellerPosts.length > 0 ? (
+            <div className="space-y-4">
+              {sellerPosts.map((post) => (
+                <PostCard
+                  key={post.id}
+                  post={post}
+                  isLiked={likedSet.has(post.id)}
+                  onToggleLike={onToggleLikePost}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+              <p className="font-display text-lg font-bold text-[#0B2545]">لا توجد منشورات بائعين بعد</p>
+              <p className="text-sm text-slate-600">
+                يمكن للبائع نشر منتج بصورة أو فيديو مع السعر ورقم التواصل ليظهر هنا لكل المستخدمين.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
       {tab === 'stores' && (
         stores.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -407,7 +478,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
             <h2 className="font-display text-lg font-bold text-[#0B2545]">سلة الشراء</h2>
             {cartDetails.length === 0 ? (
               <p className="text-sm text-slate-500 py-6 text-center">
-                سلتك فارغة حالياً. أضف منتجات من السوق لإتمام الطلب نقداً عند الاستلام.
+                سلتك فارغة حالياً. أضف منتجات من السوق لإرسال طلبك.
               </p>
             ) : (
               <>
@@ -445,7 +516,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
 
                 <div className="border-t border-slate-100 pt-4 space-y-3">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-slate-600">الإجمالي (دفع نقدي عند الاستلام)</span>
+                    <span className="text-slate-600">الإجمالي</span>
                     <strong className="font-display text-xl font-extrabold text-[#15803D] tabular-nums">
                       {formatEgp(cartTotal)}
                     </strong>
@@ -463,7 +534,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
                       onClick={() => onPlaceOrder(deliveryCity.trim() || 'طور سيناء')}
                       className="min-h-[44px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold whitespace-nowrap cursor-pointer"
                     >
-                      تأكيد الطلب (نقداً عند الاستلام)
+                      تأكيد الطلب
                     </button>
                   </div>
                 </div>
@@ -486,7 +557,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
                       <span className="text-xs font-semibold text-[#15803D]">{order.status}</span>
                     </div>
                     <p className="text-xs text-slate-500">
-                      {order.deliveryCity} · {order.paymentMethod} · {order.createdAt}
+                      {order.deliveryCity} · {order.createdAt}
                     </p>
                   </li>
                 ))}

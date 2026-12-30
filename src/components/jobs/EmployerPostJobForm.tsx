@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
-import { GOVERNORATES, JOB_CATEGORIES, PLATFORM_FEES, SOUTH_SINAI_CITY_OPTIONS } from '../../data/constants';
-import { createId, formatEgp } from '../../lib/format';
+import { GOVERNORATES, JOB_CATEGORIES, SOUTH_SINAI_CITY_OPTIONS } from '../../data/constants';
+import { createId } from '../../lib/format';
 import type { JobListing, JobType } from '../../types/forsa';
 
 interface EmployerPostJobFormProps {
@@ -120,12 +120,6 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
           <p className="mt-1 text-sm text-slate-600">
             لضمان الشفافية، حقل الراتب بالجنيه المصري إجباري ولا يتم نشر أي إعلان بدونه.
           </p>
-        </div>
-        <div className="text-xs text-slate-600 sm:text-left">
-          <span className="block">رسوم النشر المخططة</span>
-          <strong className="font-display text-sm text-[#0B2545] tabular-nums">
-            {formatEgp(PLATFORM_FEES.employerPerPostFeeEgp)} لكل إعلان
-          </strong>
         </div>
       </div>
 

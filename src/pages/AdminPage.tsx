@@ -5,17 +5,24 @@ import {
   CheckCircle2,
   RefreshCw,
   ShieldCheck,
+  UserCog,
   X,
   XCircle,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { ADMIN_EMAIL, getAccountTypeLabel } from '../data/constants';
 import {
+  fetchRoleChangeRequestsForAdmin,
   fetchVerificationRequestsForAdmin,
+  reviewRoleChangeRequest,
   reviewVerificationRequest,
 } from '../services/forsaFirestore';
 import { isSafeVerificationImageSrc } from '../services/verificationDocs';
-import type { VerificationRequestRecord, VerificationStatus } from '../types/forsa';
+import type {
+  RoleChangeRequestRecord,
+  VerificationRequestRecord,
+  VerificationStatus,
+} from '../types/forsa';
 
 interface AdminPageProps {
   user: User | null;
@@ -23,6 +30,7 @@ interface AdminPageProps {
   onToast: (text: string, tone?: 'success' | 'info') => void;
 }
 
+type AdminSection = 'users' | 'role_changes';
 type AdminFilter = 'pending' | 'approved' | 'rejected' | 'all';
 
 const FILTER_LABELS: { id: AdminFilter; label: string }[] = [
@@ -33,38 +41,46 @@ const FILTER_LABELS: { id: AdminFilter; label: string }[] = [
 ];
 
 export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) => {
+  const [section, setSection] = useState<AdminSection>('users');
   const [filter, setFilter] = useState<AdminFilter>('pending');
   const [requests, setRequests] = useState<VerificationRequestRecord[]>([]);
+  const [roleRequests, setRoleRequests] = useState<RoleChangeRequestRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busyUid, setBusyUid] = useState<string | null>(null);
   const [reasonDrafts, setReasonDrafts] = useState<Record<string, string>>({});
+  const [roleNoteDrafts, setRoleNoteDrafts] = useState<Record<string, string>>({});
   const [previewImage, setPreviewImage] = useState<{ title: string; src: string } | null>(null);
 
   const isAdminEmail = Boolean(user?.email && user.email.toLowerCase() === ADMIN_EMAIL);
 
-  const loadRequests = useCallback(async () => {
+  const loadData = useCallback(async () => {
     if (!user || !isAdminEmail) return;
     setLoading(true);
     setError(null);
     try {
-      const list = await fetchVerificationRequestsForAdmin(filter);
-      setRequests(list);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '';
-      if (msg.includes('permission')) {
-        setError('تم رفض القراءة من Firestore. تأكد من نشر قواعد firestore.rules المحدّثة في Firebase Console.');
+      if (section === 'users') {
+        const list = await fetchVerificationRequestsForAdmin(filter);
+        setRequests(list);
       } else {
-        setError('تعذر تحميل طلبات التوثيق الآن. تأكد من الاتصال وحاول مجدداً.');
+        const list = await fetchRoleChangeRequestsForAdmin(filter);
+        setRoleRequests(list);
       }
+    } catch {
+      if (section === 'users') {
+        setRequests([]);
+      } else {
+        setRoleRequests([]);
+      }
+      setError('لم تتوفر بيانات حالياً. إذا استمر الأمر تأكد من نشر ملف قواعد Firestore المحدّث في Firebase Console.');
     } finally {
       setLoading(false);
     }
-  }, [user, isAdminEmail, filter]);
+  }, [user, isAdminEmail, section, filter]);
 
   useEffect(() => {
-    void loadRequests();
-  }, [loadRequests]);
+    void loadData();
+  }, [loadData]);
 
   const handleDecision = async (uid: string, decision: 'approved' | 'rejected') => {
     if (!user || !isAdminEmail) return;
@@ -79,19 +95,49 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
         if (filter === 'all') {
           return prev.map((r) =>
             r.uid === uid
-              ? { ...r, status: decision as VerificationStatus, rejectionReason: decision === 'rejected' ? reason : '' }
+              ? {
+                  ...r,
+                  status: decision as VerificationStatus,
+                  rejectionReason: decision === 'rejected' ? reason : '',
+                }
               : r
           );
         }
         return prev.filter((r) => r.uid !== uid);
       });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '';
-      if (msg.includes('permission')) {
-        onToast('تعذر الحفظ بسبب الصلاحيات. تأكد من نشر قواعد firestore.rules المحدّثة في Firebase Console.', 'info');
-      } else {
-        onToast('تعذر حفظ القرار الآن. حاول مرة أخرى.', 'info');
-      }
+    } catch {
+      onToast('تعذر حفظ القرار الآن. تأكد من الاتصال وحاول مرة أخرى.', 'info');
+    } finally {
+      setBusyUid(null);
+    }
+  };
+
+  const handleRoleDecision = async (
+    req: RoleChangeRequestRecord,
+    decision: 'approved' | 'rejected'
+  ) => {
+    if (!user || !isAdminEmail) return;
+    const note = (roleNoteDrafts[req.uid] ?? '').trim();
+    setBusyUid(req.uid);
+    try {
+      await reviewRoleChangeRequest(user, req, decision, note);
+      onToast(
+        decision === 'approved'
+          ? `تم تغيير فئة ${req.fullName} إلى ${getAccountTypeLabel(req.requestedType)}`
+          : 'تم رفض طلب تغيير الفئة'
+      );
+      setRoleRequests((prev) => {
+        if (filter === 'all') {
+          return prev.map((r) =>
+            r.uid === req.uid
+              ? { ...r, status: decision, adminNote: note }
+              : r
+          );
+        }
+        return prev.filter((r) => r.uid !== req.uid);
+      });
+    } catch {
+      onToast('تعذر حفظ القرار الآن. تأكد من الاتصال وحاول مرة أخرى.', 'info');
     } finally {
       setBusyUid(null);
     }
@@ -141,14 +187,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
             <span>صفحة الإدارة — مراجعة المستخدمين</span>
           </h1>
           <p className="text-xs text-slate-600">
-            راجع صور البطاقة الشخصية والفيش الجنائي للمستخدمين الجدد ثم اضغط موافقة أو رفض.
+            راجع صورة البطاقة الشخصية للمستخدمين الجدد أو طلبات تغيير الفئة ثم اضغط موافقة أو رفض.
           </p>
         </div>
 
         <button
           type="button"
           disabled={loading}
-          onClick={() => void loadRequests()}
+          onClick={() => void loadData()}
           className="min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -156,198 +202,287 @@ export const AdminPage: React.FC<AdminPageProps> = ({ user, onBack, onToast }) =
         </button>
       </section>
 
-      {/* Filter tabs */}
-      <>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {FILTER_LABELS.map((tab) => {
-              const active = filter === tab.id;
+      {/* Main section switcher */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+        <button
+          type="button"
+          onClick={() => setSection('users')}
+          className={`min-h-[42px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer ${
+            section === 'users'
+              ? 'bg-[#0284C7] text-white'
+              : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <ShieldCheck className="w-4 h-4" />
+          <span>مراجعة المستخدمين</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSection('role_changes')}
+          className={`min-h-[42px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer ${
+            section === 'role_changes'
+              ? 'bg-[#0284C7] text-white'
+              : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <UserCog className="w-4 h-4" />
+          <span>طلبات تغيير الفئة</span>
+        </button>
+      </div>
+
+      {/* Status filter tabs */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {FILTER_LABELS.map((tab) => {
+          const active = filter === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilter(tab.id)}
+              className={`min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                active
+                  ? 'bg-[#0B2545] text-white'
+                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {error && (
+        <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-2 text-xs text-amber-900">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span className="font-semibold">{error}</span>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+          جاري التحميل...
+        </div>
+      ) : section === 'users' ? (
+        requests.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <p className="font-display text-base font-bold text-[#0B2545]">
+              لا توجد طلبات في هذا القسم حالياً
+            </p>
+            <p className="text-xs text-slate-500">
+              سيظهر هنا كل مستخدم جديد يرفع صورة البطاقة الشخصية للمراجعة.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5">
+            {requests.map((req) => {
+              const idSrc = req.nationalIdUrl || req.nationalIdData;
+              const safeIdSrc = isSafeVerificationImageSrc(idSrc) ? idSrc : null;
+              const isBusy = busyUid === req.uid;
+
               return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id)}
-                  className={`min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'bg-[#0B2545] text-white'
-                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
-                  }`}
+                <article
+                  key={req.uid}
+                  className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4"
                 >
-                  {tab.label}
-                </button>
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="font-display text-lg font-bold text-[#0B2545]">
+                          {req.fullName}
+                        </h2>
+                        <span className="px-2.5 py-0.5 rounded-lg bg-sky-50 text-[#0284C7] text-xs font-semibold">
+                          {getAccountTypeLabel(req.accountType)}
+                        </span>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-lg text-xs font-semibold ${
+                            req.status === 'approved'
+                              ? 'bg-emerald-50 text-[#15803D]'
+                              : req.status === 'rejected'
+                              ? 'bg-rose-50 text-rose-700'
+                              : 'bg-amber-50 text-amber-800'
+                          }`}
+                        >
+                          {req.status === 'approved'
+                            ? 'مقبول'
+                            : req.status === 'rejected'
+                            ? 'مرفوض'
+                            : 'قيد المراجعة'}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600">
+                        <span dir="ltr" className="inline-block font-medium text-slate-700">
+                          {req.email || req.uid}
+                        </span>
+                        {req.city ? ` · المدينة: ${req.city}` : ''}
+                        {req.jobSpecialty && req.accountType === 'worker'
+                          ? ` · نوع الوظيفة: ${req.jobSpecialty}`
+                          : ''}
+                        {` · ${req.submittedAt}`}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Single National ID card preview */}
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2 max-w-xl">
+                    <p className="text-xs font-bold text-[#0B2545]">
+                      صورة البطاقة الشخصية ({req.nationalIdFileName})
+                    </p>
+                    {safeIdSrc ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewImage({
+                            title: `البطاقة الشخصية — ${req.fullName}`,
+                            src: safeIdSrc,
+                          })
+                        }
+                        className="w-full overflow-hidden rounded-lg border border-slate-200 bg-white cursor-pointer"
+                      >
+                        <img
+                          src={safeIdSrc}
+                          alt={`البطاقة الشخصية للمستخدم ${req.fullName}`}
+                          className="w-full h-48 object-contain bg-slate-100"
+                        />
+                      </button>
+                    ) : (
+                      <p className="text-xs text-slate-500 py-8 text-center">
+                        لم يتم رفع صورة البطاقة بعد
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Approve / Reject controls */}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100">
+                    <input
+                      type="text"
+                      value={reasonDrafts[req.uid] ?? req.rejectionReason ?? ''}
+                      onChange={(e) =>
+                        setReasonDrafts((prev) => ({ ...prev, [req.uid]: e.target.value }))
+                      }
+                      placeholder="سبب الرفض (اختياري — يظهر للمستخدم عند الرفض)"
+                      className="flex-1 min-h-[42px] px-3.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+                    />
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => void handleDecision(req.uid, 'approved')}
+                        className="min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>موافقة</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => void handleDecision(req.uid, 'rejected')}
+                        className="min-h-[42px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                      >
+                        <XCircle className="w-4 h-4" />
+                        <span>رفض</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
               );
             })}
           </div>
-
-          {error && (
-            <div className="rounded-xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-2 text-xs text-rose-800">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span className="font-semibold">{error}</span>
-            </div>
-          )}
-
-          {loading ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-              جاري تحميل طلبات التوثيق...
-            </div>
-          ) : requests.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
-              <p className="font-display text-base font-bold text-[#0B2545]">
-                لا توجد طلبات في هذا القسم حالياً
-              </p>
-              <p className="text-xs text-slate-500">
-                سيظهر هنا كل مستخدم جديد يرفع صورة البطاقة الشخصية والفيش الجنائي.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-5">
-              {requests.map((req) => {
-                const idSrc = req.nationalIdUrl || req.nationalIdData;
-                const fishSrc = req.criminalRecordUrl || req.criminalRecordData;
-                const safeIdSrc = isSafeVerificationImageSrc(idSrc) ? idSrc : null;
-                const safeFishSrc = isSafeVerificationImageSrc(fishSrc) ? fishSrc : null;
-                const needsFish = req.accountType === 'worker' || req.accountType === 'delivery';
-                const isBusy = busyUid === req.uid;
-
-                return (
-                  <article
-                    key={req.uid}
-                    className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4"
+        )
+      ) : roleRequests.length === 0 ? (
+        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+          <p className="font-display text-base font-bold text-[#0B2545]">
+            لا توجد طلبات تغيير فئة حالياً
+          </p>
+          <p className="text-xs text-slate-500">
+            عندما يرسل مستخدم طلب تغيير فئته لفريق الدعم سيظهر هنا للموافقة أو الرفض.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4">
+          {roleRequests.map((req) => {
+            const isBusy = busyUid === req.uid;
+            return (
+              <article
+                key={req.uid}
+                className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <h2 className="font-display text-lg font-bold text-[#0B2545]">{req.fullName}</h2>
+                    <p className="text-xs text-slate-600">
+                      <span dir="ltr" className="inline-block font-medium text-slate-700">
+                        {req.email || req.uid}
+                      </span>
+                      {` · ${req.submittedAt}`}
+                    </p>
+                  </div>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-lg text-xs font-semibold ${
+                      req.status === 'approved'
+                        ? 'bg-emerald-50 text-[#15803D]'
+                        : req.status === 'rejected'
+                        ? 'bg-rose-50 text-rose-700'
+                        : 'bg-amber-50 text-amber-800'
+                    }`}
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                      <div className="space-y-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h2 className="font-display text-lg font-bold text-[#0B2545]">
-                            {req.fullName}
-                          </h2>
-                          <span className="px-2.5 py-0.5 rounded-lg bg-sky-50 text-[#0284C7] text-xs font-semibold">
-                            {getAccountTypeLabel(req.accountType)}
-                          </span>
-                          <span
-                            className={`px-2.5 py-0.5 rounded-lg text-xs font-semibold ${
-                              req.status === 'approved'
-                                ? 'bg-emerald-50 text-[#15803D]'
-                                : req.status === 'rejected'
-                                ? 'bg-rose-50 text-rose-700'
-                                : 'bg-amber-50 text-amber-800'
-                            }`}
-                          >
-                            {req.status === 'approved'
-                              ? 'مقبول'
-                              : req.status === 'rejected'
-                              ? 'مرفوض'
-                              : 'قيد المراجعة'}
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-600">
-                          <span dir="ltr" className="inline-block font-medium text-slate-700">
-                            {req.email || req.uid}
-                          </span>
-                          {req.city ? ` · المدينة: ${req.city}` : ''}
-                          {req.jobSpecialty && req.accountType === 'worker'
-                            ? ` · نوع الوظيفة: ${req.jobSpecialty}`
-                            : ''}
-                          {` · ${req.submittedAt}`}
-                        </p>
-                      </div>
-                    </div>
+                    {req.status === 'approved'
+                      ? 'مقبول'
+                      : req.status === 'rejected'
+                      ? 'مرفوض'
+                      : 'قيد المراجعة'}
+                  </span>
+                </div>
 
-                    {/* Documents side by side */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-                        <p className="text-xs font-bold text-[#0B2545]">
-                          صورة البطاقة الشخصية ({req.nationalIdFileName})
-                        </p>
-                        {safeIdSrc ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setPreviewImage({
-                                title: `البطاقة الشخصية — ${req.fullName}`,
-                                src: safeIdSrc,
-                              })
-                            }
-                            className="w-full overflow-hidden rounded-lg border border-slate-200 bg-white cursor-pointer"
-                          >
-                            <img
-                              src={safeIdSrc}
-                              alt={`البطاقة الشخصية للمستخدم ${req.fullName}`}
-                              className="w-full h-44 object-contain bg-slate-100"
-                            />
-                          </button>
-                        ) : (
-                          <p className="text-xs text-rose-600 py-6 text-center">
-                            لا توجد صورة صالحة مرفقة
-                          </p>
-                        )}
-                      </div>
+                <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1.5">
+                  <p>
+                    التحويل المطلوب:{' '}
+                    <strong className="text-slate-900">{getAccountTypeLabel(req.currentType)}</strong>
+                    {' ← '}
+                    <strong className="text-[#0284C7]">{getAccountTypeLabel(req.requestedType)}</strong>
+                  </p>
+                  {req.reason && (
+                    <p>
+                      <strong className="text-slate-800">السبب:</strong> {req.reason}
+                    </p>
+                  )}
+                </div>
 
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-                        <p className="text-xs font-bold text-[#0B2545]">
-                          صورة الفيش الجنائي {needsFish ? '(إجباري)' : '(اختياري لهذا الدور)'}
-                        </p>
-                        {safeFishSrc ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setPreviewImage({
-                                title: `الفيش الجنائي — ${req.fullName}`,
-                                src: safeFishSrc,
-                              })
-                            }
-                            className="w-full overflow-hidden rounded-lg border border-slate-200 bg-white cursor-pointer"
-                          >
-                            <img
-                              src={safeFishSrc}
-                              alt={`الفيش الجنائي للمستخدم ${req.fullName}`}
-                              className="w-full h-44 object-contain bg-slate-100"
-                            />
-                          </button>
-                        ) : (
-                          <p className="text-xs text-slate-500 py-16 text-center">
-                            {needsFish ? 'لم يُرفق الفيش بعد' : 'غير مطلوب لهذا النوع من الحسابات'}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Approve / Reject controls */}
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100">
-                      <input
-                        type="text"
-                        value={reasonDrafts[req.uid] ?? req.rejectionReason ?? ''}
-                        onChange={(e) =>
-                          setReasonDrafts((prev) => ({ ...prev, [req.uid]: e.target.value }))
-                        }
-                        placeholder="سبب الرفض (اختياري — يظهر للمستخدم عند الرفض)"
-                        className="flex-1 min-h-[42px] px-3.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
-                      />
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          type="button"
-                          disabled={isBusy}
-                          onClick={() => void handleDecision(req.uid, 'approved')}
-                          className="min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-                        >
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>موافقة</span>
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isBusy}
-                          onClick={() => void handleDecision(req.uid, 'rejected')}
-                          className="min-h-[42px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-                        >
-                          <XCircle className="w-4 h-4" />
-                          <span>رفض</span>
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-      </>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+                  <input
+                    type="text"
+                    value={roleNoteDrafts[req.uid] ?? req.adminNote ?? ''}
+                    onChange={(e) =>
+                      setRoleNoteDrafts((prev) => ({ ...prev, [req.uid]: e.target.value }))
+                    }
+                    placeholder="ملاحظة لفريق الدعم / المستخدم (اختياري)"
+                    className="flex-1 min-h-[42px] px-3.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+                  />
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => void handleRoleDecision(req, 'approved')}
+                      className="min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>موافقة وتغيير الفئة</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => void handleRoleDecision(req, 'rejected')}
+                      className="min-h-[42px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    >
+                      <XCircle className="w-4 h-4" />
+                      <span>رفض</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
 
       {/* Lightbox modal for full-size document review */}
       {previewImage && (

@@ -4,14 +4,14 @@ import {
   Bike,
   Bookmark,
   Briefcase,
-  CheckCircle2,
-  Heart,
   MapPin,
   Search,
   ShoppingBag,
   Star,
 } from 'lucide-react';
+import { PostCard } from '../components/PostCard';
 import { SafeImage } from '../components/SafeImage';
+import { SellerPostComposer, type PostSubmitPayload } from '../components/SellerPostComposer';
 import { HERO_TOR_SINAI_IMAGE } from '../data/constants';
 import { formatEgp } from '../lib/format';
 import type {
@@ -32,10 +32,14 @@ interface HomePageProps {
   favoriteJobIds: string[];
   likedPostIds: string[];
   isSignedIn: boolean;
+  isSeller: boolean;
+  userPhotoUrl?: string | null;
+  userName?: string;
+  userPhone?: string;
   postsHasMore: boolean;
   postsLoadingMore: boolean;
   onLoadMorePosts: () => void;
-  onCreatePost: (content: string) => Promise<boolean>;
+  onCreatePost: (payload: PostSubmitPayload) => Promise<boolean>;
   onToggleLikePost: (postId: string) => void;
   onToggleFavoriteJob: (jobId: string) => void;
   onAddToCart: (productId: string) => void;
@@ -50,7 +54,7 @@ interface HomePageProps {
   ) => void;
 }
 
-type FeedFilter = 'all' | 'jobs' | 'market' | 'delivery' | 'posts';
+type FeedFilter = 'all' | 'jobs' | 'market' | 'delivery' | 'posts' | 'seller_posts';
 
 export const HomePage: React.FC<HomePageProps> = ({
   posts,
@@ -61,6 +65,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   favoriteJobIds,
   likedPostIds,
   isSignedIn,
+  isSeller,
+  userPhotoUrl,
+  userName,
+  userPhone,
   postsHasMore,
   postsLoadingMore,
   onLoadMorePosts,
@@ -72,23 +80,18 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [searchInput, setSearchInput] = useState('');
   const [feedFilter, setFeedFilter] = useState<FeedFilter>('all');
-  const [postDraft, setPostDraft] = useState('');
-  const [postSubmitting, setPostSubmitting] = useState(false);
 
   const likedSet = useMemo(() => new Set(likedPostIds), [likedPostIds]);
   const favJobSet = useMemo(() => new Set(favoriteJobIds), [favoriteJobIds]);
-
-  const handlePostSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!postDraft.trim()) return;
-    setPostSubmitting(true);
-    try {
-      const ok = await onCreatePost(postDraft.trim());
-      if (ok) setPostDraft('');
-    } finally {
-      setPostSubmitting(false);
-    }
-  };
+  const visiblePosts = useMemo(
+    () =>
+      feedFilter === 'seller_posts'
+        ? posts.filter(
+            (p) => p.postType === 'seller' || Boolean(p.priceEgp) || Boolean(p.contactPhone)
+          )
+        : posts,
+    [posts, feedFilter]
+  );
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -178,7 +181,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               سوق فرصة
             </h2>
             <p className="mt-1 text-xs text-slate-600">
-              <span className="tabular-nums font-semibold text-[#0B2545]">{products.length}</span> منتج · دفع عند الاستلام
+              <span className="tabular-nums font-semibold text-[#0B2545]">{products.length}</span> منتج متاح في السوق
             </p>
           </div>
         </button>
@@ -212,6 +215,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               { id: 'jobs' as const, label: 'أحدث الوظائف' },
               { id: 'market' as const, label: 'أحدث المنتجات' },
               { id: 'delivery' as const, label: 'خدمات التوصيل' },
+              { id: 'seller_posts' as const, label: 'منشورات البائعين' },
               { id: 'posts' as const, label: 'منشورات المجتمع' },
             ].map((item) => (
               <button
@@ -371,7 +375,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <article key={del.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-slate-500">
-                      {del.city} · {del.postedAt} · {del.paymentMethod}
+                      {del.city} · {del.postedAt}
                     </span>
                     <span className="text-xs font-semibold text-[#15803D] tabular-nums">
                       السعر المقترح: {formatEgp(del.suggestedPriceEgp)}
@@ -407,103 +411,34 @@ export const HomePage: React.FC<HomePageProps> = ({
             </section>
           )}
 
-          {/* Social Posts Feed */}
-          {(feedFilter === 'all' || feedFilter === 'posts') && (
+          {/* Social & Seller Posts Feed */}
+          {(feedFilter === 'all' || feedFilter === 'posts' || feedFilter === 'seller_posts') && (
             <section className="space-y-4">
-              <h2 className="font-display text-lg font-bold text-[#0B2545] px-1">منشورات وإعلانات المجتمع</h2>
+              <h2 className="font-display text-lg font-bold text-[#0B2545] px-1">
+                {feedFilter === 'seller_posts' ? 'منشورات وإعلانات البائعين' : 'منشورات وإعلانات المجتمع'}
+              </h2>
 
-              <form
-                onSubmit={(e) => void handlePostSubmit(e)}
-                className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"
-              >
-                <label htmlFor="community-post-input" className="sr-only">
-                  اكتب منشوراً جديداً
-                </label>
-                <textarea
-                  id="community-post-input"
-                  rows={2}
-                  value={postDraft}
-                  onChange={(e) => setPostDraft(e.target.value)}
-                  maxLength={1500}
-                  placeholder={
-                    isSignedIn
-                      ? 'شارك خبراً أو إعلاناً أو عرضاً مع مجتمع فرصة...'
-                      : 'سجّل الدخول بالإيميل لنشر منشور في مجتمع فرصة...'
-                  }
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
-                />
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-slate-500">
-                    يُحفظ المنشور مباشرة في Cloud Firestore
-                  </span>
-                  <button
-                    type="submit"
-                    disabled={postSubmitting || (isSignedIn && postDraft.trim().length < 5)}
-                    onClick={(e) => {
-                      if (!isSignedIn) {
-                        e.preventDefault();
-                        onNavigate('account');
-                      }
-                    }}
-                    className="min-h-[38px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
-                  >
-                    {isSignedIn ? (postSubmitting ? 'جاري النشر...' : 'نشر المنشور') : 'تسجيل الدخول للنشر'}
-                  </button>
-                </div>
-              </form>
+              <SellerPostComposer
+                isSignedIn={isSignedIn}
+                isSeller={isSeller}
+                userPhotoUrl={userPhotoUrl}
+                userName={userName}
+                defaultPhone={userPhone}
+                onSubmitPost={onCreatePost}
+                onRequireSignIn={() => onNavigate('account')}
+              />
 
-              {posts.length > 0 ? (
+              {visiblePosts.length > 0 ? (
                 <>
-                  {posts.map((post) => {
-                    const isLiked = likedSet.has(post.id);
-                    return (
-                      <article key={post.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-                        <div className="p-5 space-y-3">
-                          <div className="flex items-center justify-between gap-3">
-                            <div>
-                              <div className="flex items-center gap-1.5">
-                                <span className="font-display text-sm font-bold text-[#0B2545]">
-                                  {post.authorName}
-                                </span>
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
-                              </div>
-                              <p className="text-xs text-slate-500">
-                                {post.authorRole} · {post.location} · {post.postedAt}
-                              </p>
-                            </div>
-                          </div>
-                          <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{post.content}</p>
-                        </div>
-
-                        <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                          <div className="flex items-center gap-4">
-                            <button
-                              type="button"
-                              onClick={() => onToggleLikePost(post.id)}
-                              className={`min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-                                isLiked ? 'text-rose-600' : 'text-slate-600 hover:text-rose-600'
-                              }`}
-                            >
-                              <Heart className={`w-4 h-4 ${isLiked ? 'fill-rose-600' : ''}`} />
-                              <span className="tabular-nums">{post.likes}</span>
-                            </button>
-                            <span className="text-xs text-slate-500 tabular-nums">
-                              {post.comments} تعليق
-                            </span>
-                          </div>
-                          {post.linkedTab && (
-                            <button
-                              type="button"
-                              onClick={() => onNavigate(post.linkedTab!)}
-                              className="text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer"
-                            >
-                              {post.linkedLabel}
-                            </button>
-                          )}
-                        </div>
-                      </article>
-                    );
-                  })}
+                  {visiblePosts.map((post) => (
+                    <PostCard
+                      key={post.id}
+                      post={post}
+                      isLiked={likedSet.has(post.id)}
+                      onToggleLike={onToggleLikePost}
+                      onNavigate={(tab) => onNavigate(tab)}
+                    />
+                  ))}
 
                   {postsHasMore && (
                     <div className="flex justify-center pt-2">
@@ -520,7 +455,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </>
               ) : (
                 <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600">
-                  لا توجد منشورات بعد. شارك أول منشور في مجتمع فرصة!
+                  {feedFilter === 'seller_posts'
+                    ? 'لا توجد منشورات بائعين بعد. يمكن لأي بائع نشر منتج بصورة أو فيديو مع السعر ورقم التواصل.'
+                    : 'لا توجد منشورات بعد. شارك أول منشور في مجتمع فرصة!'}
                 </div>
               )}
             </section>

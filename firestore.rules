@@ -56,6 +56,13 @@ service cloud.firestore {
         roles.hasOnly(['job_seeker', 'employer', 'seller', 'buyer', 'courier']);
     }
 
+    function isValidPhotoSrc(val, maxDataLen) {
+      return val is string && (
+        (val.size() > 8 && val.size() <= 600 && val.matches('^https://.+')) ||
+        (val.size() > 30 && val.size() <= maxDataLen && val.matches('^data:image/(jpeg|png|webp);base64,.+'))
+      );
+    }
+
     function isValidUserPublic(data) {
       return data.uid is string &&
         isValidId(data.uid) &&
@@ -67,7 +74,7 @@ service cloud.firestore {
         (!('verificationStatus' in data) || data.verificationStatus in ['pending', 'approved', 'rejected']) &&
         (!('verificationNote' in data) || isValidString(data.verificationNote, 0, 500)) &&
         (!('hasNationalId' in data) || data.hasNationalId is bool) &&
-        (!('hasCriminalRecord' in data) || data.hasCriminalRecord is bool) &&
+        (!('photoUrl' in data) || isValidPhotoSrc(data.photoUrl, 120000)) &&
         isValidRolesList(data.roles) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -102,16 +109,25 @@ service cloud.firestore {
           ('nationalIdUrl' in data && isValidVerificationImageRef(data.nationalIdUrl)) ||
           ('nationalIdData' in data && isValidVerificationImageData(data.nationalIdData))
         ) &&
-        (!('criminalRecordFileName' in data) || isValidString(data.criminalRecordFileName, 0, 150)) &&
-        (!('criminalRecordUrl' in data) || isValidVerificationImageRef(data.criminalRecordUrl)) &&
-        (!('criminalRecordData' in data) || isValidVerificationImageData(data.criminalRecordData)) &&
-        (
-          !(data.accountType in ['worker', 'delivery']) ||
-          ('criminalRecordUrl' in data && isValidVerificationImageRef(data.criminalRecordUrl)) ||
-          ('criminalRecordData' in data && isValidVerificationImageData(data.criminalRecordData))
-        ) &&
         data.status in ['pending', 'approved', 'rejected'] &&
         (!('rejectionReason' in data) || isValidString(data.rejectionReason, 0, 500)) &&
+        (!('reviewedBy' in data) || isValidId(data.reviewedBy)) &&
+        (!('reviewedAt' in data) || data.reviewedAt is timestamp) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRoleChangeRequest(data) {
+      return data.uid is string &&
+        isValidId(data.uid) &&
+        isValidString(data.fullName, 2, 120) &&
+        (!('email' in data) || isValidString(data.email, 0, 150)) &&
+        data.currentType in ['worker', 'employer', 'seller', 'buyer', 'delivery'] &&
+        data.requestedType in ['worker', 'employer', 'seller', 'buyer', 'delivery'] &&
+        data.requestedType != data.currentType &&
+        (!('reason' in data) || isValidString(data.reason, 0, 500)) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        (!('adminNote' in data) || isValidString(data.adminNote, 0, 500)) &&
         (!('reviewedBy' in data) || isValidId(data.reviewedBy)) &&
         (!('reviewedAt' in data) || data.reviewedAt is timestamp) &&
         data.createdAt is timestamp &&
@@ -245,9 +261,15 @@ service cloud.firestore {
       return data.authorId is string &&
         isValidId(data.authorId) &&
         isValidString(data.authorName, 2, 120) &&
+        (!('authorAvatar' in data) || isValidPhotoSrc(data.authorAvatar, 120000)) &&
         isValidString(data.authorRole, 2, 80) &&
         isValidString(data.location, 2, 120) &&
         isValidString(data.content, 5, 1500) &&
+        (!('postType' in data) || data.postType in ['general', 'seller']) &&
+        (!('mediaType' in data) || data.mediaType in ['image', 'video']) &&
+        (!('mediaUrl' in data) || isValidPhotoSrc(data.mediaUrl, 310000)) &&
+        (!('priceEgp' in data) || (data.priceEgp is number && data.priceEgp > 0)) &&
+        (!('contactPhone' in data) || isValidString(data.contactPhone, 0, 25)) &&
         data.likesCount is number &&
         data.likesCount >= 0 &&
         data.commentsCount is number &&
@@ -319,7 +341,6 @@ service cloud.firestore {
         isValidString(data.plateNumber, 2, 40) &&
         data.available is bool &&
         data.licenseVerified is bool &&
-        data.criminalRecordVerified is bool &&
         data.updatedAt is timestamp;
     }
 
@@ -328,7 +349,6 @@ service cloud.firestore {
         isValidId(data.ownerId) &&
         isValidEgyptPhone(data.phone) &&
         (!('licenseRefName' in data) || isValidString(data.licenseRefName, 0, 200)) &&
-        (!('criminalRecordRefName' in data) || isValidString(data.criminalRecordRefName, 0, 200)) &&
         data.reviewStatus in ['pending', 'approved', 'rejected'] &&
         data.updatedAt is timestamp;
     }
@@ -358,6 +378,7 @@ service cloud.firestore {
     // ---- Users (Public Display Profile) ----
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
       allow create: if isValidId(userId) &&
         isVerifiedUser() &&
         isOwner(userId) &&
@@ -365,7 +386,7 @@ service cloud.firestore {
         incoming().uid == request.auth.uid &&
         (!('verificationStatus' in incoming()) || incoming().verificationStatus == 'pending') &&
         incoming().keys().hasAll(['uid', 'displayName', 'roles', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['uid', 'displayName', 'city', 'governorate', 'roles', 'accountType', 'jobSpecialty', 'verificationStatus', 'hasNationalId', 'hasCriminalRecord', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'displayName', 'city', 'governorate', 'roles', 'accountType', 'jobSpecialty', 'verificationStatus', 'hasNationalId', 'photoUrl', 'createdAt', 'updatedAt']) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(userId) &&
@@ -379,7 +400,7 @@ service cloud.firestore {
           (
             isOwner(userId) &&
             (!('verificationStatus' in incoming()) || incoming().verificationStatus == existing().verificationStatus || incoming().verificationStatus == 'pending') &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'city', 'governorate', 'roles', 'accountType', 'jobSpecialty', 'hasNationalId', 'hasCriminalRecord', 'verificationStatus', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'city', 'governorate', 'jobSpecialty', 'hasNationalId', 'photoUrl', 'verificationStatus', 'updatedAt'])
           )
         );
       allow delete: if isValidId(userId) && isAdmin();
@@ -592,7 +613,7 @@ service cloud.firestore {
         incoming().commentsCount == 0 &&
         incoming().status == 'active' &&
         incoming().keys().hasAll(['authorId', 'authorName', 'authorRole', 'location', 'content', 'likesCount', 'commentsCount', 'status', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['authorId', 'authorName', 'authorRole', 'location', 'content', 'likesCount', 'commentsCount', 'linkedTab', 'linkedLabel', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['authorId', 'authorName', 'authorAvatar', 'authorRole', 'location', 'content', 'postType', 'mediaType', 'mediaUrl', 'priceEgp', 'contactPhone', 'likesCount', 'commentsCount', 'linkedTab', 'linkedLabel', 'status', 'createdAt', 'updatedAt']) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(postId) &&
@@ -606,7 +627,7 @@ service cloud.firestore {
           (
             existing().status == 'active' &&
             existing().authorId == request.auth.uid &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['content', 'location', 'status', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly(['content', 'location', 'authorAvatar', 'priceEgp', 'contactPhone', 'status', 'updatedAt'])
           ) ||
           (
             existing().status == 'active' &&
@@ -750,9 +771,8 @@ service cloud.firestore {
         incoming().rating == 0 &&
         incoming().completedTrips == 0 &&
         incoming().licenseVerified == false &&
-        incoming().criminalRecordVerified == false &&
-        incoming().keys().hasAll(['ownerId', 'name', 'city', 'rating', 'completedTrips', 'motorcycleModel', 'motorcycleColor', 'plateNumber', 'available', 'licenseVerified', 'criminalRecordVerified', 'updatedAt']) &&
-        incoming().keys().hasOnly(['ownerId', 'name', 'city', 'rating', 'completedTrips', 'motorcycleModel', 'motorcycleColor', 'plateNumber', 'available', 'licenseVerified', 'criminalRecordVerified', 'updatedAt']) &&
+        incoming().keys().hasAll(['ownerId', 'name', 'city', 'rating', 'completedTrips', 'motorcycleModel', 'motorcycleColor', 'plateNumber', 'available', 'licenseVerified', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'name', 'city', 'rating', 'completedTrips', 'motorcycleModel', 'motorcycleColor', 'plateNumber', 'available', 'licenseVerified', 'updatedAt']) &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(courierId) &&
         isVerifiedUser() &&
@@ -764,13 +784,12 @@ service cloud.firestore {
           (
             isOwner(courierId) &&
             incoming().licenseVerified == existing().licenseVerified &&
-            incoming().criminalRecordVerified == existing().criminalRecordVerified &&
             incoming().diff(existing()).affectedKeys().hasOnly(['name', 'city', 'motorcycleModel', 'motorcycleColor', 'plateNumber', 'available', 'updatedAt'])
           )
         );
       allow delete: if isValidId(courierId) && isAdmin();
 
-      // Strictly private phone, license, and criminal record metadata
+      // Strictly private phone and license metadata
       match /private/{docId} {
         allow get: if isValidId(courierId) && isValidId(docId) && (isOwner(courierId) || isAdmin());
         allow list: if isOwner(courierId) || isAdmin();
@@ -781,7 +800,7 @@ service cloud.firestore {
           incoming().ownerId == request.auth.uid &&
           incoming().reviewStatus == 'pending' &&
           incoming().keys().hasAll(['ownerId', 'phone', 'reviewStatus', 'updatedAt']) &&
-          incoming().keys().hasOnly(['ownerId', 'phone', 'licenseRefName', 'criminalRecordRefName', 'reviewStatus', 'updatedAt']) &&
+          incoming().keys().hasOnly(['ownerId', 'phone', 'licenseRefName', 'reviewStatus', 'updatedAt']) &&
           incoming().updatedAt == request.time;
         allow update: if isValidId(courierId) && isValidId(docId) &&
           isVerifiedUser() &&
@@ -793,7 +812,7 @@ service cloud.firestore {
             (
               isOwner(courierId) &&
               incoming().reviewStatus == 'pending' &&
-              incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'licenseRefName', 'criminalRecordRefName', 'reviewStatus', 'updatedAt'])
+              incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'licenseRefName', 'reviewStatus', 'updatedAt'])
             )
           );
         allow delete: if isValidId(courierId) && isValidId(docId) && isAdmin();
@@ -826,7 +845,7 @@ service cloud.firestore {
       allow delete: if isValidId(notificationId) && (isOwner(existing().userId) || isAdmin());
     }
 
-    // ---- Verification Requests (National ID & Criminal Record / Fish — Owner & Admin ONLY) ----
+    // ---- Verification Requests (National ID — Owner & Admin ONLY) ----
     match /verificationRequests/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
@@ -839,7 +858,7 @@ service cloud.firestore {
         !('reviewedBy' in incoming()) &&
         !('reviewedAt' in incoming()) &&
         incoming().keys().hasAll(['uid', 'fullName', 'accountType', 'nationalIdFileName', 'status', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['uid', 'fullName', 'email', 'accountType', 'city', 'jobSpecialty', 'nationalIdFileName', 'nationalIdUrl', 'nationalIdData', 'criminalRecordFileName', 'criminalRecordUrl', 'criminalRecordData', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'fullName', 'email', 'accountType', 'city', 'jobSpecialty', 'nationalIdFileName', 'nationalIdUrl', 'nationalIdData', 'status', 'createdAt', 'updatedAt']) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(userId) &&
@@ -858,7 +877,45 @@ service cloud.firestore {
           (
             isOwner(userId) &&
             incoming().status == 'pending' &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'accountType', 'city', 'jobSpecialty', 'nationalIdFileName', 'nationalIdUrl', 'nationalIdData', 'criminalRecordFileName', 'criminalRecordUrl', 'criminalRecordData', 'status', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'city', 'jobSpecialty', 'nationalIdFileName', 'nationalIdUrl', 'nationalIdData', 'status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // ---- Role Change Support Requests (Owner submits, Admin approves/rejects) ----
+    match /roleChangeRequests/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidRoleChangeRequest(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        !('reviewedBy' in incoming()) &&
+        !('reviewedAt' in incoming()) &&
+        incoming().keys().hasAll(['uid', 'fullName', 'currentType', 'requestedType', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'fullName', 'email', 'currentType', 'requestedType', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isValidRoleChangeRequest(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().reviewedBy == request.auth.uid &&
+            incoming().status in ['approved', 'rejected'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'reviewedBy', 'reviewedAt', 'updatedAt'])
+          ) ||
+          (
+            isOwner(userId) &&
+            incoming().status == 'pending' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'currentType', 'requestedType', 'reason', 'status', 'updatedAt'])
           )
         );
       allow delete: if isValidId(userId) && isAdmin();

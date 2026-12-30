@@ -1,15 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
   Bell,
+  Camera,
   Cloud,
   CloudOff,
   FileImage,
   KeyRound,
+  Lock,
   LogIn,
   LogOut,
   Mail,
+  MessageSquarePlus,
   RefreshCw,
   RotateCcw,
   Shield,
@@ -20,12 +23,12 @@ import {
   UserPlus,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import { UserAvatar } from '../components/UserAvatar';
 import type { AccountType } from '../contexts/AuthContext';
 import {
   ACCOUNT_TYPE_OPTIONS,
   ADMIN_EMAIL,
   getAccountTypeLabel,
-  requiresCriminalRecord,
   roleToAccountType,
   SOUTH_SINAI_CITY_OPTIONS,
   WORKER_JOB_TYPES,
@@ -39,12 +42,13 @@ import type {
   AppTab,
   JobApplication,
   MarketOrder,
+  RoleChangeRequestRecord,
   SingleAccountType,
   UserRole,
   VerificationStatus,
 } from '../types/forsa';
 
-type AuthScreenMode = 'closed' | 'login' | 'signup' | 'reset';
+type AuthScreenMode = 'closed' | 'choose_role' | 'login' | 'signup' | 'reset';
 
 export interface SignUpPayload {
   name: string;
@@ -54,17 +58,24 @@ export interface SignUpPayload {
   city: string;
   jobSpecialty: string;
   nationalIdDoc: ProcessedVerificationDoc;
-  criminalRecordDoc: ProcessedVerificationDoc | null;
 }
 
 interface AccountPageProps {
   userName: string;
   user: User | null;
+  userPhotoUrl?: string | null;
+  avatarUploading?: boolean;
+  onUploadAvatar?: (file: File) => void;
   authLoading: boolean;
   authError: string | null;
   accountType: AccountType | null;
   verificationStatus: VerificationStatus | null;
   verificationNote: string | null;
+  myRoleChangeRequest: RoleChangeRequestRecord | null;
+  onRequestRoleChange: (
+    requestedType: SingleAccountType,
+    reason: string
+  ) => Promise<boolean>;
   cloudConnected: boolean | null;
   cloudSyncing: boolean;
   cloudSyncedStats: {
@@ -78,8 +89,7 @@ interface AccountPageProps {
     accountType: SingleAccountType,
     city: string,
     jobSpecialty: string,
-    nationalIdDoc: ProcessedVerificationDoc,
-    criminalRecordDoc: ProcessedVerificationDoc | null
+    nationalIdDoc: ProcessedVerificationDoc
   ) => Promise<boolean>;
   onResetPassword: (email: string) => Promise<boolean>;
   onSignOut: () => void;
@@ -91,8 +101,6 @@ interface AccountPageProps {
   favoriteJobsCount: number;
   orders: MarketOrder[];
   applications: JobApplication[];
-  onToggleRole: (role: UserRole) => void;
-  onSelectSingleRole: (type: SingleAccountType) => void;
   onOpenAdminPage: () => void;
   onMarkAllRead: () => void;
   onMarkRead: (notifId: string) => void;
@@ -106,11 +114,16 @@ interface AccountPageProps {
 export const AccountPage: React.FC<AccountPageProps> = ({
   userName,
   user,
+  userPhotoUrl,
+  avatarUploading = false,
+  onUploadAvatar,
   authLoading,
   authError,
   accountType,
   verificationStatus,
   verificationNote,
+  myRoleChangeRequest,
+  onRequestRoleChange,
   cloudConnected,
   cloudSyncing,
   cloudSyncedStats,
@@ -127,7 +140,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   favoriteJobsCount,
   orders,
   applications,
-  onSelectSingleRole,
   onOpenAdminPage,
   onMarkAllRead,
   onMarkRead,
@@ -142,23 +154,37 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   const [signupCity, setSignupCity] = useState<string>(SOUTH_SINAI_CITY_OPTIONS[0].value);
   const [signupJobSpecialty, setSignupJobSpecialty] = useState<string>(WORKER_JOB_TYPES[0]);
   const [nationalIdDoc, setNationalIdDoc] = useState<ProcessedVerificationDoc | null>(null);
-  const [criminalRecordDoc, setCriminalRecordDoc] = useState<ProcessedVerificationDoc | null>(null);
   const [docProcessing, setDocProcessing] = useState(false);
   const [localFormError, setLocalFormError] = useState('');
   const [resetSent, setResetSent] = useState(false);
   const [showResubmitDocs, setShowResubmitDocs] = useState(false);
   const [resubmitIdDoc, setResubmitIdDoc] = useState<ProcessedVerificationDoc | null>(null);
-  const [resubmitFishDoc, setResubmitFishDoc] = useState<ProcessedVerificationDoc | null>(null);
   const [resubmitError, setResubmitError] = useState('');
   const [resubmitting, setResubmitting] = useState(false);
+  const [showRoleRequestForm, setShowRoleRequestForm] = useState(false);
+  const [requestedRoleType, setRequestedRoleType] = useState<SingleAccountType>('employer');
+  const [roleRequestReason, setRoleRequestReason] = useState('');
+  const [roleRequestSubmitting, setRoleRequestSubmitting] = useState(false);
+  const [roleRequestError, setRoleRequestError] = useState('');
+  const avatarInputRef = useRef<HTMLInputElement | null>(null);
+
+  const openAvatarPicker = () => {
+    if (avatarUploading) return;
+    avatarInputRef.current?.click();
+  };
 
   const isAdminUser = Boolean(user?.email && user.email.toLowerCase() === ADMIN_EMAIL);
   const currentSingleType: SingleAccountType =
     accountType && accountType !== 'client'
       ? accountType
       : roleToAccountType(activeRoles[0]);
-  const needsFishForSignup = requiresCriminalRecord(selectedType);
-  const needsFishForResubmit = requiresCriminalRecord(currentSingleType);
+
+  useEffect(() => {
+    const otherOption = ACCOUNT_TYPE_OPTIONS.find((opt) => opt.value !== currentSingleType);
+    if (otherOption && requestedRoleType === currentSingleType) {
+      setRequestedRoleType(otherOption.value);
+    }
+  }, [currentSingleType, requestedRoleType]);
 
   useEffect(() => {
     if (user) {
@@ -212,10 +238,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       setLocalFormError('صورة البطاقة الشخصية إجبارية — لا يمكن إنشاء الحساب بدونها.');
       return;
     }
-    if (needsFishForSignup && !criminalRecordDoc) {
-      setLocalFormError('صورة الفيش الجنائي إجبارية للعامل ومندوب التوصيل.');
-      return;
-    }
     await onSignUpEmail({
       name: nameInput.trim(),
       email: emailInput.trim(),
@@ -224,7 +246,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       city: signupCity,
       jobSpecialty: signupJobSpecialty,
       nationalIdDoc,
-      criminalRecordDoc: needsFishForSignup ? criminalRecordDoc : null,
     });
   };
 
@@ -235,26 +256,39 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       setResubmitError('يرجى رفع صورة البطاقة الشخصية.');
       return;
     }
-    if (needsFishForResubmit && !resubmitFishDoc) {
-      setResubmitError('صورة الفيش الجنائي مطلوبة لحساب العامل أو مندوب التوصيل.');
-      return;
-    }
     setResubmitting(true);
     try {
       const ok = await onResubmitDocs(
         currentSingleType,
         signupCity,
         signupJobSpecialty,
-        resubmitIdDoc,
-        needsFishForResubmit ? resubmitFishDoc : null
+        resubmitIdDoc
       );
       if (ok) {
         setShowResubmitDocs(false);
         setResubmitIdDoc(null);
-        setResubmitFishDoc(null);
       }
     } finally {
       setResubmitting(false);
+    }
+  };
+
+  const handleRoleChangeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setRoleRequestError('');
+    if (requestedRoleType === currentSingleType) {
+      setRoleRequestError('يرجى اختيار فئة مختلفة عن فئتك الحالية.');
+      return;
+    }
+    setRoleRequestSubmitting(true);
+    try {
+      const ok = await onRequestRoleChange(requestedRoleType, roleRequestReason.trim());
+      if (ok) {
+        setShowRoleRequestForm(false);
+        setRoleRequestReason('');
+      }
+    } finally {
+      setRoleRequestSubmitting(false);
     }
   };
 
@@ -293,21 +327,90 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </div>
             <div>
               <h1 className="font-display text-xl font-extrabold text-[#0B2545]">
-                {authMode === 'signup'
-                  ? 'إنشاء حساب جديد'
+                {authMode === 'choose_role'
+                  ? 'اختر فئة حسابك أولاً'
+                  : authMode === 'signup'
+                  ? 'إكمال إنشاء الحساب'
                   : authMode === 'reset'
                   ? 'نسيت كلمة السر'
                   : 'تسجيل الدخول'}
               </h1>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                {authMode === 'signup'
-                  ? 'أنشئ حسابك الجديد بالإيميل وكلمة السر وحدد نوع الحساب.'
+                {authMode === 'choose_role'
+                  ? 'حدد الفئة التي ستسجل بها الآن — بعد التسجيل لا يمكن تغيير الفئة إلا عبر طلب لفريق الدعم.'
+                  : authMode === 'signup'
+                  ? `التسجيل كـ «${getAccountTypeLabel(selectedType)}» بالإيميل وكلمة السر وصورة البطاقة الشخصية فقط.`
                   : authMode === 'reset'
                   ? 'أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة السر.'
                   : 'أدخل بريدك الإلكتروني وكلمة السر للدخول إلى حسابك.'}
               </p>
             </div>
           </div>
+
+          {authMode === 'choose_role' && (
+            <div className="space-y-4">
+              <div className="space-y-2.5" role="radiogroup" aria-label="اختر فئة الحساب قبل التسجيل">
+                {ACCOUNT_TYPE_OPTIONS.map((opt) => {
+                  const checked = selectedType === opt.value;
+                  return (
+                    <label
+                      key={opt.value}
+                      className={`flex items-start gap-3 p-3.5 rounded-xl border transition-colors cursor-pointer ${
+                        checked
+                          ? 'border-[#0EA5E9] bg-sky-50/70'
+                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="pre-signup-account-type"
+                        value={opt.value}
+                        checked={checked}
+                        onChange={() => {
+                          setSelectedType(opt.value);
+                          setLocalFormError('');
+                        }}
+                        className="mt-1 w-4 h-4 accent-[#0284C7] shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-bold text-[#0B2545]">{opt.title}</span>
+                          <span className="text-[11px] font-semibold text-slate-500">
+                            {opt.englishLabel}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 mt-0.5">{opt.summary}</p>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
+
+              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 leading-relaxed">
+                <strong>تنبيه:</strong> اختر فئتك بدقة قبل المتابعة، لأن الفئة تثبت بعد إنشاء الحساب ولا يمكن تغييرها إلا عبر طلب لفريق الدعم. الورق المطلوب للتسجيل هو <strong>صورة البطاقة الشخصية فقط</strong>.
+              </div>
+
+              <button
+                type="button"
+                onClick={() => openMode('signup')}
+                className="w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>متابعة التسجيل كـ «{getAccountTypeLabel(selectedType)}»</span>
+              </button>
+
+              <p className="text-center text-xs text-slate-600">
+                لديك حساب بالفعل؟{' '}
+                <button
+                  type="button"
+                  onClick={() => openMode('login')}
+                  className="font-bold text-[#0284C7] hover:underline cursor-pointer"
+                >
+                  تسجيل الدخول
+                </button>
+              </p>
+            </div>
+          )}
 
           {authMode === 'login' && (
             <form onSubmit={handleLoginSubmit} className="space-y-4">
@@ -370,7 +473,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => openMode('signup')}
+                  onClick={() => openMode('choose_role')}
                   className="font-semibold text-[#15803D] hover:underline cursor-pointer"
                 >
                   إنشاء حساب جديد
@@ -441,51 +544,21 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 />
               </div>
 
-              <div>
-                <span className="block text-xs font-semibold text-slate-700 mb-2">
-                  نوع الحساب (اختر نوعاً واحداً فقط) <span className="text-red-600">*</span>
-                </span>
-                <div className="space-y-2" role="radiogroup" aria-label="نوع الحساب">
-                  {ACCOUNT_TYPE_OPTIONS.map((opt) => {
-                    const checked = selectedType === opt.value;
-                    return (
-                      <label
-                        key={opt.value}
-                        className={`flex items-start gap-3 p-3 rounded-xl border transition-colors cursor-pointer ${
-                          checked
-                            ? 'border-[#0EA5E9] bg-sky-50/70'
-                            : 'border-slate-200 bg-white hover:bg-slate-50'
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="signup-account-type"
-                          value={opt.value}
-                          checked={checked}
-                          onChange={() => {
-                            setSelectedType(opt.value);
-                            setLocalFormError('');
-                          }}
-                          className="mt-1 w-4 h-4 accent-[#0284C7] shrink-0"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-bold text-[#0B2545]">{opt.title}</span>
-                            <span className="text-[11px] font-semibold text-slate-500">
-                              {opt.englishLabel}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-600 mt-0.5">{opt.summary}</p>
-                          {opt.requiresFish && (
-                            <p className="text-[11px] font-semibold text-[#15803D] mt-0.5">
-                              يتطلب رفع صورة الفيش الجنائي
-                            </p>
-                          )}
-                        </div>
-                      </label>
-                    );
-                  })}
+              {/* Selected Category Banner (chosen before signup) */}
+              <div className="rounded-xl border border-[#0EA5E9]/40 bg-sky-50/70 p-3.5 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold text-[#0284C7]">الفئة المختارة للتسجيل</p>
+                  <p className="text-sm font-bold text-[#0B2545] mt-0.5">
+                    {getAccountTypeLabel(selectedType)}
+                  </p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => openMode('choose_role')}
+                  className="min-h-[34px] px-3 rounded-lg bg-white border border-sky-200 hover:bg-sky-50 text-[11px] font-bold text-[#0284C7] shrink-0 cursor-pointer"
+                >
+                  تغيير الفئة
+                </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -588,65 +661,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 )}
               </div>
 
-              {/* Required Criminal Record (Fish) for Worker & Delivery */}
-              {needsFishForSignup && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-bold text-[#0B2545] flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-                        <span>
-                          صورة الفيش الجنائي (فيش وتشبيه) <span className="text-red-600">*</span>
-                        </span>
-                      </p>
-                      <p className="text-[11px] text-slate-600 mt-0.5">
-                        إجباري لحساب العامل ومندوب التوصيل — سري ويظهر للإدارة فقط.
-                      </p>
-                    </div>
-                    <label className="min-h-[36px] px-3 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-xs font-semibold text-[#15803D] inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{criminalRecordDoc ? 'تغيير' : 'رفع الفيش'}</span>
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        className="sr-only"
-                        onChange={(e) => {
-                          void handleFileSelect(
-                            e.target.files?.[0],
-                            setCriminalRecordDoc,
-                            setLocalFormError
-                          );
-                        }}
-                      />
-                    </label>
-                  </div>
-                  {criminalRecordDoc && (
-                    <div className="flex items-center gap-3 pt-1">
-                      <img
-                        src={criminalRecordDoc.dataUrl}
-                        alt="معاينة الفيش الجنائي"
-                        className="w-20 h-14 object-cover rounded-lg border border-emerald-200 bg-white shrink-0"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-emerald-700 truncate">
-                          {criminalRecordDoc.fileName}
-                        </p>
-                        <p className="text-[11px] text-slate-500">
-                          تم تجهيز الصورة ({Math.max(1, Math.round(criminalRecordDoc.sizeBytes / 1024))} KB)
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setCriminalRecordDoc(null)}
-                        className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer"
-                        aria-label="حذف صورة الفيش الجنائي"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
+              {/* Only National ID photo is required for all account types */}
 
               {localFormError && (
                 <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-xs text-rose-800" role="alert">
@@ -755,16 +770,84 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   return (
     <div className="space-y-6 animate-forsa-fade-up">
       {/* Account Hero */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4 min-w-0">
-          <div className="w-14 h-14 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center shrink-0">
-            <UserCheck className="w-7 h-7" />
+      <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 min-w-0 text-center sm:text-right">
+          <div className="flex flex-col items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              disabled={avatarUploading}
+              onClick={() => {
+                if (user && onUploadAvatar) {
+                  openAvatarPicker();
+                } else {
+                  openMode('login');
+                }
+              }}
+              aria-label="تغيير الصورة الشخصية"
+              title="اضغط لاختيار صورة شخصية من جهازك"
+              className="relative group w-24 h-24 rounded-2xl cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0EA5E9] disabled:opacity-70"
+            >
+              {user && userPhotoUrl ? (
+                <UserAvatar
+                  src={userPhotoUrl}
+                  name={displayTitle}
+                  sizeClass="w-24 h-24"
+                  roundedClass="rounded-2xl"
+                  iconClass="w-10 h-10"
+                />
+              ) : (
+                <div className="w-24 h-24 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center border-2 border-slate-100 shadow-sm group-hover:bg-[#133b6e] transition-colors">
+                  <UserCheck className="w-10 h-10" />
+                </div>
+              )}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 -left-1.5 w-8 h-8 rounded-full bg-[#0284C7] border-2 border-white text-white flex items-center justify-center shadow-md group-hover:bg-[#0B2545] transition-colors"
+              >
+                {avatarUploading ? (
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Camera className="w-4 h-4" />
+                )}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              disabled={avatarUploading}
+              onClick={() => {
+                if (user && onUploadAvatar) {
+                  openAvatarPicker();
+                } else {
+                  openMode('login');
+                }
+              }}
+              className="min-h-[38px] px-3.5 rounded-xl bg-[#0284C7] hover:bg-[#0B2545] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+            >
+              <Camera className="w-3.5 h-3.5 shrink-0" />
+              <span>{avatarUploading ? 'جاري الرفع...' : 'تغيير الصورة الشخصية'}</span>
+            </button>
+
+            <input
+              ref={avatarInputRef}
+              type="file"
+              accept="image/*"
+              disabled={avatarUploading}
+              className="hidden"
+              aria-label="اختيار الصورة الشخصية"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.currentTarget.value = '';
+                if (file && onUploadAvatar) onUploadAvatar(file);
+              }}
+            />
           </div>
-          <div className="min-w-0">
+
+          <div className="min-w-0 sm:pt-2">
             <h1 className="font-display text-2xl font-extrabold text-[#0B2545] truncate">
               {displayTitle}
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5 truncate">
+            <p className="text-xs text-slate-500 mt-1 truncate">
               {user ? (
                 <>
                   <span dir="ltr" className="inline-block font-semibold text-slate-700">
@@ -775,12 +858,17 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     : ` · ${getAccountTypeLabel(currentSingleType)}`}
                 </>
               ) : (
-                'سجّل الدخول بالإيميل لإدارة حسابك ونشر الوظائف والمنتجات'
+                'سجّل الدخول بالإيميل لتغيير صورتك الشخصية وإدارة حسابك'
               )}
+            </p>
+            <p className="text-[11px] text-slate-500 mt-1">
+              {user
+                ? 'اضغط على الصورة أو الزرار لاختيار صورة من موبايلك، وتتغير فوراً في كل مكان.'
+                : 'متاح لكل الفئات: صاحب عمل، باحث عن عمل، بائع، مشتري، ومندوب.'}
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0">
           {user ? (
             <button
               type="button"
@@ -803,7 +891,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => openMode('signup')}
+                onClick={() => openMode('choose_role')}
                 className="min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <UserPlus className="w-4 h-4" />
@@ -896,7 +984,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     لوحة الإدارة — مراجعة المستخدمين
                   </h2>
                   <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                    مراجعة صور البطاقة الشخصية والفيش الجنائي للمسجلين الجدد والموافقة أو الرفض.
+                    مراجعة صور البطاقة الشخصية للمسجلين الجدد وطلبات تغيير الفئة.
                   </p>
                 </div>
               </div>
@@ -972,26 +1060,6 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     </label>
                   </div>
 
-                  {needsFishForResubmit && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
-                      <span className="text-xs font-semibold text-[#0B2545]">
-                        {resubmitFishDoc ? `الفيش: ${resubmitFishDoc.fileName}` : 'صورة الفيش الجنائي (إجباري)'}
-                      </span>
-                      <label className="min-h-[34px] px-3 rounded-lg bg-white border border-emerald-300 text-xs font-semibold text-[#15803D] inline-flex items-center gap-1.5 cursor-pointer">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>اختيار صورة</span>
-                        <input
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp"
-                          className="sr-only"
-                          onChange={(e) => {
-                            void handleFileSelect(e.target.files?.[0], setResubmitFishDoc, setResubmitError);
-                          }}
-                        />
-                      </label>
-                    </div>
-                  )}
-
                   {resubmitError && (
                     <p className="text-xs font-semibold text-rose-700">{resubmitError}</p>
                   )}
@@ -1008,47 +1076,123 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </section>
           )}
 
-          {/* Single-choice account type selector (Radio Button) */}
+          {/* Locked account category + Support request flow */}
           <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <div>
-              <h2 className="font-display text-lg font-bold text-[#0B2545]">نوع حسابك (اختيار واحد فقط)</h2>
-              <p className="text-xs text-slate-600 mt-1">
-                يمكنك اختيار نوع حساب واحد فقط من الخيارات التالية.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#0B2545] flex items-center justify-center shrink-0">
+                  <Lock className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="font-display text-base font-bold text-[#0B2545]">
+                    فئة حسابك: {user ? getAccountTypeLabel(currentSingleType) : 'تُختار قبل التسجيل'}
+                  </h2>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    {user
+                      ? 'لا يمكن تغيير الفئة من داخل التطبيق مباشرة. إذا كنت ترغب في تغييرها، أرسل طلباً لفريق الدعم وسيتولى الفريق مراجعته وتحديث حسابك.'
+                      : 'عند الضغط على «إنشاء حساب»، ستختار فئتك أولاً (صاحب عمل، باحث عن عمل، بائع، مشتري، أو مندوب توصيل) قبل إكمال البيانات.'}
+                  </p>
+                </div>
+              </div>
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowRoleRequestForm((v) => !v);
+                    setRoleRequestError('');
+                  }}
+                  className="min-h-[38px] px-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-[#0284C7] inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                >
+                  <MessageSquarePlus className="w-4 h-4" />
+                  <span>{showRoleRequestForm ? 'إخفاء النموذج' : 'طلب تغيير الفئة'}</span>
+                </button>
+              )}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="تحديد نوع الحساب">
-              {ACCOUNT_TYPE_OPTIONS.map((opt) => {
-                const selected = currentSingleType === opt.value;
-                return (
+
+            {user && myRoleChangeRequest && (
+              <div
+                className={`rounded-xl border p-3 text-xs space-y-1 ${
+                  myRoleChangeRequest.status === 'approved'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : myRoleChangeRequest.status === 'rejected'
+                    ? 'bg-rose-50 border-rose-200 text-rose-900'
+                    : 'bg-amber-50 border-amber-200 text-amber-900'
+                }`}
+              >
+                <p className="font-bold">
+                  حالة آخر طلب تغيير فئة:{' '}
+                  {myRoleChangeRequest.status === 'approved'
+                    ? 'تمت الموافقة'
+                    : myRoleChangeRequest.status === 'rejected'
+                    ? 'مرفوض'
+                    : 'قيد مراجعة فريق الدعم'}
+                </p>
+                <p>
+                  الفئة المطلوبة: <strong>{getAccountTypeLabel(myRoleChangeRequest.requestedType)}</strong>
+                </p>
+                {myRoleChangeRequest.adminNote && (
+                  <p>ملاحظة الدعم: {myRoleChangeRequest.adminNote}</p>
+                )}
+              </div>
+            )}
+
+            {user && showRoleRequestForm && (
+              <form
+                onSubmit={(e) => void handleRoleChangeSubmit(e)}
+                className="space-y-3 pt-3 border-t border-slate-100"
+              >
+                <div>
                   <label
-                    key={opt.value}
-                    className={`text-right p-3.5 rounded-xl border transition-colors flex items-start gap-3 cursor-pointer ${
-                      selected
-                        ? 'border-[#0EA5E9] bg-sky-50/70'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
-                    }`}
+                    htmlFor="role-change-select"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
                   >
-                    <input
-                      type="radio"
-                      name="account-single-role"
-                      value={opt.value}
-                      checked={selected}
-                      onChange={() => onSelectSingleRole(opt.value)}
-                      className="mt-1 w-4 h-4 accent-[#0284C7] shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-[#0B2545]">{opt.title}</p>
-                        <span className="text-[10px] font-semibold text-slate-500">
-                          {opt.englishLabel}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-500 mt-0.5">{opt.summary}</p>
-                    </div>
+                    الفئة المطلوب التحويل إليها
                   </label>
-                );
-              })}
-            </div>
+                  <select
+                    id="role-change-select"
+                    value={requestedRoleType}
+                    onChange={(e) => setRequestedRoleType(e.target.value as SingleAccountType)}
+                    className="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+                  >
+                    {ACCOUNT_TYPE_OPTIONS.filter((opt) => opt.value !== currentSingleType).map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="role-change-reason"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  >
+                    سبب طلب التغيير (اختياري)
+                  </label>
+                  <textarea
+                    id="role-change-reason"
+                    rows={2}
+                    maxLength={450}
+                    value={roleRequestReason}
+                    onChange={(e) => setRoleRequestReason(e.target.value)}
+                    placeholder="اكتب باختصار سبب رغبتك في تغيير الفئة..."
+                    className="w-full p-3 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+                  />
+                </div>
+
+                {roleRequestError && (
+                  <p className="text-xs font-semibold text-rose-700">{roleRequestError}</p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={roleRequestSubmitting}
+                  className="min-h-[42px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                >
+                  {roleRequestSubmitting ? 'جاري إرسال الطلب...' : 'إرسال الطلب لفريق الدعم'}
+                </button>
+              </form>
+            )}
           </section>
 
           {/* Summary counters */}
@@ -1092,8 +1236,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </div>
             <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5">
               <li>تم تفعيل تسجيل الدخول وإنشاء الحساب واستعادة كلمة السر بالإيميل فقط عبر Firebase Email/Password Auth مع ربط Cloud Firestore.</li>
-              <li>تخزين الملفات الفعلية (Firebase Storage) يحتاج تفعيل الخدمة يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage.</li>
-              <li>المحادثات الفورية، ولوحة الإدارة المستقلة، وبوابة الدفع (20 ج.م للباحث و20 ج.م لكل إعلان وظيفة) غير مفعلة بعد.</li>
+              <li>تخزين الملفات والفيديوهات الفعلية (Firebase Storage) يحتاج تفعيل الخدمة يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage.</li>
+              <li>يمكن للبائع نشر منشورات بالصور أو الفيديو مع السعر ورقم التواصل لتظهر لجميع المستخدمين.</li>
             </ul>
             {applications.length > 0 && (
               <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100">

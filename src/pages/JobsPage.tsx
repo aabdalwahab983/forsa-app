@@ -3,7 +3,6 @@ import { Bookmark, Briefcase, FilePlus2, MapPin, RotateCcw, Search, UserSquare2 
 import {
   JOB_CATEGORIES,
   LOCATIONS,
-  PLATFORM_FEES,
   SOUTH_SINAI_CITY_OPTIONS,
   WORKER_JOB_TYPES,
 } from '../data/constants';
@@ -168,22 +167,6 @@ export const JobsPage: React.FC<JobsPageProps> = ({
           <p className="mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed">
             ابحث وصفّ الوظائف في طور سيناء وجنوب سيناء وجميع محافظات مصر، أو أنشئ ملف الباحث عن عمل، أو انشر وظيفة براتب إجباري بالجنيه المصري.
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
-          <div>
-            <span className="block text-slate-500">رسوم الباحث (مرة واحدة)</span>
-            <strong className="font-display text-sm text-[#0B2545] tabular-nums">
-              {formatEgp(PLATFORM_FEES.jobSeekerOneTimeFeeEgp)}
-            </strong>
-          </div>
-          <span className="hidden sm:inline text-slate-300" aria-hidden="true">|</span>
-          <div>
-            <span className="block text-slate-500">رسوم صاحب العمل (لكل إعلان)</span>
-            <strong className="font-display text-sm text-[#0B2545] tabular-nums">
-              {formatEgp(PLATFORM_FEES.employerPerPostFeeEgp)}
-            </strong>
-          </div>
         </div>
       </div>
 

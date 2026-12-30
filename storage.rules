@@ -67,12 +67,12 @@ service firebase.storage {
 
     // 1) الصورة الشخصية الاختيارية للمستخدم (عرض بالرابط المباشر للمسجلين، تعديل وحذف للمالك الموثّق فقط)
     match /users/{userId}/avatar/{fileName} {
-      allow get: if isSignedIn() && isValidFileName(fileName);
+      allow get: if isValidFileName(fileName);
       allow list: if isVerifiedUser() && (isOwner(userId) || isAdmin());
       allow create, update: if isVerifiedUser() &&
         isOwner(userId) &&
         isValidFileName(fileName) &&
-        isAllowedImage(3);
+        isAllowedImage(5);
       allow delete: if isVerifiedUser() && (isOwner(userId) || isAdmin());
     }
 
@@ -86,7 +86,7 @@ service firebase.storage {
       allow delete: if isVerifiedUser() && (isOwner(userId) || isAdmin());
     }
 
-    // 2b) صور البطاقة الشخصية والفيش الجنائي — سرية تماماً (المالك والإدارة الموثّقة فقط)
+    // 2b) صور البطاقة الشخصية — سرية تماماً (المالك والإدارة المخولة فقط)
     match /users/{userId}/verification/{fileName} {
       allow get, list: if isVerifiedUser() && (isOwner(userId) || isAdmin());
       allow create, update: if isVerifiedUser() &&
@@ -96,14 +96,14 @@ service firebase.storage {
       allow delete: if isVerifiedUser() && (isOwner(userId) || isAdmin());
     }
 
-    // 3) مستندات توثيق المناديب (الرخصة، الفيش الجنائي، البطاقة) — سرية تماماً (المالك والإدارة الموثّقة فقط)
+    // 3) مستندات توثيق المناديب (الرخصة، البطاقة) — سرية تماماً (المالك والإدارة المخولة فقط)
     match /couriers/{userId}/private/{docType}/{fileName} {
       allow get, list: if isVerifiedUser() &&
-        docType in ['license', 'criminal_record', 'national_id'] &&
+        docType in ['license', 'national_id'] &&
         (isOwner(userId) || isAdmin());
       allow create, update: if isVerifiedUser() &&
         isOwner(userId) &&
-        docType in ['license', 'criminal_record', 'national_id'] &&
+        docType in ['license', 'national_id'] &&
         isValidFileName(fileName) &&
         isAllowedVerificationScan(10);
       allow delete: if isVerifiedUser() && (isOwner(userId) || isAdmin());
@@ -140,6 +140,21 @@ service firebase.storage {
         isValidFileName(fileName) &&
         isAllowedImage(5);
       allow delete: if isVerifiedUser() && (isOwner(ownerId) || isAdmin());
+    }
+    // 7) صور وفيديوهات منشورات البائعين (متاحة للمشاهدة للجميع، الرفع والحذف لصاحب المنشور فقط)
+    match /posts/{authorId}/{fileName} {
+      allow get: if isValidFileName(fileName);
+      allow list: if isVerifiedUser() && (isOwner(authorId) || isAdmin());
+      allow create, update: if isVerifiedUser() &&
+        isOwner(authorId) &&
+        isValidFileName(fileName) &&
+        request.resource != null &&
+        request.resource.size > 0 &&
+        (
+          (request.resource.contentType.matches('image/(jpeg|png|webp)') && request.resource.size <= 10 * 1024 * 1024) ||
+          (request.resource.contentType.matches('video/(mp4|webm|quicktime|3gpp)') && request.resource.size <= 25 * 1024 * 1024)
+        );
+      allow delete: if isVerifiedUser() && (isOwner(authorId) || isAdmin());
     }
   }
 }

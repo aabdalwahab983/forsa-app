@@ -2,7 +2,7 @@ import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-export type VerificationDocKind = 'national_id' | 'criminal_record';
+export type VerificationDocKind = 'national_id';
 
 export interface ProcessedVerificationDoc {
   fileName: string;

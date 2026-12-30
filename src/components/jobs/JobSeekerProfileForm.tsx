@@ -2,11 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { FileText, Plus, UserCheck, X } from 'lucide-react';
 import {
   GOVERNORATES,
-  PLATFORM_FEES,
   SOUTH_SINAI_CITY_OPTIONS,
   WORKER_JOB_TYPES,
 } from '../../data/constants';
-import { formatEgp } from '../../lib/format';
 import type { JobSeekerProfile } from '../../types/forsa';
 
 interface JobSeekerProfileFormProps {
@@ -120,12 +118,6 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
             <p className="mt-1 text-sm text-slate-600">
               أكمل بياناتك ومهاراتك لتتمكن من التقديم على الوظائف مباشرة. الصورة الشخصية اختيارية.
             </p>
-          </div>
-          <div className="text-xs text-slate-600 sm:text-left">
-            <span className="block">رسوم الباحث (مرة واحدة)</span>
-            <strong className="font-display text-sm text-[#0B2545] tabular-nums">
-              {formatEgp(PLATFORM_FEES.jobSeekerOneTimeFeeEgp)}
-            </strong>
           </div>
         </div>
 
