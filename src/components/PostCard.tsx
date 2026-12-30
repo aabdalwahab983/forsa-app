@@ -1,7 +1,12 @@
 import React from 'react';
 import { CheckCircle2, Heart, MessageCircle, Phone, Store } from 'lucide-react';
 import { formatEgp } from '../lib/format';
-import { isSafeMediaUrl, isSafeVideoUrl } from '../services/mediaUpload';
+import {
+  getYouTubeEmbedUrl,
+  isDirectVideoFileUrl,
+  isSafeMediaUrl,
+  isSafeVideoUrl,
+} from '../services/mediaUpload';
 import type { AppTab, SocialPost } from '../types/forsa';
 import { toWhatsAppHref } from './SellerPostComposer';
 import { UserAvatar } from './UserAvatar';
@@ -23,6 +28,8 @@ export const PostCard: React.FC<PostCardProps> = ({
     post.postType === 'seller' || Boolean(post.priceEgp) || Boolean(post.contactPhone);
   const showImage = post.mediaType === 'image' && isSafeMediaUrl(post.mediaUrl);
   const showVideo = post.mediaType === 'video' && isSafeVideoUrl(post.mediaUrl);
+  const youtubeEmbedUrl = showVideo && post.mediaUrl ? getYouTubeEmbedUrl(post.mediaUrl) : null;
+  const isDirectVideo = showVideo && post.mediaUrl ? isDirectVideoFileUrl(post.mediaUrl) : false;
   const safePhone = post.contactPhone ? post.contactPhone.replace(/[^\d+]/g, '') : '';
 
   return (
@@ -71,15 +78,42 @@ export const PostCard: React.FC<PostCardProps> = ({
       )}
 
       {showVideo && post.mediaUrl && (
-        <div className="bg-black border-y border-slate-200">
-          <video
-            src={post.mediaUrl}
-            controls
-            playsInline
-            preload="metadata"
-            className="w-full max-h-[460px] mx-auto"
-          />
-        </div>
+        youtubeEmbedUrl ? (
+          <div className="bg-black border-y border-slate-200 aspect-video w-full">
+            <iframe
+              src={youtubeEmbedUrl}
+              title={`فيديو منشور ${post.authorName}`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full border-0"
+            />
+          </div>
+        ) : isDirectVideo ? (
+          <div className="bg-black border-y border-slate-200">
+            <video
+              src={post.mediaUrl}
+              controls
+              playsInline
+              preload="metadata"
+              className="w-full max-h-[460px] mx-auto"
+            />
+          </div>
+        ) : (
+          <div className="px-5 py-3.5 bg-sky-50 border-y border-sky-100">
+            <a
+              href={post.mediaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#0284C7] hover:underline break-all"
+            >
+              <span>مشاهدة الفيديو</span>
+              <span dir="ltr" className="font-normal text-slate-500">
+                ({post.mediaUrl})
+              </span>
+            </a>
+          </div>
+        )
       )}
 
       {(post.priceEgp || safePhone) && (

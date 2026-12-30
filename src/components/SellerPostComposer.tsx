@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Image as ImageIcon, Phone, Video, X } from 'lucide-react';
+import { Image as ImageIcon, Link2, Phone, Video, X } from 'lucide-react';
+import { isSafeVideoUrl } from '../services/mediaUpload';
 import type { SocialPost } from '../types/forsa';
 import { UserAvatar } from './UserAvatar';
 
@@ -7,6 +8,7 @@ export interface PostSubmitPayload {
   content: string;
   postType: 'general' | 'seller';
   mediaFile: File | null;
+  videoUrl?: string;
   priceEgp?: number;
   contactPhone?: string;
 }
@@ -38,6 +40,8 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
   const [phoneInput, setPhoneInput] = useState(defaultPhone);
   const [mediaFile, setMediaFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [showVideoInput, setShowVideoInput] = useState(false);
+  const [videoUrlInput, setVideoUrlInput] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -62,20 +66,16 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
   const handleFileChange = (file: File | undefined) => {
     setError('');
     if (!file) return;
-    const isImage = ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
-    const isVideo = ['video/mp4', 'video/webm', 'video/quicktime', 'video/3gpp'].includes(file.type);
-    if (!isImage && !isVideo) {
-      setError('اختر صورة (JPG/PNG/WebP) أو فيديو (MP4/WebM/MOV).');
+    if (file.type && !file.type.startsWith('image/')) {
+      setError('لإضافة فيديو، استخدم زر «رابط فيديو» والصق رابط https:// مباشر أو رابط يوتيوب.');
       return;
     }
-    if (isImage && file.size > 10 * 1024 * 1024) {
+    if (file.size > 10 * 1024 * 1024) {
       setError('حجم الصورة يجب ألا يتجاوز 10 ميجابايت.');
       return;
     }
-    if (isVideo && file.size > 25 * 1024 * 1024) {
-      setError('حجم الفيديو يجب ألا يتجاوز 25 ميجابايت.');
-      return;
-    }
+    setShowVideoInput(false);
+    setVideoUrlInput('');
     setMediaFile(file);
   };
 
@@ -89,6 +89,12 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
     const cleanContent = content.trim();
     if (cleanContent.length < 5) {
       setError('اكتب وصفاً واضحاً للمنشور (5 أحرف على الأقل).');
+      return;
+    }
+
+    const cleanVideoUrl = videoUrlInput.trim();
+    if (cleanVideoUrl && !isSafeVideoUrl(cleanVideoUrl)) {
+      setError('رابط الفيديو يجب أن يبدأ بـ https:// وألا يتجاوز 600 حرف.');
       return;
     }
 
@@ -116,7 +122,8 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
       const ok = await onSubmitPost({
         content: cleanContent,
         postType: showSellerFields ? 'seller' : 'general',
-        mediaFile,
+        mediaFile: cleanVideoUrl ? null : mediaFile,
+        videoUrl: cleanVideoUrl || undefined,
         priceEgp,
         contactPhone,
       });
@@ -124,13 +131,13 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         setContent('');
         setPriceInput('');
         setMediaFile(null);
+        setVideoUrlInput('');
+        setShowVideoInput(false);
       }
     } finally {
       setSubmitting(false);
     }
   };
-
-  const isVideoSelected = Boolean(mediaFile?.type.startsWith('video/'));
 
   return (
     <form
@@ -147,7 +154,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         <div className="flex-1 space-y-1">
           {showSellerFields && (
             <p className="text-xs font-bold text-[#15803D]">
-              نشر إعلان متجر / بائع (صورة أو فيديو + السعر + رقم التواصل)
+              نشر إعلان متجر / بائع (صورة أو رابط فيديو + السعر + رقم التواصل)
             </p>
           )}
           <textarea
@@ -201,26 +208,50 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         </div>
       )}
 
+      {showVideoInput && isSignedIn && (
+        <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="seller-video-url"
+              className="text-xs font-bold text-[#0B2545] inline-flex items-center gap-1.5"
+            >
+              <Link2 className="w-4 h-4 text-[#0284C7]" />
+              <span>رابط الفيديو (يوتيوب أو رابط mp4 مباشر)</span>
+            </label>
+            <button
+              type="button"
+              onClick={() => {
+                setShowVideoInput(false);
+                setVideoUrlInput('');
+              }}
+              className="text-xs font-semibold text-slate-500 hover:text-rose-600 cursor-pointer"
+            >
+              إلغاء
+            </button>
+          </div>
+          <input
+            id="seller-video-url"
+            type="url"
+            dir="ltr"
+            value={videoUrlInput}
+            onChange={(e) => setVideoUrlInput(e.target.value)}
+            placeholder="https://youtube.com/watch?v=... أو https://.../video.mp4"
+            className="w-full min-h-[40px] rounded-xl border border-sky-200 bg-white px-3 text-xs text-slate-900 text-left focus:outline-none focus:border-[#0EA5E9]"
+          />
+        </div>
+      )}
+
       {previewUrl && mediaFile && (
         <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-950/5">
-          {isVideoSelected ? (
-            <video
-              src={previewUrl}
-              controls
-              playsInline
-              className="w-full max-h-72 object-contain bg-black"
-            />
-          ) : (
-            <img
-              src={previewUrl}
-              alt="معاينة الصورة"
-              className="w-full max-h-72 object-contain bg-slate-100"
-            />
-          )}
+          <img
+            src={previewUrl}
+            alt="معاينة الصورة"
+            className="w-full max-h-72 object-contain bg-slate-100"
+          />
           <button
             type="button"
             onClick={() => setMediaFile(null)}
-            aria-label="إزالة الملف"
+            aria-label="إزالة الصورة"
             className="absolute top-2 left-2 w-8 h-8 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-slate-900 cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -243,7 +274,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                 <span>صورة</span>
                 <input
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/*"
                   className="sr-only"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
@@ -252,22 +283,22 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                   }}
                 />
               </label>
-              {showSellerFields && (
-                <label className="min-h-[36px] px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-                  <Video className="w-4 h-4 text-[#0284C7]" />
-                  <span>فيديو</span>
-                  <input
-                    type="file"
-                    accept="video/mp4,video/webm,video/quicktime,video/3gpp"
-                    className="sr-only"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      e.currentTarget.value = '';
-                      handleFileChange(file);
-                    }}
-                  />
-                </label>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setError('');
+                  setMediaFile(null);
+                  setShowVideoInput((prev) => !prev);
+                }}
+                className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  showVideoInput
+                    ? 'bg-sky-100 text-[#0284C7]'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                }`}
+              >
+                <Video className="w-4 h-4 text-[#0284C7]" />
+                <span>رابط فيديو</span>
+              </button>
             </>
           )}
         </div>

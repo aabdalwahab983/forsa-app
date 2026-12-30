@@ -1,32 +1,18 @@
-import { getApp, getApps, initializeApp } from 'firebase/app';
-import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
-import firebaseConfig from '../../firebase-applet-config.json';
-
 export interface UploadedAvatarResult {
   photoUrl: string;
-  storageMode: 'storage' | 'firestore_fallback';
+  storageMode: 'firestore_base64';
 }
 
 export interface UploadedPostMediaResult {
   mediaType: 'image' | 'video';
   mediaUrl: string;
-  storageMode: 'storage' | 'firestore_fallback';
+  storageMode: 'firestore_base64' | 'external_link';
 }
 
-const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const ALLOWED_VIDEO_TYPES = new Set([
-  'video/mp4',
-  'video/webm',
-  'video/quicktime',
-  'video/3gpp',
-]);
-
 const MAX_IMAGE_RAW_BYTES = 10 * 1024 * 1024; // 10 MB
-const MAX_VIDEO_RAW_BYTES = 25 * 1024 * 1024; // 25 MB
-const MAX_AVATAR_DATA_URL_LENGTH = 110_000; // ~80 KB binary, fits comfortably inside users/{uid}
-const MAX_POST_IMAGE_DATA_URL_LENGTH = 300_000; // ~220 KB binary, fits safely inside posts/{id}
-const STORAGE_IMAGE_TIMEOUT_MS = 6000;
-const STORAGE_VIDEO_TIMEOUT_MS = 35000;
+const MAX_AVATAR_DATA_URL_LENGTH = 110_000; // Strictly under Firestore rules' 120,000 limit
+const MAX_POST_IMAGE_DATA_URL_LENGTH = 300_000; // Strictly under Firestore rules' 310,000 limit
+const MAX_VIDEO_URL_LENGTH = 600; // Matches Firestore rules' https URL max length
 
 function readFileAsDataUrl(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -62,27 +48,6 @@ function canvasToBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob>
   });
 }
 
-function getFirebaseStorageSafe() {
-  const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-  return getStorage(app);
-}
-
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const timer = window.setTimeout(() => reject(new Error('storage-timeout')), ms);
-    promise.then(
-      (val) => {
-        window.clearTimeout(timer);
-        resolve(val);
-      },
-      (err) => {
-        window.clearTimeout(timer);
-        reject(err);
-      }
-    );
-  });
-}
-
 export function isSafeMediaUrl(src: string | undefined | null): boolean {
   if (!src) return false;
   if (src.startsWith('https://')) return true;
@@ -92,12 +57,56 @@ export function isSafeMediaUrl(src: string | undefined | null): boolean {
 
 export function isSafeVideoUrl(src: string | undefined | null): boolean {
   if (!src) return false;
-  return src.startsWith('https://');
+  const trimmed = src.trim();
+  if (!trimmed.startsWith('https://') || trimmed.length > MAX_VIDEO_URL_LENGTH) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function getYouTubeEmbedUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    let videoId = '';
+    if (host === 'youtu.be') {
+      videoId = parsed.pathname.slice(1).split('/')[0] ?? '';
+    } else if (host === 'youtube.com' || host === 'm.youtube.com') {
+      if (parsed.pathname === '/watch') {
+        videoId = parsed.searchParams.get('v') ?? '';
+      } else if (parsed.pathname.startsWith('/shorts/')) {
+        videoId = parsed.pathname.split('/shorts/')[1]?.split('/')[0] ?? '';
+      } else if (parsed.pathname.startsWith('/embed/')) {
+        videoId = parsed.pathname.split('/embed/')[1]?.split('/')[0] ?? '';
+      }
+    }
+    if (/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+      return `https://www.youtube.com/embed/${videoId}`;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function isDirectVideoFileUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return /\.(mp4|webm|mov|ogg|m3u8)(\?.*)?$/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+function isValidImageFile(file: File): boolean {
+  return !file.type || file.type.startsWith('image/');
 }
 
 export async function compressAvatarImage(file: File): Promise<{ blob: Blob; dataUrl: string }> {
-  const isImageMime = !file.type || file.type.startsWith('image/') || ALLOWED_IMAGE_TYPES.has(file.type);
-  if (!isImageMime) {
+  if (!isValidImageFile(file)) {
     throw new Error('يرجى اختيار ملف صورة صالح من موبايلك.');
   }
   if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) {
@@ -112,7 +121,7 @@ export async function compressAvatarImage(file: File): Promise<{ blob: Blob; dat
   const sx = Math.max(0, Math.round((img.width - side) / 2));
   const sy = Math.max(0, Math.round((img.height - side) / 2));
 
-  for (const dim of [320, 256, 200]) {
+  for (const dim of [320, 256, 200, 160]) {
     const canvas = document.createElement('canvas');
     canvas.width = dim;
     canvas.height = dim;
@@ -122,10 +131,13 @@ export async function compressAvatarImage(file: File): Promise<{ blob: Blob; dat
     ctx.fillRect(0, 0, dim, dim);
     ctx.drawImage(img, sx, sy, side, side, 0, 0, dim, dim);
 
-    for (const quality of [0.78, 0.64, 0.5]) {
+    for (const quality of [0.78, 0.64, 0.5, 0.38]) {
       const blob = await canvasToBlob(canvas, quality);
       const dataUrl = await readFileAsDataUrl(blob);
-      if (dataUrl.length <= MAX_AVATAR_DATA_URL_LENGTH && dataUrl.startsWith('data:image/jpeg;base64,')) {
+      if (
+        dataUrl.length <= MAX_AVATAR_DATA_URL_LENGTH &&
+        dataUrl.startsWith('data:image/jpeg;base64,')
+      ) {
         return { blob, dataUrl };
       }
     }
@@ -134,33 +146,18 @@ export async function compressAvatarImage(file: File): Promise<{ blob: Blob; dat
   throw new Error('تعذر ضغط الصورة الشخصية. جرّب اختيار صورة أخرى.');
 }
 
+// Directly encodes and returns base64 data URL for Firestore (no Firebase Storage required).
 export async function uploadUserAvatar(
-  userId: string,
+  _userId: string,
   file: File
 ): Promise<UploadedAvatarResult> {
-  const { blob, dataUrl } = await compressAvatarImage(file);
-
-  try {
-    const storage = getFirebaseStorageSafe();
-    const fileRef = ref(storage, `users/${userId}/avatar/profile_${Date.now()}.jpg`);
-    await withTimeout(
-      uploadBytes(fileRef, blob, { contentType: 'image/jpeg' }),
-      STORAGE_IMAGE_TIMEOUT_MS
-    );
-    const url = await withTimeout(getDownloadURL(fileRef), STORAGE_IMAGE_TIMEOUT_MS);
-    if (url.startsWith('https://')) {
-      return { photoUrl: url, storageMode: 'storage' };
-    }
-  } catch {
-    // Fallback to compact square JPEG inside users/{uid}.photoUrl when Storage is unavailable.
-  }
-
-  return { photoUrl: dataUrl, storageMode: 'firestore_fallback' };
+  const { dataUrl } = await compressAvatarImage(file);
+  return { photoUrl: dataUrl, storageMode: 'firestore_base64' };
 }
 
 async function compressPostImage(file: File): Promise<{ blob: Blob; dataUrl: string }> {
-  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
-    throw new Error('يرجى اختيار صورة بصيغة JPG أو PNG أو WebP فقط.');
+  if (!isValidImageFile(file)) {
+    throw new Error('يرجى اختيار ملف صورة صالح من موبايلك.');
   }
   if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) {
     throw new Error('حجم الصورة يجب ألا يتجاوز 10 ميجابايت.');
@@ -169,7 +166,7 @@ async function compressPostImage(file: File): Promise<{ blob: Blob; dataUrl: str
   const rawDataUrl = await readFileAsDataUrl(file);
   const img = await loadImageElement(rawDataUrl);
 
-  for (const maxDim of [1080, 900, 760, 640]) {
+  for (const maxDim of [1080, 900, 760, 640, 520]) {
     const ratio = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
     const width = Math.max(1, Math.round(img.width * ratio));
     const height = Math.max(1, Math.round(img.height * ratio));
@@ -182,10 +179,13 @@ async function compressPostImage(file: File): Promise<{ blob: Blob; dataUrl: str
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(img, 0, 0, width, height);
 
-    for (const quality of [0.74, 0.6, 0.46, 0.34]) {
+    for (const quality of [0.74, 0.6, 0.46, 0.34, 0.28]) {
       const blob = await canvasToBlob(canvas, quality);
       const dataUrl = await readFileAsDataUrl(blob);
-      if (dataUrl.length <= MAX_POST_IMAGE_DATA_URL_LENGTH && dataUrl.startsWith('data:image/jpeg;base64,')) {
+      if (
+        dataUrl.length <= MAX_POST_IMAGE_DATA_URL_LENGTH &&
+        dataUrl.startsWith('data:image/jpeg;base64,')
+      ) {
         return { blob, dataUrl };
       }
     }
@@ -194,59 +194,14 @@ async function compressPostImage(file: File): Promise<{ blob: Blob; dataUrl: str
   throw new Error('الصورة كبيرة جداً بعد الضغط. اختر صورة أصغر.');
 }
 
-function getSafeVideoExtension(mimeType: string): string {
-  if (mimeType === 'video/webm') return 'webm';
-  if (mimeType === 'video/quicktime') return 'mov';
-  if (mimeType === 'video/3gpp') return '3gp';
-  return 'mp4';
-}
-
+// Saves post images directly as compressed base64 in Firestore (no Firebase Storage required).
 export async function uploadSellerPostMedia(
-  userId: string,
+  _userId: string,
   file: File
 ): Promise<UploadedPostMediaResult> {
   if (file.type.startsWith('video/')) {
-    if (!ALLOWED_VIDEO_TYPES.has(file.type)) {
-      throw new Error('صيغة الفيديو غير مدعومة. اختر فيديو MP4 أو WebM أو MOV.');
-    }
-    if (file.size <= 0 || file.size > MAX_VIDEO_RAW_BYTES) {
-      throw new Error('حجم الفيديو يجب ألا يتجاوز 25 ميجابايت.');
-    }
-    const ext = getSafeVideoExtension(file.type);
-    try {
-      const storage = getFirebaseStorageSafe();
-      const fileRef = ref(storage, `posts/${userId}/media_${Date.now()}.${ext}`);
-      await withTimeout(
-        uploadBytes(fileRef, file, { contentType: file.type }),
-        STORAGE_VIDEO_TIMEOUT_MS
-      );
-      const url = await withTimeout(getDownloadURL(fileRef), STORAGE_IMAGE_TIMEOUT_MS);
-      if (url.startsWith('https://')) {
-        return { mediaType: 'video', mediaUrl: url, storageMode: 'storage' };
-      }
-      throw new Error('تعذر الحصول على رابط الفيديو.');
-    } catch {
-      throw new Error(
-        'رفع الفيديو يحتاج تفعيل Firebase Storage ونشر ملف storage.rules أولاً. يمكنك رفع صورة الآن بدلاً من الفيديو.'
-      );
-    }
+    throw new Error('لإضافة فيديو، اختر "رابط فيديو" والصق رابط الفيديو (https://...).');
   }
-
-  const { blob, dataUrl } = await compressPostImage(file);
-  try {
-    const storage = getFirebaseStorageSafe();
-    const fileRef = ref(storage, `posts/${userId}/media_${Date.now()}.jpg`);
-    await withTimeout(
-      uploadBytes(fileRef, blob, { contentType: 'image/jpeg' }),
-      STORAGE_IMAGE_TIMEOUT_MS
-    );
-    const url = await withTimeout(getDownloadURL(fileRef), STORAGE_IMAGE_TIMEOUT_MS);
-    if (url.startsWith('https://')) {
-      return { mediaType: 'image', mediaUrl: url, storageMode: 'storage' };
-    }
-  } catch {
-    // Fallback to compact JPEG inside Firestore post document when Storage is unavailable.
-  }
-
-  return { mediaType: 'image', mediaUrl: dataUrl, storageMode: 'firestore_fallback' };
+  const { dataUrl } = await compressPostImage(file);
+  return { mediaType: 'image', mediaUrl: dataUrl, storageMode: 'firestore_base64' };
 }

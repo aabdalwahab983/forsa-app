@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { updateProfile } from 'firebase/auth';
 import type { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
@@ -661,20 +660,13 @@ export default function App() {
           userCity || seekerProfile.city,
           accountType
         );
-        if (uploaded.storageMode === 'storage') {
-          try {
-            await updateProfile(user, { photoURL: uploaded.photoUrl });
-          } catch {
-            // Firestore already stores the URL.
-          }
-        }
         setUserPhotoUrl(uploaded.photoUrl);
         setPosts((prev) =>
           prev.map((p) =>
             p.authorId === user.uid ? { ...p, authorAvatar: uploaded.photoUrl } : p
           )
         );
-        showToast('تم تحديث صورتك الشخصية بنجاح في حسابك وفي كل مكان');
+        showToast('تم حفظ صورتك الشخصية وتحديثها في كل مكان بنجاح');
       } catch (err) {
         showToast(extractSafeErrorMessage(err, 'تعذر تحديث الصورة الشخصية الآن.'), 'info');
       } finally {
@@ -690,7 +682,10 @@ export default function App() {
       try {
         let mediaType: 'image' | 'video' | undefined;
         let mediaUrl: string | undefined;
-        if (payload.mediaFile) {
+        if (payload.videoUrl) {
+          mediaType = 'video';
+          mediaUrl = payload.videoUrl.trim();
+        } else if (payload.mediaFile) {
           const uploaded = await uploadSellerPostMedia(user.uid, payload.mediaFile);
           mediaType = uploaded.mediaType;
           mediaUrl = uploaded.mediaUrl;

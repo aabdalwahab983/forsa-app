@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { User } from 'lucide-react';
 import { isSafeMediaUrl } from '../services/mediaUpload';
 
@@ -20,6 +20,11 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   bgClass = 'bg-[#0B2545] text-white',
 }) => {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   const safeSrc = !failed && isSafeMediaUrl(src) ? src! : null;
 
   if (safeSrc) {

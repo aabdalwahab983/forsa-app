@@ -1236,8 +1236,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </div>
             <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5">
               <li>تم تفعيل تسجيل الدخول وإنشاء الحساب واستعادة كلمة السر بالإيميل فقط عبر Firebase Email/Password Auth مع ربط Cloud Firestore.</li>
-              <li>تخزين الملفات والفيديوهات الفعلية (Firebase Storage) يحتاج تفعيل الخدمة يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage.</li>
-              <li>يمكن للبائع نشر منشورات بالصور أو الفيديو مع السعر ورقم التواصل لتظهر لجميع المستخدمين.</li>
+              <li>يتم حفظ الصور الشخصية وصور المنشورات مباشرة في Cloud Firestore بصيغة base64 (بدون الحاجة لـ Firebase Storage)، والفيديوهات تُضاف كروابط (https://).</li>
+              <li>يمكن للبائع نشر منشورات بالصور أو رابط الفيديو مع السعر ورقم التواصل لتظهر لجميع المستخدمين.</li>
             </ul>
             {applications.length > 0 && (
               <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100">

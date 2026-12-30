@@ -11188,9 +11188,1719 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	checkDCE();
 	module.exports = require_react_dom_client_production();
 }));
-// node_modules/@firebase/util/dist/postinstall.mjs
+// node_modules/lucide-react/dist/esm/shared/src/utils.js
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
+var toPascalCase = (string) => {
+	const camelCase = toCamelCase(string);
+	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+};
+var mergeClasses = (...classes) => classes.filter((className, index, array) => {
+	return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+}).join(" ").trim();
+var hasA11yProp = (props) => {
+	for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
+};
+// node_modules/lucide-react/dist/esm/defaultAttributes.js
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var defaultAttributes = {
+	xmlns: "http://www.w3.org/2000/svg",
+	width: 24,
+	height: 24,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	strokeWidth: 2,
+	strokeLinecap: "round",
+	strokeLinejoin: "round"
+};
+// node_modules/lucide-react/dist/esm/Icon.js
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var import_react$1 = /* @__PURE__ */ __toESM(require_react()), import_react = /* @__PURE__ */ __toESM(require_react(), 1);
+var Icon = import_react$1.forwardRef(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => import_react$1.createElement("svg", {
+	ref,
+	...defaultAttributes,
+	width: size,
+	height: size,
+	stroke: color,
+	strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
+	className: mergeClasses("lucide", className),
+	...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
+	...rest
+}, [...iconNode.map(([tag, attrs]) => import_react$1.createElement(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
+// node_modules/lucide-react/dist/esm/createLucideIcon.js
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var createLucideIcon = (iconName, iconNode) => {
+	const Component = import_react$1.forwardRef(({ className, ...props }, ref) => import_react$1.createElement(Icon, {
+		ref,
+		iconNode,
+		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
+		...props
+	}));
+	Component.displayName = toPascalCase(iconName);
+	return Component;
+};
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowLeft = createLucideIcon("arrow-left", [["path", {
+	d: "m12 19-7-7 7-7",
+	key: "1l729n"
+}], ["path", {
+	d: "M19 12H5",
+	key: "x3x0zl"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowRight = createLucideIcon("arrow-right", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "m12 5 7 7-7 7",
+	key: "xquz4c"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Bell = createLucideIcon("bell", [["path", {
+	d: "M10.268 21a2 2 0 0 0 3.464 0",
+	key: "vwvbt9"
+}], ["path", {
+	d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+	key: "11g9vi"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Bike = createLucideIcon("bike", [
+	["circle", {
+		cx: "18.5",
+		cy: "17.5",
+		r: "3.5",
+		key: "15x4ox"
+	}],
+	["circle", {
+		cx: "5.5",
+		cy: "17.5",
+		r: "3.5",
+		key: "1noe27"
+	}],
+	["circle", {
+		cx: "15",
+		cy: "5",
+		r: "1",
+		key: "19l28e"
+	}],
+	["path", {
+		d: "M12 17.5V14l-3-3 4-3 2 3h2",
+		key: "1npguv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Bookmark = createLucideIcon("bookmark", [["path", {
+	d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
+	key: "1fy3hk"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Briefcase = createLucideIcon("briefcase", [["path", {
+	d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
+	key: "jecpp"
+}], ["rect", {
+	width: "20",
+	height: "14",
+	x: "2",
+	y: "6",
+	rx: "2",
+	key: "i6l2r4"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Camera = createLucideIcon("camera", [["path", {
+	d: "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z",
+	key: "18u6gg"
+}], ["circle", {
+	cx: "12",
+	cy: "13",
+	r: "3",
+	key: "1vg3eu"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleAlert = createLucideIcon("circle-alert", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12",
+		y1: "8",
+		y2: "12",
+		key: "1pkeuh"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12.01",
+		y1: "16",
+		y2: "16",
+		key: "4dfq90"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleCheck = createLucideIcon("circle-check", [["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}], ["path", {
+	d: "m9 12 2 2 4-4",
+	key: "dzmm74"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleX = createLucideIcon("circle-x", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "m15 9-6 6",
+		key: "1uzhvr"
+	}],
+	["path", {
+		d: "m9 9 6 6",
+		key: "z0biqf"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Clock = createLucideIcon("clock", [["path", {
+	d: "M12 6v6l4 2",
+	key: "mmk7yg"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CloudOff = createLucideIcon("cloud-off", [
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}],
+	["path", {
+		d: "M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193",
+		key: "yfwify"
+	}],
+	["path", {
+		d: "M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07",
+		key: "jlfiyv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Cloud = createLucideIcon("cloud", [["path", {
+	d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
+	key: "p7xjir"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileImage = createLucideIcon("file-image", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["circle", {
+		cx: "10",
+		cy: "12",
+		r: "2",
+		key: "737tya"
+	}],
+	["path", {
+		d: "m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22",
+		key: "wt3hpn"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FilePlus2 = createLucideIcon("file-plus-2", [
+	["path", {
+		d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4",
+		key: "1pf5j1"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "M3 15h6",
+		key: "4e2qda"
+	}],
+	["path", {
+		d: "M6 12v6",
+		key: "1u72j0"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileText = createLucideIcon("file-text", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "M10 9H8",
+		key: "b1mrlr"
+	}],
+	["path", {
+		d: "M16 13H8",
+		key: "t4e002"
+	}],
+	["path", {
+		d: "M16 17H8",
+		key: "z1uh3a"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Gift = createLucideIcon("gift", [
+	["rect", {
+		x: "3",
+		y: "8",
+		width: "18",
+		height: "4",
+		rx: "1",
+		key: "bkv52"
+	}],
+	["path", {
+		d: "M12 8v13",
+		key: "1c76mn"
+	}],
+	["path", {
+		d: "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7",
+		key: "6wjy6b"
+	}],
+	["path", {
+		d: "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5",
+		key: "1ihvrl"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Heart = createLucideIcon("heart", [["path", {
+	d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
+	key: "mvr1a0"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var House = createLucideIcon("house", [["path", {
+	d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8",
+	key: "5wwlr5"
+}], ["path", {
+	d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+	key: "r6nss1"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Image$1 = createLucideIcon("image", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		ry: "2",
+		key: "1m3agn"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "9",
+		r: "2",
+		key: "af1f0g"
+	}],
+	["path", {
+		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+		key: "1xmnt7"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Info = createLucideIcon("info", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M12 16v-4",
+		key: "1dtifu"
+	}],
+	["path", {
+		d: "M12 8h.01",
+		key: "e9boi3"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var KeyRound = createLucideIcon("key-round", [["path", {
+	d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z",
+	key: "1s6t7t"
+}], ["circle", {
+	cx: "16.5",
+	cy: "7.5",
+	r: ".5",
+	fill: "currentColor",
+	key: "w0ekpg"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Link2 = createLucideIcon("link-2", [
+	["path", {
+		d: "M9 17H7A5 5 0 0 1 7 7h2",
+		key: "8i5ue5"
+	}],
+	["path", {
+		d: "M15 7h2a5 5 0 1 1 0 10h-2",
+		key: "1b9ql8"
+	}],
+	["line", {
+		x1: "8",
+		x2: "16",
+		y1: "12",
+		y2: "12",
+		key: "1jonct"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Lock = createLucideIcon("lock", [["rect", {
+	width: "18",
+	height: "11",
+	x: "3",
+	y: "11",
+	rx: "2",
+	ry: "2",
+	key: "1w4ew1"
+}], ["path", {
+	d: "M7 11V7a5 5 0 0 1 10 0v4",
+	key: "fwvmzm"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LogIn = createLucideIcon("log-in", [
+	["path", {
+		d: "m10 17 5-5-5-5",
+		key: "1bsop3"
+	}],
+	["path", {
+		d: "M15 12H3",
+		key: "6jk70r"
+	}],
+	["path", {
+		d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4",
+		key: "u53s6r"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LogOut = createLucideIcon("log-out", [
+	["path", {
+		d: "m16 17 5-5-5-5",
+		key: "1bji2h"
+	}],
+	["path", {
+		d: "M21 12H9",
+		key: "dn1m92"
+	}],
+	["path", {
+		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
+		key: "1uf3rs"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Mail = createLucideIcon("mail", [["path", {
+	d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7",
+	key: "132q7q"
+}], ["rect", {
+	x: "2",
+	y: "4",
+	width: "20",
+	height: "16",
+	rx: "2",
+	key: "izxlao"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MapPin = createLucideIcon("map-pin", [["path", {
+	d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
+	key: "1r0f0z"
+}], ["circle", {
+	cx: "12",
+	cy: "10",
+	r: "3",
+	key: "ilqhr7"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Megaphone = createLucideIcon("megaphone", [
+	["path", {
+		d: "M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z",
+		key: "q8bfy3"
+	}],
+	["path", {
+		d: "M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14",
+		key: "1853fq"
+	}],
+	["path", {
+		d: "M8 6v8",
+		key: "15ugcq"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageCircle = createLucideIcon("message-circle", [["path", {
+	d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
+	key: "1sd12s"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquarePlus = createLucideIcon("message-square-plus", [
+	["path", {
+		d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+		key: "18887p"
+	}],
+	["path", {
+		d: "M12 8v6",
+		key: "1ib9pf"
+	}],
+	["path", {
+		d: "M9 11h6",
+		key: "1fldmi"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Phone = createLucideIcon("phone", [["path", {
+	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
+	key: "9njp5v"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RefreshCw = createLucideIcon("refresh-cw", [
+	["path", {
+		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+		key: "v9h5vc"
+	}],
+	["path", {
+		d: "M21 3v5h-5",
+		key: "1q7to0"
+	}],
+	["path", {
+		d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+		key: "3uifl3"
+	}],
+	["path", {
+		d: "M8 16H3v5",
+		key: "1cv678"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
+	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+	key: "1357e3"
+}], ["path", {
+	d: "M3 3v5h5",
+	key: "1xhq8a"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Search = createLucideIcon("search", [["path", {
+	d: "m21 21-4.34-4.34",
+	key: "14j7rj"
+}], ["circle", {
+	cx: "11",
+	cy: "11",
+	r: "8",
+	key: "4ej97u"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShieldCheck = createLucideIcon("shield-check", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
+}], ["path", {
+	d: "m9 12 2 2 4-4",
+	key: "dzmm74"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Shield = createLucideIcon("shield", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Shirt = createLucideIcon("shirt", [["path", {
+	d: "M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z",
+	key: "1wgbhj"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShoppingBag = createLucideIcon("shopping-bag", [
+	["path", {
+		d: "M16 10a4 4 0 0 1-8 0",
+		key: "1ltviw"
+	}],
+	["path", {
+		d: "M3.103 6.034h17.794",
+		key: "awc11p"
+	}],
+	["path", {
+		d: "M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z",
+		key: "o988cm"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShoppingCart = createLucideIcon("shopping-cart", [
+	["circle", {
+		cx: "8",
+		cy: "21",
+		r: "1",
+		key: "jimo8o"
+	}],
+	["circle", {
+		cx: "19",
+		cy: "21",
+		r: "1",
+		key: "13723u"
+	}],
+	["path", {
+		d: "M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12",
+		key: "9zh506"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Sparkles = createLucideIcon("sparkles", [
+	["path", {
+		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+		key: "1s2grr"
+	}],
+	["path", {
+		d: "M20 2v4",
+		key: "1rf3ol"
+	}],
+	["path", {
+		d: "M22 4h-4",
+		key: "gwowj6"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "2",
+		key: "6kqj1y"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var SquareUserRound = createLucideIcon("square-user-round", [
+	["path", {
+		d: "M18 21a6 6 0 0 0-12 0",
+		key: "kaz2du"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "11",
+		r: "4",
+		key: "1gt34v"
+	}],
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "afitv7"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Star = createLucideIcon("star", [["path", {
+	d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
+	key: "r04s7s"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Store = createLucideIcon("store", [
+	["path", {
+		d: "M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5",
+		key: "slp6dd"
+	}],
+	["path", {
+		d: "M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244",
+		key: "o0xfot"
+	}],
+	["path", {
+		d: "M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05",
+		key: "wn3emo"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Trash2 = createLucideIcon("trash-2", [
+	["path", {
+		d: "M10 11v6",
+		key: "nco0om"
+	}],
+	["path", {
+		d: "M14 11v6",
+		key: "outv1u"
+	}],
+	["path", {
+		d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+		key: "miytrc"
+	}],
+	["path", {
+		d: "M3 6h18",
+		key: "d0wm0j"
+	}],
+	["path", {
+		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+		key: "e791ji"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var TriangleAlert = createLucideIcon("triangle-alert", [
+	["path", {
+		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+		key: "wmoenq"
+	}],
+	["path", {
+		d: "M12 9v4",
+		key: "juzpu7"
+	}],
+	["path", {
+		d: "M12 17h.01",
+		key: "p32p05"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Upload = createLucideIcon("upload", [
+	["path", {
+		d: "M12 3v12",
+		key: "1x0j5s"
+	}],
+	["path", {
+		d: "m17 8-5-5-5 5",
+		key: "7q97r8"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserCheck = createLucideIcon("user-check", [
+	["path", {
+		d: "m16 11 2 2 4-4",
+		key: "9rsbq5"
+	}],
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserCog = createLucideIcon("user-cog", [
+	["path", {
+		d: "M10 15H6a4 4 0 0 0-4 4v2",
+		key: "1nfge6"
+	}],
+	["path", {
+		d: "m14.305 16.53.923-.382",
+		key: "1itpsq"
+	}],
+	["path", {
+		d: "m15.228 13.852-.923-.383",
+		key: "eplpkm"
+	}],
+	["path", {
+		d: "m16.852 12.228-.383-.923",
+		key: "13v3q0"
+	}],
+	["path", {
+		d: "m16.852 17.772-.383.924",
+		key: "1i8mnm"
+	}],
+	["path", {
+		d: "m19.148 12.228.383-.923",
+		key: "1q8j1v"
+	}],
+	["path", {
+		d: "m19.53 18.696-.382-.924",
+		key: "vk1qj3"
+	}],
+	["path", {
+		d: "m20.772 13.852.924-.383",
+		key: "n880s0"
+	}],
+	["path", {
+		d: "m20.772 16.148.924.383",
+		key: "1g6xey"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "15",
+		r: "3",
+		key: "gjjjvw"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserPlus = createLucideIcon("user-plus", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}],
+	["line", {
+		x1: "19",
+		x2: "19",
+		y1: "8",
+		y2: "14",
+		key: "1bvyxn"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "11",
+		y2: "11",
+		key: "1shjgl"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var User$1 = createLucideIcon("user", [["path", {
+	d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+	key: "975kel"
+}], ["circle", {
+	cx: "12",
+	cy: "7",
+	r: "4",
+	key: "17ys0d"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Video = createLucideIcon("video", [["path", {
+	d: "m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5",
+	key: "ftymec"
+}], ["rect", {
+	x: "2",
+	y: "6",
+	width: "14",
+	height: "12",
+	rx: "2",
+	key: "158x01"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Watch = createLucideIcon("watch", [
+	["path", {
+		d: "M12 10v2.2l1.6 1",
+		key: "n3r21l"
+	}],
+	["path", {
+		d: "m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05",
+		key: "18k57s"
+	}],
+	["path", {
+		d: "m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05",
+		key: "16ny36"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "6",
+		key: "1vlfrh"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var X$1 = createLucideIcon("x", [["path", {
+	d: "M18 6 6 18",
+	key: "1bl5f8"
+}], ["path", {
+	d: "m6 6 12 12",
+	key: "d8bk6v"
+}]]);
+// node_modules/react/cjs/react-jsx-runtime.production.js
+/**
+* @license React
+* react-jsx-runtime.production.js
+*
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*/
+var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
+	function jsxProd(type, config, maybeKey) {
+		var key = null;
+		void 0 !== maybeKey && (key = "" + maybeKey);
+		void 0 !== config.key && (key = "" + config.key);
+		if ("key" in config) {
+			maybeKey = {};
+			for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
+		} else maybeKey = config;
+		config = maybeKey.ref;
+		return {
+			$$typeof: REACT_ELEMENT_TYPE,
+			type,
+			key,
+			ref: void 0 !== config ? config : null,
+			props: maybeKey
+		};
+	}
+	exports.Fragment = Symbol.for("react.fragment");
+	exports.jsx = jsxProd;
+	exports.jsxs = jsxProd;
+}));
+// node_modules/react/jsx-runtime.js
+var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = require_react_jsx_runtime_production();
+}));
+// src/components/ForsaLogo.tsx
 var import_client = require_client();
+var import_jsx_runtime = require_jsx_runtime();
+var ForsaLogo = ({ size = 40, className = "" }) => {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: size,
+		height: size,
+		viewBox: "0 0 64 64",
+		fill: "none",
+		xmlns: "http://www.w3.org/2000/svg",
+		className,
+		role: "img",
+		"aria-label": "شعار تطبيق فرصة FORSA",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: "forsaSkyBg",
+				x1: "0",
+				y1: "0",
+				x2: "64",
+				y2: "64",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#38BDF8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#0EA5E9"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#0284C7"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				width: "64",
+				height: "64",
+				rx: "16",
+				fill: "url(#forsaSkyBg)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M12 52C21 46 39 46 52 50",
+				stroke: "#0B2545",
+				strokeOpacity: "0.22",
+				strokeWidth: "3.5",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M16.5 11L18.1 14.3L21.7 14.8L19.1 17.3L19.7 20.9L16.5 19.2L13.3 20.9L13.9 17.3L11.3 14.8L14.9 14.3L16.5 11Z",
+				fill: "#FDE047"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M35 28L50 13M50 13H40.5M50 13V22.5",
+				stroke: "#16A34A",
+				strokeWidth: "5",
+				strokeLinecap: "round",
+				strokeLinejoin: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "29.5",
+				cy: "19.5",
+				r: "5",
+				fill: "#FFFFFF"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M19 46L26 32.5L32.5 36.5L37.5 46M26 32.5L19 35.5M32.5 36.5L39.5 30.5",
+				stroke: "#FFFFFF",
+				strokeWidth: "4.2",
+				strokeLinecap: "round",
+				strokeLinejoin: "round"
+			})
+		]
+	});
+};
+// src/services/mediaUpload.ts
+var MAX_IMAGE_RAW_BYTES = 0xa00000;
+var MAX_AVATAR_DATA_URL_LENGTH = 11e4;
+var MAX_POST_IMAGE_DATA_URL_LENGTH = 3e5;
+var MAX_VIDEO_URL_LENGTH = 600;
+function readFileAsDataUrl$1(file) {
+	return new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onload = () => resolve(String(reader.result ?? ""));
+		reader.onerror = () => reject(/* @__PURE__ */ new Error("تعذر قراءة الملف المختار."));
+		reader.readAsDataURL(file);
+	});
+}
+function loadImageElement$1(src) {
+	return new Promise((resolve, reject) => {
+		const img = new Image();
+		img.onload = () => resolve(img);
+		img.onerror = () => reject(/* @__PURE__ */ new Error("الملف المختار ليس صورة صالحة."));
+		img.src = src;
+	});
+}
+function canvasToBlob$1(canvas, quality) {
+	return new Promise((resolve, reject) => {
+		canvas.toBlob((blob) => {
+			if (!blob) {
+				reject(/* @__PURE__ */ new Error("تعذر ضغط الصورة."));
+				return;
+			}
+			resolve(blob);
+		}, "image/jpeg", quality);
+	});
+}
+function isSafeMediaUrl(src) {
+	if (!src) return false;
+	if (src.startsWith("https://")) return true;
+	if (src.startsWith("http://localhost") || src.startsWith("blob:")) return true;
+	return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src);
+}
+function isSafeVideoUrl(src) {
+	if (!src) return false;
+	const trimmed = src.trim();
+	if (!trimmed.startsWith("https://") || trimmed.length > MAX_VIDEO_URL_LENGTH) return false;
+	try {
+		return new URL(trimmed).protocol === "https:";
+	} catch {
+		return false;
+	}
+}
+function getYouTubeEmbedUrl(url) {
+	try {
+		const parsed = new URL(url);
+		const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+		let videoId = "";
+		if (host === "youtu.be") videoId = parsed.pathname.slice(1).split("/")[0] ?? "";
+		else if (host === "youtube.com" || host === "m.youtube.com") {
+			if (parsed.pathname === "/watch") videoId = parsed.searchParams.get("v") ?? "";
+			else if (parsed.pathname.startsWith("/shorts/")) videoId = parsed.pathname.split("/shorts/")[1]?.split("/")[0] ?? "";
+			else if (parsed.pathname.startsWith("/embed/")) videoId = parsed.pathname.split("/embed/")[1]?.split("/")[0] ?? "";
+		}
+		if (/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return `https://www.youtube.com/embed/${videoId}`;
+	} catch {
+		return null;
+	}
+	return null;
+}
+function isDirectVideoFileUrl(url) {
+	try {
+		const parsed = new URL(url);
+		return /\.(mp4|webm|mov|ogg|m3u8)(\?.*)?$/i.test(parsed.pathname);
+	} catch {
+		return false;
+	}
+}
+function isValidImageFile(file) {
+	return !file.type || file.type.startsWith("image/");
+}
+async function compressAvatarImage(file) {
+	if (!isValidImageFile(file)) throw new Error("يرجى اختيار ملف صورة صالح من موبايلك.");
+	if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) throw new Error("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
+	const img = await loadImageElement$1(await readFileAsDataUrl$1(file));
+	const side = Math.min(img.width, img.height);
+	const sx = Math.max(0, Math.round((img.width - side) / 2));
+	const sy = Math.max(0, Math.round((img.height - side) / 2));
+	for (const dim of [
+		320,
+		256,
+		200,
+		160
+	]) {
+		const canvas = document.createElement("canvas");
+		canvas.width = dim;
+		canvas.height = dim;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) throw new Error("تعذر معالجة الصورة في هذا المتصفح.");
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, dim, dim);
+		ctx.drawImage(img, sx, sy, side, side, 0, 0, dim, dim);
+		for (const quality of [
+			.78,
+			.64,
+			.5,
+			.38
+		]) {
+			const blob = await canvasToBlob$1(canvas, quality);
+			const dataUrl = await readFileAsDataUrl$1(blob);
+			if (dataUrl.length <= MAX_AVATAR_DATA_URL_LENGTH && dataUrl.startsWith("data:image/jpeg;base64,")) return {
+				blob,
+				dataUrl
+			};
+		}
+	}
+	throw new Error("تعذر ضغط الصورة الشخصية. جرّب اختيار صورة أخرى.");
+}
+async function uploadUserAvatar(_userId, file) {
+	const { dataUrl } = await compressAvatarImage(file);
+	return {
+		photoUrl: dataUrl,
+		storageMode: "firestore_base64"
+	};
+}
+async function compressPostImage(file) {
+	if (!isValidImageFile(file)) throw new Error("يرجى اختيار ملف صورة صالح من موبايلك.");
+	if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) throw new Error("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
+	const img = await loadImageElement$1(await readFileAsDataUrl$1(file));
+	for (const maxDim of [
+		1080,
+		900,
+		760,
+		640,
+		520
+	]) {
+		const ratio = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+		const width = Math.max(1, Math.round(img.width * ratio));
+		const height = Math.max(1, Math.round(img.height * ratio));
+		const canvas = document.createElement("canvas");
+		canvas.width = width;
+		canvas.height = height;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) throw new Error("تعذر معالجة الصورة في هذا المتصفح.");
+		ctx.fillStyle = "#FFFFFF";
+		ctx.fillRect(0, 0, width, height);
+		ctx.drawImage(img, 0, 0, width, height);
+		for (const quality of [
+			.74,
+			.6,
+			.46,
+			.34,
+			.28
+		]) {
+			const blob = await canvasToBlob$1(canvas, quality);
+			const dataUrl = await readFileAsDataUrl$1(blob);
+			if (dataUrl.length <= MAX_POST_IMAGE_DATA_URL_LENGTH && dataUrl.startsWith("data:image/jpeg;base64,")) return {
+				blob,
+				dataUrl
+			};
+		}
+	}
+	throw new Error("الصورة كبيرة جداً بعد الضغط. اختر صورة أصغر.");
+}
+async function uploadSellerPostMedia(_userId, file) {
+	if (file.type.startsWith("video/")) throw new Error("لإضافة فيديو، اختر \"رابط فيديو\" والصق رابط الفيديو (https://...).");
+	const { dataUrl } = await compressPostImage(file);
+	return {
+		mediaType: "image",
+		mediaUrl: dataUrl,
+		storageMode: "firestore_base64"
+	};
+}
+// src/components/UserAvatar.tsx
+var UserAvatar = ({ src, name = "مستخدم فرصة", sizeClass = "w-10 h-10", roundedClass = "rounded-full", iconClass = "w-5 h-5", bgClass = "bg-[#0B2545] text-white" }) => {
+	const [failed, setFailed] = import_react.useState(false);
+	import_react.useEffect(() => {
+		setFailed(false);
+	}, [src]);
+	const safeSrc = !failed && isSafeMediaUrl(src) ? src : null;
+	if (safeSrc) return /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+		src: safeSrc,
+		alt: `صورة ${name}`,
+		onError: () => setFailed(true),
+		className: `${sizeClass} ${roundedClass} object-cover shrink-0 bg-slate-200`
+	});
+	return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+		"aria-hidden": "true",
+		className: `${sizeClass} ${roundedClass} ${bgClass} flex items-center justify-center shrink-0`,
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(User$1, { className: iconClass })
+	});
+};
+// src/components/AppHeader.tsx
+var NAV_ITEMS = [
+	{
+		id: "home",
+		label: "الرئيسية"
+	},
+	{
+		id: "jobs",
+		label: "الوظائف"
+	},
+	{
+		id: "market",
+		label: "السوق"
+	},
+	{
+		id: "delivery",
+		label: "التوصيل"
+	},
+	{
+		id: "account",
+		label: "حسابي"
+	}
+];
+var AppHeader = ({ activeTab, onSelectTab, unreadNotifications, userPhotoUrl, userName, isSignedIn = false, onOpenNotifications, onQuickSearch, onQuickPostJob }) => {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("header", {
+		className: "sticky top-0 z-30 h-14 lg:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200",
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "max-w-7xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-4 lg:gap-8",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => onSelectTab("home"),
+					className: "flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 rounded-lg cursor-pointer",
+					"aria-label": "العودة إلى الرئيسية - فرصة FORSA",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ForsaLogo, { size: 32 }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "font-display text-lg font-extrabold text-[#0B2545] whitespace-nowrap shrink-0",
+						children: "فرصة"
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
+					className: "hidden lg:flex items-center gap-7",
+					"aria-label": "التنقل الرئيسي",
+					children: NAV_ITEMS.map((item) => {
+						const isActive = activeTab === item.id;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onSelectTab(item.id),
+							className: `relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2 ${isActive ? "text-[#0B2545] font-semibold" : "text-slate-600 hover:text-[#0B2545]"}`,
+							children: [
+								item.id === "account" && isSignedIn && userPhotoUrl && /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
+									src: userPhotoUrl,
+									name: userName,
+									sizeClass: "w-5 h-5",
+									iconClass: "w-3 h-3"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.label }),
+								isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute bottom-0 right-0 left-0 h-0.5 rounded-full bg-[#0EA5E9]" })
+							]
+						}, item.id);
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-1 lg:gap-3 shrink-0",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onQuickSearch,
+							className: "lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-[#0B2545] transition-colors cursor-pointer",
+							"aria-label": "بحث سريع",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-5 h-5" })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onOpenNotifications,
+							className: "relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-[#0B2545] transition-colors cursor-pointer",
+							"aria-label": `الإشعارات${unreadNotifications > 0 ? ` (${unreadNotifications} غير مقروءة)` : ""}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-5 h-5" }), unreadNotifications > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "absolute top-2.5 left-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums",
+								children: unreadNotifications
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => onSelectTab("account"),
+							className: "lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#0B2545] hover:bg-slate-100 transition-colors cursor-pointer",
+							"aria-label": "حسابي",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
+								src: isSignedIn ? userPhotoUrl : null,
+								name: userName,
+								sizeClass: "w-8 h-8",
+								iconClass: "w-4 h-4"
+							})
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onQuickPostJob,
+							className: "hidden lg:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نشر وظيفة" })]
+						})
+					]
+				})
+			]
+		})
+	});
+};
+// src/components/BottomNav.tsx
+var TABS = [
+	{
+		id: "home",
+		label: "الرئيسية",
+		Icon: House
+	},
+	{
+		id: "jobs",
+		label: "الوظائف",
+		Icon: Briefcase
+	},
+	{
+		id: "market",
+		label: "السوق",
+		Icon: ShoppingBag
+	},
+	{
+		id: "delivery",
+		label: "التوصيل",
+		Icon: Bike
+	},
+	{
+		id: "account",
+		label: "حسابي",
+		Icon: User$1
+	}
+];
+var BottomNav = ({ activeTab, onSelectTab, cartCount }) => {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("nav", {
+		"aria-label": "شريط التنقل السفلي",
+		className: "lg:hidden fixed bottom-0 right-0 left-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe",
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "grid grid-cols-5 h-16 items-center",
+			children: TABS.map(({ id, label, Icon }) => {
+				const isActive = activeTab === id;
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => onSelectTab(id),
+					className: `relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${isActive ? "text-[#0284C7]" : "text-slate-500 hover:text-slate-800"}`,
+					"aria-current": isActive ? "page" : void 0,
+					children: [
+						isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute top-0 right-4 left-4 h-0.5 rounded-b-full bg-[#0EA5E9]" }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "relative",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: `w-5 h-5 ${isActive ? "stroke-[2.4]" : "stroke-[1.9]"}` }), id === "market" && cartCount > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "absolute -top-1.5 -left-2 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums",
+								children: cartCount
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: `text-[11px] leading-none whitespace-nowrap ${isActive ? "font-bold text-[#0B2545]" : "font-medium"}`,
+							children: label
+						})
+					]
+				}, id);
+			})
+		})
+	});
+};
+// src/components/SplashScreen.tsx
+var SplashScreen = ({ onDismiss }) => {
+	import_react.useEffect(() => {
+		const timer = window.setTimeout(() => {
+			onDismiss();
+		}, 2200);
+		return () => window.clearTimeout(timer);
+	}, [onDismiss]);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0B2545] text-white px-6 py-12 select-none",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "شاشة بداية تطبيق فرصة",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-6" }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-col items-center text-center animate-forsa-logo-pop",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "rounded-3xl shadow-2xl shadow-sky-950/60 p-1 bg-white/10",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ForsaLogo, { size: 96 })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+						className: "mt-7 font-display text-5xl font-extrabold tracking-tight text-white",
+						children: "فرصة"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-1 text-lg font-semibold tracking-[0.22em] text-sky-300",
+						dir: "ltr",
+						children: "FORSA"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-5 text-base text-slate-200 max-w-xs leading-relaxed",
+						children: "الوظائف وسوق البيع والشراء والتوصيل بالموتوسيكلات في منصة واحدة"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-2 text-xs text-sky-200/80",
+						children: "ننطلق من طور سيناء وجنوب سيناء نحو جميع محافظات مصر"
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "w-full max-w-xs flex flex-col items-center gap-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: onDismiss,
+					className: "w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 cursor-pointer",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ابدأ الآن" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "text-[11px] text-slate-300/80",
+					children: "منصة فرص العمل والسوق والتوصيل في مصر"
+				})]
+			})
+		]
+	});
+};
+// src/components/Toast.tsx
+var Toast = ({ toast, onClose }) => {
+	import_react.useEffect(() => {
+		if (!toast) return;
+		const t = window.setTimeout(onClose, 3200);
+		return () => window.clearTimeout(t);
+	}, [toast, onClose]);
+	if (!toast) return null;
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md animate-forsa-sheet-up",
+		role: "status",
+		"aria-live": "polite",
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "bg-[#0B2545] text-white rounded-xl px-4 py-3 shadow-xl flex items-center gap-3",
+			children: [
+				toast.tone === "info" ? /* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-5 h-5 text-sky-300 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 text-[#4ADE80] shrink-0" }),
+				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-sm font-medium flex-1 leading-snug",
+					children: toast.text
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onClose,
+					className: "min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
+					"aria-label": "إغلاق التنبيه",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
+				})
+			]
+		})
+	});
+};
+// node_modules/@firebase/util/dist/postinstall.mjs
 /**
 * @license
 * Copyright 2025 Google LLC
@@ -21589,1252 +23299,6 @@ _setExternalJSProvider({
 	recaptchaEnterpriseScript: "https://www.google.com/recaptcha/enterprise.js?render="
 });
 registerAuth("Browser");
-// node_modules/lucide-react/dist/esm/shared/src/utils.js
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
-var toPascalCase = (string) => {
-	const camelCase = toCamelCase(string);
-	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
-};
-var mergeClasses = (...classes) => classes.filter((className, index, array) => {
-	return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
-}).join(" ").trim();
-var hasA11yProp = (props) => {
-	for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
-};
-// node_modules/lucide-react/dist/esm/defaultAttributes.js
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var defaultAttributes = {
-	xmlns: "http://www.w3.org/2000/svg",
-	width: 24,
-	height: 24,
-	viewBox: "0 0 24 24",
-	fill: "none",
-	stroke: "currentColor",
-	strokeWidth: 2,
-	strokeLinecap: "round",
-	strokeLinejoin: "round"
-};
-// node_modules/lucide-react/dist/esm/Icon.js
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Icon = import_react$1.forwardRef(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => import_react$1.createElement("svg", {
-	ref,
-	...defaultAttributes,
-	width: size,
-	height: size,
-	stroke: color,
-	strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
-	className: mergeClasses("lucide", className),
-	...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
-	...rest
-}, [...iconNode.map(([tag, attrs]) => import_react$1.createElement(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
-// node_modules/lucide-react/dist/esm/createLucideIcon.js
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var createLucideIcon = (iconName, iconNode) => {
-	const Component = import_react$1.forwardRef(({ className, ...props }, ref) => import_react$1.createElement(Icon, {
-		ref,
-		iconNode,
-		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
-		...props
-	}));
-	Component.displayName = toPascalCase(iconName);
-	return Component;
-};
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowLeft = createLucideIcon("arrow-left", [["path", {
-	d: "m12 19-7-7 7-7",
-	key: "1l729n"
-}], ["path", {
-	d: "M19 12H5",
-	key: "x3x0zl"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowRight = createLucideIcon("arrow-right", [["path", {
-	d: "M5 12h14",
-	key: "1ays0h"
-}], ["path", {
-	d: "m12 5 7 7-7 7",
-	key: "xquz4c"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Bell = createLucideIcon("bell", [["path", {
-	d: "M10.268 21a2 2 0 0 0 3.464 0",
-	key: "vwvbt9"
-}], ["path", {
-	d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
-	key: "11g9vi"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Bike = createLucideIcon("bike", [
-	["circle", {
-		cx: "18.5",
-		cy: "17.5",
-		r: "3.5",
-		key: "15x4ox"
-	}],
-	["circle", {
-		cx: "5.5",
-		cy: "17.5",
-		r: "3.5",
-		key: "1noe27"
-	}],
-	["circle", {
-		cx: "15",
-		cy: "5",
-		r: "1",
-		key: "19l28e"
-	}],
-	["path", {
-		d: "M12 17.5V14l-3-3 4-3 2 3h2",
-		key: "1npguv"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Bookmark = createLucideIcon("bookmark", [["path", {
-	d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
-	key: "1fy3hk"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Briefcase = createLucideIcon("briefcase", [["path", {
-	d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
-	key: "jecpp"
-}], ["rect", {
-	width: "20",
-	height: "14",
-	x: "2",
-	y: "6",
-	rx: "2",
-	key: "i6l2r4"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Camera = createLucideIcon("camera", [["path", {
-	d: "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z",
-	key: "18u6gg"
-}], ["circle", {
-	cx: "12",
-	cy: "13",
-	r: "3",
-	key: "1vg3eu"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var CircleAlert = createLucideIcon("circle-alert", [
-	["circle", {
-		cx: "12",
-		cy: "12",
-		r: "10",
-		key: "1mglay"
-	}],
-	["line", {
-		x1: "12",
-		x2: "12",
-		y1: "8",
-		y2: "12",
-		key: "1pkeuh"
-	}],
-	["line", {
-		x1: "12",
-		x2: "12.01",
-		y1: "16",
-		y2: "16",
-		key: "4dfq90"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var CircleCheck = createLucideIcon("circle-check", [["circle", {
-	cx: "12",
-	cy: "12",
-	r: "10",
-	key: "1mglay"
-}], ["path", {
-	d: "m9 12 2 2 4-4",
-	key: "dzmm74"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var CircleX = createLucideIcon("circle-x", [
-	["circle", {
-		cx: "12",
-		cy: "12",
-		r: "10",
-		key: "1mglay"
-	}],
-	["path", {
-		d: "m15 9-6 6",
-		key: "1uzhvr"
-	}],
-	["path", {
-		d: "m9 9 6 6",
-		key: "z0biqf"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Clock = createLucideIcon("clock", [["path", {
-	d: "M12 6v6l4 2",
-	key: "mmk7yg"
-}], ["circle", {
-	cx: "12",
-	cy: "12",
-	r: "10",
-	key: "1mglay"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var CloudOff = createLucideIcon("cloud-off", [
-	["path", {
-		d: "m2 2 20 20",
-		key: "1ooewy"
-	}],
-	["path", {
-		d: "M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193",
-		key: "yfwify"
-	}],
-	["path", {
-		d: "M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07",
-		key: "jlfiyv"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Cloud = createLucideIcon("cloud", [["path", {
-	d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
-	key: "p7xjir"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var FileImage = createLucideIcon("file-image", [
-	["path", {
-		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
-		key: "1rqfz7"
-	}],
-	["path", {
-		d: "M14 2v4a2 2 0 0 0 2 2h4",
-		key: "tnqrlb"
-	}],
-	["circle", {
-		cx: "10",
-		cy: "12",
-		r: "2",
-		key: "737tya"
-	}],
-	["path", {
-		d: "m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22",
-		key: "wt3hpn"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var FilePlus2 = createLucideIcon("file-plus-2", [
-	["path", {
-		d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4",
-		key: "1pf5j1"
-	}],
-	["path", {
-		d: "M14 2v4a2 2 0 0 0 2 2h4",
-		key: "tnqrlb"
-	}],
-	["path", {
-		d: "M3 15h6",
-		key: "4e2qda"
-	}],
-	["path", {
-		d: "M6 12v6",
-		key: "1u72j0"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var FileText = createLucideIcon("file-text", [
-	["path", {
-		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
-		key: "1rqfz7"
-	}],
-	["path", {
-		d: "M14 2v4a2 2 0 0 0 2 2h4",
-		key: "tnqrlb"
-	}],
-	["path", {
-		d: "M10 9H8",
-		key: "b1mrlr"
-	}],
-	["path", {
-		d: "M16 13H8",
-		key: "t4e002"
-	}],
-	["path", {
-		d: "M16 17H8",
-		key: "z1uh3a"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Gift = createLucideIcon("gift", [
-	["rect", {
-		x: "3",
-		y: "8",
-		width: "18",
-		height: "4",
-		rx: "1",
-		key: "bkv52"
-	}],
-	["path", {
-		d: "M12 8v13",
-		key: "1c76mn"
-	}],
-	["path", {
-		d: "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7",
-		key: "6wjy6b"
-	}],
-	["path", {
-		d: "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5",
-		key: "1ihvrl"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Heart = createLucideIcon("heart", [["path", {
-	d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
-	key: "mvr1a0"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var House = createLucideIcon("house", [["path", {
-	d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8",
-	key: "5wwlr5"
-}], ["path", {
-	d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
-	key: "r6nss1"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Image$1 = createLucideIcon("image", [
-	["rect", {
-		width: "18",
-		height: "18",
-		x: "3",
-		y: "3",
-		rx: "2",
-		ry: "2",
-		key: "1m3agn"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "9",
-		r: "2",
-		key: "af1f0g"
-	}],
-	["path", {
-		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
-		key: "1xmnt7"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Info = createLucideIcon("info", [
-	["circle", {
-		cx: "12",
-		cy: "12",
-		r: "10",
-		key: "1mglay"
-	}],
-	["path", {
-		d: "M12 16v-4",
-		key: "1dtifu"
-	}],
-	["path", {
-		d: "M12 8h.01",
-		key: "e9boi3"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var KeyRound = createLucideIcon("key-round", [["path", {
-	d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z",
-	key: "1s6t7t"
-}], ["circle", {
-	cx: "16.5",
-	cy: "7.5",
-	r: ".5",
-	fill: "currentColor",
-	key: "w0ekpg"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Lock = createLucideIcon("lock", [["rect", {
-	width: "18",
-	height: "11",
-	x: "3",
-	y: "11",
-	rx: "2",
-	ry: "2",
-	key: "1w4ew1"
-}], ["path", {
-	d: "M7 11V7a5 5 0 0 1 10 0v4",
-	key: "fwvmzm"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var LogIn = createLucideIcon("log-in", [
-	["path", {
-		d: "m10 17 5-5-5-5",
-		key: "1bsop3"
-	}],
-	["path", {
-		d: "M15 12H3",
-		key: "6jk70r"
-	}],
-	["path", {
-		d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4",
-		key: "u53s6r"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var LogOut = createLucideIcon("log-out", [
-	["path", {
-		d: "m16 17 5-5-5-5",
-		key: "1bji2h"
-	}],
-	["path", {
-		d: "M21 12H9",
-		key: "dn1m92"
-	}],
-	["path", {
-		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
-		key: "1uf3rs"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Mail = createLucideIcon("mail", [["path", {
-	d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7",
-	key: "132q7q"
-}], ["rect", {
-	x: "2",
-	y: "4",
-	width: "20",
-	height: "16",
-	rx: "2",
-	key: "izxlao"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var MapPin = createLucideIcon("map-pin", [["path", {
-	d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
-	key: "1r0f0z"
-}], ["circle", {
-	cx: "12",
-	cy: "10",
-	r: "3",
-	key: "ilqhr7"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Megaphone = createLucideIcon("megaphone", [
-	["path", {
-		d: "M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z",
-		key: "q8bfy3"
-	}],
-	["path", {
-		d: "M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14",
-		key: "1853fq"
-	}],
-	["path", {
-		d: "M8 6v8",
-		key: "15ugcq"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var MessageCircle = createLucideIcon("message-circle", [["path", {
-	d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
-	key: "1sd12s"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var MessageSquarePlus = createLucideIcon("message-square-plus", [
-	["path", {
-		d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
-		key: "18887p"
-	}],
-	["path", {
-		d: "M12 8v6",
-		key: "1ib9pf"
-	}],
-	["path", {
-		d: "M9 11h6",
-		key: "1fldmi"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Phone = createLucideIcon("phone", [["path", {
-	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
-	key: "9njp5v"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Plus = createLucideIcon("plus", [["path", {
-	d: "M5 12h14",
-	key: "1ays0h"
-}], ["path", {
-	d: "M12 5v14",
-	key: "s699le"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var RefreshCw = createLucideIcon("refresh-cw", [
-	["path", {
-		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
-		key: "v9h5vc"
-	}],
-	["path", {
-		d: "M21 3v5h-5",
-		key: "1q7to0"
-	}],
-	["path", {
-		d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
-		key: "3uifl3"
-	}],
-	["path", {
-		d: "M8 16H3v5",
-		key: "1cv678"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
-	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
-	key: "1357e3"
-}], ["path", {
-	d: "M3 3v5h5",
-	key: "1xhq8a"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Search = createLucideIcon("search", [["path", {
-	d: "m21 21-4.34-4.34",
-	key: "14j7rj"
-}], ["circle", {
-	cx: "11",
-	cy: "11",
-	r: "8",
-	key: "4ej97u"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ShieldCheck = createLucideIcon("shield-check", [["path", {
-	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-	key: "oel41y"
-}], ["path", {
-	d: "m9 12 2 2 4-4",
-	key: "dzmm74"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Shield = createLucideIcon("shield", [["path", {
-	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-	key: "oel41y"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Shirt = createLucideIcon("shirt", [["path", {
-	d: "M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z",
-	key: "1wgbhj"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ShoppingBag = createLucideIcon("shopping-bag", [
-	["path", {
-		d: "M16 10a4 4 0 0 1-8 0",
-		key: "1ltviw"
-	}],
-	["path", {
-		d: "M3.103 6.034h17.794",
-		key: "awc11p"
-	}],
-	["path", {
-		d: "M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z",
-		key: "o988cm"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ShoppingCart = createLucideIcon("shopping-cart", [
-	["circle", {
-		cx: "8",
-		cy: "21",
-		r: "1",
-		key: "jimo8o"
-	}],
-	["circle", {
-		cx: "19",
-		cy: "21",
-		r: "1",
-		key: "13723u"
-	}],
-	["path", {
-		d: "M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12",
-		key: "9zh506"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Sparkles = createLucideIcon("sparkles", [
-	["path", {
-		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
-		key: "1s2grr"
-	}],
-	["path", {
-		d: "M20 2v4",
-		key: "1rf3ol"
-	}],
-	["path", {
-		d: "M22 4h-4",
-		key: "gwowj6"
-	}],
-	["circle", {
-		cx: "4",
-		cy: "20",
-		r: "2",
-		key: "6kqj1y"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var SquareUserRound = createLucideIcon("square-user-round", [
-	["path", {
-		d: "M18 21a6 6 0 0 0-12 0",
-		key: "kaz2du"
-	}],
-	["circle", {
-		cx: "12",
-		cy: "11",
-		r: "4",
-		key: "1gt34v"
-	}],
-	["rect", {
-		width: "18",
-		height: "18",
-		x: "3",
-		y: "3",
-		rx: "2",
-		key: "afitv7"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Star = createLucideIcon("star", [["path", {
-	d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
-	key: "r04s7s"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Store = createLucideIcon("store", [
-	["path", {
-		d: "M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5",
-		key: "slp6dd"
-	}],
-	["path", {
-		d: "M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244",
-		key: "o0xfot"
-	}],
-	["path", {
-		d: "M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05",
-		key: "wn3emo"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Trash2 = createLucideIcon("trash-2", [
-	["path", {
-		d: "M10 11v6",
-		key: "nco0om"
-	}],
-	["path", {
-		d: "M14 11v6",
-		key: "outv1u"
-	}],
-	["path", {
-		d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
-		key: "miytrc"
-	}],
-	["path", {
-		d: "M3 6h18",
-		key: "d0wm0j"
-	}],
-	["path", {
-		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
-		key: "e791ji"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var TriangleAlert = createLucideIcon("triangle-alert", [
-	["path", {
-		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
-		key: "wmoenq"
-	}],
-	["path", {
-		d: "M12 9v4",
-		key: "juzpu7"
-	}],
-	["path", {
-		d: "M12 17h.01",
-		key: "p32p05"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Upload = createLucideIcon("upload", [
-	["path", {
-		d: "M12 3v12",
-		key: "1x0j5s"
-	}],
-	["path", {
-		d: "m17 8-5-5-5 5",
-		key: "7q97r8"
-	}],
-	["path", {
-		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
-		key: "ih7n3h"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserCheck = createLucideIcon("user-check", [
-	["path", {
-		d: "m16 11 2 2 4-4",
-		key: "9rsbq5"
-	}],
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserCog = createLucideIcon("user-cog", [
-	["path", {
-		d: "M10 15H6a4 4 0 0 0-4 4v2",
-		key: "1nfge6"
-	}],
-	["path", {
-		d: "m14.305 16.53.923-.382",
-		key: "1itpsq"
-	}],
-	["path", {
-		d: "m15.228 13.852-.923-.383",
-		key: "eplpkm"
-	}],
-	["path", {
-		d: "m16.852 12.228-.383-.923",
-		key: "13v3q0"
-	}],
-	["path", {
-		d: "m16.852 17.772-.383.924",
-		key: "1i8mnm"
-	}],
-	["path", {
-		d: "m19.148 12.228.383-.923",
-		key: "1q8j1v"
-	}],
-	["path", {
-		d: "m19.53 18.696-.382-.924",
-		key: "vk1qj3"
-	}],
-	["path", {
-		d: "m20.772 13.852.924-.383",
-		key: "n880s0"
-	}],
-	["path", {
-		d: "m20.772 16.148.924.383",
-		key: "1g6xey"
-	}],
-	["circle", {
-		cx: "18",
-		cy: "15",
-		r: "3",
-		key: "gjjjvw"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserPlus = createLucideIcon("user-plus", [
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}],
-	["line", {
-		x1: "19",
-		x2: "19",
-		y1: "8",
-		y2: "14",
-		key: "1bvyxn"
-	}],
-	["line", {
-		x1: "22",
-		x2: "16",
-		y1: "11",
-		y2: "11",
-		key: "1shjgl"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var User$1 = createLucideIcon("user", [["path", {
-	d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
-	key: "975kel"
-}], ["circle", {
-	cx: "12",
-	cy: "7",
-	r: "4",
-	key: "17ys0d"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Users = createLucideIcon("users", [
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["path", {
-		d: "M16 3.128a4 4 0 0 1 0 7.744",
-		key: "16gr8j"
-	}],
-	["path", {
-		d: "M22 21v-2a4 4 0 0 0-3-3.87",
-		key: "kshegd"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Video = createLucideIcon("video", [["path", {
-	d: "m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5",
-	key: "ftymec"
-}], ["rect", {
-	x: "2",
-	y: "6",
-	width: "14",
-	height: "12",
-	rx: "2",
-	key: "158x01"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Watch = createLucideIcon("watch", [
-	["path", {
-		d: "M12 10v2.2l1.6 1",
-		key: "n3r21l"
-	}],
-	["path", {
-		d: "m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05",
-		key: "18k57s"
-	}],
-	["path", {
-		d: "m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05",
-		key: "16ny36"
-	}],
-	["circle", {
-		cx: "12",
-		cy: "12",
-		r: "6",
-		key: "1vlfrh"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var X$1 = createLucideIcon("x", [["path", {
-	d: "M18 6 6 18",
-	key: "1bl5f8"
-}], ["path", {
-	d: "m6 6 12 12",
-	key: "d8bk6v"
-}]]);
-// node_modules/react/cjs/react-jsx-runtime.production.js
-/**
-* @license React
-* react-jsx-runtime.production.js
-*
-* Copyright (c) Meta Platforms, Inc. and affiliates.
-*
-* This source code is licensed under the MIT license found in the
-* LICENSE file in the root directory of this source tree.
-*/
-var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	function jsxProd(type, config, maybeKey) {
-		var key = null;
-		void 0 !== maybeKey && (key = "" + maybeKey);
-		void 0 !== config.key && (key = "" + config.key);
-		if ("key" in config) {
-			maybeKey = {};
-			for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
-		} else maybeKey = config;
-		config = maybeKey.ref;
-		return {
-			$$typeof: REACT_ELEMENT_TYPE,
-			type,
-			key,
-			ref: void 0 !== config ? config : null,
-			props: maybeKey
-		};
-	}
-	exports.Fragment = Symbol.for("react.fragment");
-	exports.jsx = jsxProd;
-	exports.jsxs = jsxProd;
-}));
-// src/components/ForsaLogo.tsx
-var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = require_react_jsx_runtime_production();
-})))();
-var ForsaLogo = ({ size = 40, className = "" }) => {
-	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
-		width: size,
-		height: size,
-		viewBox: "0 0 64 64",
-		fill: "none",
-		xmlns: "http://www.w3.org/2000/svg",
-		className,
-		role: "img",
-		"aria-label": "شعار تطبيق فرصة FORSA",
-		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
-				id: "forsaSkyBg",
-				x1: "0",
-				y1: "0",
-				x2: "64",
-				y2: "64",
-				gradientUnits: "userSpaceOnUse",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
-						offset: "0%",
-						stopColor: "#38BDF8"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
-						offset: "55%",
-						stopColor: "#0EA5E9"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
-						offset: "100%",
-						stopColor: "#0284C7"
-					})
-				]
-			}) }),
-			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
-				width: "64",
-				height: "64",
-				rx: "16",
-				fill: "url(#forsaSkyBg)"
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M12 52C21 46 39 46 52 50",
-				stroke: "#0B2545",
-				strokeOpacity: "0.22",
-				strokeWidth: "3.5",
-				strokeLinecap: "round"
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M16.5 11L18.1 14.3L21.7 14.8L19.1 17.3L19.7 20.9L16.5 19.2L13.3 20.9L13.9 17.3L11.3 14.8L14.9 14.3L16.5 11Z",
-				fill: "#FDE047"
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M35 28L50 13M50 13H40.5M50 13V22.5",
-				stroke: "#16A34A",
-				strokeWidth: "5",
-				strokeLinecap: "round",
-				strokeLinejoin: "round"
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
-				cx: "29.5",
-				cy: "19.5",
-				r: "5",
-				fill: "#FFFFFF"
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M19 46L26 32.5L32.5 36.5L37.5 46M26 32.5L19 35.5M32.5 36.5L39.5 30.5",
-				stroke: "#FFFFFF",
-				strokeWidth: "4.2",
-				strokeLinecap: "round",
-				strokeLinejoin: "round"
-			})
-		]
-	});
-};
 // node_modules/firebase/app/dist/esm/index.esm.js
 /**
 * @license
@@ -22853,2484 +23317,6 @@ var ForsaLogo = ({ size = 40, className = "" }) => {
 * limitations under the License.
 */
 registerVersion("firebase", "13.5.1", "app");
-// node_modules/@firebase/storage/dist/index.esm.js
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @fileoverview Constants used in the Firebase Storage library.
-*/
-/**
-* Domain name for firebase storage.
-*/
-var DEFAULT_HOST = "firebasestorage.googleapis.com";
-/**
-* The key in Firebase config json for the storage bucket.
-*/
-var CONFIG_STORAGE_BUCKET_KEY = "storageBucket";
-/**
-* 2 minutes
-*
-* The timeout for all operations except upload.
-*/
-var DEFAULT_MAX_OPERATION_RETRY_TIME = 12e4;
-/**
-* 10 minutes
-*
-* The timeout for upload.
-*/
-var DEFAULT_MAX_UPLOAD_RETRY_TIME = 6e5;
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* An error returned by the Firebase Storage SDK.
-* @public
-*/
-var StorageError = class StorageError extends FirebaseError {
-	/**
-	* @param code - A `StorageErrorCode` string to be prefixed with 'storage/' and
-	*  added to the end of the message.
-	* @param message  - Error message.
-	* @param status_ - Corresponding HTTP Status Code
-	*/
-	constructor(code, message, status_ = 0) {
-		super(prependCode(code), `Firebase Storage: ${message} (${prependCode(code)})`);
-		this.status_ = status_;
-		/**
-		* Stores custom error data unique to the `StorageError`.
-		*/
-		this.customData = { serverResponse: null };
-		this._baseMessage = this.message;
-		Object.setPrototypeOf(this, StorageError.prototype);
-	}
-	get status() {
-		return this.status_;
-	}
-	set status(status) {
-		this.status_ = status;
-	}
-	/**
-	* Compares a `StorageErrorCode` against this error's code, filtering out the prefix.
-	*/
-	_codeEquals(code) {
-		return prependCode(code) === this.code;
-	}
-	/**
-	* Optional response message that was added by the server.
-	*/
-	get serverResponse() {
-		return this.customData.serverResponse;
-	}
-	set serverResponse(serverResponse) {
-		this.customData.serverResponse = serverResponse;
-		if (this.customData.serverResponse) this.message = `${this._baseMessage}\n${this.customData.serverResponse}`;
-		else this.message = this._baseMessage;
-	}
-};
-/**
-* @public
-* Error codes that can be attached to `StorageError` objects.
-*/
-var StorageErrorCode;
-(function(StorageErrorCode) {
-	StorageErrorCode["UNKNOWN"] = "unknown";
-	StorageErrorCode["OBJECT_NOT_FOUND"] = "object-not-found";
-	StorageErrorCode["BUCKET_NOT_FOUND"] = "bucket-not-found";
-	StorageErrorCode["PROJECT_NOT_FOUND"] = "project-not-found";
-	StorageErrorCode["QUOTA_EXCEEDED"] = "quota-exceeded";
-	StorageErrorCode["UNAUTHENTICATED"] = "unauthenticated";
-	StorageErrorCode["UNAUTHORIZED"] = "unauthorized";
-	StorageErrorCode["UNAUTHORIZED_APP"] = "unauthorized-app";
-	StorageErrorCode["RETRY_LIMIT_EXCEEDED"] = "retry-limit-exceeded";
-	StorageErrorCode["INVALID_CHECKSUM"] = "invalid-checksum";
-	StorageErrorCode["CANCELED"] = "canceled";
-	StorageErrorCode["INVALID_EVENT_NAME"] = "invalid-event-name";
-	StorageErrorCode["INVALID_URL"] = "invalid-url";
-	StorageErrorCode["INVALID_DEFAULT_BUCKET"] = "invalid-default-bucket";
-	StorageErrorCode["NO_DEFAULT_BUCKET"] = "no-default-bucket";
-	StorageErrorCode["CANNOT_SLICE_BLOB"] = "cannot-slice-blob";
-	StorageErrorCode["SERVER_FILE_WRONG_SIZE"] = "server-file-wrong-size";
-	StorageErrorCode["NO_DOWNLOAD_URL"] = "no-download-url";
-	StorageErrorCode["INVALID_ARGUMENT"] = "invalid-argument";
-	StorageErrorCode["INVALID_ARGUMENT_COUNT"] = "invalid-argument-count";
-	StorageErrorCode["APP_DELETED"] = "app-deleted";
-	StorageErrorCode["INVALID_ROOT_OPERATION"] = "invalid-root-operation";
-	StorageErrorCode["INVALID_FORMAT"] = "invalid-format";
-	StorageErrorCode["INTERNAL_ERROR"] = "internal-error";
-	StorageErrorCode["UNSUPPORTED_ENVIRONMENT"] = "unsupported-environment";
-})(StorageErrorCode || (StorageErrorCode = {}));
-function prependCode(code) {
-	return "storage/" + code;
-}
-function unknown() {
-	return new StorageError(StorageErrorCode.UNKNOWN, "An unknown error occurred, please check the error payload for server response.");
-}
-function objectNotFound(path) {
-	return new StorageError(StorageErrorCode.OBJECT_NOT_FOUND, "Object '" + path + "' does not exist.");
-}
-function quotaExceeded(bucket) {
-	return new StorageError(StorageErrorCode.QUOTA_EXCEEDED, "Quota for bucket '" + bucket + "' exceeded, please view quota on https://firebase.google.com/pricing/.");
-}
-function unauthenticated() {
-	return new StorageError(StorageErrorCode.UNAUTHENTICATED, "User is not authenticated, please authenticate using Firebase Authentication and try again.");
-}
-function unauthorizedApp() {
-	return new StorageError(StorageErrorCode.UNAUTHORIZED_APP, "This app does not have permission to access Firebase Storage on this project.");
-}
-function unauthorized(path) {
-	return new StorageError(StorageErrorCode.UNAUTHORIZED, "User does not have permission to access '" + path + "'.");
-}
-function retryLimitExceeded() {
-	return new StorageError(StorageErrorCode.RETRY_LIMIT_EXCEEDED, "Max retry time for operation exceeded, please try again.");
-}
-function canceled() {
-	return new StorageError(StorageErrorCode.CANCELED, "User canceled the upload/download.");
-}
-function invalidUrl(url) {
-	return new StorageError(StorageErrorCode.INVALID_URL, "Invalid URL '" + url + "'.");
-}
-function invalidDefaultBucket(bucket) {
-	return new StorageError(StorageErrorCode.INVALID_DEFAULT_BUCKET, "Invalid default bucket '" + bucket + "'.");
-}
-function noDefaultBucket() {
-	return new StorageError(StorageErrorCode.NO_DEFAULT_BUCKET, "No default bucket found. Did you set the 'storageBucket' property when initializing the app?");
-}
-function cannotSliceBlob() {
-	return new StorageError(StorageErrorCode.CANNOT_SLICE_BLOB, "Cannot slice blob for upload. Please retry the upload.");
-}
-function noDownloadURL() {
-	return new StorageError(StorageErrorCode.NO_DOWNLOAD_URL, "The given file does not have any download URLs.");
-}
-function missingPolyFill(polyFill) {
-	return new StorageError(StorageErrorCode.UNSUPPORTED_ENVIRONMENT, `${polyFill} is missing. Make sure to install the required polyfills. See https://firebase.google.com/docs/web/environments-js-sdk#polyfills for more information.`);
-}
-/**
-* @internal
-*/
-function invalidArgument(message) {
-	return new StorageError(StorageErrorCode.INVALID_ARGUMENT, message);
-}
-function appDeleted() {
-	return new StorageError(StorageErrorCode.APP_DELETED, "The Firebase app was deleted.");
-}
-/**
-* @param name - The name of the operation that was invalid.
-*
-* @internal
-*/
-function invalidRootOperation(name) {
-	return new StorageError(StorageErrorCode.INVALID_ROOT_OPERATION, "The operation '" + name + "' cannot be performed on a root reference, create a non-root reference using child, such as .child('file.png').");
-}
-/**
-* @param format - The format that was not valid.
-* @param message - A message describing the format violation.
-*/
-function invalidFormat(format, message) {
-	return new StorageError(StorageErrorCode.INVALID_FORMAT, "String does not match format '" + format + "': " + message);
-}
-/**
-* @param message - A message describing the internal error.
-*/
-function internalError(message) {
-	throw new StorageError(StorageErrorCode.INTERNAL_ERROR, "Internal error: " + message);
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @fileoverview Functionality related to the parsing/composition of bucket/
-* object location.
-*/
-/**
-* Firebase Storage location data.
-*
-* @internal
-*/
-var Location = class Location {
-	constructor(bucket, path) {
-		this.bucket = bucket;
-		this.path_ = path;
-	}
-	get path() {
-		return this.path_;
-	}
-	get isRoot() {
-		return this.path.length === 0;
-	}
-	fullServerUrl() {
-		const encode = encodeURIComponent;
-		return "/b/" + encode(this.bucket) + "/o/" + encode(this.path);
-	}
-	bucketOnlyServerUrl() {
-		return "/b/" + encodeURIComponent(this.bucket) + "/o";
-	}
-	static makeFromBucketSpec(bucketString, host) {
-		let bucketLocation;
-		try {
-			bucketLocation = Location.makeFromUrl(bucketString, host);
-		} catch (e) {
-			return new Location(bucketString, "");
-		}
-		if (bucketLocation.path === "") return bucketLocation;
-		else throw invalidDefaultBucket(bucketString);
-	}
-	static makeFromUrl(url, host) {
-		let location = null;
-		const bucketDomain = "([A-Za-z0-9.\\-_]+)";
-		function gsModify(loc) {
-			if (loc.path.charAt(loc.path.length - 1) === "/") loc.path_ = loc.path_.slice(0, -1);
-		}
-		const gsRegex = new RegExp("^gs://" + bucketDomain + "(/(.*))?$", "i");
-		const gsIndices = {
-			bucket: 1,
-			path: 3
-		};
-		function httpModify(loc) {
-			loc.path_ = decodeURIComponent(loc.path);
-		}
-		const version = "v[A-Za-z0-9_]+";
-		const firebaseStorageHost = host.replace(/[.]/g, "\\.");
-		const firebaseStorageRegExp = new RegExp(`^https?://${firebaseStorageHost}/${version}/b/${bucketDomain}/o(/([^?#]*).*)?$`, "i");
-		const firebaseStorageIndices = {
-			bucket: 1,
-			path: 3
-		};
-		const cloudStorageRegExp = new RegExp(`^https?://${host === DEFAULT_HOST ? "(?:storage.googleapis.com|storage.cloud.google.com)" : host}/${bucketDomain}/([^?#]*)`, "i");
-		const groups = [
-			{
-				regex: gsRegex,
-				indices: gsIndices,
-				postModify: gsModify
-			},
-			{
-				regex: firebaseStorageRegExp,
-				indices: firebaseStorageIndices,
-				postModify: httpModify
-			},
-			{
-				regex: cloudStorageRegExp,
-				indices: {
-					bucket: 1,
-					path: 2
-				},
-				postModify: httpModify
-			}
-		];
-		for (let i = 0; i < groups.length; i++) {
-			const group = groups[i];
-			const captures = group.regex.exec(url);
-			if (captures) {
-				const bucketValue = captures[group.indices.bucket];
-				let pathValue = captures[group.indices.path];
-				if (!pathValue) pathValue = "";
-				location = new Location(bucketValue, pathValue);
-				group.postModify(location);
-				break;
-			}
-		}
-		if (location == null) throw invalidUrl(url);
-		return location;
-	}
-};
-/**
-* A request whose promise always fails.
-*/
-var FailRequest = class {
-	constructor(error) {
-		this.promise_ = Promise.reject(error);
-	}
-	/** @inheritDoc */
-	getPromise() {
-		return this.promise_;
-	}
-	/** @inheritDoc */
-	cancel(_appDelete = false) {}
-};
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Accepts a callback for an action to perform (`doRequest`),
-* and then a callback for when the backoff has completed (`backoffCompleteCb`).
-* The callback sent to start requires an argument to call (`onRequestComplete`).
-* When `start` calls `doRequest`, it passes a callback for when the request has
-* completed, `onRequestComplete`. Based on this, the backoff continues, with
-* another call to `doRequest` and the above loop continues until the timeout
-* is hit, or a successful response occurs.
-* @description
-* @param doRequest Callback to perform request
-* @param backoffCompleteCb Callback to call when backoff has been completed
-*/
-function start(doRequest, backoffCompleteCb, timeout) {
-	let waitSeconds = 1;
-	let retryTimeoutId = null;
-	let globalTimeoutId = null;
-	let hitTimeout = false;
-	let cancelState = 0;
-	function canceled() {
-		return cancelState === 2;
-	}
-	let triggeredCallback = false;
-	function triggerCallback(...args) {
-		if (!triggeredCallback) {
-			triggeredCallback = true;
-			backoffCompleteCb.apply(null, args);
-		}
-	}
-	function callWithDelay(millis) {
-		retryTimeoutId = setTimeout(() => {
-			retryTimeoutId = null;
-			doRequest(responseHandler, canceled());
-		}, millis);
-	}
-	function clearGlobalTimeout() {
-		if (globalTimeoutId) clearTimeout(globalTimeoutId);
-	}
-	function responseHandler(success, ...args) {
-		if (triggeredCallback) {
-			clearGlobalTimeout();
-			return;
-		}
-		if (success) {
-			clearGlobalTimeout();
-			triggerCallback.call(null, success, ...args);
-			return;
-		}
-		if (canceled() || hitTimeout) {
-			clearGlobalTimeout();
-			triggerCallback.call(null, success, ...args);
-			return;
-		}
-		if (waitSeconds < 64) waitSeconds *= 2;
-		let waitMillis;
-		if (cancelState === 1) {
-			cancelState = 2;
-			waitMillis = 0;
-		} else waitMillis = (waitSeconds + Math.random()) * 1e3;
-		callWithDelay(waitMillis);
-	}
-	let stopped = false;
-	function stop(wasTimeout) {
-		if (stopped) return;
-		stopped = true;
-		clearGlobalTimeout();
-		if (triggeredCallback) return;
-		if (retryTimeoutId !== null) {
-			if (!wasTimeout) cancelState = 2;
-			clearTimeout(retryTimeoutId);
-			callWithDelay(0);
-		} else if (!wasTimeout) cancelState = 1;
-	}
-	callWithDelay(0);
-	globalTimeoutId = setTimeout(() => {
-		hitTimeout = true;
-		stop(true);
-	}, timeout);
-	return stop;
-}
-/**
-* Stops the retry loop from repeating.
-* If the function is currently "in between" retries, it is invoked immediately
-* with the second parameter as "true". Otherwise, it will be invoked once more
-* after the current invocation finishes iff the current invocation would have
-* triggered another retry.
-*/
-function stop(id) {
-	id(false);
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-function isJustDef(p) {
-	return p !== void 0;
-}
-function isNonArrayObject(p) {
-	return typeof p === "object" && !Array.isArray(p);
-}
-function isString(p) {
-	return typeof p === "string" || p instanceof String;
-}
-function isNativeBlob(p) {
-	return isNativeBlobDefined() && p instanceof Blob;
-}
-function isNativeBlobDefined() {
-	return typeof Blob !== "undefined";
-}
-function validateNumber(argument, minValue, maxValue, value) {
-	if (value < minValue) throw invalidArgument(`Invalid value for '${argument}'. Expected ${minValue} or greater.`);
-	if (value > maxValue) throw invalidArgument(`Invalid value for '${argument}'. Expected ${maxValue} or less.`);
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-function makeUrl(urlPart, host, protocol) {
-	let origin = host;
-	if (protocol == null) origin = `https://${host}`;
-	return `${protocol}://${origin}/v0${urlPart}`;
-}
-function makeQueryString(params) {
-	const encode = encodeURIComponent;
-	let queryPart = "?";
-	for (const key in params) if (params.hasOwnProperty(key)) {
-		const nextPart = encode(key) + "=" + encode(params[key]);
-		queryPart = queryPart + nextPart + "&";
-	}
-	queryPart = queryPart.slice(0, -1);
-	return queryPart;
-}
-/**
-* Error codes for requests made by the XhrIo wrapper.
-*/
-var ErrorCode$1;
-(function(ErrorCode) {
-	ErrorCode[ErrorCode["NO_ERROR"] = 0] = "NO_ERROR";
-	ErrorCode[ErrorCode["NETWORK_ERROR"] = 1] = "NETWORK_ERROR";
-	ErrorCode[ErrorCode["ABORT"] = 2] = "ABORT";
-})(ErrorCode$1 || (ErrorCode$1 = {}));
-/**
-* @license
-* Copyright 2022 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Checks the status code to see if the action should be retried.
-*
-* @param status Current HTTP status code returned by server.
-* @param additionalRetryCodes additional retry codes to check against
-*/
-function isRetryStatusCode(status, additionalRetryCodes) {
-	const isFiveHundredCode = status >= 500 && status < 600;
-	const isExtraRetryCode = [408, 429].indexOf(status) !== -1;
-	const isAdditionalRetryCode = additionalRetryCodes.indexOf(status) !== -1;
-	return isFiveHundredCode || isExtraRetryCode || isAdditionalRetryCode;
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @fileoverview Defines methods used to actually send HTTP requests from
-* abstract representations.
-*/
-/**
-* Handles network logic for all Storage Requests, including error reporting and
-* retries with backoff.
-*
-* @param I - the type of the backend's network response.
-* @param - O the output type used by the rest of the SDK. The conversion
-* happens in the specified `callback_`.
-*/
-var NetworkRequest = class {
-	constructor(url_, method_, headers_, body_, successCodes_, additionalRetryCodes_, callback_, errorCallback_, timeout_, progressCallback_, connectionFactory_, retry = true, isUsingEmulator = false) {
-		this.url_ = url_;
-		this.method_ = method_;
-		this.headers_ = headers_;
-		this.body_ = body_;
-		this.successCodes_ = successCodes_;
-		this.additionalRetryCodes_ = additionalRetryCodes_;
-		this.callback_ = callback_;
-		this.errorCallback_ = errorCallback_;
-		this.timeout_ = timeout_;
-		this.progressCallback_ = progressCallback_;
-		this.connectionFactory_ = connectionFactory_;
-		this.retry = retry;
-		this.isUsingEmulator = isUsingEmulator;
-		this.pendingConnection_ = null;
-		this.backoffId_ = null;
-		this.canceled_ = false;
-		this.appDelete_ = false;
-		this.promise_ = new Promise((resolve, reject) => {
-			this.resolve_ = resolve;
-			this.reject_ = reject;
-			this.start_();
-		});
-	}
-	/**
-	* Actually starts the retry loop.
-	*/
-	start_() {
-		const doTheRequest = (backoffCallback, canceled) => {
-			if (canceled) {
-				backoffCallback(false, new RequestEndStatus(false, null, true));
-				return;
-			}
-			const connection = this.connectionFactory_();
-			this.pendingConnection_ = connection;
-			const progressListener = (progressEvent) => {
-				const loaded = progressEvent.loaded;
-				const total = progressEvent.lengthComputable ? progressEvent.total : -1;
-				if (this.progressCallback_ !== null) this.progressCallback_(loaded, total);
-			};
-			if (this.progressCallback_ !== null) connection.addUploadProgressListener(progressListener);
-			connection.send(this.url_, this.method_, this.isUsingEmulator, this.body_, this.headers_).then(() => {
-				if (this.progressCallback_ !== null) connection.removeUploadProgressListener(progressListener);
-				this.pendingConnection_ = null;
-				const hitServer = connection.getErrorCode() === ErrorCode$1.NO_ERROR;
-				const status = connection.getStatus();
-				if (!hitServer || isRetryStatusCode(status, this.additionalRetryCodes_) && this.retry) {
-					backoffCallback(false, new RequestEndStatus(false, null, connection.getErrorCode() === ErrorCode$1.ABORT));
-					return;
-				}
-				backoffCallback(true, new RequestEndStatus(this.successCodes_.indexOf(status) !== -1, connection));
-			});
-		};
-		/**
-		* @param requestWentThrough - True if the request eventually went
-		*     through, false if it hit the retry limit or was canceled.
-		*/
-		const backoffDone = (requestWentThrough, status) => {
-			const resolve = this.resolve_;
-			const reject = this.reject_;
-			const connection = status.connection;
-			if (status.wasSuccessCode) try {
-				const result = this.callback_(connection, connection.getResponse());
-				if (isJustDef(result)) resolve(result);
-				else resolve();
-			} catch (e) {
-				reject(e);
-			}
-			else if (connection !== null) {
-				const err = unknown();
-				err.serverResponse = connection.getErrorText();
-				if (this.errorCallback_) reject(this.errorCallback_(connection, err));
-				else reject(err);
-			} else if (status.canceled) reject(this.appDelete_ ? appDeleted() : canceled());
-			else reject(retryLimitExceeded());
-		};
-		if (this.canceled_) backoffDone(false, new RequestEndStatus(false, null, true));
-		else this.backoffId_ = start(doTheRequest, backoffDone, this.timeout_);
-	}
-	/** @inheritDoc */
-	getPromise() {
-		return this.promise_;
-	}
-	/** @inheritDoc */
-	cancel(appDelete) {
-		this.canceled_ = true;
-		this.appDelete_ = appDelete || false;
-		if (this.backoffId_ !== null) stop(this.backoffId_);
-		if (this.pendingConnection_ !== null) this.pendingConnection_.abort();
-	}
-};
-/**
-* A collection of information about the result of a network request.
-* @param opt_canceled - Defaults to false.
-*/
-var RequestEndStatus = class {
-	constructor(wasSuccessCode, connection, canceled) {
-		this.wasSuccessCode = wasSuccessCode;
-		this.connection = connection;
-		this.canceled = !!canceled;
-	}
-};
-function addAuthHeader_(headers, authToken) {
-	if (authToken !== null && authToken.length > 0) headers["Authorization"] = "Firebase " + authToken;
-}
-function addVersionHeader_(headers, firebaseVersion) {
-	headers["X-Firebase-Storage-Version"] = "webjs/" + (firebaseVersion ?? "AppManager");
-}
-function addGmpidHeader_(headers, appId) {
-	if (appId) headers["X-Firebase-GMPID"] = appId;
-}
-function addAppCheckHeader_(headers, appCheckToken) {
-	if (appCheckToken !== null) headers["X-Firebase-AppCheck"] = appCheckToken;
-}
-function makeRequest(requestInfo, appId, authToken, appCheckToken, requestFactory, firebaseVersion, retry = true, isUsingEmulator = false) {
-	const queryPart = makeQueryString(requestInfo.urlParams);
-	const url = requestInfo.url + queryPart;
-	const headers = Object.assign({}, requestInfo.headers);
-	addGmpidHeader_(headers, appId);
-	addAuthHeader_(headers, authToken);
-	addVersionHeader_(headers, firebaseVersion);
-	addAppCheckHeader_(headers, appCheckToken);
-	return new NetworkRequest(url, requestInfo.method, headers, requestInfo.body, requestInfo.successCodes, requestInfo.additionalRetryCodes, requestInfo.handler, requestInfo.errorHandler, requestInfo.timeout, requestInfo.progressCallback, requestFactory, retry, isUsingEmulator);
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @fileoverview Some methods copied from goog.fs.
-* We don't include goog.fs because it pulls in a bunch of Deferred code that
-* bloats the size of the released binary.
-*/
-function getBlobBuilder() {
-	if (typeof BlobBuilder !== "undefined") return BlobBuilder;
-	else if (typeof WebKitBlobBuilder !== "undefined") return WebKitBlobBuilder;
-	else return;
-}
-/**
-* Concatenates one or more values together and converts them to a Blob.
-*
-* @param args The values that will make up the resulting blob.
-* @return The blob.
-*/
-function getBlob$1(...args) {
-	const BlobBuilder = getBlobBuilder();
-	if (BlobBuilder !== void 0) {
-		const bb = new BlobBuilder();
-		for (let i = 0; i < args.length; i++) bb.append(args[i]);
-		return bb.getBlob();
-	} else if (isNativeBlobDefined()) return new Blob(args);
-	else throw new StorageError(StorageErrorCode.UNSUPPORTED_ENVIRONMENT, "This browser doesn't seem to support creating Blobs");
-}
-/**
-* Slices the blob. The returned blob contains data from the start byte
-* (inclusive) till the end byte (exclusive). Negative indices cannot be used.
-*
-* @param blob The blob to be sliced.
-* @param start Index of the starting byte.
-* @param end Index of the ending byte.
-* @return The blob slice or null if not supported.
-*/
-function sliceBlob(blob, start, end) {
-	if (blob.webkitSlice) return blob.webkitSlice(start, end);
-	else if (blob.mozSlice) return blob.mozSlice(start, end);
-	else if (blob.slice) return blob.slice(start, end);
-	return null;
-}
-/**
-* @license
-* Copyright 2021 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/** Converts a Base64 encoded string to a binary string. */
-function decodeBase64(encoded) {
-	if (typeof atob === "undefined") throw missingPolyFill("base-64");
-	return atob(encoded);
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* An enumeration of the possible string formats for upload.
-* @public
-*/
-var StringFormat = {
-	/**
-	* Indicates the string should be interpreted "raw", that is, as normal text.
-	* The string will be interpreted as UTF-16, then uploaded as a UTF-8 byte
-	* sequence.
-	* Example: The string 'Hello! \\ud83d\\ude0a' becomes the byte sequence
-	* 48 65 6c 6c 6f 21 20 f0 9f 98 8a
-	*/
-	RAW: "raw",
-	/**
-	* Indicates the string should be interpreted as base64-encoded data.
-	* Padding characters (trailing '='s) are optional.
-	* Example: The string 'rWmO++E6t7/rlw==' becomes the byte sequence
-	* ad 69 8e fb e1 3a b7 bf eb 97
-	*/
-	BASE64: "base64",
-	/**
-	* Indicates the string should be interpreted as base64url-encoded data.
-	* Padding characters (trailing '='s) are optional.
-	* Example: The string 'rWmO--E6t7_rlw==' becomes the byte sequence
-	* ad 69 8e fb e1 3a b7 bf eb 97
-	*/
-	BASE64URL: "base64url",
-	/**
-	* Indicates the string is a data URL, such as one obtained from
-	* canvas.toDataURL().
-	* Example: the string 'data:application/octet-stream;base64,aaaa'
-	* becomes the byte sequence
-	* 69 a6 9a
-	* (the content-type "application/octet-stream" is also applied, but can
-	* be overridden in the metadata object).
-	*/
-	DATA_URL: "data_url"
-};
-var StringData = class {
-	constructor(data, contentType) {
-		this.data = data;
-		this.contentType = contentType || null;
-	}
-};
-/**
-* @internal
-*/
-function dataFromString(format, stringData) {
-	switch (format) {
-		case StringFormat.RAW: return new StringData(utf8Bytes_(stringData));
-		case StringFormat.BASE64:
-		case StringFormat.BASE64URL: return new StringData(base64Bytes_(format, stringData));
-		case StringFormat.DATA_URL: return new StringData(dataURLBytes_(stringData), dataURLContentType_(stringData));
-	}
-	throw unknown();
-}
-function utf8Bytes_(value) {
-	const b = [];
-	for (let i = 0; i < value.length; i++) {
-		let c = value.charCodeAt(i);
-		if (c <= 127) b.push(c);
-		else if (c <= 2047) b.push(192 | c >> 6, 128 | c & 63);
-		else if ((c & 64512) === 55296) {
-			if (!(i < value.length - 1 && (value.charCodeAt(i + 1) & 64512) === 56320)) b.push(239, 191, 189);
-			else {
-				const hi = c;
-				const lo = value.charCodeAt(++i);
-				c = 65536 | (hi & 1023) << 10 | lo & 1023;
-				b.push(240 | c >> 18, 128 | c >> 12 & 63, 128 | c >> 6 & 63, 128 | c & 63);
-			}
-		} else if ((c & 64512) === 56320) b.push(239, 191, 189);
-		else b.push(224 | c >> 12, 128 | c >> 6 & 63, 128 | c & 63);
-	}
-	return new Uint8Array(b);
-}
-function percentEncodedBytes_(value) {
-	let decoded;
-	try {
-		decoded = decodeURIComponent(value);
-	} catch (e) {
-		throw invalidFormat(StringFormat.DATA_URL, "Malformed data URL.");
-	}
-	return utf8Bytes_(decoded);
-}
-function base64Bytes_(format, value) {
-	switch (format) {
-		case StringFormat.BASE64: {
-			const hasMinus = value.indexOf("-") !== -1;
-			const hasUnder = value.indexOf("_") !== -1;
-			if (hasMinus || hasUnder) throw invalidFormat(format, "Invalid character '" + (hasMinus ? "-" : "_") + "' found: is it base64url encoded?");
-			break;
-		}
-		case StringFormat.BASE64URL: {
-			const hasPlus = value.indexOf("+") !== -1;
-			const hasSlash = value.indexOf("/") !== -1;
-			if (hasPlus || hasSlash) throw invalidFormat(format, "Invalid character '" + (hasPlus ? "+" : "/") + "' found: is it base64 encoded?");
-			value = value.replace(/-/g, "+").replace(/_/g, "/");
-			break;
-		}
-	}
-	let bytes;
-	try {
-		bytes = decodeBase64(value);
-	} catch (e) {
-		if (e.message.includes("polyfill")) throw e;
-		throw invalidFormat(format, "Invalid character found");
-	}
-	const array = new Uint8Array(bytes.length);
-	for (let i = 0; i < bytes.length; i++) array[i] = bytes.charCodeAt(i);
-	return array;
-}
-var DataURLParts = class {
-	constructor(dataURL) {
-		this.base64 = false;
-		this.contentType = null;
-		const matches = dataURL.match(/^data:([^,]+)?,/);
-		if (matches === null) throw invalidFormat(StringFormat.DATA_URL, "Must be formatted 'data:[<mediatype>][;base64],<data>");
-		const middle = matches[1] || null;
-		if (middle != null) {
-			this.base64 = endsWith(middle, ";base64");
-			this.contentType = this.base64 ? middle.substring(0, middle.length - 7) : middle;
-		}
-		this.rest = dataURL.substring(dataURL.indexOf(",") + 1);
-	}
-};
-function dataURLBytes_(dataUrl) {
-	const parts = new DataURLParts(dataUrl);
-	if (parts.base64) return base64Bytes_(StringFormat.BASE64, parts.rest);
-	else return percentEncodedBytes_(parts.rest);
-}
-function dataURLContentType_(dataUrl) {
-	return new DataURLParts(dataUrl).contentType;
-}
-function endsWith(s, end) {
-	if (!(s.length >= end.length)) return false;
-	return s.substring(s.length - end.length) === end;
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @file Provides a Blob-like wrapper for various binary types (including the
-* native Blob type). This makes it possible to upload types like ArrayBuffers,
-* making uploads possible in environments without the native Blob type.
-*/
-/**
-* @param opt_elideCopy - If true, doesn't copy mutable input data
-*     (e.g. Uint8Arrays). Pass true only if you know the objects will not be
-*     modified after this blob's construction.
-*
-* @internal
-*/
-var FbsBlob = class FbsBlob {
-	constructor(data, elideCopy) {
-		let size = 0;
-		let blobType = "";
-		if (isNativeBlob(data)) {
-			this.data_ = data;
-			size = data.size;
-			blobType = data.type;
-		} else if (data instanceof ArrayBuffer) {
-			if (elideCopy) this.data_ = new Uint8Array(data);
-			else {
-				this.data_ = new Uint8Array(data.byteLength);
-				this.data_.set(new Uint8Array(data));
-			}
-			size = this.data_.length;
-		} else if (data instanceof Uint8Array) {
-			if (elideCopy) this.data_ = data;
-			else {
-				this.data_ = new Uint8Array(data.length);
-				this.data_.set(data);
-			}
-			size = data.length;
-		}
-		this.size_ = size;
-		this.type_ = blobType;
-	}
-	size() {
-		return this.size_;
-	}
-	type() {
-		return this.type_;
-	}
-	slice(startByte, endByte) {
-		if (isNativeBlob(this.data_)) {
-			const sliced = sliceBlob(this.data_, startByte, endByte);
-			if (sliced === null) return null;
-			return new FbsBlob(sliced);
-		} else {
-			const slice = new Uint8Array(this.data_.buffer, startByte, endByte - startByte);
-			return new FbsBlob(slice, true);
-		}
-	}
-	static getBlob(...args) {
-		if (isNativeBlobDefined()) {
-			const blobby = args.map((val) => {
-				if (val instanceof FbsBlob) return val.data_;
-				else return val;
-			});
-			return new FbsBlob(getBlob$1.apply(null, blobby));
-		} else {
-			const uint8Arrays = args.map((val) => {
-				if (isString(val)) return dataFromString(StringFormat.RAW, val).data;
-				else return val.data_;
-			});
-			let finalLength = 0;
-			uint8Arrays.forEach((array) => {
-				finalLength += array.byteLength;
-			});
-			const merged = new Uint8Array(finalLength);
-			let index = 0;
-			uint8Arrays.forEach((array) => {
-				for (let i = 0; i < array.length; i++) merged[index++] = array[i];
-			});
-			return new FbsBlob(merged, true);
-		}
-	}
-	uploadData() {
-		return this.data_;
-	}
-};
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Returns the Object resulting from parsing the given JSON, or null if the
-* given string does not represent a JSON object.
-*/
-function jsonObjectOrNull(s) {
-	let obj;
-	try {
-		obj = JSON.parse(s);
-	} catch (e) {
-		return null;
-	}
-	if (isNonArrayObject(obj)) return obj;
-	else return null;
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @fileoverview Contains helper methods for manipulating paths.
-*/
-/**
-* @return Null if the path is already at the root.
-*/
-function parent(path) {
-	if (path.length === 0) return null;
-	const index = path.lastIndexOf("/");
-	if (index === -1) return "";
-	return path.slice(0, index);
-}
-function child(path, childPath) {
-	const canonicalChildPath = childPath.split("/").filter((component) => component.length > 0).join("/");
-	if (path.length === 0) return canonicalChildPath;
-	else return path + "/" + canonicalChildPath;
-}
-/**
-* Returns the last component of a path.
-* '/foo/bar' -> 'bar'
-* '/foo/bar/baz/' -> 'baz/'
-* '/a' -> 'a'
-*/
-function lastComponent(path) {
-	const index = path.lastIndexOf("/", path.length - 2);
-	if (index === -1) return path;
-	else return path.slice(index + 1);
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-function noXform_(metadata, value) {
-	return value;
-}
-var Mapping = class {
-	constructor(server, local, writable, xform) {
-		this.server = server;
-		this.local = local || server;
-		this.writable = !!writable;
-		this.xform = xform || noXform_;
-	}
-};
-var mappings_ = null;
-function xformPath(fullPath) {
-	if (!isString(fullPath) || fullPath.length < 2) return fullPath;
-	else return lastComponent(fullPath);
-}
-function getMappings() {
-	if (mappings_) return mappings_;
-	const mappings = [];
-	mappings.push(new Mapping("bucket"));
-	mappings.push(new Mapping("generation"));
-	mappings.push(new Mapping("metageneration"));
-	mappings.push(new Mapping("name", "fullPath", true));
-	function mappingsXformPath(_metadata, fullPath) {
-		return xformPath(fullPath);
-	}
-	const nameMapping = new Mapping("name");
-	nameMapping.xform = mappingsXformPath;
-	mappings.push(nameMapping);
-	/**
-	* Coerces the second param to a number, if it is defined.
-	*/
-	function xformSize(_metadata, size) {
-		if (size !== void 0) return Number(size);
-		else return size;
-	}
-	const sizeMapping = new Mapping("size");
-	sizeMapping.xform = xformSize;
-	mappings.push(sizeMapping);
-	mappings.push(new Mapping("timeCreated"));
-	mappings.push(new Mapping("updated"));
-	mappings.push(new Mapping("md5Hash", null, true));
-	mappings.push(new Mapping("cacheControl", null, true));
-	mappings.push(new Mapping("contentDisposition", null, true));
-	mappings.push(new Mapping("contentEncoding", null, true));
-	mappings.push(new Mapping("contentLanguage", null, true));
-	mappings.push(new Mapping("contentType", null, true));
-	mappings.push(new Mapping("metadata", "customMetadata", true));
-	mappings_ = mappings;
-	return mappings_;
-}
-function addRef(metadata, service) {
-	function generateRef() {
-		const loc = new Location(metadata["bucket"], metadata["fullPath"]);
-		return service._makeStorageReference(loc);
-	}
-	Object.defineProperty(metadata, "ref", { get: generateRef });
-}
-function fromResource(service, resource, mappings) {
-	const metadata = {};
-	metadata["type"] = "file";
-	const len = mappings.length;
-	for (let i = 0; i < len; i++) {
-		const mapping = mappings[i];
-		metadata[mapping.local] = mapping.xform(metadata, resource[mapping.server]);
-	}
-	addRef(metadata, service);
-	return metadata;
-}
-function fromResourceString(service, resourceString, mappings) {
-	const obj = jsonObjectOrNull(resourceString);
-	if (obj === null) return null;
-	return fromResource(service, obj, mappings);
-}
-function downloadUrlFromResourceString(metadata, resourceString, host, protocol) {
-	const obj = jsonObjectOrNull(resourceString);
-	if (obj === null) return null;
-	if (!isString(obj["downloadTokens"])) return null;
-	const tokens = obj["downloadTokens"];
-	if (tokens.length === 0) return null;
-	const encode = encodeURIComponent;
-	return tokens.split(",").map((token) => {
-		const bucket = metadata["bucket"];
-		const path = metadata["fullPath"];
-		return makeUrl("/b/" + encode(bucket) + "/o/" + encode(path), host, protocol) + makeQueryString({
-			alt: "media",
-			token
-		});
-	})[0];
-}
-function toResourceString(metadata, mappings) {
-	const resource = {};
-	const len = mappings.length;
-	for (let i = 0; i < len; i++) {
-		const mapping = mappings[i];
-		if (mapping.writable) resource[mapping.server] = metadata[mapping.local];
-	}
-	return JSON.stringify(resource);
-}
-/**
-* @license
-* Copyright 2019 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Contains a fully specified request.
-*
-* @param I - the type of the backend's network response.
-* @param O - the output response type used by the rest of the SDK.
-*/
-var RequestInfo = class {
-	constructor(url, method, 
-	/**
-	* Returns the value with which to resolve the request's promise. Only called
-	* if the request is successful. Throw from this function to reject the
-	* returned Request's promise with the thrown error.
-	* Note: The XhrIo passed to this function may be reused after this callback
-	* returns. Do not keep a reference to it in any way.
-	*/
-	handler, timeout) {
-		this.url = url;
-		this.method = method;
-		this.handler = handler;
-		this.timeout = timeout;
-		this.urlParams = {};
-		this.headers = {};
-		this.body = null;
-		this.errorHandler = null;
-		/**
-		* Called with the current number of bytes uploaded and total size (-1 if not
-		* computable) of the request body (i.e. used to report upload progress).
-		*/
-		this.progressCallback = null;
-		this.successCodes = [200];
-		this.additionalRetryCodes = [];
-	}
-};
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Throws the UNKNOWN StorageError if cndn is false.
-*/
-function handlerCheck(cndn) {
-	if (!cndn) throw unknown();
-}
-function metadataHandler(service, mappings) {
-	function handler(xhr, text) {
-		const metadata = fromResourceString(service, text, mappings);
-		handlerCheck(metadata !== null);
-		return metadata;
-	}
-	return handler;
-}
-function downloadUrlHandler(service, mappings) {
-	function handler(xhr, text) {
-		const metadata = fromResourceString(service, text, mappings);
-		handlerCheck(metadata !== null);
-		return downloadUrlFromResourceString(metadata, text, service.host, service._protocol);
-	}
-	return handler;
-}
-function sharedErrorHandler(location) {
-	function errorHandler(xhr, err) {
-		let newErr;
-		if (xhr.getStatus() === 401) {
-			if (xhr.getErrorText().includes("Firebase App Check token is invalid")) newErr = unauthorizedApp();
-			else newErr = unauthenticated();
-		} else if (xhr.getStatus() === 402) newErr = quotaExceeded(location.bucket);
-		else if (xhr.getStatus() === 403) newErr = unauthorized(location.path);
-		else newErr = err;
-		newErr.status = xhr.getStatus();
-		newErr.serverResponse = err.serverResponse;
-		return newErr;
-	}
-	return errorHandler;
-}
-function objectErrorHandler(location) {
-	const shared = sharedErrorHandler(location);
-	function errorHandler(xhr, err) {
-		let newErr = shared(xhr, err);
-		if (xhr.getStatus() === 404) newErr = objectNotFound(location.path);
-		newErr.serverResponse = err.serverResponse;
-		return newErr;
-	}
-	return errorHandler;
-}
-function getDownloadUrl(service, location, mappings) {
-	const url = makeUrl(location.fullServerUrl(), service.host, service._protocol);
-	const method = "GET";
-	const timeout = service.maxOperationRetryTime;
-	const requestInfo = new RequestInfo(url, method, downloadUrlHandler(service, mappings), timeout);
-	requestInfo.errorHandler = objectErrorHandler(location);
-	return requestInfo;
-}
-function determineContentType_(metadata, blob) {
-	return metadata && metadata["contentType"] || blob && blob.type() || "application/octet-stream";
-}
-function metadataForUpload_(location, blob, metadata) {
-	const metadataClone = Object.assign({}, metadata);
-	metadataClone["fullPath"] = location.path;
-	metadataClone["size"] = blob.size();
-	if (!metadataClone["contentType"]) metadataClone["contentType"] = determineContentType_(null, blob);
-	return metadataClone;
-}
-/**
-* Prepare RequestInfo for uploads as Content-Type: multipart.
-*/
-function multipartUpload(service, location, mappings, blob, metadata) {
-	const urlPart = location.bucketOnlyServerUrl();
-	const headers = { "X-Goog-Upload-Protocol": "multipart" };
-	function genBoundary() {
-		let str = "";
-		for (let i = 0; i < 2; i++) str = str + Math.random().toString().slice(2);
-		return str;
-	}
-	const boundary = genBoundary();
-	headers["Content-Type"] = "multipart/related; boundary=" + boundary;
-	const metadata_ = metadataForUpload_(location, blob, metadata);
-	const metadataString = toResourceString(metadata_, mappings);
-	const preBlobPart = "--" + boundary + "\r\nContent-Type: application/json; charset=utf-8\r\n\r\n" + metadataString + "\r\n--" + boundary + "\r\nContent-Type: " + metadata_["contentType"] + "\r\n\r\n";
-	const postBlobPart = "\r\n--" + boundary + "--";
-	const body = FbsBlob.getBlob(preBlobPart, blob, postBlobPart);
-	if (body === null) throw cannotSliceBlob();
-	const urlParams = { name: metadata_["fullPath"] };
-	const url = makeUrl(urlPart, service.host, service._protocol);
-	const method = "POST";
-	const timeout = service.maxUploadRetryTime;
-	const requestInfo = new RequestInfo(url, method, metadataHandler(service, mappings), timeout);
-	requestInfo.urlParams = urlParams;
-	requestInfo.headers = headers;
-	requestInfo.body = body.uploadData();
-	requestInfo.errorHandler = sharedErrorHandler(location);
-	return requestInfo;
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Network layer for browsers. We use this instead of goog.net.XhrIo because
-* goog.net.XhrIo is hyuuuuge and doesn't work in React Native on Android.
-*/
-var XhrConnection = class {
-	constructor() {
-		this.sent_ = false;
-		this.xhr_ = new XMLHttpRequest();
-		this.initXhr();
-		this.errorCode_ = ErrorCode$1.NO_ERROR;
-		this.sendPromise_ = new Promise((resolve) => {
-			this.xhr_.addEventListener("abort", () => {
-				this.errorCode_ = ErrorCode$1.ABORT;
-				resolve();
-			});
-			this.xhr_.addEventListener("error", () => {
-				this.errorCode_ = ErrorCode$1.NETWORK_ERROR;
-				resolve();
-			});
-			this.xhr_.addEventListener("load", () => {
-				resolve();
-			});
-		});
-	}
-	send(url, method, isUsingEmulator, body, headers) {
-		if (this.sent_) throw internalError("cannot .send() more than once");
-		if (isCloudWorkstation(url) && isUsingEmulator) this.xhr_.withCredentials = true;
-		this.sent_ = true;
-		this.xhr_.open(method, url, true);
-		if (headers !== void 0) {
-			for (const key in headers) if (headers.hasOwnProperty(key)) this.xhr_.setRequestHeader(key, headers[key].toString());
-		}
-		if (body !== void 0) this.xhr_.send(body);
-		else this.xhr_.send();
-		return this.sendPromise_;
-	}
-	getErrorCode() {
-		if (!this.sent_) throw internalError("cannot .getErrorCode() before sending");
-		return this.errorCode_;
-	}
-	getStatus() {
-		if (!this.sent_) throw internalError("cannot .getStatus() before sending");
-		try {
-			return this.xhr_.status;
-		} catch (e) {
-			return -1;
-		}
-	}
-	getResponse() {
-		if (!this.sent_) throw internalError("cannot .getResponse() before sending");
-		return this.xhr_.response;
-	}
-	getErrorText() {
-		if (!this.sent_) throw internalError("cannot .getErrorText() before sending");
-		return this.xhr_.statusText;
-	}
-	/** Aborts the request. */
-	abort() {
-		this.xhr_.abort();
-	}
-	getResponseHeader(header) {
-		return this.xhr_.getResponseHeader(header);
-	}
-	addUploadProgressListener(listener) {
-		if (this.xhr_.upload != null) this.xhr_.upload.addEventListener("progress", listener);
-	}
-	removeUploadProgressListener(listener) {
-		if (this.xhr_.upload != null) this.xhr_.upload.removeEventListener("progress", listener);
-	}
-};
-var XhrTextConnection = class extends XhrConnection {
-	initXhr() {
-		this.xhr_.responseType = "text";
-	}
-};
-function newTextConnection() {
-	return new XhrTextConnection();
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @license
-* Copyright 2019 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* @fileoverview Defines the Firebase StorageReference class.
-*/
-/**
-* Provides methods to interact with a bucket in the Firebase Storage service.
-* @internal
-* @param _location - An fbs.location, or the URL at
-*     which to base this object, in one of the following forms:
-*         gs://<bucket>/<object-path>
-*         http[s]://firebasestorage.googleapis.com/
-*                     <api-version>/b/<bucket>/o/<object-path>
-*     Any query or fragment strings will be ignored in the http[s]
-*     format. If no value is passed, the storage object will use a URL based on
-*     the project ID of the base firebase.App instance.
-*/
-var Reference = class Reference {
-	constructor(_service, location) {
-		this._service = _service;
-		if (location instanceof Location) this._location = location;
-		else this._location = Location.makeFromUrl(location, _service.host);
-	}
-	/**
-	* Returns the URL for the bucket and path this object references,
-	*     in the form gs://<bucket>/<object-path>
-	* @override
-	*/
-	toString() {
-		return "gs://" + this._location.bucket + "/" + this._location.path;
-	}
-	_newRef(service, location) {
-		return new Reference(service, location);
-	}
-	/**
-	* A reference to the root of this object's bucket.
-	*/
-	get root() {
-		const location = new Location(this._location.bucket, "");
-		return this._newRef(this._service, location);
-	}
-	/**
-	* The name of the bucket containing this reference's object.
-	*/
-	get bucket() {
-		return this._location.bucket;
-	}
-	/**
-	* The full path of this object.
-	*/
-	get fullPath() {
-		return this._location.path;
-	}
-	/**
-	* The short name of this object, which is the last component of the full path.
-	* For example, if fullPath is 'full/path/image.png', name is 'image.png'.
-	*/
-	get name() {
-		return lastComponent(this._location.path);
-	}
-	/**
-	* The `StorageService` instance this `StorageReference` is associated with.
-	*/
-	get storage() {
-		return this._service;
-	}
-	/**
-	* A `StorageReference` pointing to the parent location of this `StorageReference`, or null if
-	* this reference is the root.
-	*/
-	get parent() {
-		const newPath = parent(this._location.path);
-		if (newPath === null) return null;
-		const location = new Location(this._location.bucket, newPath);
-		return new Reference(this._service, location);
-	}
-	/**
-	* Utility function to throw an error in methods that do not accept a root reference.
-	*/
-	_throwIfRoot(name) {
-		if (this._location.path === "") throw invalidRootOperation(name);
-	}
-};
-/**
-* Uploads data to this object's location.
-* The upload is not resumable.
-*
-* @param ref - StorageReference where data should be uploaded.
-* @param data - The data to upload.
-* @param metadata - Metadata for the newly uploaded data.
-* @returns A Promise containing an UploadResult
-*/
-function uploadBytes$1(ref, data, metadata) {
-	ref._throwIfRoot("uploadBytes");
-	const requestInfo = multipartUpload(ref.storage, ref._location, getMappings(), new FbsBlob(data, true), metadata);
-	return ref.storage.makeRequestWithTokens(requestInfo, newTextConnection).then((finalMetadata) => {
-		return {
-			metadata: finalMetadata,
-			ref
-		};
-	});
-}
-/**
-* Returns the download URL for the given Reference.
-* @public
-* @returns A `Promise` that resolves with the download
-*     URL for this object.
-*/
-function getDownloadURL$1(ref) {
-	ref._throwIfRoot("getDownloadURL");
-	const requestInfo = getDownloadUrl(ref.storage, ref._location, getMappings());
-	return ref.storage.makeRequestWithTokens(requestInfo, newTextConnection).then((url) => {
-		if (url === null) throw noDownloadURL();
-		return url;
-	});
-}
-/**
-* Returns reference for object obtained by appending `childPath` to `ref`.
-*
-* @param ref - StorageReference to get child of.
-* @param childPath - Child path from provided ref.
-* @returns A reference to the object obtained by
-* appending childPath, removing any duplicate, beginning, or trailing
-* slashes.
-*
-*/
-function _getChild$1(ref, childPath) {
-	const newPath = child(ref._location.path, childPath);
-	const location = new Location(ref._location.bucket, newPath);
-	return new Reference(ref.storage, location);
-}
-/**
-* @license
-* Copyright 2017 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-function isUrl(path) {
-	return /^[A-Za-z]+:\/\//.test(path);
-}
-/**
-* Returns a firebaseStorage.Reference for the given url.
-*/
-function refFromURL(service, url) {
-	return new Reference(service, url);
-}
-/**
-* Returns a firebaseStorage.Reference for the given path in the default
-* bucket.
-*/
-function refFromPath(ref, path) {
-	if (ref instanceof FirebaseStorageImpl) {
-		const service = ref;
-		if (service._bucket == null) throw noDefaultBucket();
-		const reference = new Reference(service, service._bucket);
-		if (path != null) return refFromPath(reference, path);
-		else return reference;
-	} else if (path !== void 0) return _getChild$1(ref, path);
-	else return ref;
-}
-function ref$1(serviceOrRef, pathOrUrl) {
-	if (pathOrUrl && isUrl(pathOrUrl)) {
-		if (serviceOrRef instanceof FirebaseStorageImpl) return refFromURL(serviceOrRef, pathOrUrl);
-		else throw invalidArgument("To use ref(service, url), the first argument must be a Storage instance.");
-	} else return refFromPath(serviceOrRef, pathOrUrl);
-}
-function extractBucket(host, config) {
-	const bucketString = config?.[CONFIG_STORAGE_BUCKET_KEY];
-	if (bucketString == null) return null;
-	return Location.makeFromBucketSpec(bucketString, host);
-}
-function connectStorageEmulator$1(storage, host, port, options = {}) {
-	storage.host = `${host}:${port}`;
-	const useSsl = isCloudWorkstation(host);
-	if (useSsl) pingServer(`https://${storage.host}/b`).catch(() => {});
-	storage._isUsingEmulator = true;
-	storage._protocol = useSsl ? "https" : "http";
-	const { mockUserToken } = options;
-	if (mockUserToken) storage._overrideAuthToken = typeof mockUserToken === "string" ? mockUserToken : createMockUserToken(mockUserToken, storage.app.options.projectId);
-}
-/**
-* A service that provides Firebase Storage Reference instances.
-* @param opt_url - gs:// url to a custom Storage Bucket
-*
-* @internal
-*/
-var FirebaseStorageImpl = class {
-	constructor(
-	/**
-	* FirebaseApp associated with this StorageService instance.
-	*/
-	app, _authProvider, 
-	/**
-	* @internal
-	*/
-	_appCheckProvider, 
-	/**
-	* @internal
-	*/
-	_url, _firebaseVersion, _isUsingEmulator = false) {
-		this.app = app;
-		this._authProvider = _authProvider;
-		this._appCheckProvider = _appCheckProvider;
-		this._url = _url;
-		this._firebaseVersion = _firebaseVersion;
-		this._isUsingEmulator = _isUsingEmulator;
-		this._bucket = null;
-		/**
-		* This string can be in the formats:
-		* - host
-		* - host:port
-		*/
-		this._host = DEFAULT_HOST;
-		this._protocol = "https";
-		this._appId = null;
-		this._deleted = false;
-		this._maxOperationRetryTime = DEFAULT_MAX_OPERATION_RETRY_TIME;
-		this._maxUploadRetryTime = DEFAULT_MAX_UPLOAD_RETRY_TIME;
-		this._requests = /* @__PURE__ */ new Set();
-		if (_url != null) this._bucket = Location.makeFromBucketSpec(_url, this._host);
-		else this._bucket = extractBucket(this._host, this.app.options);
-	}
-	/**
-	* The host string for this service, in the form of `host` or
-	* `host:port`.
-	*/
-	get host() {
-		return this._host;
-	}
-	set host(host) {
-		this._host = host;
-		if (this._url != null) this._bucket = Location.makeFromBucketSpec(this._url, host);
-		else this._bucket = extractBucket(host, this.app.options);
-	}
-	/**
-	* The maximum time to retry uploads in milliseconds.
-	*/
-	get maxUploadRetryTime() {
-		return this._maxUploadRetryTime;
-	}
-	set maxUploadRetryTime(time) {
-		validateNumber("time", 0, Number.POSITIVE_INFINITY, time);
-		this._maxUploadRetryTime = time;
-	}
-	/**
-	* The maximum time to retry operations other than uploads or downloads in
-	* milliseconds.
-	*/
-	get maxOperationRetryTime() {
-		return this._maxOperationRetryTime;
-	}
-	set maxOperationRetryTime(time) {
-		validateNumber("time", 0, Number.POSITIVE_INFINITY, time);
-		this._maxOperationRetryTime = time;
-	}
-	async _getAuthToken() {
-		if (this._overrideAuthToken) return this._overrideAuthToken;
-		const auth = this._authProvider.getImmediate({ optional: true });
-		if (auth) {
-			const tokenData = await auth.getToken();
-			if (tokenData !== null) return tokenData.accessToken;
-		}
-		return null;
-	}
-	async _getAppCheckToken() {
-		if (_isFirebaseServerApp(this.app) && this.app.settings.appCheckToken) return this.app.settings.appCheckToken;
-		const appCheck = this._appCheckProvider.getImmediate({ optional: true });
-		if (appCheck) return (await appCheck.getToken()).token;
-		return null;
-	}
-	/**
-	* Stop running requests and prevent more from being created.
-	*/
-	_delete() {
-		if (!this._deleted) {
-			this._deleted = true;
-			this._requests.forEach((request) => request.cancel());
-			this._requests.clear();
-		}
-		return Promise.resolve();
-	}
-	/**
-	* Returns a new firebaseStorage.Reference object referencing this StorageService
-	* at the given Location.
-	*/
-	_makeStorageReference(loc) {
-		return new Reference(this, loc);
-	}
-	/**
-	* @param requestInfo - HTTP RequestInfo object
-	* @param authToken - Firebase auth token
-	*/
-	_makeRequest(requestInfo, requestFactory, authToken, appCheckToken, retry = true) {
-		if (!this._deleted) {
-			const request = makeRequest(requestInfo, this._appId, authToken, appCheckToken, requestFactory, this._firebaseVersion, retry, this._isUsingEmulator);
-			this._requests.add(request);
-			request.getPromise().then(() => this._requests.delete(request), () => this._requests.delete(request));
-			return request;
-		} else return new FailRequest(appDeleted());
-	}
-	async makeRequestWithTokens(requestInfo, requestFactory) {
-		const [authToken, appCheckToken] = await Promise.all([this._getAuthToken(), this._getAppCheckToken()]);
-		return this._makeRequest(requestInfo, requestFactory, authToken, appCheckToken).getPromise();
-	}
-};
-var name = "@firebase/storage";
-var version = "0.14.7";
-/**
-* @license
-* Copyright 2020 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Type constant for Firebase Storage.
-*/
-var STORAGE_TYPE = "storage";
-/**
-* @license
-* Copyright 2020 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Uploads data to this object's location.
-* The upload is not resumable.
-* @public
-* @param ref - {@link StorageReference} where data should be uploaded.
-* @param data - The data to upload.
-* @param metadata - Metadata for the data to upload.
-* @returns A Promise containing an UploadResult
-*/
-function uploadBytes(ref, data, metadata) {
-	ref = getModularInstance(ref);
-	return uploadBytes$1(ref, data, metadata);
-}
-/**
-* Returns the download URL for the given {@link StorageReference}.
-* @public
-* @param ref - {@link StorageReference} to get the download URL for.
-* @returns A `Promise` that resolves with the download
-*     URL for this object.
-*/
-function getDownloadURL(ref) {
-	ref = getModularInstance(ref);
-	return getDownloadURL$1(ref);
-}
-function ref(serviceOrRef, pathOrUrl) {
-	serviceOrRef = getModularInstance(serviceOrRef);
-	return ref$1(serviceOrRef, pathOrUrl);
-}
-/**
-* Gets a {@link FirebaseStorage} instance for the given Firebase app.
-* @public
-* @param app - Firebase app to get {@link FirebaseStorage} instance for.
-* @param bucketUrl - The gs:// url to your Firebase Storage Bucket.
-* If not passed, uses the app's default Storage Bucket.
-* @returns A {@link FirebaseStorage} instance.
-*/
-function getStorage(app = getApp(), bucketUrl) {
-	app = getModularInstance(app);
-	const storageInstance = _getProvider(app, STORAGE_TYPE).getImmediate({ identifier: bucketUrl });
-	const emulator = getDefaultEmulatorHostnameAndPort("storage");
-	if (emulator) connectStorageEmulator(storageInstance, ...emulator);
-	return storageInstance;
-}
-/**
-* Modify this {@link FirebaseStorage} instance to communicate with the Cloud Storage emulator.
-*
-* @param storage - The {@link FirebaseStorage} instance
-* @param host - The emulator host (ex: localhost)
-* @param port - The emulator port (ex: 5001)
-* @param options - Emulator options. `options.mockUserToken` is the mock auth
-* token to use for unit testing Security Rules.
-* @public
-*/
-function connectStorageEmulator(storage, host, port, options = {}) {
-	connectStorageEmulator$1(storage, host, port, options);
-}
-/**
-* @license
-* Copyright 2021 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-/**
-* Cloud Storage for Firebase
-*
-* @packageDocumentation
-*/
-/**
-* @license
-* Copyright 2020 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-function factory(container, { instanceIdentifier: url }) {
-	return new FirebaseStorageImpl(container.getProvider("app").getImmediate(), container.getProvider("auth-internal"), container.getProvider("app-check-internal"), url, SDK_VERSION);
-}
-function registerStorage() {
-	_registerComponent(new Component(STORAGE_TYPE, factory, "PUBLIC").setMultipleInstances(true));
-	registerVersion(name, version, "");
-	registerVersion(name, version, "esm2020");
-}
-registerStorage();
-var firebase_applet_config_default = {
-	projectId: "forsa-app-932d9",
-	appId: "1:144315982823:web:42d1b0309b29e9baf3d342",
-	apiKey: "AIzaSyCVqJrnBdU883feK7uPh_62_0vs2Q4GSe0",
-	authDomain: "forsa-app-932d9.firebaseapp.com",
-	firestoreDatabaseId: "ai-studio-forsa-e538f364-dd34-451b-b2ff-78a752b0c80b",
-	storageBucket: "forsa-app-932d9.firebasestorage.app",
-	messagingSenderId: "144315982823",
-	measurementId: "G-GQ48DCTN2Y",
-	oAuthClientId: "144315982823-bbjknoih4aga9glgqt5e1thfss0acam0.apps.googleusercontent.com",
-	recaptchaSiteKey: ""
-};
-// src/services/mediaUpload.ts
-var ALLOWED_IMAGE_TYPES$1 = /* @__PURE__ */ new Set([
-	"image/jpeg",
-	"image/png",
-	"image/webp"
-]);
-var ALLOWED_VIDEO_TYPES = /* @__PURE__ */ new Set([
-	"video/mp4",
-	"video/webm",
-	"video/quicktime",
-	"video/3gpp"
-]);
-var MAX_IMAGE_RAW_BYTES = 0xa00000;
-var MAX_VIDEO_RAW_BYTES = 26214400;
-var MAX_AVATAR_DATA_URL_LENGTH = 11e4;
-var MAX_POST_IMAGE_DATA_URL_LENGTH = 3e5;
-var STORAGE_IMAGE_TIMEOUT_MS = 6e3;
-var STORAGE_VIDEO_TIMEOUT_MS = 35e3;
-function readFileAsDataUrl$1(file) {
-	return new Promise((resolve, reject) => {
-		const reader = new FileReader();
-		reader.onload = () => resolve(String(reader.result ?? ""));
-		reader.onerror = () => reject(/* @__PURE__ */ new Error("تعذر قراءة الملف المختار."));
-		reader.readAsDataURL(file);
-	});
-}
-function loadImageElement$1(src) {
-	return new Promise((resolve, reject) => {
-		const img = new Image();
-		img.onload = () => resolve(img);
-		img.onerror = () => reject(/* @__PURE__ */ new Error("الملف المختار ليس صورة صالحة."));
-		img.src = src;
-	});
-}
-function canvasToBlob$1(canvas, quality) {
-	return new Promise((resolve, reject) => {
-		canvas.toBlob((blob) => {
-			if (!blob) {
-				reject(/* @__PURE__ */ new Error("تعذر ضغط الصورة."));
-				return;
-			}
-			resolve(blob);
-		}, "image/jpeg", quality);
-	});
-}
-function getFirebaseStorageSafe$1() {
-	return getStorage(getApps().length > 0 ? getApp() : initializeApp(firebase_applet_config_default));
-}
-function withTimeout$1(promise, ms) {
-	return new Promise((resolve, reject) => {
-		const timer = window.setTimeout(() => reject(/* @__PURE__ */ new Error("storage-timeout")), ms);
-		promise.then((val) => {
-			window.clearTimeout(timer);
-			resolve(val);
-		}, (err) => {
-			window.clearTimeout(timer);
-			reject(err);
-		});
-	});
-}
-function isSafeMediaUrl(src) {
-	if (!src) return false;
-	if (src.startsWith("https://")) return true;
-	if (src.startsWith("http://localhost") || src.startsWith("blob:")) return true;
-	return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src);
-}
-function isSafeVideoUrl(src) {
-	if (!src) return false;
-	return src.startsWith("https://");
-}
-async function compressAvatarImage(file) {
-	if (!(!file.type || file.type.startsWith("image/") || ALLOWED_IMAGE_TYPES$1.has(file.type))) throw new Error("يرجى اختيار ملف صورة صالح من موبايلك.");
-	if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) throw new Error("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
-	const img = await loadImageElement$1(await readFileAsDataUrl$1(file));
-	const side = Math.min(img.width, img.height);
-	const sx = Math.max(0, Math.round((img.width - side) / 2));
-	const sy = Math.max(0, Math.round((img.height - side) / 2));
-	for (const dim of [
-		320,
-		256,
-		200
-	]) {
-		const canvas = document.createElement("canvas");
-		canvas.width = dim;
-		canvas.height = dim;
-		const ctx = canvas.getContext("2d");
-		if (!ctx) throw new Error("تعذر معالجة الصورة في هذا المتصفح.");
-		ctx.fillStyle = "#FFFFFF";
-		ctx.fillRect(0, 0, dim, dim);
-		ctx.drawImage(img, sx, sy, side, side, 0, 0, dim, dim);
-		for (const quality of [
-			.78,
-			.64,
-			.5
-		]) {
-			const blob = await canvasToBlob$1(canvas, quality);
-			const dataUrl = await readFileAsDataUrl$1(blob);
-			if (dataUrl.length <= MAX_AVATAR_DATA_URL_LENGTH && dataUrl.startsWith("data:image/jpeg;base64,")) return {
-				blob,
-				dataUrl
-			};
-		}
-	}
-	throw new Error("تعذر ضغط الصورة الشخصية. جرّب اختيار صورة أخرى.");
-}
-async function uploadUserAvatar(userId, file) {
-	const { blob, dataUrl } = await compressAvatarImage(file);
-	try {
-		const fileRef = ref(getFirebaseStorageSafe$1(), `users/${userId}/avatar/profile_${Date.now()}.jpg`);
-		await withTimeout$1(uploadBytes(fileRef, blob, { contentType: "image/jpeg" }), STORAGE_IMAGE_TIMEOUT_MS);
-		const url = await withTimeout$1(getDownloadURL(fileRef), STORAGE_IMAGE_TIMEOUT_MS);
-		if (url.startsWith("https://")) return {
-			photoUrl: url,
-			storageMode: "storage"
-		};
-	} catch {}
-	return {
-		photoUrl: dataUrl,
-		storageMode: "firestore_fallback"
-	};
-}
-async function compressPostImage(file) {
-	if (!ALLOWED_IMAGE_TYPES$1.has(file.type)) throw new Error("يرجى اختيار صورة بصيغة JPG أو PNG أو WebP فقط.");
-	if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) throw new Error("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
-	const img = await loadImageElement$1(await readFileAsDataUrl$1(file));
-	for (const maxDim of [
-		1080,
-		900,
-		760,
-		640
-	]) {
-		const ratio = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
-		const width = Math.max(1, Math.round(img.width * ratio));
-		const height = Math.max(1, Math.round(img.height * ratio));
-		const canvas = document.createElement("canvas");
-		canvas.width = width;
-		canvas.height = height;
-		const ctx = canvas.getContext("2d");
-		if (!ctx) throw new Error("تعذر معالجة الصورة في هذا المتصفح.");
-		ctx.fillStyle = "#FFFFFF";
-		ctx.fillRect(0, 0, width, height);
-		ctx.drawImage(img, 0, 0, width, height);
-		for (const quality of [
-			.74,
-			.6,
-			.46,
-			.34
-		]) {
-			const blob = await canvasToBlob$1(canvas, quality);
-			const dataUrl = await readFileAsDataUrl$1(blob);
-			if (dataUrl.length <= MAX_POST_IMAGE_DATA_URL_LENGTH && dataUrl.startsWith("data:image/jpeg;base64,")) return {
-				blob,
-				dataUrl
-			};
-		}
-	}
-	throw new Error("الصورة كبيرة جداً بعد الضغط. اختر صورة أصغر.");
-}
-function getSafeVideoExtension(mimeType) {
-	if (mimeType === "video/webm") return "webm";
-	if (mimeType === "video/quicktime") return "mov";
-	if (mimeType === "video/3gpp") return "3gp";
-	return "mp4";
-}
-async function uploadSellerPostMedia(userId, file) {
-	if (file.type.startsWith("video/")) {
-		if (!ALLOWED_VIDEO_TYPES.has(file.type)) throw new Error("صيغة الفيديو غير مدعومة. اختر فيديو MP4 أو WebM أو MOV.");
-		if (file.size <= 0 || file.size > MAX_VIDEO_RAW_BYTES) throw new Error("حجم الفيديو يجب ألا يتجاوز 25 ميجابايت.");
-		const ext = getSafeVideoExtension(file.type);
-		try {
-			const fileRef = ref(getFirebaseStorageSafe$1(), `posts/${userId}/media_${Date.now()}.${ext}`);
-			await withTimeout$1(uploadBytes(fileRef, file, { contentType: file.type }), STORAGE_VIDEO_TIMEOUT_MS);
-			const url = await withTimeout$1(getDownloadURL(fileRef), STORAGE_IMAGE_TIMEOUT_MS);
-			if (url.startsWith("https://")) return {
-				mediaType: "video",
-				mediaUrl: url,
-				storageMode: "storage"
-			};
-			throw new Error("تعذر الحصول على رابط الفيديو.");
-		} catch {
-			throw new Error("رفع الفيديو يحتاج تفعيل Firebase Storage ونشر ملف storage.rules أولاً. يمكنك رفع صورة الآن بدلاً من الفيديو.");
-		}
-	}
-	const { blob, dataUrl } = await compressPostImage(file);
-	try {
-		const fileRef = ref(getFirebaseStorageSafe$1(), `posts/${userId}/media_${Date.now()}.jpg`);
-		await withTimeout$1(uploadBytes(fileRef, blob, { contentType: "image/jpeg" }), STORAGE_IMAGE_TIMEOUT_MS);
-		const url = await withTimeout$1(getDownloadURL(fileRef), STORAGE_IMAGE_TIMEOUT_MS);
-		if (url.startsWith("https://")) return {
-			mediaType: "image",
-			mediaUrl: url,
-			storageMode: "storage"
-		};
-	} catch {}
-	return {
-		mediaType: "image",
-		mediaUrl: dataUrl,
-		storageMode: "firestore_fallback"
-	};
-}
-// src/components/UserAvatar.tsx
-var UserAvatar = ({ src, name = "مستخدم فرصة", sizeClass = "w-10 h-10", roundedClass = "rounded-full", iconClass = "w-5 h-5", bgClass = "bg-[#0B2545] text-white" }) => {
-	const [failed, setFailed] = import_react.useState(false);
-	const safeSrc = !failed && isSafeMediaUrl(src) ? src : null;
-	if (safeSrc) return /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-		src: safeSrc,
-		alt: `صورة ${name}`,
-		onError: () => setFailed(true),
-		className: `${sizeClass} ${roundedClass} object-cover shrink-0 bg-slate-200`
-	});
-	return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-		"aria-hidden": "true",
-		className: `${sizeClass} ${roundedClass} ${bgClass} flex items-center justify-center shrink-0`,
-		children: /* @__PURE__ */ import_jsx_runtime.jsx(User$1, { className: iconClass })
-	});
-};
-// src/components/AppHeader.tsx
-var NAV_ITEMS = [
-	{
-		id: "home",
-		label: "الرئيسية"
-	},
-	{
-		id: "jobs",
-		label: "الوظائف"
-	},
-	{
-		id: "market",
-		label: "السوق"
-	},
-	{
-		id: "delivery",
-		label: "التوصيل"
-	},
-	{
-		id: "account",
-		label: "حسابي"
-	}
-];
-var AppHeader = ({ activeTab, onSelectTab, unreadNotifications, userPhotoUrl, userName, isSignedIn = false, onOpenNotifications, onQuickSearch, onQuickPostJob }) => {
-	return /* @__PURE__ */ import_jsx_runtime.jsx("header", {
-		className: "sticky top-0 z-30 h-14 lg:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200",
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "max-w-7xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-4 lg:gap-8",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-					type: "button",
-					onClick: () => onSelectTab("home"),
-					className: "flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 rounded-lg cursor-pointer",
-					"aria-label": "العودة إلى الرئيسية - فرصة FORSA",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ForsaLogo, { size: 32 }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-display text-lg font-extrabold text-[#0B2545] whitespace-nowrap shrink-0",
-						children: "فرصة"
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
-					className: "hidden lg:flex items-center gap-7",
-					"aria-label": "التنقل الرئيسي",
-					children: NAV_ITEMS.map((item) => {
-						const isActive = activeTab === item.id;
-						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => onSelectTab(item.id),
-							className: `relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2 ${isActive ? "text-[#0B2545] font-semibold" : "text-slate-600 hover:text-[#0B2545]"}`,
-							children: [
-								item.id === "account" && isSignedIn && userPhotoUrl && /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
-									src: userPhotoUrl,
-									name: userName,
-									sizeClass: "w-5 h-5",
-									iconClass: "w-3 h-3"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.label }),
-								isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute bottom-0 right-0 left-0 h-0.5 rounded-full bg-[#0EA5E9]" })
-							]
-						}, item.id);
-					})
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-1 lg:gap-3 shrink-0",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: onQuickSearch,
-							className: "lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-[#0B2545] transition-colors cursor-pointer",
-							"aria-label": "بحث سريع",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-5 h-5" })
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: onOpenNotifications,
-							className: "relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-[#0B2545] transition-colors cursor-pointer",
-							"aria-label": `الإشعارات${unreadNotifications > 0 ? ` (${unreadNotifications} غير مقروءة)` : ""}`,
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-5 h-5" }), unreadNotifications > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "absolute top-2.5 left-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums",
-								children: unreadNotifications
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: () => onSelectTab("account"),
-							className: "lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#0B2545] hover:bg-slate-100 transition-colors cursor-pointer",
-							"aria-label": "حسابي",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
-								src: isSignedIn ? userPhotoUrl : null,
-								name: userName,
-								sizeClass: "w-8 h-8",
-								iconClass: "w-4 h-4"
-							})
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: onQuickPostJob,
-							className: "hidden lg:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نشر وظيفة" })]
-						})
-					]
-				})
-			]
-		})
-	});
-};
-// src/components/BottomNav.tsx
-var TABS = [
-	{
-		id: "home",
-		label: "الرئيسية",
-		Icon: House
-	},
-	{
-		id: "jobs",
-		label: "الوظائف",
-		Icon: Briefcase
-	},
-	{
-		id: "market",
-		label: "السوق",
-		Icon: ShoppingBag
-	},
-	{
-		id: "delivery",
-		label: "التوصيل",
-		Icon: Bike
-	},
-	{
-		id: "account",
-		label: "حسابي",
-		Icon: User$1
-	}
-];
-var BottomNav = ({ activeTab, onSelectTab, cartCount }) => {
-	return /* @__PURE__ */ import_jsx_runtime.jsx("nav", {
-		"aria-label": "شريط التنقل السفلي",
-		className: "lg:hidden fixed bottom-0 right-0 left-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe",
-		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-			className: "grid grid-cols-5 h-16 items-center",
-			children: TABS.map(({ id, label, Icon }) => {
-				const isActive = activeTab === id;
-				return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-					type: "button",
-					onClick: () => onSelectTab(id),
-					className: `relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${isActive ? "text-[#0284C7]" : "text-slate-500 hover:text-slate-800"}`,
-					"aria-current": isActive ? "page" : void 0,
-					children: [
-						isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute top-0 right-4 left-4 h-0.5 rounded-b-full bg-[#0EA5E9]" }),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "relative",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: `w-5 h-5 ${isActive ? "stroke-[2.4]" : "stroke-[1.9]"}` }), id === "market" && cartCount > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "absolute -top-1.5 -left-2 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums",
-								children: cartCount
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: `text-[11px] leading-none whitespace-nowrap ${isActive ? "font-bold text-[#0B2545]" : "font-medium"}`,
-							children: label
-						})
-					]
-				}, id);
-			})
-		})
-	});
-};
-// src/components/SplashScreen.tsx
-var SplashScreen = ({ onDismiss }) => {
-	import_react.useEffect(() => {
-		const timer = window.setTimeout(() => {
-			onDismiss();
-		}, 2200);
-		return () => window.clearTimeout(timer);
-	}, [onDismiss]);
-	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0B2545] text-white px-6 py-12 select-none",
-		role: "dialog",
-		"aria-modal": "true",
-		"aria-label": "شاشة بداية تطبيق فرصة",
-		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-6" }),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-col items-center text-center animate-forsa-logo-pop",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "rounded-3xl shadow-2xl shadow-sky-950/60 p-1 bg-white/10",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(ForsaLogo, { size: 96 })
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "mt-7 font-display text-5xl font-extrabold tracking-tight text-white",
-						children: "فرصة"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-1 text-lg font-semibold tracking-[0.22em] text-sky-300",
-						dir: "ltr",
-						children: "FORSA"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-5 text-base text-slate-200 max-w-xs leading-relaxed",
-						children: "الوظائف وسوق البيع والشراء والتوصيل بالموتوسيكلات في منصة واحدة"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-2 text-xs text-sky-200/80",
-						children: "ننطلق من طور سيناء وجنوب سيناء نحو جميع محافظات مصر"
-					})
-				]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "w-full max-w-xs flex flex-col items-center gap-4",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-					type: "button",
-					onClick: onDismiss,
-					className: "w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 cursor-pointer",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ابدأ الآن" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "text-[11px] text-slate-300/80",
-					children: "منصة فرص العمل والسوق والتوصيل في مصر"
-				})]
-			})
-		]
-	});
-};
-// src/components/Toast.tsx
-var Toast = ({ toast, onClose }) => {
-	import_react.useEffect(() => {
-		if (!toast) return;
-		const t = window.setTimeout(onClose, 3200);
-		return () => window.clearTimeout(t);
-	}, [toast, onClose]);
-	if (!toast) return null;
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md animate-forsa-sheet-up",
-		role: "status",
-		"aria-live": "polite",
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-[#0B2545] text-white rounded-xl px-4 py-3 shadow-xl flex items-center gap-3",
-			children: [
-				toast.tone === "info" ? /* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-5 h-5 text-sky-300 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 text-[#4ADE80] shrink-0" }),
-				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-sm font-medium flex-1 leading-snug",
-					children: toast.text
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-					type: "button",
-					onClick: onClose,
-					className: "min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
-					"aria-label": "إغلاق التنبيه",
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
-				})
-			]
-		})
-	});
-};
 // node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js
 var commonjsGlobal$1 = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var bloom_blob_es2018 = {};
@@ -25783,7 +23769,7 @@ SPDX-License-Identifier: Apache-2.0
 var XhrIo;
 var WebChannel;
 var EventType;
-var ErrorCode;
+var ErrorCode$1;
 var Stat;
 var Event;
 var getStatEventTarget;
@@ -27847,7 +25833,7 @@ var createWebChannelTransport;
 	ub.NO_ERROR = 0;
 	ub.TIMEOUT = 8;
 	ub.HTTP_ERROR = 6;
-	ErrorCode = webchannel_blob_es2018.ErrorCode = ub;
+	ErrorCode$1 = webchannel_blob_es2018.ErrorCode = ub;
 	vb.COMPLETE = "complete";
 	EventType = webchannel_blob_es2018.EventType = vb;
 	fb.EventType = H;
@@ -41759,14 +39745,14 @@ var __PRIVATE_WebChannelConnection = class __PRIVATE_WebChannelConnection extend
 			o.setWithCredentials(true), o.listenOnce(EventType.COMPLETE, () => {
 				try {
 					switch (o.getLastErrorCode()) {
-						case ErrorCode.NO_ERROR:
+						case ErrorCode$1.NO_ERROR:
 							const t = o.getResponseJson();
 							_t(Ar, `XHR for RPC '${e}' ${s} received:`, JSON.stringify(t)), i(t);
 							break;
-						case ErrorCode.TIMEOUT:
+						case ErrorCode$1.TIMEOUT:
 							_t(Ar, `RPC '${e}' ${s} timed out`), _(new J(K.DEADLINE_EXCEEDED, "Request time out"));
 							break;
-						case ErrorCode.HTTP_ERROR:
+						case ErrorCode$1.HTTP_ERROR:
 							const n = o.getStatus();
 							if (_t(Ar, `RPC '${e}' ${s} failed with status:`, n, "response text:", o.getResponseText()), n > 0) {
 								let e = o.getResponseJson();
@@ -54050,6 +52036,18 @@ function __PRIVATE_registerFirestore(e, t = true) {
 		}, a._setSettings(r), a;
 	}, "PUBLIC").setMultipleInstances(true)), registerVersion(Ct, vt, e), registerVersion(Ct, vt, "esm2020");
 }());
+var firebase_applet_config_default = {
+	projectId: "forsa-app-932d9",
+	appId: "1:144315982823:web:42d1b0309b29e9baf3d342",
+	apiKey: "AIzaSyCVqJrnBdU883feK7uPh_62_0vs2Q4GSe0",
+	authDomain: "forsa-app-932d9.firebaseapp.com",
+	firestoreDatabaseId: "ai-studio-forsa-e538f364-dd34-451b-b2ff-78a752b0c80b",
+	storageBucket: "forsa-app-932d9.firebasestorage.app",
+	messagingSenderId: "144315982823",
+	measurementId: "G-GQ48DCTN2Y",
+	oAuthClientId: "144315982823-bbjknoih4aga9glgqt5e1thfss0acam0.apps.googleusercontent.com",
+	recaptchaSiteKey: ""
+};
 // src/firebase.ts
 var app = getApps().length > 0 ? getApp() : initializeApp(firebase_applet_config_default);
 var auth = getAuth(app);
@@ -54368,6 +52366,2004 @@ function formatEgp(amount) {
 function createId(prefix) {
 	return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
+// node_modules/@firebase/storage/dist/index.esm.js
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Constants used in the Firebase Storage library.
+*/
+/**
+* Domain name for firebase storage.
+*/
+var DEFAULT_HOST = "firebasestorage.googleapis.com";
+/**
+* The key in Firebase config json for the storage bucket.
+*/
+var CONFIG_STORAGE_BUCKET_KEY = "storageBucket";
+/**
+* 2 minutes
+*
+* The timeout for all operations except upload.
+*/
+var DEFAULT_MAX_OPERATION_RETRY_TIME = 12e4;
+/**
+* 10 minutes
+*
+* The timeout for upload.
+*/
+var DEFAULT_MAX_UPLOAD_RETRY_TIME = 6e5;
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* An error returned by the Firebase Storage SDK.
+* @public
+*/
+var StorageError = class StorageError extends FirebaseError {
+	/**
+	* @param code - A `StorageErrorCode` string to be prefixed with 'storage/' and
+	*  added to the end of the message.
+	* @param message  - Error message.
+	* @param status_ - Corresponding HTTP Status Code
+	*/
+	constructor(code, message, status_ = 0) {
+		super(prependCode(code), `Firebase Storage: ${message} (${prependCode(code)})`);
+		this.status_ = status_;
+		/**
+		* Stores custom error data unique to the `StorageError`.
+		*/
+		this.customData = { serverResponse: null };
+		this._baseMessage = this.message;
+		Object.setPrototypeOf(this, StorageError.prototype);
+	}
+	get status() {
+		return this.status_;
+	}
+	set status(status) {
+		this.status_ = status;
+	}
+	/**
+	* Compares a `StorageErrorCode` against this error's code, filtering out the prefix.
+	*/
+	_codeEquals(code) {
+		return prependCode(code) === this.code;
+	}
+	/**
+	* Optional response message that was added by the server.
+	*/
+	get serverResponse() {
+		return this.customData.serverResponse;
+	}
+	set serverResponse(serverResponse) {
+		this.customData.serverResponse = serverResponse;
+		if (this.customData.serverResponse) this.message = `${this._baseMessage}\n${this.customData.serverResponse}`;
+		else this.message = this._baseMessage;
+	}
+};
+/**
+* @public
+* Error codes that can be attached to `StorageError` objects.
+*/
+var StorageErrorCode;
+(function(StorageErrorCode) {
+	StorageErrorCode["UNKNOWN"] = "unknown";
+	StorageErrorCode["OBJECT_NOT_FOUND"] = "object-not-found";
+	StorageErrorCode["BUCKET_NOT_FOUND"] = "bucket-not-found";
+	StorageErrorCode["PROJECT_NOT_FOUND"] = "project-not-found";
+	StorageErrorCode["QUOTA_EXCEEDED"] = "quota-exceeded";
+	StorageErrorCode["UNAUTHENTICATED"] = "unauthenticated";
+	StorageErrorCode["UNAUTHORIZED"] = "unauthorized";
+	StorageErrorCode["UNAUTHORIZED_APP"] = "unauthorized-app";
+	StorageErrorCode["RETRY_LIMIT_EXCEEDED"] = "retry-limit-exceeded";
+	StorageErrorCode["INVALID_CHECKSUM"] = "invalid-checksum";
+	StorageErrorCode["CANCELED"] = "canceled";
+	StorageErrorCode["INVALID_EVENT_NAME"] = "invalid-event-name";
+	StorageErrorCode["INVALID_URL"] = "invalid-url";
+	StorageErrorCode["INVALID_DEFAULT_BUCKET"] = "invalid-default-bucket";
+	StorageErrorCode["NO_DEFAULT_BUCKET"] = "no-default-bucket";
+	StorageErrorCode["CANNOT_SLICE_BLOB"] = "cannot-slice-blob";
+	StorageErrorCode["SERVER_FILE_WRONG_SIZE"] = "server-file-wrong-size";
+	StorageErrorCode["NO_DOWNLOAD_URL"] = "no-download-url";
+	StorageErrorCode["INVALID_ARGUMENT"] = "invalid-argument";
+	StorageErrorCode["INVALID_ARGUMENT_COUNT"] = "invalid-argument-count";
+	StorageErrorCode["APP_DELETED"] = "app-deleted";
+	StorageErrorCode["INVALID_ROOT_OPERATION"] = "invalid-root-operation";
+	StorageErrorCode["INVALID_FORMAT"] = "invalid-format";
+	StorageErrorCode["INTERNAL_ERROR"] = "internal-error";
+	StorageErrorCode["UNSUPPORTED_ENVIRONMENT"] = "unsupported-environment";
+})(StorageErrorCode || (StorageErrorCode = {}));
+function prependCode(code) {
+	return "storage/" + code;
+}
+function unknown() {
+	return new StorageError(StorageErrorCode.UNKNOWN, "An unknown error occurred, please check the error payload for server response.");
+}
+function objectNotFound(path) {
+	return new StorageError(StorageErrorCode.OBJECT_NOT_FOUND, "Object '" + path + "' does not exist.");
+}
+function quotaExceeded(bucket) {
+	return new StorageError(StorageErrorCode.QUOTA_EXCEEDED, "Quota for bucket '" + bucket + "' exceeded, please view quota on https://firebase.google.com/pricing/.");
+}
+function unauthenticated() {
+	return new StorageError(StorageErrorCode.UNAUTHENTICATED, "User is not authenticated, please authenticate using Firebase Authentication and try again.");
+}
+function unauthorizedApp() {
+	return new StorageError(StorageErrorCode.UNAUTHORIZED_APP, "This app does not have permission to access Firebase Storage on this project.");
+}
+function unauthorized(path) {
+	return new StorageError(StorageErrorCode.UNAUTHORIZED, "User does not have permission to access '" + path + "'.");
+}
+function retryLimitExceeded() {
+	return new StorageError(StorageErrorCode.RETRY_LIMIT_EXCEEDED, "Max retry time for operation exceeded, please try again.");
+}
+function canceled() {
+	return new StorageError(StorageErrorCode.CANCELED, "User canceled the upload/download.");
+}
+function invalidUrl(url) {
+	return new StorageError(StorageErrorCode.INVALID_URL, "Invalid URL '" + url + "'.");
+}
+function invalidDefaultBucket(bucket) {
+	return new StorageError(StorageErrorCode.INVALID_DEFAULT_BUCKET, "Invalid default bucket '" + bucket + "'.");
+}
+function noDefaultBucket() {
+	return new StorageError(StorageErrorCode.NO_DEFAULT_BUCKET, "No default bucket found. Did you set the 'storageBucket' property when initializing the app?");
+}
+function cannotSliceBlob() {
+	return new StorageError(StorageErrorCode.CANNOT_SLICE_BLOB, "Cannot slice blob for upload. Please retry the upload.");
+}
+function noDownloadURL() {
+	return new StorageError(StorageErrorCode.NO_DOWNLOAD_URL, "The given file does not have any download URLs.");
+}
+function missingPolyFill(polyFill) {
+	return new StorageError(StorageErrorCode.UNSUPPORTED_ENVIRONMENT, `${polyFill} is missing. Make sure to install the required polyfills. See https://firebase.google.com/docs/web/environments-js-sdk#polyfills for more information.`);
+}
+/**
+* @internal
+*/
+function invalidArgument(message) {
+	return new StorageError(StorageErrorCode.INVALID_ARGUMENT, message);
+}
+function appDeleted() {
+	return new StorageError(StorageErrorCode.APP_DELETED, "The Firebase app was deleted.");
+}
+/**
+* @param name - The name of the operation that was invalid.
+*
+* @internal
+*/
+function invalidRootOperation(name) {
+	return new StorageError(StorageErrorCode.INVALID_ROOT_OPERATION, "The operation '" + name + "' cannot be performed on a root reference, create a non-root reference using child, such as .child('file.png').");
+}
+/**
+* @param format - The format that was not valid.
+* @param message - A message describing the format violation.
+*/
+function invalidFormat(format, message) {
+	return new StorageError(StorageErrorCode.INVALID_FORMAT, "String does not match format '" + format + "': " + message);
+}
+/**
+* @param message - A message describing the internal error.
+*/
+function internalError(message) {
+	throw new StorageError(StorageErrorCode.INTERNAL_ERROR, "Internal error: " + message);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Functionality related to the parsing/composition of bucket/
+* object location.
+*/
+/**
+* Firebase Storage location data.
+*
+* @internal
+*/
+var Location = class Location {
+	constructor(bucket, path) {
+		this.bucket = bucket;
+		this.path_ = path;
+	}
+	get path() {
+		return this.path_;
+	}
+	get isRoot() {
+		return this.path.length === 0;
+	}
+	fullServerUrl() {
+		const encode = encodeURIComponent;
+		return "/b/" + encode(this.bucket) + "/o/" + encode(this.path);
+	}
+	bucketOnlyServerUrl() {
+		return "/b/" + encodeURIComponent(this.bucket) + "/o";
+	}
+	static makeFromBucketSpec(bucketString, host) {
+		let bucketLocation;
+		try {
+			bucketLocation = Location.makeFromUrl(bucketString, host);
+		} catch (e) {
+			return new Location(bucketString, "");
+		}
+		if (bucketLocation.path === "") return bucketLocation;
+		else throw invalidDefaultBucket(bucketString);
+	}
+	static makeFromUrl(url, host) {
+		let location = null;
+		const bucketDomain = "([A-Za-z0-9.\\-_]+)";
+		function gsModify(loc) {
+			if (loc.path.charAt(loc.path.length - 1) === "/") loc.path_ = loc.path_.slice(0, -1);
+		}
+		const gsRegex = new RegExp("^gs://" + bucketDomain + "(/(.*))?$", "i");
+		const gsIndices = {
+			bucket: 1,
+			path: 3
+		};
+		function httpModify(loc) {
+			loc.path_ = decodeURIComponent(loc.path);
+		}
+		const version = "v[A-Za-z0-9_]+";
+		const firebaseStorageHost = host.replace(/[.]/g, "\\.");
+		const firebaseStorageRegExp = new RegExp(`^https?://${firebaseStorageHost}/${version}/b/${bucketDomain}/o(/([^?#]*).*)?$`, "i");
+		const firebaseStorageIndices = {
+			bucket: 1,
+			path: 3
+		};
+		const cloudStorageRegExp = new RegExp(`^https?://${host === DEFAULT_HOST ? "(?:storage.googleapis.com|storage.cloud.google.com)" : host}/${bucketDomain}/([^?#]*)`, "i");
+		const groups = [
+			{
+				regex: gsRegex,
+				indices: gsIndices,
+				postModify: gsModify
+			},
+			{
+				regex: firebaseStorageRegExp,
+				indices: firebaseStorageIndices,
+				postModify: httpModify
+			},
+			{
+				regex: cloudStorageRegExp,
+				indices: {
+					bucket: 1,
+					path: 2
+				},
+				postModify: httpModify
+			}
+		];
+		for (let i = 0; i < groups.length; i++) {
+			const group = groups[i];
+			const captures = group.regex.exec(url);
+			if (captures) {
+				const bucketValue = captures[group.indices.bucket];
+				let pathValue = captures[group.indices.path];
+				if (!pathValue) pathValue = "";
+				location = new Location(bucketValue, pathValue);
+				group.postModify(location);
+				break;
+			}
+		}
+		if (location == null) throw invalidUrl(url);
+		return location;
+	}
+};
+/**
+* A request whose promise always fails.
+*/
+var FailRequest = class {
+	constructor(error) {
+		this.promise_ = Promise.reject(error);
+	}
+	/** @inheritDoc */
+	getPromise() {
+		return this.promise_;
+	}
+	/** @inheritDoc */
+	cancel(_appDelete = false) {}
+};
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Accepts a callback for an action to perform (`doRequest`),
+* and then a callback for when the backoff has completed (`backoffCompleteCb`).
+* The callback sent to start requires an argument to call (`onRequestComplete`).
+* When `start` calls `doRequest`, it passes a callback for when the request has
+* completed, `onRequestComplete`. Based on this, the backoff continues, with
+* another call to `doRequest` and the above loop continues until the timeout
+* is hit, or a successful response occurs.
+* @description
+* @param doRequest Callback to perform request
+* @param backoffCompleteCb Callback to call when backoff has been completed
+*/
+function start(doRequest, backoffCompleteCb, timeout) {
+	let waitSeconds = 1;
+	let retryTimeoutId = null;
+	let globalTimeoutId = null;
+	let hitTimeout = false;
+	let cancelState = 0;
+	function canceled() {
+		return cancelState === 2;
+	}
+	let triggeredCallback = false;
+	function triggerCallback(...args) {
+		if (!triggeredCallback) {
+			triggeredCallback = true;
+			backoffCompleteCb.apply(null, args);
+		}
+	}
+	function callWithDelay(millis) {
+		retryTimeoutId = setTimeout(() => {
+			retryTimeoutId = null;
+			doRequest(responseHandler, canceled());
+		}, millis);
+	}
+	function clearGlobalTimeout() {
+		if (globalTimeoutId) clearTimeout(globalTimeoutId);
+	}
+	function responseHandler(success, ...args) {
+		if (triggeredCallback) {
+			clearGlobalTimeout();
+			return;
+		}
+		if (success) {
+			clearGlobalTimeout();
+			triggerCallback.call(null, success, ...args);
+			return;
+		}
+		if (canceled() || hitTimeout) {
+			clearGlobalTimeout();
+			triggerCallback.call(null, success, ...args);
+			return;
+		}
+		if (waitSeconds < 64) waitSeconds *= 2;
+		let waitMillis;
+		if (cancelState === 1) {
+			cancelState = 2;
+			waitMillis = 0;
+		} else waitMillis = (waitSeconds + Math.random()) * 1e3;
+		callWithDelay(waitMillis);
+	}
+	let stopped = false;
+	function stop(wasTimeout) {
+		if (stopped) return;
+		stopped = true;
+		clearGlobalTimeout();
+		if (triggeredCallback) return;
+		if (retryTimeoutId !== null) {
+			if (!wasTimeout) cancelState = 2;
+			clearTimeout(retryTimeoutId);
+			callWithDelay(0);
+		} else if (!wasTimeout) cancelState = 1;
+	}
+	callWithDelay(0);
+	globalTimeoutId = setTimeout(() => {
+		hitTimeout = true;
+		stop(true);
+	}, timeout);
+	return stop;
+}
+/**
+* Stops the retry loop from repeating.
+* If the function is currently "in between" retries, it is invoked immediately
+* with the second parameter as "true". Otherwise, it will be invoked once more
+* after the current invocation finishes iff the current invocation would have
+* triggered another retry.
+*/
+function stop(id) {
+	id(false);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function isJustDef(p) {
+	return p !== void 0;
+}
+function isNonArrayObject(p) {
+	return typeof p === "object" && !Array.isArray(p);
+}
+function isString(p) {
+	return typeof p === "string" || p instanceof String;
+}
+function isNativeBlob(p) {
+	return isNativeBlobDefined() && p instanceof Blob;
+}
+function isNativeBlobDefined() {
+	return typeof Blob !== "undefined";
+}
+function validateNumber(argument, minValue, maxValue, value) {
+	if (value < minValue) throw invalidArgument(`Invalid value for '${argument}'. Expected ${minValue} or greater.`);
+	if (value > maxValue) throw invalidArgument(`Invalid value for '${argument}'. Expected ${maxValue} or less.`);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function makeUrl(urlPart, host, protocol) {
+	let origin = host;
+	if (protocol == null) origin = `https://${host}`;
+	return `${protocol}://${origin}/v0${urlPart}`;
+}
+function makeQueryString(params) {
+	const encode = encodeURIComponent;
+	let queryPart = "?";
+	for (const key in params) if (params.hasOwnProperty(key)) {
+		const nextPart = encode(key) + "=" + encode(params[key]);
+		queryPart = queryPart + nextPart + "&";
+	}
+	queryPart = queryPart.slice(0, -1);
+	return queryPart;
+}
+/**
+* Error codes for requests made by the XhrIo wrapper.
+*/
+var ErrorCode;
+(function(ErrorCode) {
+	ErrorCode[ErrorCode["NO_ERROR"] = 0] = "NO_ERROR";
+	ErrorCode[ErrorCode["NETWORK_ERROR"] = 1] = "NETWORK_ERROR";
+	ErrorCode[ErrorCode["ABORT"] = 2] = "ABORT";
+})(ErrorCode || (ErrorCode = {}));
+/**
+* @license
+* Copyright 2022 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Checks the status code to see if the action should be retried.
+*
+* @param status Current HTTP status code returned by server.
+* @param additionalRetryCodes additional retry codes to check against
+*/
+function isRetryStatusCode(status, additionalRetryCodes) {
+	const isFiveHundredCode = status >= 500 && status < 600;
+	const isExtraRetryCode = [408, 429].indexOf(status) !== -1;
+	const isAdditionalRetryCode = additionalRetryCodes.indexOf(status) !== -1;
+	return isFiveHundredCode || isExtraRetryCode || isAdditionalRetryCode;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Defines methods used to actually send HTTP requests from
+* abstract representations.
+*/
+/**
+* Handles network logic for all Storage Requests, including error reporting and
+* retries with backoff.
+*
+* @param I - the type of the backend's network response.
+* @param - O the output type used by the rest of the SDK. The conversion
+* happens in the specified `callback_`.
+*/
+var NetworkRequest = class {
+	constructor(url_, method_, headers_, body_, successCodes_, additionalRetryCodes_, callback_, errorCallback_, timeout_, progressCallback_, connectionFactory_, retry = true, isUsingEmulator = false) {
+		this.url_ = url_;
+		this.method_ = method_;
+		this.headers_ = headers_;
+		this.body_ = body_;
+		this.successCodes_ = successCodes_;
+		this.additionalRetryCodes_ = additionalRetryCodes_;
+		this.callback_ = callback_;
+		this.errorCallback_ = errorCallback_;
+		this.timeout_ = timeout_;
+		this.progressCallback_ = progressCallback_;
+		this.connectionFactory_ = connectionFactory_;
+		this.retry = retry;
+		this.isUsingEmulator = isUsingEmulator;
+		this.pendingConnection_ = null;
+		this.backoffId_ = null;
+		this.canceled_ = false;
+		this.appDelete_ = false;
+		this.promise_ = new Promise((resolve, reject) => {
+			this.resolve_ = resolve;
+			this.reject_ = reject;
+			this.start_();
+		});
+	}
+	/**
+	* Actually starts the retry loop.
+	*/
+	start_() {
+		const doTheRequest = (backoffCallback, canceled) => {
+			if (canceled) {
+				backoffCallback(false, new RequestEndStatus(false, null, true));
+				return;
+			}
+			const connection = this.connectionFactory_();
+			this.pendingConnection_ = connection;
+			const progressListener = (progressEvent) => {
+				const loaded = progressEvent.loaded;
+				const total = progressEvent.lengthComputable ? progressEvent.total : -1;
+				if (this.progressCallback_ !== null) this.progressCallback_(loaded, total);
+			};
+			if (this.progressCallback_ !== null) connection.addUploadProgressListener(progressListener);
+			connection.send(this.url_, this.method_, this.isUsingEmulator, this.body_, this.headers_).then(() => {
+				if (this.progressCallback_ !== null) connection.removeUploadProgressListener(progressListener);
+				this.pendingConnection_ = null;
+				const hitServer = connection.getErrorCode() === ErrorCode.NO_ERROR;
+				const status = connection.getStatus();
+				if (!hitServer || isRetryStatusCode(status, this.additionalRetryCodes_) && this.retry) {
+					backoffCallback(false, new RequestEndStatus(false, null, connection.getErrorCode() === ErrorCode.ABORT));
+					return;
+				}
+				backoffCallback(true, new RequestEndStatus(this.successCodes_.indexOf(status) !== -1, connection));
+			});
+		};
+		/**
+		* @param requestWentThrough - True if the request eventually went
+		*     through, false if it hit the retry limit or was canceled.
+		*/
+		const backoffDone = (requestWentThrough, status) => {
+			const resolve = this.resolve_;
+			const reject = this.reject_;
+			const connection = status.connection;
+			if (status.wasSuccessCode) try {
+				const result = this.callback_(connection, connection.getResponse());
+				if (isJustDef(result)) resolve(result);
+				else resolve();
+			} catch (e) {
+				reject(e);
+			}
+			else if (connection !== null) {
+				const err = unknown();
+				err.serverResponse = connection.getErrorText();
+				if (this.errorCallback_) reject(this.errorCallback_(connection, err));
+				else reject(err);
+			} else if (status.canceled) reject(this.appDelete_ ? appDeleted() : canceled());
+			else reject(retryLimitExceeded());
+		};
+		if (this.canceled_) backoffDone(false, new RequestEndStatus(false, null, true));
+		else this.backoffId_ = start(doTheRequest, backoffDone, this.timeout_);
+	}
+	/** @inheritDoc */
+	getPromise() {
+		return this.promise_;
+	}
+	/** @inheritDoc */
+	cancel(appDelete) {
+		this.canceled_ = true;
+		this.appDelete_ = appDelete || false;
+		if (this.backoffId_ !== null) stop(this.backoffId_);
+		if (this.pendingConnection_ !== null) this.pendingConnection_.abort();
+	}
+};
+/**
+* A collection of information about the result of a network request.
+* @param opt_canceled - Defaults to false.
+*/
+var RequestEndStatus = class {
+	constructor(wasSuccessCode, connection, canceled) {
+		this.wasSuccessCode = wasSuccessCode;
+		this.connection = connection;
+		this.canceled = !!canceled;
+	}
+};
+function addAuthHeader_(headers, authToken) {
+	if (authToken !== null && authToken.length > 0) headers["Authorization"] = "Firebase " + authToken;
+}
+function addVersionHeader_(headers, firebaseVersion) {
+	headers["X-Firebase-Storage-Version"] = "webjs/" + (firebaseVersion ?? "AppManager");
+}
+function addGmpidHeader_(headers, appId) {
+	if (appId) headers["X-Firebase-GMPID"] = appId;
+}
+function addAppCheckHeader_(headers, appCheckToken) {
+	if (appCheckToken !== null) headers["X-Firebase-AppCheck"] = appCheckToken;
+}
+function makeRequest(requestInfo, appId, authToken, appCheckToken, requestFactory, firebaseVersion, retry = true, isUsingEmulator = false) {
+	const queryPart = makeQueryString(requestInfo.urlParams);
+	const url = requestInfo.url + queryPart;
+	const headers = Object.assign({}, requestInfo.headers);
+	addGmpidHeader_(headers, appId);
+	addAuthHeader_(headers, authToken);
+	addVersionHeader_(headers, firebaseVersion);
+	addAppCheckHeader_(headers, appCheckToken);
+	return new NetworkRequest(url, requestInfo.method, headers, requestInfo.body, requestInfo.successCodes, requestInfo.additionalRetryCodes, requestInfo.handler, requestInfo.errorHandler, requestInfo.timeout, requestInfo.progressCallback, requestFactory, retry, isUsingEmulator);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Some methods copied from goog.fs.
+* We don't include goog.fs because it pulls in a bunch of Deferred code that
+* bloats the size of the released binary.
+*/
+function getBlobBuilder() {
+	if (typeof BlobBuilder !== "undefined") return BlobBuilder;
+	else if (typeof WebKitBlobBuilder !== "undefined") return WebKitBlobBuilder;
+	else return;
+}
+/**
+* Concatenates one or more values together and converts them to a Blob.
+*
+* @param args The values that will make up the resulting blob.
+* @return The blob.
+*/
+function getBlob$1(...args) {
+	const BlobBuilder = getBlobBuilder();
+	if (BlobBuilder !== void 0) {
+		const bb = new BlobBuilder();
+		for (let i = 0; i < args.length; i++) bb.append(args[i]);
+		return bb.getBlob();
+	} else if (isNativeBlobDefined()) return new Blob(args);
+	else throw new StorageError(StorageErrorCode.UNSUPPORTED_ENVIRONMENT, "This browser doesn't seem to support creating Blobs");
+}
+/**
+* Slices the blob. The returned blob contains data from the start byte
+* (inclusive) till the end byte (exclusive). Negative indices cannot be used.
+*
+* @param blob The blob to be sliced.
+* @param start Index of the starting byte.
+* @param end Index of the ending byte.
+* @return The blob slice or null if not supported.
+*/
+function sliceBlob(blob, start, end) {
+	if (blob.webkitSlice) return blob.webkitSlice(start, end);
+	else if (blob.mozSlice) return blob.mozSlice(start, end);
+	else if (blob.slice) return blob.slice(start, end);
+	return null;
+}
+/**
+* @license
+* Copyright 2021 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Converts a Base64 encoded string to a binary string. */
+function decodeBase64(encoded) {
+	if (typeof atob === "undefined") throw missingPolyFill("base-64");
+	return atob(encoded);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* An enumeration of the possible string formats for upload.
+* @public
+*/
+var StringFormat = {
+	/**
+	* Indicates the string should be interpreted "raw", that is, as normal text.
+	* The string will be interpreted as UTF-16, then uploaded as a UTF-8 byte
+	* sequence.
+	* Example: The string 'Hello! \\ud83d\\ude0a' becomes the byte sequence
+	* 48 65 6c 6c 6f 21 20 f0 9f 98 8a
+	*/
+	RAW: "raw",
+	/**
+	* Indicates the string should be interpreted as base64-encoded data.
+	* Padding characters (trailing '='s) are optional.
+	* Example: The string 'rWmO++E6t7/rlw==' becomes the byte sequence
+	* ad 69 8e fb e1 3a b7 bf eb 97
+	*/
+	BASE64: "base64",
+	/**
+	* Indicates the string should be interpreted as base64url-encoded data.
+	* Padding characters (trailing '='s) are optional.
+	* Example: The string 'rWmO--E6t7_rlw==' becomes the byte sequence
+	* ad 69 8e fb e1 3a b7 bf eb 97
+	*/
+	BASE64URL: "base64url",
+	/**
+	* Indicates the string is a data URL, such as one obtained from
+	* canvas.toDataURL().
+	* Example: the string 'data:application/octet-stream;base64,aaaa'
+	* becomes the byte sequence
+	* 69 a6 9a
+	* (the content-type "application/octet-stream" is also applied, but can
+	* be overridden in the metadata object).
+	*/
+	DATA_URL: "data_url"
+};
+var StringData = class {
+	constructor(data, contentType) {
+		this.data = data;
+		this.contentType = contentType || null;
+	}
+};
+/**
+* @internal
+*/
+function dataFromString(format, stringData) {
+	switch (format) {
+		case StringFormat.RAW: return new StringData(utf8Bytes_(stringData));
+		case StringFormat.BASE64:
+		case StringFormat.BASE64URL: return new StringData(base64Bytes_(format, stringData));
+		case StringFormat.DATA_URL: return new StringData(dataURLBytes_(stringData), dataURLContentType_(stringData));
+	}
+	throw unknown();
+}
+function utf8Bytes_(value) {
+	const b = [];
+	for (let i = 0; i < value.length; i++) {
+		let c = value.charCodeAt(i);
+		if (c <= 127) b.push(c);
+		else if (c <= 2047) b.push(192 | c >> 6, 128 | c & 63);
+		else if ((c & 64512) === 55296) {
+			if (!(i < value.length - 1 && (value.charCodeAt(i + 1) & 64512) === 56320)) b.push(239, 191, 189);
+			else {
+				const hi = c;
+				const lo = value.charCodeAt(++i);
+				c = 65536 | (hi & 1023) << 10 | lo & 1023;
+				b.push(240 | c >> 18, 128 | c >> 12 & 63, 128 | c >> 6 & 63, 128 | c & 63);
+			}
+		} else if ((c & 64512) === 56320) b.push(239, 191, 189);
+		else b.push(224 | c >> 12, 128 | c >> 6 & 63, 128 | c & 63);
+	}
+	return new Uint8Array(b);
+}
+function percentEncodedBytes_(value) {
+	let decoded;
+	try {
+		decoded = decodeURIComponent(value);
+	} catch (e) {
+		throw invalidFormat(StringFormat.DATA_URL, "Malformed data URL.");
+	}
+	return utf8Bytes_(decoded);
+}
+function base64Bytes_(format, value) {
+	switch (format) {
+		case StringFormat.BASE64: {
+			const hasMinus = value.indexOf("-") !== -1;
+			const hasUnder = value.indexOf("_") !== -1;
+			if (hasMinus || hasUnder) throw invalidFormat(format, "Invalid character '" + (hasMinus ? "-" : "_") + "' found: is it base64url encoded?");
+			break;
+		}
+		case StringFormat.BASE64URL: {
+			const hasPlus = value.indexOf("+") !== -1;
+			const hasSlash = value.indexOf("/") !== -1;
+			if (hasPlus || hasSlash) throw invalidFormat(format, "Invalid character '" + (hasPlus ? "+" : "/") + "' found: is it base64 encoded?");
+			value = value.replace(/-/g, "+").replace(/_/g, "/");
+			break;
+		}
+	}
+	let bytes;
+	try {
+		bytes = decodeBase64(value);
+	} catch (e) {
+		if (e.message.includes("polyfill")) throw e;
+		throw invalidFormat(format, "Invalid character found");
+	}
+	const array = new Uint8Array(bytes.length);
+	for (let i = 0; i < bytes.length; i++) array[i] = bytes.charCodeAt(i);
+	return array;
+}
+var DataURLParts = class {
+	constructor(dataURL) {
+		this.base64 = false;
+		this.contentType = null;
+		const matches = dataURL.match(/^data:([^,]+)?,/);
+		if (matches === null) throw invalidFormat(StringFormat.DATA_URL, "Must be formatted 'data:[<mediatype>][;base64],<data>");
+		const middle = matches[1] || null;
+		if (middle != null) {
+			this.base64 = endsWith(middle, ";base64");
+			this.contentType = this.base64 ? middle.substring(0, middle.length - 7) : middle;
+		}
+		this.rest = dataURL.substring(dataURL.indexOf(",") + 1);
+	}
+};
+function dataURLBytes_(dataUrl) {
+	const parts = new DataURLParts(dataUrl);
+	if (parts.base64) return base64Bytes_(StringFormat.BASE64, parts.rest);
+	else return percentEncodedBytes_(parts.rest);
+}
+function dataURLContentType_(dataUrl) {
+	return new DataURLParts(dataUrl).contentType;
+}
+function endsWith(s, end) {
+	if (!(s.length >= end.length)) return false;
+	return s.substring(s.length - end.length) === end;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @file Provides a Blob-like wrapper for various binary types (including the
+* native Blob type). This makes it possible to upload types like ArrayBuffers,
+* making uploads possible in environments without the native Blob type.
+*/
+/**
+* @param opt_elideCopy - If true, doesn't copy mutable input data
+*     (e.g. Uint8Arrays). Pass true only if you know the objects will not be
+*     modified after this blob's construction.
+*
+* @internal
+*/
+var FbsBlob = class FbsBlob {
+	constructor(data, elideCopy) {
+		let size = 0;
+		let blobType = "";
+		if (isNativeBlob(data)) {
+			this.data_ = data;
+			size = data.size;
+			blobType = data.type;
+		} else if (data instanceof ArrayBuffer) {
+			if (elideCopy) this.data_ = new Uint8Array(data);
+			else {
+				this.data_ = new Uint8Array(data.byteLength);
+				this.data_.set(new Uint8Array(data));
+			}
+			size = this.data_.length;
+		} else if (data instanceof Uint8Array) {
+			if (elideCopy) this.data_ = data;
+			else {
+				this.data_ = new Uint8Array(data.length);
+				this.data_.set(data);
+			}
+			size = data.length;
+		}
+		this.size_ = size;
+		this.type_ = blobType;
+	}
+	size() {
+		return this.size_;
+	}
+	type() {
+		return this.type_;
+	}
+	slice(startByte, endByte) {
+		if (isNativeBlob(this.data_)) {
+			const sliced = sliceBlob(this.data_, startByte, endByte);
+			if (sliced === null) return null;
+			return new FbsBlob(sliced);
+		} else {
+			const slice = new Uint8Array(this.data_.buffer, startByte, endByte - startByte);
+			return new FbsBlob(slice, true);
+		}
+	}
+	static getBlob(...args) {
+		if (isNativeBlobDefined()) {
+			const blobby = args.map((val) => {
+				if (val instanceof FbsBlob) return val.data_;
+				else return val;
+			});
+			return new FbsBlob(getBlob$1.apply(null, blobby));
+		} else {
+			const uint8Arrays = args.map((val) => {
+				if (isString(val)) return dataFromString(StringFormat.RAW, val).data;
+				else return val.data_;
+			});
+			let finalLength = 0;
+			uint8Arrays.forEach((array) => {
+				finalLength += array.byteLength;
+			});
+			const merged = new Uint8Array(finalLength);
+			let index = 0;
+			uint8Arrays.forEach((array) => {
+				for (let i = 0; i < array.length; i++) merged[index++] = array[i];
+			});
+			return new FbsBlob(merged, true);
+		}
+	}
+	uploadData() {
+		return this.data_;
+	}
+};
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Returns the Object resulting from parsing the given JSON, or null if the
+* given string does not represent a JSON object.
+*/
+function jsonObjectOrNull(s) {
+	let obj;
+	try {
+		obj = JSON.parse(s);
+	} catch (e) {
+		return null;
+	}
+	if (isNonArrayObject(obj)) return obj;
+	else return null;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Contains helper methods for manipulating paths.
+*/
+/**
+* @return Null if the path is already at the root.
+*/
+function parent(path) {
+	if (path.length === 0) return null;
+	const index = path.lastIndexOf("/");
+	if (index === -1) return "";
+	return path.slice(0, index);
+}
+function child(path, childPath) {
+	const canonicalChildPath = childPath.split("/").filter((component) => component.length > 0).join("/");
+	if (path.length === 0) return canonicalChildPath;
+	else return path + "/" + canonicalChildPath;
+}
+/**
+* Returns the last component of a path.
+* '/foo/bar' -> 'bar'
+* '/foo/bar/baz/' -> 'baz/'
+* '/a' -> 'a'
+*/
+function lastComponent(path) {
+	const index = path.lastIndexOf("/", path.length - 2);
+	if (index === -1) return path;
+	else return path.slice(index + 1);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function noXform_(metadata, value) {
+	return value;
+}
+var Mapping = class {
+	constructor(server, local, writable, xform) {
+		this.server = server;
+		this.local = local || server;
+		this.writable = !!writable;
+		this.xform = xform || noXform_;
+	}
+};
+var mappings_ = null;
+function xformPath(fullPath) {
+	if (!isString(fullPath) || fullPath.length < 2) return fullPath;
+	else return lastComponent(fullPath);
+}
+function getMappings() {
+	if (mappings_) return mappings_;
+	const mappings = [];
+	mappings.push(new Mapping("bucket"));
+	mappings.push(new Mapping("generation"));
+	mappings.push(new Mapping("metageneration"));
+	mappings.push(new Mapping("name", "fullPath", true));
+	function mappingsXformPath(_metadata, fullPath) {
+		return xformPath(fullPath);
+	}
+	const nameMapping = new Mapping("name");
+	nameMapping.xform = mappingsXformPath;
+	mappings.push(nameMapping);
+	/**
+	* Coerces the second param to a number, if it is defined.
+	*/
+	function xformSize(_metadata, size) {
+		if (size !== void 0) return Number(size);
+		else return size;
+	}
+	const sizeMapping = new Mapping("size");
+	sizeMapping.xform = xformSize;
+	mappings.push(sizeMapping);
+	mappings.push(new Mapping("timeCreated"));
+	mappings.push(new Mapping("updated"));
+	mappings.push(new Mapping("md5Hash", null, true));
+	mappings.push(new Mapping("cacheControl", null, true));
+	mappings.push(new Mapping("contentDisposition", null, true));
+	mappings.push(new Mapping("contentEncoding", null, true));
+	mappings.push(new Mapping("contentLanguage", null, true));
+	mappings.push(new Mapping("contentType", null, true));
+	mappings.push(new Mapping("metadata", "customMetadata", true));
+	mappings_ = mappings;
+	return mappings_;
+}
+function addRef(metadata, service) {
+	function generateRef() {
+		const loc = new Location(metadata["bucket"], metadata["fullPath"]);
+		return service._makeStorageReference(loc);
+	}
+	Object.defineProperty(metadata, "ref", { get: generateRef });
+}
+function fromResource(service, resource, mappings) {
+	const metadata = {};
+	metadata["type"] = "file";
+	const len = mappings.length;
+	for (let i = 0; i < len; i++) {
+		const mapping = mappings[i];
+		metadata[mapping.local] = mapping.xform(metadata, resource[mapping.server]);
+	}
+	addRef(metadata, service);
+	return metadata;
+}
+function fromResourceString(service, resourceString, mappings) {
+	const obj = jsonObjectOrNull(resourceString);
+	if (obj === null) return null;
+	return fromResource(service, obj, mappings);
+}
+function downloadUrlFromResourceString(metadata, resourceString, host, protocol) {
+	const obj = jsonObjectOrNull(resourceString);
+	if (obj === null) return null;
+	if (!isString(obj["downloadTokens"])) return null;
+	const tokens = obj["downloadTokens"];
+	if (tokens.length === 0) return null;
+	const encode = encodeURIComponent;
+	return tokens.split(",").map((token) => {
+		const bucket = metadata["bucket"];
+		const path = metadata["fullPath"];
+		return makeUrl("/b/" + encode(bucket) + "/o/" + encode(path), host, protocol) + makeQueryString({
+			alt: "media",
+			token
+		});
+	})[0];
+}
+function toResourceString(metadata, mappings) {
+	const resource = {};
+	const len = mappings.length;
+	for (let i = 0; i < len; i++) {
+		const mapping = mappings[i];
+		if (mapping.writable) resource[mapping.server] = metadata[mapping.local];
+	}
+	return JSON.stringify(resource);
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Contains a fully specified request.
+*
+* @param I - the type of the backend's network response.
+* @param O - the output response type used by the rest of the SDK.
+*/
+var RequestInfo = class {
+	constructor(url, method, 
+	/**
+	* Returns the value with which to resolve the request's promise. Only called
+	* if the request is successful. Throw from this function to reject the
+	* returned Request's promise with the thrown error.
+	* Note: The XhrIo passed to this function may be reused after this callback
+	* returns. Do not keep a reference to it in any way.
+	*/
+	handler, timeout) {
+		this.url = url;
+		this.method = method;
+		this.handler = handler;
+		this.timeout = timeout;
+		this.urlParams = {};
+		this.headers = {};
+		this.body = null;
+		this.errorHandler = null;
+		/**
+		* Called with the current number of bytes uploaded and total size (-1 if not
+		* computable) of the request body (i.e. used to report upload progress).
+		*/
+		this.progressCallback = null;
+		this.successCodes = [200];
+		this.additionalRetryCodes = [];
+	}
+};
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Throws the UNKNOWN StorageError if cndn is false.
+*/
+function handlerCheck(cndn) {
+	if (!cndn) throw unknown();
+}
+function metadataHandler(service, mappings) {
+	function handler(xhr, text) {
+		const metadata = fromResourceString(service, text, mappings);
+		handlerCheck(metadata !== null);
+		return metadata;
+	}
+	return handler;
+}
+function downloadUrlHandler(service, mappings) {
+	function handler(xhr, text) {
+		const metadata = fromResourceString(service, text, mappings);
+		handlerCheck(metadata !== null);
+		return downloadUrlFromResourceString(metadata, text, service.host, service._protocol);
+	}
+	return handler;
+}
+function sharedErrorHandler(location) {
+	function errorHandler(xhr, err) {
+		let newErr;
+		if (xhr.getStatus() === 401) {
+			if (xhr.getErrorText().includes("Firebase App Check token is invalid")) newErr = unauthorizedApp();
+			else newErr = unauthenticated();
+		} else if (xhr.getStatus() === 402) newErr = quotaExceeded(location.bucket);
+		else if (xhr.getStatus() === 403) newErr = unauthorized(location.path);
+		else newErr = err;
+		newErr.status = xhr.getStatus();
+		newErr.serverResponse = err.serverResponse;
+		return newErr;
+	}
+	return errorHandler;
+}
+function objectErrorHandler(location) {
+	const shared = sharedErrorHandler(location);
+	function errorHandler(xhr, err) {
+		let newErr = shared(xhr, err);
+		if (xhr.getStatus() === 404) newErr = objectNotFound(location.path);
+		newErr.serverResponse = err.serverResponse;
+		return newErr;
+	}
+	return errorHandler;
+}
+function getDownloadUrl(service, location, mappings) {
+	const url = makeUrl(location.fullServerUrl(), service.host, service._protocol);
+	const method = "GET";
+	const timeout = service.maxOperationRetryTime;
+	const requestInfo = new RequestInfo(url, method, downloadUrlHandler(service, mappings), timeout);
+	requestInfo.errorHandler = objectErrorHandler(location);
+	return requestInfo;
+}
+function determineContentType_(metadata, blob) {
+	return metadata && metadata["contentType"] || blob && blob.type() || "application/octet-stream";
+}
+function metadataForUpload_(location, blob, metadata) {
+	const metadataClone = Object.assign({}, metadata);
+	metadataClone["fullPath"] = location.path;
+	metadataClone["size"] = blob.size();
+	if (!metadataClone["contentType"]) metadataClone["contentType"] = determineContentType_(null, blob);
+	return metadataClone;
+}
+/**
+* Prepare RequestInfo for uploads as Content-Type: multipart.
+*/
+function multipartUpload(service, location, mappings, blob, metadata) {
+	const urlPart = location.bucketOnlyServerUrl();
+	const headers = { "X-Goog-Upload-Protocol": "multipart" };
+	function genBoundary() {
+		let str = "";
+		for (let i = 0; i < 2; i++) str = str + Math.random().toString().slice(2);
+		return str;
+	}
+	const boundary = genBoundary();
+	headers["Content-Type"] = "multipart/related; boundary=" + boundary;
+	const metadata_ = metadataForUpload_(location, blob, metadata);
+	const metadataString = toResourceString(metadata_, mappings);
+	const preBlobPart = "--" + boundary + "\r\nContent-Type: application/json; charset=utf-8\r\n\r\n" + metadataString + "\r\n--" + boundary + "\r\nContent-Type: " + metadata_["contentType"] + "\r\n\r\n";
+	const postBlobPart = "\r\n--" + boundary + "--";
+	const body = FbsBlob.getBlob(preBlobPart, blob, postBlobPart);
+	if (body === null) throw cannotSliceBlob();
+	const urlParams = { name: metadata_["fullPath"] };
+	const url = makeUrl(urlPart, service.host, service._protocol);
+	const method = "POST";
+	const timeout = service.maxUploadRetryTime;
+	const requestInfo = new RequestInfo(url, method, metadataHandler(service, mappings), timeout);
+	requestInfo.urlParams = urlParams;
+	requestInfo.headers = headers;
+	requestInfo.body = body.uploadData();
+	requestInfo.errorHandler = sharedErrorHandler(location);
+	return requestInfo;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Network layer for browsers. We use this instead of goog.net.XhrIo because
+* goog.net.XhrIo is hyuuuuge and doesn't work in React Native on Android.
+*/
+var XhrConnection = class {
+	constructor() {
+		this.sent_ = false;
+		this.xhr_ = new XMLHttpRequest();
+		this.initXhr();
+		this.errorCode_ = ErrorCode.NO_ERROR;
+		this.sendPromise_ = new Promise((resolve) => {
+			this.xhr_.addEventListener("abort", () => {
+				this.errorCode_ = ErrorCode.ABORT;
+				resolve();
+			});
+			this.xhr_.addEventListener("error", () => {
+				this.errorCode_ = ErrorCode.NETWORK_ERROR;
+				resolve();
+			});
+			this.xhr_.addEventListener("load", () => {
+				resolve();
+			});
+		});
+	}
+	send(url, method, isUsingEmulator, body, headers) {
+		if (this.sent_) throw internalError("cannot .send() more than once");
+		if (isCloudWorkstation(url) && isUsingEmulator) this.xhr_.withCredentials = true;
+		this.sent_ = true;
+		this.xhr_.open(method, url, true);
+		if (headers !== void 0) {
+			for (const key in headers) if (headers.hasOwnProperty(key)) this.xhr_.setRequestHeader(key, headers[key].toString());
+		}
+		if (body !== void 0) this.xhr_.send(body);
+		else this.xhr_.send();
+		return this.sendPromise_;
+	}
+	getErrorCode() {
+		if (!this.sent_) throw internalError("cannot .getErrorCode() before sending");
+		return this.errorCode_;
+	}
+	getStatus() {
+		if (!this.sent_) throw internalError("cannot .getStatus() before sending");
+		try {
+			return this.xhr_.status;
+		} catch (e) {
+			return -1;
+		}
+	}
+	getResponse() {
+		if (!this.sent_) throw internalError("cannot .getResponse() before sending");
+		return this.xhr_.response;
+	}
+	getErrorText() {
+		if (!this.sent_) throw internalError("cannot .getErrorText() before sending");
+		return this.xhr_.statusText;
+	}
+	/** Aborts the request. */
+	abort() {
+		this.xhr_.abort();
+	}
+	getResponseHeader(header) {
+		return this.xhr_.getResponseHeader(header);
+	}
+	addUploadProgressListener(listener) {
+		if (this.xhr_.upload != null) this.xhr_.upload.addEventListener("progress", listener);
+	}
+	removeUploadProgressListener(listener) {
+		if (this.xhr_.upload != null) this.xhr_.upload.removeEventListener("progress", listener);
+	}
+};
+var XhrTextConnection = class extends XhrConnection {
+	initXhr() {
+		this.xhr_.responseType = "text";
+	}
+};
+function newTextConnection() {
+	return new XhrTextConnection();
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @fileoverview Defines the Firebase StorageReference class.
+*/
+/**
+* Provides methods to interact with a bucket in the Firebase Storage service.
+* @internal
+* @param _location - An fbs.location, or the URL at
+*     which to base this object, in one of the following forms:
+*         gs://<bucket>/<object-path>
+*         http[s]://firebasestorage.googleapis.com/
+*                     <api-version>/b/<bucket>/o/<object-path>
+*     Any query or fragment strings will be ignored in the http[s]
+*     format. If no value is passed, the storage object will use a URL based on
+*     the project ID of the base firebase.App instance.
+*/
+var Reference = class Reference {
+	constructor(_service, location) {
+		this._service = _service;
+		if (location instanceof Location) this._location = location;
+		else this._location = Location.makeFromUrl(location, _service.host);
+	}
+	/**
+	* Returns the URL for the bucket and path this object references,
+	*     in the form gs://<bucket>/<object-path>
+	* @override
+	*/
+	toString() {
+		return "gs://" + this._location.bucket + "/" + this._location.path;
+	}
+	_newRef(service, location) {
+		return new Reference(service, location);
+	}
+	/**
+	* A reference to the root of this object's bucket.
+	*/
+	get root() {
+		const location = new Location(this._location.bucket, "");
+		return this._newRef(this._service, location);
+	}
+	/**
+	* The name of the bucket containing this reference's object.
+	*/
+	get bucket() {
+		return this._location.bucket;
+	}
+	/**
+	* The full path of this object.
+	*/
+	get fullPath() {
+		return this._location.path;
+	}
+	/**
+	* The short name of this object, which is the last component of the full path.
+	* For example, if fullPath is 'full/path/image.png', name is 'image.png'.
+	*/
+	get name() {
+		return lastComponent(this._location.path);
+	}
+	/**
+	* The `StorageService` instance this `StorageReference` is associated with.
+	*/
+	get storage() {
+		return this._service;
+	}
+	/**
+	* A `StorageReference` pointing to the parent location of this `StorageReference`, or null if
+	* this reference is the root.
+	*/
+	get parent() {
+		const newPath = parent(this._location.path);
+		if (newPath === null) return null;
+		const location = new Location(this._location.bucket, newPath);
+		return new Reference(this._service, location);
+	}
+	/**
+	* Utility function to throw an error in methods that do not accept a root reference.
+	*/
+	_throwIfRoot(name) {
+		if (this._location.path === "") throw invalidRootOperation(name);
+	}
+};
+/**
+* Uploads data to this object's location.
+* The upload is not resumable.
+*
+* @param ref - StorageReference where data should be uploaded.
+* @param data - The data to upload.
+* @param metadata - Metadata for the newly uploaded data.
+* @returns A Promise containing an UploadResult
+*/
+function uploadBytes$1(ref, data, metadata) {
+	ref._throwIfRoot("uploadBytes");
+	const requestInfo = multipartUpload(ref.storage, ref._location, getMappings(), new FbsBlob(data, true), metadata);
+	return ref.storage.makeRequestWithTokens(requestInfo, newTextConnection).then((finalMetadata) => {
+		return {
+			metadata: finalMetadata,
+			ref
+		};
+	});
+}
+/**
+* Returns the download URL for the given Reference.
+* @public
+* @returns A `Promise` that resolves with the download
+*     URL for this object.
+*/
+function getDownloadURL$1(ref) {
+	ref._throwIfRoot("getDownloadURL");
+	const requestInfo = getDownloadUrl(ref.storage, ref._location, getMappings());
+	return ref.storage.makeRequestWithTokens(requestInfo, newTextConnection).then((url) => {
+		if (url === null) throw noDownloadURL();
+		return url;
+	});
+}
+/**
+* Returns reference for object obtained by appending `childPath` to `ref`.
+*
+* @param ref - StorageReference to get child of.
+* @param childPath - Child path from provided ref.
+* @returns A reference to the object obtained by
+* appending childPath, removing any duplicate, beginning, or trailing
+* slashes.
+*
+*/
+function _getChild$1(ref, childPath) {
+	const newPath = child(ref._location.path, childPath);
+	const location = new Location(ref._location.bucket, newPath);
+	return new Reference(ref.storage, location);
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function isUrl(path) {
+	return /^[A-Za-z]+:\/\//.test(path);
+}
+/**
+* Returns a firebaseStorage.Reference for the given url.
+*/
+function refFromURL(service, url) {
+	return new Reference(service, url);
+}
+/**
+* Returns a firebaseStorage.Reference for the given path in the default
+* bucket.
+*/
+function refFromPath(ref, path) {
+	if (ref instanceof FirebaseStorageImpl) {
+		const service = ref;
+		if (service._bucket == null) throw noDefaultBucket();
+		const reference = new Reference(service, service._bucket);
+		if (path != null) return refFromPath(reference, path);
+		else return reference;
+	} else if (path !== void 0) return _getChild$1(ref, path);
+	else return ref;
+}
+function ref$1(serviceOrRef, pathOrUrl) {
+	if (pathOrUrl && isUrl(pathOrUrl)) {
+		if (serviceOrRef instanceof FirebaseStorageImpl) return refFromURL(serviceOrRef, pathOrUrl);
+		else throw invalidArgument("To use ref(service, url), the first argument must be a Storage instance.");
+	} else return refFromPath(serviceOrRef, pathOrUrl);
+}
+function extractBucket(host, config) {
+	const bucketString = config?.[CONFIG_STORAGE_BUCKET_KEY];
+	if (bucketString == null) return null;
+	return Location.makeFromBucketSpec(bucketString, host);
+}
+function connectStorageEmulator$1(storage, host, port, options = {}) {
+	storage.host = `${host}:${port}`;
+	const useSsl = isCloudWorkstation(host);
+	if (useSsl) pingServer(`https://${storage.host}/b`).catch(() => {});
+	storage._isUsingEmulator = true;
+	storage._protocol = useSsl ? "https" : "http";
+	const { mockUserToken } = options;
+	if (mockUserToken) storage._overrideAuthToken = typeof mockUserToken === "string" ? mockUserToken : createMockUserToken(mockUserToken, storage.app.options.projectId);
+}
+/**
+* A service that provides Firebase Storage Reference instances.
+* @param opt_url - gs:// url to a custom Storage Bucket
+*
+* @internal
+*/
+var FirebaseStorageImpl = class {
+	constructor(
+	/**
+	* FirebaseApp associated with this StorageService instance.
+	*/
+	app, _authProvider, 
+	/**
+	* @internal
+	*/
+	_appCheckProvider, 
+	/**
+	* @internal
+	*/
+	_url, _firebaseVersion, _isUsingEmulator = false) {
+		this.app = app;
+		this._authProvider = _authProvider;
+		this._appCheckProvider = _appCheckProvider;
+		this._url = _url;
+		this._firebaseVersion = _firebaseVersion;
+		this._isUsingEmulator = _isUsingEmulator;
+		this._bucket = null;
+		/**
+		* This string can be in the formats:
+		* - host
+		* - host:port
+		*/
+		this._host = DEFAULT_HOST;
+		this._protocol = "https";
+		this._appId = null;
+		this._deleted = false;
+		this._maxOperationRetryTime = DEFAULT_MAX_OPERATION_RETRY_TIME;
+		this._maxUploadRetryTime = DEFAULT_MAX_UPLOAD_RETRY_TIME;
+		this._requests = /* @__PURE__ */ new Set();
+		if (_url != null) this._bucket = Location.makeFromBucketSpec(_url, this._host);
+		else this._bucket = extractBucket(this._host, this.app.options);
+	}
+	/**
+	* The host string for this service, in the form of `host` or
+	* `host:port`.
+	*/
+	get host() {
+		return this._host;
+	}
+	set host(host) {
+		this._host = host;
+		if (this._url != null) this._bucket = Location.makeFromBucketSpec(this._url, host);
+		else this._bucket = extractBucket(host, this.app.options);
+	}
+	/**
+	* The maximum time to retry uploads in milliseconds.
+	*/
+	get maxUploadRetryTime() {
+		return this._maxUploadRetryTime;
+	}
+	set maxUploadRetryTime(time) {
+		validateNumber("time", 0, Number.POSITIVE_INFINITY, time);
+		this._maxUploadRetryTime = time;
+	}
+	/**
+	* The maximum time to retry operations other than uploads or downloads in
+	* milliseconds.
+	*/
+	get maxOperationRetryTime() {
+		return this._maxOperationRetryTime;
+	}
+	set maxOperationRetryTime(time) {
+		validateNumber("time", 0, Number.POSITIVE_INFINITY, time);
+		this._maxOperationRetryTime = time;
+	}
+	async _getAuthToken() {
+		if (this._overrideAuthToken) return this._overrideAuthToken;
+		const auth = this._authProvider.getImmediate({ optional: true });
+		if (auth) {
+			const tokenData = await auth.getToken();
+			if (tokenData !== null) return tokenData.accessToken;
+		}
+		return null;
+	}
+	async _getAppCheckToken() {
+		if (_isFirebaseServerApp(this.app) && this.app.settings.appCheckToken) return this.app.settings.appCheckToken;
+		const appCheck = this._appCheckProvider.getImmediate({ optional: true });
+		if (appCheck) return (await appCheck.getToken()).token;
+		return null;
+	}
+	/**
+	* Stop running requests and prevent more from being created.
+	*/
+	_delete() {
+		if (!this._deleted) {
+			this._deleted = true;
+			this._requests.forEach((request) => request.cancel());
+			this._requests.clear();
+		}
+		return Promise.resolve();
+	}
+	/**
+	* Returns a new firebaseStorage.Reference object referencing this StorageService
+	* at the given Location.
+	*/
+	_makeStorageReference(loc) {
+		return new Reference(this, loc);
+	}
+	/**
+	* @param requestInfo - HTTP RequestInfo object
+	* @param authToken - Firebase auth token
+	*/
+	_makeRequest(requestInfo, requestFactory, authToken, appCheckToken, retry = true) {
+		if (!this._deleted) {
+			const request = makeRequest(requestInfo, this._appId, authToken, appCheckToken, requestFactory, this._firebaseVersion, retry, this._isUsingEmulator);
+			this._requests.add(request);
+			request.getPromise().then(() => this._requests.delete(request), () => this._requests.delete(request));
+			return request;
+		} else return new FailRequest(appDeleted());
+	}
+	async makeRequestWithTokens(requestInfo, requestFactory) {
+		const [authToken, appCheckToken] = await Promise.all([this._getAuthToken(), this._getAppCheckToken()]);
+		return this._makeRequest(requestInfo, requestFactory, authToken, appCheckToken).getPromise();
+	}
+};
+var name = "@firebase/storage";
+var version = "0.14.7";
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Type constant for Firebase Storage.
+*/
+var STORAGE_TYPE = "storage";
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Uploads data to this object's location.
+* The upload is not resumable.
+* @public
+* @param ref - {@link StorageReference} where data should be uploaded.
+* @param data - The data to upload.
+* @param metadata - Metadata for the data to upload.
+* @returns A Promise containing an UploadResult
+*/
+function uploadBytes(ref, data, metadata) {
+	ref = getModularInstance(ref);
+	return uploadBytes$1(ref, data, metadata);
+}
+/**
+* Returns the download URL for the given {@link StorageReference}.
+* @public
+* @param ref - {@link StorageReference} to get the download URL for.
+* @returns A `Promise` that resolves with the download
+*     URL for this object.
+*/
+function getDownloadURL(ref) {
+	ref = getModularInstance(ref);
+	return getDownloadURL$1(ref);
+}
+function ref(serviceOrRef, pathOrUrl) {
+	serviceOrRef = getModularInstance(serviceOrRef);
+	return ref$1(serviceOrRef, pathOrUrl);
+}
+/**
+* Gets a {@link FirebaseStorage} instance for the given Firebase app.
+* @public
+* @param app - Firebase app to get {@link FirebaseStorage} instance for.
+* @param bucketUrl - The gs:// url to your Firebase Storage Bucket.
+* If not passed, uses the app's default Storage Bucket.
+* @returns A {@link FirebaseStorage} instance.
+*/
+function getStorage(app = getApp(), bucketUrl) {
+	app = getModularInstance(app);
+	const storageInstance = _getProvider(app, STORAGE_TYPE).getImmediate({ identifier: bucketUrl });
+	const emulator = getDefaultEmulatorHostnameAndPort("storage");
+	if (emulator) connectStorageEmulator(storageInstance, ...emulator);
+	return storageInstance;
+}
+/**
+* Modify this {@link FirebaseStorage} instance to communicate with the Cloud Storage emulator.
+*
+* @param storage - The {@link FirebaseStorage} instance
+* @param host - The emulator host (ex: localhost)
+* @param port - The emulator port (ex: 5001)
+* @param options - Emulator options. `options.mockUserToken` is the mock auth
+* token to use for unit testing Security Rules.
+* @public
+*/
+function connectStorageEmulator(storage, host, port, options = {}) {
+	connectStorageEmulator$1(storage, host, port, options);
+}
+/**
+* @license
+* Copyright 2021 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Cloud Storage for Firebase
+*
+* @packageDocumentation
+*/
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function factory(container, { instanceIdentifier: url }) {
+	return new FirebaseStorageImpl(container.getProvider("app").getImmediate(), container.getProvider("auth-internal"), container.getProvider("app-check-internal"), url, SDK_VERSION);
+}
+function registerStorage() {
+	_registerComponent(new Component(STORAGE_TYPE, factory, "PUBLIC").setMultipleInstances(true));
+	registerVersion(name, version, "");
+	registerVersion(name, version, "esm2020");
+}
+registerStorage();
 // src/services/verificationDocs.ts
 var ALLOWED_IMAGE_TYPES = /* @__PURE__ */ new Set([
 	"image/jpeg",
@@ -55385,8 +55381,8 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 									className: "space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تم تفعيل تسجيل الدخول وإنشاء الحساب واستعادة كلمة السر بالإيميل فقط عبر Firebase Email/Password Auth مع ربط Cloud Firestore." }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تخزين الملفات والفيديوهات الفعلية (Firebase Storage) يحتاج تفعيل الخدمة يدوياً من لوحة Firebase Console ونشر ملف قواعد Storage." }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "يمكن للبائع نشر منشورات بالصور أو الفيديو مع السعر ورقم التواصل لتظهر لجميع المستخدمين." })
+										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "يتم حفظ الصور الشخصية وصور المنشورات مباشرة في Cloud Firestore بصيغة base64 (بدون الحاجة لـ Firebase Storage)، والفيديوهات تُضاف كروابط (https://)." }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "يمكن للبائع نشر منشورات بالصور أو رابط الفيديو مع السعر ورقم التواصل لتظهر لجميع المستخدمين." })
 									]
 								}),
 								applications.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -57641,6 +57637,8 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 	const [phoneInput, setPhoneInput] = import_react.useState(defaultPhone);
 	const [mediaFile, setMediaFile] = import_react.useState(null);
 	const [previewUrl, setPreviewUrl] = import_react.useState(null);
+	const [showVideoInput, setShowVideoInput] = import_react.useState(false);
+	const [videoUrlInput, setVideoUrlInput] = import_react.useState("");
 	const [error, setError] = import_react.useState("");
 	const [submitting, setSubmitting] = import_react.useState(false);
 	import_react.useEffect(() => {
@@ -57660,29 +57658,16 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 	const handleFileChange = (file) => {
 		setError("");
 		if (!file) return;
-		const isImage = [
-			"image/jpeg",
-			"image/png",
-			"image/webp"
-		].includes(file.type);
-		const isVideo = [
-			"video/mp4",
-			"video/webm",
-			"video/quicktime",
-			"video/3gpp"
-		].includes(file.type);
-		if (!isImage && !isVideo) {
-			setError("اختر صورة (JPG/PNG/WebP) أو فيديو (MP4/WebM/MOV).");
+		if (file.type && !file.type.startsWith("image/")) {
+			setError("لإضافة فيديو، استخدم زر «رابط فيديو» والصق رابط https:// مباشر أو رابط يوتيوب.");
 			return;
 		}
-		if (isImage && file.size > 0xa00000) {
+		if (file.size > 0xa00000) {
 			setError("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
 			return;
 		}
-		if (isVideo && file.size > 26214400) {
-			setError("حجم الفيديو يجب ألا يتجاوز 25 ميجابايت.");
-			return;
-		}
+		setShowVideoInput(false);
+		setVideoUrlInput("");
 		setMediaFile(file);
 	};
 	const handleSubmit = async (e) => {
@@ -57695,6 +57680,11 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 		const cleanContent = content.trim();
 		if (cleanContent.length < 5) {
 			setError("اكتب وصفاً واضحاً للمنشور (5 أحرف على الأقل).");
+			return;
+		}
+		const cleanVideoUrl = videoUrlInput.trim();
+		if (cleanVideoUrl && !isSafeVideoUrl(cleanVideoUrl)) {
+			setError("رابط الفيديو يجب أن يبدأ بـ https:// وألا يتجاوز 600 حرف.");
 			return;
 		}
 		let priceEgp;
@@ -57718,19 +57708,21 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 			if (await onSubmitPost({
 				content: cleanContent,
 				postType: showSellerFields ? "seller" : "general",
-				mediaFile,
+				mediaFile: cleanVideoUrl ? null : mediaFile,
+				videoUrl: cleanVideoUrl || void 0,
 				priceEgp,
 				contactPhone
 			})) {
 				setContent("");
 				setPriceInput("");
 				setMediaFile(null);
+				setVideoUrlInput("");
+				setShowVideoInput(false);
 			}
 		} finally {
 			setSubmitting(false);
 		}
 	};
-	const isVideoSelected = Boolean(mediaFile?.type.startsWith("video/"));
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 		onSubmit: (e) => void handleSubmit(e),
 		className: "bg-white rounded-2xl border border-slate-200 p-4 space-y-3",
@@ -57746,7 +57738,7 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 					className: "flex-1 space-y-1",
 					children: [showSellerFields && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-xs font-bold text-[#15803D]",
-						children: "نشر إعلان متجر / بائع (صورة أو فيديو + السعر + رقم التواصل)"
+						children: "نشر إعلان متجر / بائع (صورة أو رابط فيديو + السعر + رقم التواصل)"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 						rows: showSellerFields ? 3 : 2,
 						value: content,
@@ -57784,21 +57776,43 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 					})]
 				})] })]
 			}),
+			showVideoInput && isSignedIn && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "rounded-xl border border-sky-200 bg-sky-50/60 p-3 space-y-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center justify-between gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						htmlFor: "seller-video-url",
+						className: "text-xs font-bold text-[#0B2545] inline-flex items-center gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Link2, { className: "w-4 h-4 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رابط الفيديو (يوتيوب أو رابط mp4 مباشر)" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => {
+							setShowVideoInput(false);
+							setVideoUrlInput("");
+						},
+						className: "text-xs font-semibold text-slate-500 hover:text-rose-600 cursor-pointer",
+						children: "إلغاء"
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+					id: "seller-video-url",
+					type: "url",
+					dir: "ltr",
+					value: videoUrlInput,
+					onChange: (e) => setVideoUrlInput(e.target.value),
+					placeholder: "https://youtube.com/watch?v=... أو https://.../video.mp4",
+					className: "w-full min-h-[40px] rounded-xl border border-sky-200 bg-white px-3 text-xs text-slate-900 text-left focus:outline-none focus:border-[#0EA5E9]"
+				})]
+			}),
 			previewUrl && mediaFile && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "relative rounded-xl overflow-hidden border border-slate-200 bg-slate-950/5",
-				children: [isVideoSelected ? /* @__PURE__ */ import_jsx_runtime.jsx("video", {
-					src: previewUrl,
-					controls: true,
-					playsInline: true,
-					className: "w-full max-h-72 object-contain bg-black"
-				}) : /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 					src: previewUrl,
 					alt: "معاينة الصورة",
 					className: "w-full max-h-72 object-contain bg-slate-100"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => setMediaFile(null),
-					"aria-label": "إزالة الملف",
+					"aria-label": "إزالة الصورة",
 					className: "absolute top-2 left-2 w-8 h-8 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-slate-900 cursor-pointer",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
 				})]
@@ -57819,7 +57833,7 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "صورة" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "file",
-								accept: "image/jpeg,image/png,image/webp",
+								accept: "image/*",
 								className: "sr-only",
 								onChange: (e) => {
 									const file = e.target.files?.[0];
@@ -57828,22 +57842,15 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 								}
 							})
 						]
-					}), showSellerFields && /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-						className: "min-h-[36px] px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx(Video, { className: "w-4 h-4 text-[#0284C7]" }),
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "فيديو" }),
-							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-								type: "file",
-								accept: "video/mp4,video/webm,video/quicktime,video/3gpp",
-								className: "sr-only",
-								onChange: (e) => {
-									const file = e.target.files?.[0];
-									e.currentTarget.value = "";
-									handleFileChange(file);
-								}
-							})
-						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => {
+							setError("");
+							setMediaFile(null);
+							setShowVideoInput((prev) => !prev);
+						},
+						className: `min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${showVideoInput ? "bg-sky-100 text-[#0284C7]" : "bg-slate-100 hover:bg-slate-200 text-slate-700"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Video, { className: "w-4 h-4 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رابط فيديو" })]
 					})] })
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "submit",
@@ -57866,6 +57873,8 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 	const isSellerPost = post.postType === "seller" || Boolean(post.priceEgp) || Boolean(post.contactPhone);
 	const showImage = post.mediaType === "image" && isSafeMediaUrl(post.mediaUrl);
 	const showVideo = post.mediaType === "video" && isSafeVideoUrl(post.mediaUrl);
+	const youtubeEmbedUrl = showVideo && post.mediaUrl ? getYouTubeEmbedUrl(post.mediaUrl) : null;
+	const isDirectVideo = showVideo && post.mediaUrl ? isDirectVideoFileUrl(post.mediaUrl) : false;
 	const safePhone = post.contactPhone ? post.contactPhone.replace(/[^\d+]/g, "") : "";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 		className: "bg-white rounded-2xl border border-slate-200 overflow-hidden",
@@ -57917,7 +57926,17 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 					className: "w-full max-h-[460px] object-contain mx-auto"
 				})
 			}),
-			showVideo && post.mediaUrl && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			showVideo && post.mediaUrl && (youtubeEmbedUrl ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "bg-black border-y border-slate-200 aspect-video w-full",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
+					src: youtubeEmbedUrl,
+					title: `فيديو منشور ${post.authorName}`,
+					loading: "lazy",
+					allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+					allowFullScreen: true,
+					className: "w-full h-full border-0"
+				})
+			}) : isDirectVideo ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "bg-black border-y border-slate-200",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("video", {
 					src: post.mediaUrl,
@@ -57926,7 +57945,24 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 					preload: "metadata",
 					className: "w-full max-h-[460px] mx-auto"
 				})
-			}),
+			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "px-5 py-3.5 bg-sky-50 border-y border-sky-100",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+					href: post.mediaUrl,
+					target: "_blank",
+					rel: "noopener noreferrer",
+					className: "inline-flex items-center gap-2 text-xs font-bold text-[#0284C7] hover:underline break-all",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مشاهدة الفيديو" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						dir: "ltr",
+						className: "font-normal text-slate-500",
+						children: [
+							"(",
+							post.mediaUrl,
+							")"
+						]
+					})]
+				})
+			})),
 			(post.priceEgp || safePhone) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "px-5 py-3.5 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: post.priceEgp ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -61356,15 +61392,12 @@ function App() {
 		try {
 			const uploaded = await uploadUserAvatar(user.uid, file);
 			await saveUserAvatarUrl(user, uploaded.photoUrl, seekerProfile.fullName || user.displayName || "مستخدم فرصة", activeRoles, userCity || seekerProfile.city, accountType);
-			if (uploaded.storageMode === "storage") try {
-				await updateProfile(user, { photoURL: uploaded.photoUrl });
-			} catch {}
 			setUserPhotoUrl(uploaded.photoUrl);
 			setPosts((prev) => prev.map((p) => p.authorId === user.uid ? {
 				...p,
 				authorAvatar: uploaded.photoUrl
 			} : p));
-			showToast("تم تحديث صورتك الشخصية بنجاح في حسابك وفي كل مكان");
+			showToast("تم حفظ صورتك الشخصية وتحديثها في كل مكان بنجاح");
 		} catch (err) {
 			showToast(extractSafeErrorMessage(err, "تعذر تحديث الصورة الشخصية الآن."), "info");
 		} finally {
@@ -61385,7 +61418,10 @@ function App() {
 		try {
 			let mediaType;
 			let mediaUrl;
-			if (payload.mediaFile) {
+			if (payload.videoUrl) {
+				mediaType = "video";
+				mediaUrl = payload.videoUrl.trim();
+			} else if (payload.mediaFile) {
 				const uploaded = await uploadSellerPostMedia(user.uid, payload.mediaFile);
 				mediaType = uploaded.mediaType;
 				mediaUrl = uploaded.mediaUrl;
