@@ -1184,6 +1184,88 @@ export async function createFirestorePost(
   }
 }
 
+export interface UpdatePostInput {
+  content: string;
+  governorate: string;
+  city?: string;
+  priceEgp?: number;
+  contactPhone?: string;
+}
+
+export async function updateFirestorePost(
+  postId: string,
+  input: UpdatePostInput
+): Promise<{
+  content: string;
+  location: string;
+  governorate: string;
+  city: string;
+  priceEgp?: number;
+  contactPhone?: string;
+}> {
+  assertValidId(postId);
+  const cleanContent = safeTrim(input.content, 1500);
+  if (cleanContent.length < 5) {
+    throw new Error('اكتب نصاً واضحاً للمنشور (5 أحرف على الأقل).');
+  }
+  const gov = safeTrim(input.governorate || 'القاهرة', 80);
+  const cty = safeTrim(input.city || '', 80);
+  const location = safeTrim(cty ? `${gov} · ${cty}` : gov, 120);
+
+  const payload: Record<string, unknown> = {
+    content: cleanContent,
+    location,
+    governorate: gov,
+    city: cty,
+    updatedAt: serverTimestamp(),
+  };
+
+  let cleanPrice: number | undefined;
+  if (input.priceEgp !== undefined && Number.isFinite(input.priceEgp) && input.priceEgp > 0) {
+    cleanPrice = Math.round(input.priceEgp);
+    payload.priceEgp = cleanPrice;
+  }
+
+  let cleanPhone: string | undefined;
+  if (input.contactPhone !== undefined && input.contactPhone.trim().length > 0) {
+    cleanPhone = safeTrim(input.contactPhone, 25);
+    payload.contactPhone = cleanPhone;
+  }
+
+  try {
+    await updateDoc(doc(db, 'posts', postId), payload);
+    return {
+      content: cleanContent,
+      location,
+      governorate: gov,
+      city: cty,
+      priceEgp: cleanPrice,
+      contactPhone: cleanPhone,
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `posts/${postId}`);
+  }
+}
+
+export async function deleteFirestorePostWithComments(postId: string): Promise<void> {
+  assertValidId(postId);
+  try {
+    const commentsSnap = await getDocs(collection(db, 'posts', postId, 'comments'));
+    const commentDocs = commentsSnap.docs;
+    const CHUNK_SIZE = 450;
+    for (let i = 0; i < commentDocs.length; i += CHUNK_SIZE) {
+      const batch = writeBatch(db);
+      for (const cDoc of commentDocs.slice(i, i + CHUNK_SIZE)) {
+        batch.delete(cDoc.ref);
+      }
+      await batch.commit();
+    }
+    await deleteDoc(doc(db, 'posts', postId));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, `posts/${postId}`);
+  }
+}
+
 export async function fetchMyLikedPostIdsForPage(
   uid: string,
   postIds: string[]

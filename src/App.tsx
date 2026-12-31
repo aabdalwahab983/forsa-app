@@ -38,6 +38,7 @@ import {
   createFirestoreOrder,
   createFirestorePost,
   createFirestoreProduct,
+  deleteFirestorePostWithComments,
   fetchAvailableCouriers,
   fetchJobsPage,
   fetchMyApplications,
@@ -68,6 +69,7 @@ import {
   submitRoleChangeRequest,
   submitVerificationRequest,
   togglePostLikeAtomic,
+  updateFirestorePost,
   type FirestoreDeliveryRecord,
   type FirestoreJobRecord,
   type FirestorePostRecord,
@@ -819,6 +821,88 @@ export default function App() {
     [requireAuth, user, accountType, seekerProfile.fullName, seekerProfile.city, userCity, userPhotoUrl, showToast]
   );
 
+  const [isPostAdminClaim, setIsPostAdminClaim] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    if (!user) {
+      setIsPostAdminClaim(false);
+      return () => {
+        active = false;
+      };
+    }
+    void user
+      .getIdTokenResult()
+      .then((res) => {
+        if (active) {
+          setIsPostAdminClaim(res.claims.admin === true);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setIsPostAdminClaim(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [user]);
+
+  const handleUpdatePost = useCallback(
+    async (postId: string, payload: PostSubmitPayload): Promise<boolean> => {
+      if (!requireAuth('تعديل المنشور') || !user) return false;
+      try {
+        const updated = await updateFirestorePost(postId, {
+          content: payload.content,
+          governorate: payload.governorate,
+          city: payload.city,
+          priceEgp: payload.priceEgp,
+          contactPhone: payload.contactPhone,
+        });
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.id === postId
+              ? {
+                  ...p,
+                  content: updated.content,
+                  location: updated.location,
+                  governorate: updated.governorate,
+                  city: updated.city,
+                  ...(updated.priceEgp !== undefined ? { priceEgp: updated.priceEgp } : {}),
+                  ...(updated.contactPhone !== undefined
+                    ? { contactPhone: updated.contactPhone }
+                    : {}),
+                }
+              : p
+          )
+        );
+        showToast('تم حفظ تعديلات المنشور بنجاح');
+        return true;
+      } catch (err) {
+        showToast(extractSafeErrorMessage(err, 'تعذر تعديل المنشور الآن.'), 'info');
+        return false;
+      }
+    },
+    [requireAuth, user, showToast]
+  );
+
+  const handleDeletePost = useCallback(
+    async (postId: string): Promise<boolean> => {
+      if (!requireAuth('حذف المنشور') || !user) return false;
+      try {
+        await deleteFirestorePostWithComments(postId);
+        setPosts((prev) => prev.filter((p) => p.id !== postId));
+        setLikedPostIds((prev) => prev.filter((id) => id !== postId));
+        showToast('تم حذف المنشور والتعليقات بنجاح');
+        return true;
+      } catch (err) {
+        showToast(extractSafeErrorMessage(err, 'تعذر حذف المنشور الآن.'), 'info');
+        return false;
+      }
+    },
+    [requireAuth, user, showToast]
+  );
+
   const handleToggleLikePost = useCallback(
     (postId: string) => {
       if (!requireAuth('الإعجاب بالمنشورات') || !user) return;
@@ -1172,6 +1256,7 @@ export default function App() {
                 currentUser={user}
                 isSignedIn={Boolean(user)}
                 isSeller={accountType === 'seller' || activeRoles.includes('seller')}
+                isPostAdmin={isPostAdminClaim}
                 userPhotoUrl={userPhotoUrl}
                 userName={seekerProfile.fullName || user?.displayName || ''}
                 userPhone={seekerProfile.phone}
@@ -1179,6 +1264,8 @@ export default function App() {
                 postsLoadingMore={postsLoadingMore}
                 onLoadMorePosts={handleLoadMorePosts}
                 onCreatePost={handleCreatePost}
+                onUpdatePost={handleUpdatePost}
+                onDeletePost={handleDeletePost}
                 onToggleLikePost={handleToggleLikePost}
                 onToggleFavoriteJob={handleToggleFavoriteJob}
                 onAddToCart={handleAddToCart}
@@ -1226,6 +1313,7 @@ export default function App() {
                 currentUser={user}
                 isSignedIn={Boolean(user)}
                 isSeller={accountType === 'seller' || activeRoles.includes('seller')}
+                isPostAdmin={isPostAdminClaim}
                 userPhotoUrl={userPhotoUrl}
                 userName={seekerProfile.fullName || user?.displayName || ''}
                 userPhone={seekerProfile.phone}
@@ -1241,6 +1329,8 @@ export default function App() {
                 onPlaceOrder={handlePlaceOrder}
                 onCreateProduct={handleCreateProduct}
                 onCreatePost={handleCreatePost}
+                onUpdatePost={handleUpdatePost}
+                onDeletePost={handleDeletePost}
                 onToggleLikePost={handleToggleLikePost}
                 onGoToAccount={() => handleNavigate('account')}
                 onToast={showToast}

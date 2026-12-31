@@ -35,6 +35,7 @@ interface MarketPageProps {
   currentUser?: User | null;
   isSignedIn: boolean;
   isSeller: boolean;
+  isPostAdmin?: boolean;
   userPhotoUrl?: string | null;
   userName?: string;
   userPhone?: string;
@@ -50,6 +51,8 @@ interface MarketPageProps {
   onPlaceOrder: (deliveryCity: string) => void;
   onCreateProduct: (product: MarketProduct) => void;
   onCreatePost: (payload: PostSubmitPayload) => Promise<boolean>;
+  onUpdatePost?: (postId: string, payload: PostSubmitPayload) => Promise<boolean>;
+  onDeletePost?: (postId: string) => Promise<boolean>;
   onToggleLikePost: (postId: string) => void;
   onGoToAccount: () => void;
   onToast?: (text: string, tone?: 'success' | 'info') => void;
@@ -67,6 +70,7 @@ export const MarketPage: React.FC<MarketPageProps> = ({
   currentUser = null,
   isSignedIn,
   isSeller,
+  isPostAdmin = false,
   userPhotoUrl,
   userName,
   userPhone,
@@ -82,6 +86,8 @@ export const MarketPage: React.FC<MarketPageProps> = ({
   onPlaceOrder,
   onCreateProduct,
   onCreatePost,
+  onUpdatePost,
+  onDeletePost,
   onToggleLikePost,
   onGoToAccount,
   onToast,
@@ -453,9 +459,12 @@ export const MarketPage: React.FC<MarketPageProps> = ({
                   onToggleLike={onToggleLikePost}
                   currentUser={currentUser}
                   isSignedIn={isSignedIn}
+                  isPostAdmin={isPostAdmin}
                   currentUserName={userName}
                   currentUserAvatar={userPhotoUrl}
                   onRequireSignIn={onGoToAccount}
+                  onUpdatePost={onUpdatePost}
+                  onDeletePost={onDeletePost}
                   onToast={onToast}
                 />
               ))}

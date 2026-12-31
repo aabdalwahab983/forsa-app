@@ -24,6 +24,8 @@ interface SellerPostComposerProps {
   userName?: string;
   defaultPhone?: string;
   forceSellerMode?: boolean;
+  editingPost?: SocialPost | null;
+  onCancelEdit?: () => void;
   onSubmitPost: (payload: PostSubmitPayload) => Promise<boolean>;
   onRequireSignIn: () => void;
 }
@@ -35,15 +37,40 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
   userName,
   defaultPhone = '',
   forceSellerMode = false,
+  editingPost = null,
+  onCancelEdit,
   onSubmitPost,
   onRequireSignIn,
 }) => {
-  const showSellerFields = forceSellerMode || isSeller;
-  const [content, setContent] = useState('');
-  const [selectedGovernorate, setSelectedGovernorate] = useState<EgyptGovernorate>('القاهرة');
-  const [selectedCity, setSelectedCity] = useState<string>('مدينة نصر');
-  const [priceInput, setPriceInput] = useState('');
-  const [phoneInput, setPhoneInput] = useState(defaultPhone);
+  const isEditing = Boolean(editingPost);
+  const showSellerFields = isEditing
+    ? Boolean(
+        editingPost &&
+          (editingPost.postType === 'seller' ||
+            editingPost.priceEgp ||
+            editingPost.contactPhone)
+      )
+    : forceSellerMode || isSeller;
+
+  const initialGov = (() => {
+    const raw = editingPost?.governorate;
+    if (raw && (GOVERNORATES as readonly string[]).includes(raw)) {
+      return raw as EgyptGovernorate;
+    }
+    return 'القاهرة';
+  })();
+
+  const [content, setContent] = useState(editingPost?.content ?? '');
+  const [selectedGovernorate, setSelectedGovernorate] = useState<EgyptGovernorate>(initialGov);
+  const [selectedCity, setSelectedCity] = useState<string>(
+    editingPost ? editingPost.city ?? '' : 'مدينة نصر'
+  );
+  const [priceInput, setPriceInput] = useState(
+    editingPost?.priceEgp ? String(editingPost.priceEgp) : ''
+  );
+  const [phoneInput, setPhoneInput] = useState(
+    editingPost?.contactPhone ?? defaultPhone
+  );
   const [mediaFiles, setMediaFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [showVideoInput, setShowVideoInput] = useState(false);
@@ -147,7 +174,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         priceEgp,
         contactPhone,
       });
-      if (ok) {
+      if (ok && !isEditing) {
         setContent('');
         setPriceInput('');
         setMediaFiles([]);
@@ -172,9 +199,11 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
           iconClass="w-5 h-5"
         />
         <div className="flex-1 space-y-1">
-          {showSellerFields && (
+          {(showSellerFields || isEditing) && (
             <p className="text-xs font-bold text-[#0A2463]">
-              نشر إعلان متجر / بائع (صورة أو رابط فيديو + السعر + رقم التواصل)
+              {isEditing
+                ? 'تعديل المنشور'
+                : 'نشر إعلان متجر / بائع (صورة أو رابط فيديو + السعر + رقم التواصل)'}
             </p>
           )}
           <textarea
@@ -343,7 +372,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#DCE7F5]">
         <div className="flex flex-wrap items-center gap-2">
-          {isSignedIn && (
+          {isSignedIn && !isEditing && (
             <>
               <label className="min-h-[36px] px-3 rounded-lg bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
                 <ImageIcon className="w-4 h-4 text-[#1D4ED8]" />
@@ -380,13 +409,33 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
           )}
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting || (isSignedIn && content.trim().length < 5)}
-          className="min-h-[38px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-        >
-          {isSignedIn ? (submitting ? 'جاري النشر...' : 'نشر المنشور') : 'تسجيل الدخول للنشر'}
-        </button>
+        <div className="flex items-center gap-2">
+          {isEditing && onCancelEdit && (
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={onCancelEdit}
+              className="min-h-[38px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+            >
+              إلغاء
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={submitting || (isSignedIn && content.trim().length < 5)}
+            className="min-h-[38px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+          >
+            {isSignedIn
+              ? isEditing
+                ? submitting
+                  ? 'جاري الحفظ...'
+                  : 'حفظ التعديلات'
+                : submitting
+                ? 'جاري النشر...'
+                : 'نشر المنشور'
+              : 'تسجيل الدخول للنشر'}
+          </button>
+        </div>
       </div>
     </form>
   );

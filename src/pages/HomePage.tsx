@@ -60,6 +60,7 @@ interface HomePageProps {
   currentUser?: User | null;
   isSignedIn: boolean;
   isSeller: boolean;
+  isPostAdmin?: boolean;
   userPhotoUrl?: string | null;
   userName?: string;
   userPhone?: string;
@@ -67,6 +68,8 @@ interface HomePageProps {
   postsLoadingMore: boolean;
   onLoadMorePosts: () => void;
   onCreatePost: (payload: PostSubmitPayload) => Promise<boolean>;
+  onUpdatePost?: (postId: string, payload: PostSubmitPayload) => Promise<boolean>;
+  onDeletePost?: (postId: string) => Promise<boolean>;
   onToggleLikePost: (postId: string) => void;
   onToggleFavoriteJob: (jobId: string) => void;
   onAddToCart: (productId: string) => void;
@@ -131,6 +134,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   currentUser = null,
   isSignedIn,
   isSeller,
+  isPostAdmin = false,
   userPhotoUrl,
   userName,
   userPhone,
@@ -138,6 +142,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   postsLoadingMore,
   onLoadMorePosts,
   onCreatePost,
+  onUpdatePost,
+  onDeletePost,
   onToggleLikePost,
   onToggleFavoriteJob,
   onAddToCart,
@@ -511,9 +517,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                     onNavigate={(tab) => onNavigate(tab)}
                     currentUser={currentUser}
                     isSignedIn={isSignedIn}
+                    isPostAdmin={isPostAdmin}
                     currentUserName={userName}
                     currentUserAvatar={userPhotoUrl}
                     onRequireSignIn={() => onNavigate('account')}
+                    onUpdatePost={onUpdatePost}
+                    onDeletePost={onDeletePost}
                     onToast={onToast}
                   />
                 ))}

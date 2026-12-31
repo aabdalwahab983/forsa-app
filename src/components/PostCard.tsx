@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   Bookmark,
@@ -10,10 +10,14 @@ import {
   MapPin,
   MessageCircle,
   MessageSquare,
+  MoreHorizontal,
+  Pencil,
   Phone,
   Send,
   Share2,
   Store,
+  Trash2,
+  X,
 } from 'lucide-react';
 import { formatEgp } from '../lib/format';
 import { shareForsaApp } from '../lib/shareApp';
@@ -25,7 +29,7 @@ import {
   isSafeVideoUrl,
 } from '../services/mediaUpload';
 import type { AppTab, PostComment, SocialPost } from '../types/forsa';
-import { toWhatsAppHref } from './SellerPostComposer';
+import { SellerPostComposer, toWhatsAppHref, type PostSubmitPayload } from './SellerPostComposer';
 import { UserAvatar } from './UserAvatar';
 
 interface PostCardProps {
@@ -37,9 +41,12 @@ interface PostCardProps {
   onNavigate?: (tab: AppTab) => void;
   currentUser?: User | null;
   isSignedIn?: boolean;
+  isPostAdmin?: boolean;
   currentUserName?: string;
   currentUserAvatar?: string | null;
   onRequireSignIn?: () => void;
+  onUpdatePost?: (postId: string, payload: PostSubmitPayload) => Promise<boolean>;
+  onDeletePost?: (postId: string) => Promise<boolean>;
   onToast?: (text: string, tone?: 'success' | 'info') => void;
 }
 
@@ -52,9 +59,12 @@ export const PostCard: React.FC<PostCardProps> = ({
   onNavigate,
   currentUser = null,
   isSignedIn = false,
+  isPostAdmin = false,
   currentUserName = '',
   currentUserAvatar = null,
   onRequireSignIn,
+  onUpdatePost,
+  onDeletePost,
   onToast,
 }) => {
   const [commentsOpen, setCommentsOpen] = useState(false);
@@ -65,7 +75,44 @@ export const PostCard: React.FC<PostCardProps> = ({
   const [commentText, setCommentText] = useState('');
   const [commentSubmitting, setCommentSubmitting] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
+
+  const canManagePost = Boolean(
+    isSignedIn &&
+      currentUser &&
+      ((post.authorId && post.authorId === currentUser.uid) || isPostAdmin)
+  );
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [menuOpen]);
+
+  const handleConfirmDelete = async () => {
+    if (!onDeletePost || deleting) return;
+    setDeleting(true);
+    try {
+      const ok = await onDeletePost(post.id);
+      if (ok) {
+        setDeleteConfirmOpen(false);
+      }
+    } finally {
+      setDeleting(false);
+    }
+  };
   const [localSaved, setLocalSaved] = useState(() => {
     try {
       const raw = localStorage.getItem('forsa_saved_posts');
@@ -204,9 +251,83 @@ export const PostCard: React.FC<PostCardProps> = ({
 
   return (
     <article className="-mx-4 sm:mx-0 bg-white text-[#0A2463] rounded-none sm:rounded-2xl border-y sm:border border-[#DCE7F5] sm:shadow-[0_4px_20px_-8px_rgba(10,36,99,0.12)] overflow-hidden">
-      {/* 1. فوق الصورة: صورة الناشر + اسمه + الوقت + المكان */}
+      {/* 1. فوق الصورة: 3 نقط يمين + صورة الناشر + اسمه + الوقت + المكان */}
       <div className="px-4 py-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div ref={menuRef} className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="خيارات المنشور"
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-[#6B7A90] hover:text-[#0A2463] hover:bg-[#F4F9FF] transition-colors cursor-pointer"
+            >
+              <MoreHorizontal className="w-5 h-5" />
+            </button>
+
+            {menuOpen && (
+              <div
+                role="menu"
+                className="absolute top-full right-0 mt-1 w-40 rounded-xl bg-white border border-[#DCE7F5] shadow-[0_12px_30px_-8px_rgba(10,36,99,0.18)] py-1 z-30"
+              >
+                {canManagePost && (
+                  <>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setEditModalOpen(true);
+                      }}
+                      className="w-full px-3.5 py-2.5 text-right text-xs font-bold text-[#0A2463] hover:bg-[#F4F9FF] flex items-center gap-2 cursor-pointer"
+                    >
+                      <Pencil className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+                      <span>تعديل</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setDeleteConfirmOpen(true);
+                      }}
+                      className="w-full px-3.5 py-2.5 text-right text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5 shrink-0" />
+                      <span>حذف</span>
+                    </button>
+                    <div className="my-1 border-t border-[#DCE7F5]" />
+                  </>
+                )}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    handleToggleSave();
+                  }}
+                  className="w-full px-3.5 py-2.5 text-right text-xs font-semibold text-[#0A2463] hover:bg-[#F4F9FF] flex items-center gap-2 cursor-pointer"
+                >
+                  <Bookmark className={`w-3.5 h-3.5 shrink-0 ${isSaved ? 'fill-[#FF8A00] text-[#FF8A00]' : 'text-[#6B7A90]'}`} />
+                  <span>{isSaved ? 'إزالة من المحفوظات' : 'حفظ المنشور'}</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    handleSharePost();
+                  }}
+                  className="w-full px-3.5 py-2.5 text-right text-xs font-semibold text-[#0A2463] hover:bg-[#F4F9FF] flex items-center gap-2 cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5 text-[#6B7A90] shrink-0" />
+                  <span>مشاركة</span>
+                </button>
+              </div>
+            )}
+          </div>
+
           <UserAvatar
             src={post.authorAvatar}
             name={post.authorName}
@@ -575,6 +696,100 @@ export const PostCard: React.FC<PostCardProps> = ({
               سجّل الدخول لكتابة تعليق
             </button>
           )}
+        </div>
+      )}
+
+      {editModalOpen && canManagePost && onUpdatePost && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0A2463]/55 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="تعديل المنشور"
+          onClick={() => setEditModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setEditModalOpen(false)}
+              aria-label="إغلاق"
+              className="absolute top-3 left-3 z-10 w-8 h-8 rounded-full bg-[#F4F9FF] hover:bg-[#DBEAFE] text-[#0A2463] flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <SellerPostComposer
+              key={`${post.id}-edit`}
+              isSignedIn={isSignedIn}
+              isSeller={isSellerPost}
+              userPhotoUrl={currentUserAvatar || post.authorAvatar}
+              userName={currentUserName || post.authorName}
+              defaultPhone={post.contactPhone || ''}
+              editingPost={post}
+              onCancelEdit={() => setEditModalOpen(false)}
+              onSubmitPost={async (payload) => {
+                const ok = await onUpdatePost(post.id, payload);
+                if (ok) {
+                  setEditModalOpen(false);
+                }
+                return ok;
+              }}
+              onRequireSignIn={() => {
+                setEditModalOpen(false);
+                onRequireSignIn?.();
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      {deleteConfirmOpen && canManagePost && onDeletePost && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0A2463]/55 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`delete-post-title-${post.id}`}
+          onClick={() => !deleting && setDeleteConfirmOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-3xl bg-white border border-[#DCE7F5] shadow-2xl p-6 text-center space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 mx-auto flex items-center justify-center">
+              <Trash2 className="w-6 h-6" />
+            </div>
+            <div className="space-y-1.5">
+              <h3
+                id={`delete-post-title-${post.id}`}
+                className="font-display text-lg font-extrabold text-[#0A2463]"
+              >
+                هل أنت متأكد؟
+              </h3>
+              <p className="text-xs text-[#6B7A90] leading-relaxed">
+                سيتم حذف هذا المنشور وجميع التعليقات التي عليه نهائياً.
+              </p>
+            </div>
+            <div className="flex items-center justify-center gap-2.5 pt-1">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => void handleConfirmDelete()}
+                className="flex-1 min-h-[42px] px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+              >
+                {deleting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                <span>{deleting ? 'جاري الحذف...' : 'نعم، حذف'}</span>
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteConfirmOpen(false)}
+                className="flex-1 min-h-[42px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors"
+              >
+                إلغاء
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </article>
