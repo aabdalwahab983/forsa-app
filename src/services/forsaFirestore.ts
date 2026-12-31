@@ -211,6 +211,11 @@ function mapProductDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestoreP
 function mapPostDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestorePostRecord {
   const d = docSnap.data();
   const rawPrice = Number(d.priceEgp ?? 0);
+  const rawMediaUrls = Array.isArray(d.mediaUrls)
+    ? d.mediaUrls.filter((u): u is string => typeof u === 'string' && u.length > 0)
+    : undefined;
+  const mediaUrls = rawMediaUrls && rawMediaUrls.length > 0 ? rawMediaUrls : undefined;
+  const mediaUrl = d.mediaUrl ? String(d.mediaUrl) : mediaUrls?.[0];
   return {
     id: docSnap.id,
     authorId: String(d.authorId ?? ''),
@@ -225,8 +230,14 @@ function mapPostDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestorePost
     likes: Number(d.likesCount ?? 0),
     comments: Number(d.commentsCount ?? 0),
     postType: d.postType === 'seller' ? 'seller' : 'general',
-    mediaType: d.mediaType === 'video' ? 'video' : d.mediaType === 'image' ? 'image' : undefined,
-    mediaUrl: d.mediaUrl ? String(d.mediaUrl) : undefined,
+    mediaType:
+      d.mediaType === 'video'
+        ? 'video'
+        : d.mediaType === 'image' || Boolean(mediaUrls)
+        ? 'image'
+        : undefined,
+    mediaUrl,
+    mediaUrls,
     priceEgp: Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : undefined,
     contactPhone: d.contactPhone ? String(d.contactPhone) : undefined,
     linkedTab: d.linkedTab as AppTab | undefined,
@@ -1064,6 +1075,7 @@ export interface CreatePostOptions {
   city?: string;
   mediaType?: 'image' | 'video';
   mediaUrl?: string;
+  mediaUrls?: string[];
   priceEgp?: number;
   contactPhone?: string;
   linkedTab?: AppTab;
@@ -1119,9 +1131,20 @@ export async function createFirestorePost(
     if (options?.authorAvatar) {
       payload.authorAvatar = options.authorAvatar;
     }
-    if (options?.mediaType && options?.mediaUrl) {
-      payload.mediaType = options.mediaType;
-      payload.mediaUrl = options.mediaUrl;
+    const cleanMediaUrls =
+      options?.mediaUrls && options.mediaUrls.length > 0
+        ? options.mediaUrls.slice(0, 4)
+        : undefined;
+    const primaryMediaUrl = options?.mediaUrl || cleanMediaUrls?.[0];
+    const resolvedMediaType =
+      options?.mediaType || (cleanMediaUrls ? 'image' : undefined);
+
+    if (resolvedMediaType && primaryMediaUrl) {
+      payload.mediaType = resolvedMediaType;
+      payload.mediaUrl = primaryMediaUrl;
+    }
+    if (cleanMediaUrls && cleanMediaUrls.length > 0) {
+      payload.mediaUrls = cleanMediaUrls;
     }
     if (cleanPrice) {
       payload.priceEgp = cleanPrice;
@@ -1148,8 +1171,9 @@ export async function createFirestorePost(
       likes: 0,
       comments: 0,
       postType,
-      mediaType: options?.mediaType,
-      mediaUrl: options?.mediaUrl,
+      mediaType: resolvedMediaType,
+      mediaUrl: primaryMediaUrl,
+      mediaUrls: cleanMediaUrls,
       priceEgp: cleanPrice,
       contactPhone: cleanPhone,
       linkedTab: options?.linkedTab,

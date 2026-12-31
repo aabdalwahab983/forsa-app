@@ -11,6 +11,7 @@ export interface PostSubmitPayload {
   governorate: string;
   city?: string;
   mediaFile: File | null;
+  mediaFiles?: File[];
   videoUrl?: string;
   priceEgp?: number;
   contactPhone?: string;
@@ -43,8 +44,8 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
   const [selectedCity, setSelectedCity] = useState<string>('مدينة نصر');
   const [priceInput, setPriceInput] = useState('');
   const [phoneInput, setPhoneInput] = useState(defaultPhone);
-  const [mediaFile, setMediaFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [mediaFiles, setMediaFiles] = useState<File[]>([]);
+  const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [showVideoInput, setShowVideoInput] = useState(false);
   const [videoUrlInput, setVideoUrlInput] = useState('');
   const [error, setError] = useState('');
@@ -57,31 +58,41 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
   }, [defaultPhone, phoneInput]);
 
   useEffect(() => {
-    if (!mediaFile) {
-      setPreviewUrl(null);
+    if (mediaFiles.length === 0) {
+      setPreviewUrls([]);
       return;
     }
-    const url = URL.createObjectURL(mediaFile);
-    setPreviewUrl(url);
+    const urls = mediaFiles.map((f) => URL.createObjectURL(f));
+    setPreviewUrls(urls);
     return () => {
-      URL.revokeObjectURL(url);
+      urls.forEach((u) => URL.revokeObjectURL(u));
     };
-  }, [mediaFile]);
+  }, [mediaFiles]);
 
-  const handleFileChange = (file: File | undefined) => {
+  const handleFilesChange = (incomingFiles: FileList | null) => {
     setError('');
-    if (!file) return;
-    if (file.type && !file.type.startsWith('image/')) {
-      setError('لإضافة فيديو، استخدم زر «رابط فيديو» والصق رابط https:// مباشر أو رابط يوتيوب.');
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      setError('حجم الصورة يجب ألا يتجاوز 10 ميجابايت.');
-      return;
+    if (!incomingFiles || incomingFiles.length === 0) return;
+    const valid: File[] = [];
+    for (const file of Array.from(incomingFiles)) {
+      if (file.type && !file.type.startsWith('image/')) {
+        setError('لإضافة فيديو، استخدم زر «رابط فيديو» والصق رابط https:// مباشر أو رابط يوتيوب.');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setError('حجم كل صورة يجب ألا يتجاوز 10 ميجابايت.');
+        return;
+      }
+      valid.push(file);
     }
     setShowVideoInput(false);
     setVideoUrlInput('');
-    setMediaFile(file);
+    setMediaFiles((prev) => {
+      const combined = [...prev, ...valid];
+      if (combined.length > 4) {
+        setError('يمكنك إرفاق 4 صور كحد أقصى في المنشور الواحد.');
+      }
+      return combined.slice(0, 4);
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -124,12 +135,14 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
 
     setSubmitting(true);
     try {
+      const selectedImages = cleanVideoUrl ? [] : mediaFiles;
       const ok = await onSubmitPost({
         content: cleanContent,
         postType: showSellerFields ? 'seller' : 'general',
         governorate: selectedGovernorate,
         city: selectedCity.trim() || undefined,
-        mediaFile: cleanVideoUrl ? null : mediaFile,
+        mediaFile: selectedImages[0] ?? null,
+        mediaFiles: selectedImages,
         videoUrl: cleanVideoUrl || undefined,
         priceEgp,
         contactPhone,
@@ -137,7 +150,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
       if (ok) {
         setContent('');
         setPriceInput('');
-        setMediaFile(null);
+        setMediaFiles([]);
         setVideoUrlInput('');
         setShowVideoInput(false);
       }
@@ -288,21 +301,37 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         </div>
       )}
 
-      {previewUrl && mediaFile && (
-        <div className="relative rounded-[20px] overflow-hidden border border-[#E5D7C4] bg-[#F2E7D8] aspect-[16/10] max-h-80 w-full">
-          <img
-            src={previewUrl}
-            alt="معاينة الصورة"
-            className="w-full h-full object-cover"
-          />
-          <button
-            type="button"
-            onClick={() => setMediaFile(null)}
-            aria-label="إزالة الصورة"
-            className="absolute top-2 left-2 w-8 h-8 rounded-full bg-[#3E2A1E]/75 text-white flex items-center justify-center hover:bg-[#3E2A1E] cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+      {previewUrls.length > 0 && (
+        <div className="space-y-2">
+          <div className={`grid gap-2 ${previewUrls.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+            {previewUrls.map((url, index) => (
+              <div
+                key={url}
+                className="relative rounded-[18px] overflow-hidden border border-[#E5D7C4] bg-[#F2E7D8] aspect-[16/10] w-full"
+              >
+                <img
+                  src={url}
+                  alt={`معاينة الصورة ${index + 1}`}
+                  className="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMediaFiles((prev) => prev.filter((_, i) => i !== index))
+                  }
+                  aria-label="إزالة الصورة"
+                  className="absolute top-2 left-2 w-7 h-7 rounded-full bg-[#3E2A1E]/80 text-white flex items-center justify-center hover:bg-[#3E2A1E] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+          {previewUrls.length > 1 && (
+            <p className="text-[11px] font-semibold text-[#1F7A6D]">
+              تم اختيار {previewUrls.length} صور — ستظهر الصورة الأولى كبيرة والباقي بالتقليب بالسحب.
+            </p>
+          )}
         </div>
       )}
 
@@ -318,15 +347,16 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
             <>
               <label className="min-h-[36px] px-3 rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
                 <ImageIcon className="w-4 h-4 text-[#8C6708]" />
-                <span>صورة</span>
+                <span>{mediaFiles.length > 0 ? `صور (${mediaFiles.length}/4)` : 'صور'}</span>
                 <input
                   type="file"
                   accept="image/*"
+                  multiple
                   className="sr-only"
                   onChange={(e) => {
-                    const file = e.target.files?.[0];
+                    const files = e.target.files;
+                    handleFilesChange(files);
                     e.currentTarget.value = '';
-                    handleFileChange(file);
                   }}
                 />
               </label>
@@ -334,7 +364,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                 type="button"
                 onClick={() => {
                   setError('');
-                  setMediaFile(null);
+                  setMediaFiles([]);
                   setShowVideoInput((prev) => !prev);
                 }}
                 className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${

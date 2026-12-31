@@ -210,6 +210,7 @@ export interface SocialPost {
   postType?: 'general' | 'seller';
   mediaType?: 'image' | 'video';
   mediaUrl?: string;
+  mediaUrls?: string[];
   priceEgp?: number;
   contactPhone?: string;
   linkedTab?: AppTab;

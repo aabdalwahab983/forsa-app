@@ -211,7 +211,10 @@ export async function uploadUserCover(
   throw new Error('تعذر ضغط صورة الغلاف. جرّب اختيار صورة أخرى.');
 }
 
-async function compressPostImage(file: File): Promise<{ blob: Blob; dataUrl: string }> {
+async function compressPostImage(
+  file: File,
+  maxDataUrlLength = MAX_POST_IMAGE_DATA_URL_LENGTH
+): Promise<{ blob: Blob; dataUrl: string }> {
   if (!isValidImageFile(file)) {
     throw new Error('يرجى اختيار ملف صورة صالح من موبايلك.');
   }
@@ -239,7 +242,7 @@ async function compressPostImage(file: File): Promise<{ blob: Blob; dataUrl: str
       const blob = await canvasToBlob(canvas, quality);
       const dataUrl = await readFileAsDataUrl(blob);
       if (
-        dataUrl.length <= MAX_POST_IMAGE_DATA_URL_LENGTH &&
+        dataUrl.length <= maxDataUrlLength &&
         dataUrl.startsWith('data:image/jpeg;base64,')
       ) {
         return { blob, dataUrl };
@@ -260,4 +263,27 @@ export async function uploadSellerPostMedia(
   }
   const { dataUrl } = await compressPostImage(file);
   return { mediaType: 'image', mediaUrl: dataUrl, storageMode: 'firestore_base64' };
+}
+
+export async function uploadSellerPostImages(
+  _userId: string,
+  files: File[]
+): Promise<string[]> {
+  const capped = files.slice(0, 4);
+  if (capped.length === 0) return [];
+  if (capped.length === 1) {
+    const single = await uploadSellerPostMedia(_userId, capped[0]);
+    return [single.mediaUrl];
+  }
+  // Keep per-image payload strictly under 190 KB when storing up to 4 images in one Firestore document
+  const perImageCap = capped.length <= 2 ? 280_000 : 190_000;
+  const results: string[] = [];
+  for (const file of capped) {
+    if (file.type.startsWith('video/')) {
+      throw new Error('لإضافة فيديو، اختر "رابط فيديو" والصق رابط الفيديو (https://...).');
+    }
+    const { dataUrl } = await compressPostImage(file, perImageCap);
+    results.push(dataUrl);
+  }
+  return results;
 }

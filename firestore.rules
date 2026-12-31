@@ -258,6 +258,16 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidPostMediaUrls(urls) {
+      return urls is list &&
+        urls.size() >= 1 &&
+        urls.size() <= 4 &&
+        isValidPhotoSrc(urls[0], 310000) &&
+        (urls.size() < 2 || isValidPhotoSrc(urls[1], 310000)) &&
+        (urls.size() < 3 || isValidPhotoSrc(urls[2], 310000)) &&
+        (urls.size() < 4 || isValidPhotoSrc(urls[3], 310000));
+    }
+
     function isValidPost(data) {
       return data.authorId is string &&
         isValidId(data.authorId) &&
@@ -271,6 +281,7 @@ service cloud.firestore {
         (!('postType' in data) || data.postType in ['general', 'seller']) &&
         (!('mediaType' in data) || data.mediaType in ['image', 'video']) &&
         (!('mediaUrl' in data) || isValidPhotoSrc(data.mediaUrl, 310000)) &&
+        (!('mediaUrls' in data) || isValidPostMediaUrls(data.mediaUrls)) &&
         (!('priceEgp' in data) || (data.priceEgp is number && data.priceEgp > 0)) &&
         (!('contactPhone' in data) || isValidString(data.contactPhone, 0, 25)) &&
         data.likesCount is number &&
@@ -668,7 +679,7 @@ service cloud.firestore {
         incoming().commentsCount == 0 &&
         incoming().status == 'active' &&
         incoming().keys().hasAll(['authorId', 'authorName', 'authorRole', 'location', 'content', 'likesCount', 'commentsCount', 'status', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['authorId', 'authorName', 'authorAvatar', 'authorRole', 'location', 'governorate', 'city', 'content', 'postType', 'mediaType', 'mediaUrl', 'priceEgp', 'contactPhone', 'likesCount', 'commentsCount', 'linkedTab', 'linkedLabel', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['authorId', 'authorName', 'authorAvatar', 'authorRole', 'location', 'governorate', 'city', 'content', 'postType', 'mediaType', 'mediaUrl', 'mediaUrls', 'priceEgp', 'contactPhone', 'likesCount', 'commentsCount', 'linkedTab', 'linkedLabel', 'status', 'createdAt', 'updatedAt']) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(postId) &&

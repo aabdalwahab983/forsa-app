@@ -1,13 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
+import {
+  Headphones,
+  MessageCircle,
+  X,
+} from 'lucide-react';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
+import { LocationPickerModal } from './components/LocationPickerModal';
 import type { PostSubmitPayload } from './components/SellerPostComposer';
 import { SplashScreen } from './components/SplashScreen';
 import { Toast, type ToastMessage } from './components/Toast';
 import { useAuth, type AccountType } from './contexts/AuthContext';
 import {
   accountTypeToRole,
+  ALL_EGYPT_GOVERNORATES_LABEL,
   EMPTY_SEEKER_PROFILE,
   WORKER_JOB_TYPES,
 } from './data/constants';
@@ -68,6 +75,7 @@ import {
   type FirestoreStoreRecord,
 } from './services/forsaFirestore';
 import {
+  uploadSellerPostImages,
   uploadSellerPostMedia,
   uploadUserAvatar,
   uploadUserCover,
@@ -134,6 +142,12 @@ export default function App() {
   const [marketInitialTab, setMarketInitialTab] = useState<'seller_posts' | 'stores' | 'products' | 'cart' | 'add' | null>(null);
   const [marketMountKey, setMarketMountKey] = useState(0);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [selectedGovernorate, setSelectedGovernorate] = useState<string>(ALL_EGYPT_GOVERNORATES_LABEL);
+  const [selectedCity, setSelectedCity] = useState<string>('');
+  const [locationPickerOpen, setLocationPickerOpen] = useState(false);
+  const [homeComposerOpen, setHomeComposerOpen] = useState(false);
+  const [homeSearchOpen, setHomeSearchOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   // Cloud Firestore connection & sync flags
   const [cloudConnected, setCloudConnected] = useState<boolean | null>(null);
@@ -751,13 +765,22 @@ export default function App() {
       try {
         let mediaType: 'image' | 'video' | undefined;
         let mediaUrl: string | undefined;
+        let mediaUrls: string[] | undefined;
         if (payload.videoUrl) {
           mediaType = 'video';
           mediaUrl = payload.videoUrl.trim();
+        } else if (payload.mediaFiles && payload.mediaFiles.length > 0) {
+          const uploadedUrls = await uploadSellerPostImages(user.uid, payload.mediaFiles);
+          if (uploadedUrls.length > 0) {
+            mediaType = 'image';
+            mediaUrl = uploadedUrls[0];
+            mediaUrls = uploadedUrls;
+          }
         } else if (payload.mediaFile) {
           const uploaded = await uploadSellerPostMedia(user.uid, payload.mediaFile);
           mediaType = uploaded.mediaType;
           mediaUrl = uploaded.mediaUrl;
+          mediaUrls = [uploaded.mediaUrl];
         }
 
         const isSellerPost = payload.postType === 'seller';
@@ -780,6 +803,7 @@ export default function App() {
             city: payload.city,
             mediaType,
             mediaUrl,
+            mediaUrls,
             priceEgp: payload.priceEgp,
             contactPhone: payload.contactPhone,
           }
@@ -1072,15 +1096,28 @@ export default function App() {
 
       <AppHeader
         activeTab={activeTab}
+        hideOnMobileHome={activeTab === 'home' && !showAdminView && secondaryView === 'none'}
         onSelectTab={(tab) => handleNavigate(tab)}
         unreadNotifications={unreadCount}
+        selectedGovernorate={selectedGovernorate}
+        selectedCity={selectedCity}
+        onOpenLocationPicker={() => setLocationPickerOpen(true)}
         userPhotoUrl={userPhotoUrl}
         userName={seekerProfile.fullName || user?.displayName || ''}
         isSignedIn={Boolean(user)}
-        onOpenNotifications={() => handleNavigate('account')}
-        onQuickSearch={() => handleNavigate('jobs', { jobsSubTab: 'browse' })}
-        onQuickPostJob={() => handleNavigate('jobs', { jobsSubTab: 'post' })}
-        onShareApp={handleShareApp}
+        onOpenNotifications={() => setNotificationsOpen(true)}
+        onQuickSearch={() => {
+          setShowAdminView(false);
+          setSecondaryView('none');
+          if (activeTab !== 'home') {
+            setActiveTab('home');
+            setHomeSearchOpen(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            setHomeSearchOpen(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
       />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-24 lg:pb-12">
@@ -1119,6 +1156,19 @@ export default function App() {
                 deliveries={deliveries}
                 favoriteJobIds={favoriteJobIds}
                 likedPostIds={likedPostIds}
+                selectedGovernorate={selectedGovernorate}
+                selectedCity={selectedCity}
+                onSelectLocation={(gov, city) => {
+                  setSelectedGovernorate(gov);
+                  setSelectedCity(city);
+                }}
+                onOpenLocationPicker={() => setLocationPickerOpen(true)}
+                unreadNotifications={unreadCount}
+                onOpenNotifications={() => setNotificationsOpen(true)}
+                composerOpen={homeComposerOpen}
+                onSetComposerOpen={setHomeComposerOpen}
+                searchBarOpen={homeSearchOpen}
+                onSetSearchBarOpen={setHomeSearchOpen}
                 currentUser={user}
                 isSignedIn={Boolean(user)}
                 isSeller={accountType === 'seller' || activeRoles.includes('seller')}
@@ -1326,9 +1376,115 @@ export default function App() {
 
       <BottomNav
         activeTab={activeTab}
-        onSelectTab={(tab) => handleNavigate(tab)}
         cartCount={totalCartItems}
+        onSelectTab={(tab) => {
+          setNotificationsOpen(false);
+          handleNavigate(tab);
+        }}
       />
+
+      <LocationPickerModal
+        open={locationPickerOpen}
+        selectedGovernorate={selectedGovernorate}
+        selectedCity={selectedCity}
+        onSelectLocation={(gov, city) => {
+          setSelectedGovernorate(gov);
+          setSelectedCity(city);
+          if (activeTab !== 'home') {
+            handleNavigate('home');
+          }
+        }}
+        onClose={() => setLocationPickerOpen(false)}
+      />
+
+      {notificationsOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="الإشعارات والرسائل"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setNotificationsOpen(false)}
+        >
+          <div
+            className="w-full sm:max-w-md bg-[#FAF6F0] rounded-t-3xl sm:rounded-3xl border border-[#E5D7C4] shadow-2xl p-5 pb-8 sm:pb-6 space-y-4 animate-forsa-sheet-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-10 h-1.5 rounded-full bg-[#DAC7AE] mx-auto sm:hidden" />
+
+            <div className="flex items-center justify-between border-b border-[#E5D7C4] pb-3">
+              <h2 className="font-display text-lg font-extrabold text-[#8B5E3C] flex items-center gap-2">
+                <MessageCircle className="w-5 h-5 text-[#1F7A6D]" />
+                <span>الإشعارات والرسائل</span>
+              </h2>
+              <button
+                type="button"
+                onClick={() => setNotificationsOpen(false)}
+                aria-label="إغلاق"
+                className="w-9 h-9 rounded-full bg-white border border-[#E5D7C4] flex items-center justify-center text-[#5C3D25] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {notifications.length > 0 ? (
+              <ul className="divide-y divide-[#EFE4D6] max-h-60 overflow-y-auto bg-white rounded-2xl border border-[#E5D7C4] p-3">
+                {notifications.slice(0, 8).map((n) => (
+                  <li key={n.id} className="py-2.5 first:pt-0 last:pb-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleMarkRead(n.id);
+                        setNotificationsOpen(false);
+                        handleNavigate(n.targetTab);
+                      }}
+                      className="w-full text-right cursor-pointer"
+                    >
+                      <p
+                        className={`text-xs font-bold ${
+                          n.read ? 'text-[#5C3D25]' : 'text-[#1F7A6D]'
+                        }`}
+                      >
+                        {n.title}
+                      </p>
+                      <p className="text-[11px] text-[#6E4E34] mt-0.5 line-clamp-2">{n.body}</p>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="bg-white rounded-2xl border border-[#E5D7C4] p-5 text-center text-xs text-[#7D5E44]">
+                {user
+                  ? 'لا توجد رسائل أو إشعارات جديدة حالياً.'
+                  : 'سجّل الدخول لمتابعة رسائلك وإشعارات طلباتك.'}
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setNotificationsOpen(false);
+                  handleOpenSupport();
+                }}
+                className="min-h-[44px] px-3 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Headphones className="w-4 h-4" />
+                <span>مراسلة فريق الدعم</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setNotificationsOpen(false);
+                  handleNavigate('account');
+                }}
+                className="min-h-[44px] px-3 rounded-xl bg-white border border-[#E5D7C4] text-[#8B5E3C] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>حسابي وكل الإشعارات</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Toast toast={toast} onClose={() => setToast(null)} />
     </div>

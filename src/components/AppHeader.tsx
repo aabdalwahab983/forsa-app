@@ -1,20 +1,23 @@
 import React from 'react';
-import { Bell, Plus, Search, Share2 } from 'lucide-react';
+import { Bell, ChevronDown, MapPin, Search } from 'lucide-react';
+import { ALL_EGYPT_GOVERNORATES_LABEL } from '../data/constants';
 import type { AppTab } from '../types/forsa';
 import { ForsaLogo } from './ForsaLogo';
 import { UserAvatar } from './UserAvatar';
 
 interface AppHeaderProps {
   activeTab: AppTab;
+  hideOnMobileHome?: boolean;
   onSelectTab: (tab: AppTab) => void;
   unreadNotifications: number;
+  selectedGovernorate: string;
+  selectedCity?: string;
+  onOpenLocationPicker: () => void;
   userPhotoUrl?: string | null;
   userName?: string;
   isSignedIn?: boolean;
   onOpenNotifications: () => void;
   onQuickSearch: () => void;
-  onQuickPostJob: () => void;
-  onShareApp: () => void;
 }
 
 const NAV_ITEMS: { id: AppTab; label: string }[] = [
@@ -27,38 +30,51 @@ const NAV_ITEMS: { id: AppTab; label: string }[] = [
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
   activeTab,
+  hideOnMobileHome = false,
   onSelectTab,
   unreadNotifications,
+  selectedGovernorate,
+  selectedCity = '',
+  onOpenLocationPicker,
   userPhotoUrl,
   userName,
   isSignedIn = false,
   onOpenNotifications,
   onQuickSearch,
-  onQuickPostJob,
-  onShareApp,
 }) => {
+  const locationLabel =
+    selectedGovernorate === ALL_EGYPT_GOVERNORATES_LABEL
+      ? 'حدد موقعك'
+      : selectedCity
+      ? `${selectedGovernorate} · ${selectedCity}`
+      : selectedGovernorate;
+
   return (
-    <header className="sticky top-0 z-30 h-16 lg:h-[70px] bg-[#FFFBF5]/95 backdrop-blur-md border-b border-[#E5D7C4] shadow-[0_2px_14px_-8px_rgba(139,94,60,0.18)]">
-      <div className="max-w-7xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-3 lg:gap-6">
-        {/* Zone 1: Brand mark with authentic Egyptian market logo */}
+    <header
+      className={`${
+        hideOnMobileHome ? 'hidden lg:block' : 'block'
+      } sticky top-0 z-30 h-16 lg:h-[70px] bg-[#FFFBF5]/95 backdrop-blur-md border-b border-[#E5D7C4] shadow-[0_2px_14px_-8px_rgba(139,94,60,0.18)]`}
+    >
+      <div className="max-w-7xl mx-auto h-full px-3.5 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+        {/* Zone 1 (Right in RTL): Forsa Logo + سوق مصر فرصة */}
         <button
           type="button"
           onClick={() => onSelectTab('home')}
-          className="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A6D] rounded-2xl cursor-pointer"
-          aria-label="العودة إلى الرئيسية - فرصة السوق المصري الأصيل"
+          className="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A6D] rounded-2xl cursor-pointer text-right"
+          aria-label="العودة إلى الرئيسية - Forsa سوق مصر فرصة"
         >
           <ForsaLogo size={38} className="shadow-sm rounded-[11px]" />
           <div className="flex flex-col items-start leading-tight">
-            <span className="font-display text-xl font-extrabold text-[#8B5E3C] whitespace-nowrap shrink-0">
-              فرصة
+            <span className="font-display text-lg sm:text-xl font-extrabold text-[#8B5E3C] tracking-tight whitespace-nowrap shrink-0">
+              Forsa
             </span>
-            <span className="hidden sm:block text-[11px] font-semibold text-[#A07855] whitespace-nowrap">
-              السوق المصري الأصيل
+            <span className="text-[11px] font-bold text-[#1F7A6D] whitespace-nowrap">
+              فرصة
             </span>
           </div>
         </button>
 
-        {/* Zone 2: Desktop single-line nav links */}
+        {/* Zone 2 (Center on Desktop): Clean single-line nav links */}
         <nav className="hidden lg:flex items-center gap-7" aria-label="التنقل الرئيسي">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
@@ -69,12 +85,17 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 onClick={() => onSelectTab(item.id)}
                 className={`relative py-2 text-[15px] whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2 ${
                   isActive
-                    ? 'text-[#8B5E3C] font-bold'
+                    ? 'text-[#1F7A6D] font-bold'
                     : 'text-[#6E4E34] hover:text-[#8B5E3C] font-medium'
                 }`}
               >
                 {item.id === 'account' && isSignedIn && userPhotoUrl && (
-                  <UserAvatar src={userPhotoUrl} name={userName} sizeClass="w-5 h-5" iconClass="w-3 h-3" />
+                  <UserAvatar
+                    src={userPhotoUrl}
+                    name={userName}
+                    sizeClass="w-5 h-5"
+                    iconClass="w-3 h-3"
+                  />
                 )}
                 <span>{item.label}</span>
                 {isActive && (
@@ -85,65 +106,42 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Visible Search button, Notifications, Profile, Share, Primary Action */}
-        <div className="flex items-center gap-1.5 lg:gap-2.5 shrink-0">
+        {/* Zone 3 (Left in RTL): "حدد موقعك" Location Pin Button + Bell + Search */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
-            onClick={onQuickSearch}
-            className="min-w-[44px] min-h-[42px] lg:min-w-0 lg:px-3.5 flex items-center justify-center gap-1.5 rounded-full bg-[#F5EFE6] border border-[#E5D7C4] text-[#8B5E3C] hover:bg-[#EDE1D0] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-            aria-label="بحث سريع"
-            title="بحث"
+            onClick={onOpenLocationPicker}
+            aria-label="تحديد الموقع من محافظات ومدن مصر"
+            className="min-h-[40px] px-3 rounded-full bg-[#F5EFE6] hover:bg-[#EDE1D0] border border-[#E5D7C4] text-[#3E2A1E] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
-            <Search className="w-4 h-4 shrink-0" />
-            <span className="hidden lg:inline">بحث</span>
+            <MapPin className="w-4 h-4 text-[#D97706] shrink-0" />
+            <span className="max-w-[115px] sm:max-w-[160px] truncate">{locationLabel}</span>
+            <ChevronDown className="w-3.5 h-3.5 text-[#8B5E3C] shrink-0" />
           </button>
 
+          {/* Notification Bell */}
           <button
             type="button"
             onClick={onOpenNotifications}
-            className="relative min-w-[42px] min-h-[42px] flex items-center justify-center rounded-full text-[#6E4E34] hover:bg-[#F5EFE6] hover:text-[#8B5E3C] transition-colors cursor-pointer"
+            className="relative min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[#F5EFE6] border border-[#E5D7C4] text-[#3E2A1E] hover:bg-[#EDE1D0] transition-colors cursor-pointer"
             aria-label={`الإشعارات${unreadNotifications > 0 ? ` (${unreadNotifications} غير مقروءة)` : ''}`}
+            title="الإشعارات"
           >
-            <Bell className="w-5 h-5" />
+            <Bell className="w-4.5 h-4.5" />
             {unreadNotifications > 0 && (
-              <span className="absolute top-1.5 left-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#D4A017] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm">
-                {unreadNotifications}
-              </span>
+              <span className="absolute top-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#E11D48] ring-2 ring-[#FFFBF5]" />
             )}
           </button>
 
+          {/* Search Icon */}
           <button
             type="button"
-            onClick={() => onSelectTab('account')}
-            className="lg:hidden min-w-[42px] min-h-[42px] flex items-center justify-center rounded-full text-[#8B5E3C] hover:bg-[#F5EFE6] transition-colors cursor-pointer"
-            aria-label="حسابي"
+            onClick={onQuickSearch}
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[#1F7A6D] text-white hover:bg-[#176156] transition-colors cursor-pointer"
+            aria-label="البحث السريع"
+            title="بحث"
           >
-            <UserAvatar
-              src={isSignedIn ? userPhotoUrl : null}
-              name={userName}
-              sizeClass="w-8 h-8"
-              iconClass="w-4 h-4"
-            />
-          </button>
-
-          <button
-            type="button"
-            onClick={onShareApp}
-            className="min-w-[42px] min-h-[42px] lg:min-w-0 lg:min-h-[40px] lg:px-3.5 flex items-center justify-center gap-1.5 rounded-full text-[#6E4E34] lg:border lg:border-[#E5D7C4] lg:bg-white hover:bg-[#F5EFE6] hover:text-[#8B5E3C] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-            aria-label="مشاركة التطبيق"
-            title="مشاركة التطبيق"
-          >
-            <Share2 className="w-4.5 h-4.5 lg:w-4 lg:h-4" />
-            <span className="hidden lg:inline">مشاركة</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onQuickPostJob}
-            className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold whitespace-nowrap shrink-0 shadow-[0_4px_12px_-4px_rgba(31,122,109,0.45)] transition-colors cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            <span>نشر وظيفة</span>
+            <Search className="w-4 h-4" />
           </button>
         </div>
       </div>
