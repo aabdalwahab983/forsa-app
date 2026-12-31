@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">فرصة - FORSA</string>
-    <string name="title_activity_main">فرصة - FORSA</string>
+    <string name="app_name">FORSA</string>
+    <string name="title_activity_main">FORSA</string>
     <string name="package_name">com.forsa.egypt</string>
     <string name="custom_url_scheme">com.forsa.egypt</string>
 </resources>

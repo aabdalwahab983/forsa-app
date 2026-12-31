@@ -25,8 +25,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
       <div className="h-4" />
 
       <div className="flex flex-col items-center text-center animate-forsa-logo-pop w-full max-w-sm">
-        <div className="rounded-[34px] shadow-[0_18px_42px_-16px_rgba(139,94,60,0.38)] p-2 bg-white border border-[#E5D7C4]">
-          <ForsaLogo size={136} className="border-0" />
+        <div className="rounded-[34px] shadow-[0_18px_42px_-14px_rgba(139,94,60,0.38)] overflow-hidden">
+          <ForsaLogo size={148} />
         </div>
 
         <p className="mt-6 text-base sm:text-lg text-[#5C3D25] leading-relaxed font-semibold max-w-xs">

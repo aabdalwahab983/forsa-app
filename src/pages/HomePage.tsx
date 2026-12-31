@@ -277,7 +277,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
 
             <div className="flex items-center gap-2 select-none">
-              <ForsaLogo size={36} className="rounded-[10px] border-white/60 shadow-md" />
+              <ForsaLogo size={38} className="shadow-md" />
               <div className="leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
                 <span className="block font-display text-lg sm:text-xl font-extrabold text-white tracking-tight">
                   Forsa

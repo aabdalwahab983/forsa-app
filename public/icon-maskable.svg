@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="أيقونة فرصة FORSA">
-  <rect width="512" height="512" fill="#F5EFE6"/>
-  <path d="M218 202L282 138M282 138H228M282 138V192" stroke="#D4A017" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <text x="256" y="292" text-anchor="middle" direction="rtl" fill="#8B5E3C" font-family="Cairo, IBM Plex Sans Arabic, Arial, sans-serif" font-size="98" font-weight="800">فرصة</text>
-  <text x="256" y="366" text-anchor="middle" fill="#1F7A6D" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="5">FORSA</text>
+  <rect width="512" height="512" fill="#FCECD5"/>
+  <path d="M204 182 Q256 182 292 136" stroke="#D4A017" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M268 130 L304 125 L298 160 Z" fill="#D4A017"/>
+  <text x="256" y="274" text-anchor="middle" direction="rtl" fill="#7B4B1E" font-family="Cairo, IBM Plex Sans Arabic, Arial, sans-serif" font-size="98" font-weight="800">فرصة</text>
+  <text x="256" y="352" text-anchor="middle" fill="#0F6B5D" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="800" letter-spacing="6">FORSA</text>
+  <circle cx="256" cy="390" r="3.5" fill="#D4A017"/>
 </svg>

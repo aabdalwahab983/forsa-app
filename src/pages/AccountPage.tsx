@@ -11,7 +11,6 @@ import {
   FileImage,
   Headphones,
   ImagePlus,
-  KeyRound,
   Lock,
   LogIn,
   LogOut,
@@ -26,10 +25,10 @@ import {
   Star,
   Trash2,
   Upload,
-  UserCheck,
   UserPlus,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import { ForsaLogo } from '../components/ForsaLogo';
 import { TransactionRatingModal } from '../components/TransactionRatingModal';
 import { UserAvatar } from '../components/UserAvatar';
 import type { AccountType } from '../contexts/AuthContext';
@@ -368,16 +367,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         </button>
 
         <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 space-y-5 shadow-sm">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#D4A017]/10 text-[#8C6708] flex items-center justify-center shrink-0">
-              {authMode === 'signup' ? (
-                <UserPlus className="w-6 h-6" />
-              ) : authMode === 'reset' ? (
-                <KeyRound className="w-6 h-6" />
-              ) : (
-                <LogIn className="w-6 h-6" />
-              )}
-            </div>
+          <div className="flex items-start gap-3.5">
+            <ForsaLogo size={54} className="shadow-md shrink-0" />
             <div>
               <h1 className="font-display text-xl font-extrabold text-[#8B5E3C]">
                 {authMode === 'choose_role'
@@ -897,8 +888,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     iconClass="w-11 h-11"
                   />
                 ) : (
-                  <div className="w-full h-full rounded-full bg-[#8B5E3C] text-white flex items-center justify-center group-hover:bg-[#6D472B] transition-colors">
-                    <UserCheck className="w-11 h-11" />
+                  <div className="w-full h-full rounded-full overflow-hidden bg-[#F5EFE6] flex items-center justify-center">
+                    <ForsaLogo size={104} className="rounded-full" />
                   </div>
                 )}
                 <span

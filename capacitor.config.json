@@ -1,6 +1,6 @@
 {
   "appId": "com.forsa.egypt",
-  "appName": "فرصة - FORSA",
+  "appName": "FORSA",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",
@@ -10,13 +10,13 @@
     "allowMixedContent": false,
     "captureInput": true,
     "webContentsDebuggingEnabled": true,
-    "backgroundColor": "#0B2545"
+    "backgroundColor": "#F5EFE6"
   },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 1800,
       "launchAutoHide": true,
-      "backgroundColor": "#0B2545",
+      "backgroundColor": "#F5EFE6",
       "androidSplashResourceName": "splash",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false
@@ -24,7 +24,7 @@
     "StatusBar": {
       "overlaysWebView": false,
       "style": "DARK",
-      "backgroundColor": "#0B2545"
+      "backgroundColor": "#1B5E4A"
     }
   }
 }
