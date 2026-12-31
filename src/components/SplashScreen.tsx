@@ -16,7 +16,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0B2545] text-white px-6 py-12 select-none"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-b from-[#F5EFE6] via-[#FBF5EC] to-[#EEDFC8] text-[#3E2A1E] px-6 py-12 select-none"
       role="dialog"
       aria-modal="true"
       aria-label="شاشة بداية تطبيق فرصة"
@@ -24,22 +24,22 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
       <div className="h-6" />
 
       <div className="flex flex-col items-center text-center animate-forsa-logo-pop">
-        <div className="rounded-3xl shadow-2xl shadow-sky-950/60 p-1 bg-white/10">
+        <div className="rounded-[28px] shadow-[0_18px_40px_-14px_rgba(139,94,60,0.45)] p-1.5 bg-white border border-[#E5D7C4]">
           <ForsaLogo size={96} />
         </div>
 
-        <h1 className="mt-7 font-display text-5xl font-extrabold tracking-tight text-white">
+        <h1 className="mt-7 font-display text-5xl font-extrabold tracking-tight text-[#8B5E3C]">
           فرصة
         </h1>
-        <p className="mt-1 text-lg font-semibold tracking-[0.22em] text-sky-300" dir="ltr">
-          FORSA
+        <p className="mt-1.5 text-base font-bold tracking-[0.14em] text-[#8C6708]">
+          السوق المصري الأصيل
         </p>
 
-        <p className="mt-5 text-base text-slate-200 max-w-xs leading-relaxed">
+        <p className="mt-5 text-[16px] text-[#5C3D25] max-w-xs leading-relaxed font-medium">
           الوظائف وسوق البيع والشراء والتوصيل بالموتوسيكلات في منصة واحدة
         </p>
-        <p className="mt-2 text-xs text-sky-200/80">
-          ننطلق من طور سيناء وجنوب سيناء نحو جميع محافظات مصر
+        <p className="mt-2 text-xs text-[#7D5E44]">
+          من دمنهور وجنوب سيناء إلى جميع محافظات مصر
         </p>
       </div>
 
@@ -47,12 +47,12 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
         <button
           type="button"
           onClick={onDismiss}
-          className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 cursor-pointer"
+          className="w-full min-h-[50px] px-6 py-3 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white font-bold text-base flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(31,122,109,0.5)] transition-colors active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] cursor-pointer"
         >
           <span>ابدأ الآن</span>
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4.5 h-4.5" />
         </button>
-        <span className="text-[11px] text-slate-300/80">
+        <span className="text-xs text-[#7D5E44]">
           منصة فرص العمل والسوق والتوصيل في مصر
         </span>
       </div>

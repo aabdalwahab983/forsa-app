@@ -15,40 +15,45 @@ export const ForsaLogo: React.FC<ForsaLogoProps> = ({ size = 40, className = '' 
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       role="img"
-      aria-label="شعار تطبيق فرصة FORSA"
+      aria-label="شعار سوق فرصة - السوق المصري الأصيل"
     >
       <defs>
-        <linearGradient id="forsaSkyBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="55%" stopColor="#0EA5E9" />
-          <stop offset="100%" stopColor="#0284C7" />
+        <linearGradient id="forsaSouqBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#A26E45" />
+          <stop offset="55%" stopColor="#8B5E3C" />
+          <stop offset="100%" stopColor="#6D472B" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill="url(#forsaSkyBg)" />
-      {/* Subtle deep navy arc grounding motion */}
-      <path d="M12 52C21 46 39 46 52 50" stroke="#0B2545" strokeOpacity="0.22" strokeWidth="3.5" strokeLinecap="round" />
-      {/* Bright star representing ambition & opportunity */}
+      <rect width="64" height="64" rx="18" fill="url(#forsaSouqBg)" />
+      {/* Subtle warm geometric border frame */}
+      <rect x="4" y="4" width="56" height="56" rx="14" stroke="#F5EFE6" strokeOpacity="0.18" strokeWidth="1.5" />
+      {/* Traditional Egyptian market awning roof */}
       <path
-        d="M16.5 11L18.1 14.3L21.7 14.8L19.1 17.3L19.7 20.9L16.5 19.2L13.3 20.9L13.9 17.3L11.3 14.8L14.9 14.3L16.5 11Z"
-        fill="#FDE047"
+        d="M14 25L18.5 16H45.5L50 25"
+        fill="#D4A017"
       />
-      {/* Forward-moving green arrow */}
       <path
-        d="M35 28L50 13M50 13H40.5M50 13V22.5"
-        stroke="#16A34A"
-        strokeWidth="5"
+        d="M12.5 25.5C12.5 29 15.2 31.2 18.2 31.2C21.2 31.2 23.6 29 23.6 25.5C23.6 29 26.2 31.2 29.2 31.2C32 31.2 34.4 29 34.4 25.5C34.4 29 37 31.2 40 31.2C42.9 31.2 45.4 29 45.4 25.5C45.4 29 48.2 31.2 51.5 31.2V25.5H12.5Z"
+        fill="#F5EFE6"
+      />
+      {/* Market stall stripes */}
+      <path d="M25.5 16L24 25.5M38.5 16L40 25.5" stroke="#6D472B" strokeWidth="2.2" strokeOpacity="0.55" />
+      {/* Arched doorway representing authentic Egyptian bazaar */}
+      <path
+        d="M17.5 32.5V48.5H46.5V32.5"
+        stroke="#F5EFE6"
+        strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Stylized person striding forward */}
-      <circle cx="29.5" cy="19.5" r="5" fill="#FFFFFF" />
       <path
-        d="M19 46L26 32.5L32.5 36.5L37.5 46M26 32.5L19 35.5M32.5 36.5L39.5 30.5"
-        stroke="#FFFFFF"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M25.5 48.5V41C25.5 36.8 28.4 33.8 32 33.8C35.6 33.8 38.5 36.8 38.5 41V48.5"
+        fill="#D4A017"
+        stroke="#F5EFE6"
+        strokeWidth="2.2"
       />
+      {/* Warm star/sun accent above awning */}
+      <circle cx="32" cy="11" r="2.6" fill="#FBE6C5" />
     </svg>
   );
 };

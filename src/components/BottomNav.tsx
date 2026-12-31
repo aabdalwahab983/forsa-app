@@ -28,9 +28,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="شريط التنقل السفلي"
-      className="lg:hidden fixed bottom-0 right-0 left-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe"
+      className="lg:hidden fixed bottom-0 right-0 left-0 z-40 bg-[#FFFBF5]/95 backdrop-blur-md border-t border-[#E5D7C4] shadow-[0_-4px_18px_-8px_rgba(139,94,60,0.18)] pb-safe"
     >
-      <div className="grid grid-cols-5 h-16 items-center">
+      <div className="grid grid-cols-5 h-[68px] items-center">
         {TABS.map(({ id, label, Icon }) => {
           const isActive = activeTab === id;
           return (
@@ -39,22 +39,22 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               type="button"
               onClick={() => onSelectTab(id)}
               className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                isActive ? 'text-[#0284C7]' : 'text-slate-500 hover:text-slate-800'
+                isActive ? 'text-[#8B5E3C]' : 'text-[#846348] hover:text-[#3E2A1E]'
               }`}
               aria-current={isActive ? 'page' : undefined}
             >
               {isActive && (
-                <span className="absolute top-0 right-4 left-4 h-0.5 rounded-b-full bg-[#0EA5E9]" />
+                <span className="absolute top-0 right-4 left-4 h-[3px] rounded-b-full bg-[#D4A017]" />
               )}
               <span className="relative">
-                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
+                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
                 {id === 'market' && cartCount > 0 && (
-                  <span className="absolute -top-1.5 -left-2 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-1.5 -left-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#D4A017] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm">
                     {cartCount}
                   </span>
                 )}
               </span>
-              <span className={`text-[11px] leading-none whitespace-nowrap ${isActive ? 'font-bold text-[#0B2545]' : 'font-medium'}`}>
+              <span className={`text-[12px] leading-none whitespace-nowrap ${isActive ? 'font-extrabold text-[#8B5E3C]' : 'font-medium'}`}>
                 {label}
               </span>
             </button>

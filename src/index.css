@@ -3,28 +3,59 @@
 @theme {
   --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
-  --color-forsa-navy: #0B2545;
-  --color-forsa-navy-soft: #133B6B;
-  --color-forsa-sky: #0EA5E9;
-  --color-forsa-sky-deep: #0284C7;
-  --color-forsa-green: #16A34A;
-  --color-forsa-green-deep: #15803D;
+  --color-souq-bg: #F5EFE6;
+  --color-souq-surface: #FFFFFF;
+  --color-souq-cream: #FBF4E9;
+  --color-souq-brown: #8B5E3C;
+  --color-souq-brown-dark: #6D472B;
+  --color-souq-teal: #1F7A6D;
+  --color-souq-teal-dark: #176156;
+  --color-souq-gold: #D4A017;
+  --color-souq-gold-dark: #8C6708;
+  --color-souq-gold-soft: #FBF4DC;
+  --color-souq-orange: #D4A017;
+  --color-souq-orange-dark: #B58710;
+  --color-souq-text: #3E2A1E;
+  --color-souq-text-muted: #705543;
+  --color-souq-border: #E5D7C4;
+  --color-forsa-navy: #8B5E3C;
+  --color-forsa-navy-soft: #6D472B;
+  --color-forsa-sky: #1F7A6D;
+  --color-forsa-sky-deep: #176156;
+  --color-forsa-green: #1F7A6D;
+  --color-forsa-green-deep: #176156;
 }
 
 @layer base {
   html, body {
     overflow-x: clip;
+    background-color: #F5EFE6;
+    color: #3E2A1E;
   }
 
   html {
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
     direction: rtl;
     scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 15.5px;
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+}
+
+.souq-card {
+  background-color: #FFFFFF;
+  border-radius: 1.5rem;
+  border: 1px solid #E5D7C4;
+  box-shadow: 0 4px 20px -6px rgba(139, 94, 60, 0.14);
 }
 
 .tabular-nums {

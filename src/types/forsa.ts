@@ -214,6 +214,16 @@ export interface SocialPost {
   linkedLabel?: string;
 }
 
+export interface PostComment {
+  id: string;
+  postId: string;
+  authorId: string;
+  authorName: string;
+  authorAvatar?: string;
+  text: string;
+  createdAt: string;
+}
+
 export interface AppNotification {
   id: string;
   title: string;
@@ -222,3 +232,30 @@ export interface AppNotification {
   read: boolean;
   targetTab: AppTab;
 }
+
+export type FeedbackCategory = 'اقتراح' | 'رأي' | 'إبلاغ عن مشكلة' | 'أخرى';
+
+export interface FeedbackRecord {
+  id: string;
+  userId: string;
+  authorName: string;
+  authorAvatar?: string;
+  rating: number;
+  category: FeedbackCategory;
+  message: string;
+  status: 'new' | 'reviewed';
+  createdAt: string;
+}
+
+export interface SupportMessageRecord {
+  id: string;
+  userId: string;
+  fullName: string;
+  contactPhone?: string;
+  subject: string;
+  message: string;
+  status: 'open' | 'replied' | 'closed';
+  adminReply?: string;
+  createdAt: string;
+}
+

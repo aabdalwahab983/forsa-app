@@ -11594,6 +11594,16 @@ var Gift = createLucideIcon("gift", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Headphones = createLucideIcon("headphones", [["path", {
+	d: "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3",
+	key: "1xhozi"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Heart = createLucideIcon("heart", [["path", {
 	d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
 	key: "mvr1a0"
@@ -11611,6 +11621,36 @@ var House = createLucideIcon("house", [["path", {
 	d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
 	key: "r6nss1"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ImagePlus = createLucideIcon("image-plus", [
+	["path", {
+		d: "M16 5h6",
+		key: "1vod17"
+	}],
+	["path", {
+		d: "M19 2v6",
+		key: "4bpg5p"
+	}],
+	["path", {
+		d: "M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5",
+		key: "1ue2ih"
+	}],
+	["path", {
+		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+		key: "1xmnt7"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "9",
+		r: "2",
+		key: "af1f0g"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11699,6 +11739,16 @@ var Link2 = createLucideIcon("link-2", [
 		key: "1jonct"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LoaderCircle = createLucideIcon("loader-circle", [["path", {
+	d: "M21 12a9 9 0 1 1-6.219-8.56",
+	key: "13zald"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11825,6 +11875,19 @@ var MessageCircle = createLucideIcon("message-circle", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var MessageSquareHeart = createLucideIcon("message-square-heart", [["path", {
+	d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+	key: "18887p"
+}], ["path", {
+	d: "M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5",
+	key: "1faxuh"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var MessageSquarePlus = createLucideIcon("message-square-plus", [
 	["path", {
 		d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
@@ -11839,6 +11902,16 @@ var MessageSquarePlus = createLucideIcon("message-square-plus", [
 		key: "1fldmi"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquare = createLucideIcon("message-square", [["path", {
+	d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+	key: "18887p"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11914,6 +11987,59 @@ var Search = createLucideIcon("search", [["path", {
 	r: "8",
 	key: "4ej97u"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Send = createLucideIcon("send", [["path", {
+	d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+	key: "1ffxy3"
+}], ["path", {
+	d: "m21.854 2.147-10.94 10.939",
+	key: "12cjpa"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Share2 = createLucideIcon("share-2", [
+	["circle", {
+		cx: "18",
+		cy: "5",
+		r: "3",
+		key: "gq8acd"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "12",
+		r: "3",
+		key: "w7nqdw"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "19",
+		r: "3",
+		key: "1xt0gg"
+	}],
+	["line", {
+		x1: "8.59",
+		x2: "15.42",
+		y1: "13.51",
+		y2: "17.49",
+		key: "47mynk"
+	}],
+	["line", {
+		x1: "15.41",
+		x2: "8.59",
+		y1: "6.51",
+		y2: "10.49",
+		key: "1n3mei"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12397,10 +12523,10 @@ var ForsaLogo = ({ size = 40, className = "" }) => {
 		xmlns: "http://www.w3.org/2000/svg",
 		className,
 		role: "img",
-		"aria-label": "شعار تطبيق فرصة FORSA",
+		"aria-label": "شعار سوق فرصة - السوق المصري الأصيل",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
-				id: "forsaSkyBg",
+				id: "forsaSouqBg",
 				x1: "0",
 				y1: "0",
 				x2: "64",
@@ -12409,54 +12535,66 @@ var ForsaLogo = ({ size = 40, className = "" }) => {
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 						offset: "0%",
-						stopColor: "#38BDF8"
+						stopColor: "#A26E45"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 						offset: "55%",
-						stopColor: "#0EA5E9"
+						stopColor: "#8B5E3C"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
 						offset: "100%",
-						stopColor: "#0284C7"
+						stopColor: "#6D472B"
 					})
 				]
 			}) }),
 			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 				width: "64",
 				height: "64",
-				rx: "16",
-				fill: "url(#forsaSkyBg)"
+				rx: "18",
+				fill: "url(#forsaSouqBg)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: "4",
+				y: "4",
+				width: "56",
+				height: "56",
+				rx: "14",
+				stroke: "#F5EFE6",
+				strokeOpacity: "0.18",
+				strokeWidth: "1.5"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M12 52C21 46 39 46 52 50",
-				stroke: "#0B2545",
-				strokeOpacity: "0.22",
-				strokeWidth: "3.5",
-				strokeLinecap: "round"
+				d: "M14 25L18.5 16H45.5L50 25",
+				fill: "#D4A017"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M16.5 11L18.1 14.3L21.7 14.8L19.1 17.3L19.7 20.9L16.5 19.2L13.3 20.9L13.9 17.3L11.3 14.8L14.9 14.3L16.5 11Z",
-				fill: "#FDE047"
+				d: "M12.5 25.5C12.5 29 15.2 31.2 18.2 31.2C21.2 31.2 23.6 29 23.6 25.5C23.6 29 26.2 31.2 29.2 31.2C32 31.2 34.4 29 34.4 25.5C34.4 29 37 31.2 40 31.2C42.9 31.2 45.4 29 45.4 25.5C45.4 29 48.2 31.2 51.5 31.2V25.5H12.5Z",
+				fill: "#F5EFE6"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M35 28L50 13M50 13H40.5M50 13V22.5",
-				stroke: "#16A34A",
-				strokeWidth: "5",
+				d: "M25.5 16L24 25.5M38.5 16L40 25.5",
+				stroke: "#6D472B",
+				strokeWidth: "2.2",
+				strokeOpacity: "0.55"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M17.5 32.5V48.5H46.5V32.5",
+				stroke: "#F5EFE6",
+				strokeWidth: "3.2",
 				strokeLinecap: "round",
 				strokeLinejoin: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M25.5 48.5V41C25.5 36.8 28.4 33.8 32 33.8C35.6 33.8 38.5 36.8 38.5 41V48.5",
+				fill: "#D4A017",
+				stroke: "#F5EFE6",
+				strokeWidth: "2.2"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
-				cx: "29.5",
-				cy: "19.5",
-				r: "5",
-				fill: "#FFFFFF"
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-				d: "M19 46L26 32.5L32.5 36.5L37.5 46M26 32.5L19 35.5M32.5 36.5L39.5 30.5",
-				stroke: "#FFFFFF",
-				strokeWidth: "4.2",
-				strokeLinecap: "round",
-				strokeLinejoin: "round"
+				cx: "32",
+				cy: "11",
+				r: "2.6",
+				fill: "#FBE6C5"
 			})
 		]
 	});
@@ -12464,6 +12602,7 @@ var ForsaLogo = ({ size = 40, className = "" }) => {
 // src/services/mediaUpload.ts
 var MAX_IMAGE_RAW_BYTES = 0xa00000;
 var MAX_AVATAR_DATA_URL_LENGTH = 11e4;
+var MAX_COVER_DATA_URL_LENGTH = 28e4;
 var MAX_POST_IMAGE_DATA_URL_LENGTH = 3e5;
 var MAX_VIDEO_URL_LENGTH = 600;
 function readFileAsDataUrl$1(file) {
@@ -12581,6 +12720,53 @@ async function uploadUserAvatar(_userId, file) {
 		storageMode: "firestore_base64"
 	};
 }
+async function uploadUserCover(_userId, file) {
+	if (!isValidImageFile(file)) throw new Error("يرجى اختيار ملف صورة صالح للغلاف.");
+	if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) throw new Error("حجم صورة الغلاف يجب ألا يتجاوز 10 ميجابايت.");
+	const img = await loadImageElement$1(await readFileAsDataUrl$1(file));
+	const targetRatio = 16 / 6;
+	const imgRatio = img.width / Math.max(img.height, 1);
+	let sx = 0;
+	let sy = 0;
+	let sw = img.width;
+	let sh = img.height;
+	if (imgRatio > targetRatio) {
+		sw = Math.round(img.height * targetRatio);
+		sx = Math.max(0, Math.round((img.width - sw) / 2));
+	} else {
+		sh = Math.round(img.width / targetRatio);
+		sy = Math.max(0, Math.round((img.height - sh) / 2));
+	}
+	for (const width of [
+		1200,
+		960,
+		800,
+		640
+	]) {
+		const height = Math.max(1, Math.round(width / targetRatio));
+		const canvas = document.createElement("canvas");
+		canvas.width = width;
+		canvas.height = height;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) throw new Error("تعذر معالجة صورة الغلاف.");
+		ctx.fillStyle = "#8B5E3C";
+		ctx.fillRect(0, 0, width, height);
+		ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+		for (const quality of [
+			.76,
+			.62,
+			.48,
+			.34
+		]) {
+			const dataUrl = await readFileAsDataUrl$1(await canvasToBlob$1(canvas, quality));
+			if (dataUrl.length <= MAX_COVER_DATA_URL_LENGTH && dataUrl.startsWith("data:image/jpeg;base64,")) return {
+				coverPhotoUrl: dataUrl,
+				storageMode: "firestore_base64"
+			};
+		}
+	}
+	throw new Error("تعذر ضغط صورة الغلاف. جرّب اختيار صورة أخرى.");
+}
 async function compressPostImage(file) {
 	if (!isValidImageFile(file)) throw new Error("يرجى اختيار ملف صورة صالح من موبايلك.");
 	if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) throw new Error("حجم الصورة يجب ألا يتجاوز 10 ميجابايت.");
@@ -12630,7 +12816,7 @@ async function uploadSellerPostMedia(_userId, file) {
 	};
 }
 // src/components/UserAvatar.tsx
-var UserAvatar = ({ src, name = "مستخدم فرصة", sizeClass = "w-10 h-10", roundedClass = "rounded-full", iconClass = "w-5 h-5", bgClass = "bg-[#0B2545] text-white" }) => {
+var UserAvatar = ({ src, name = "مستخدم فرصة", sizeClass = "w-10 h-10", roundedClass = "rounded-full", iconClass = "w-5 h-5", bgClass = "bg-[#8B5E3C] text-white" }) => {
 	const [failed, setFailed] = import_react.useState(false);
 	import_react.useEffect(() => {
 		setFailed(false);
@@ -12640,7 +12826,7 @@ var UserAvatar = ({ src, name = "مستخدم فرصة", sizeClass = "w-10 h-10"
 		src: safeSrc,
 		alt: `صورة ${name}`,
 		onError: () => setFailed(true),
-		className: `${sizeClass} ${roundedClass} object-cover shrink-0 bg-slate-200`
+		className: `${sizeClass} ${roundedClass} object-cover shrink-0 bg-[#E7D5BC]`
 	});
 	return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 		"aria-hidden": "true",
@@ -12671,20 +12857,29 @@ var NAV_ITEMS = [
 		label: "حسابي"
 	}
 ];
-var AppHeader = ({ activeTab, onSelectTab, unreadNotifications, userPhotoUrl, userName, isSignedIn = false, onOpenNotifications, onQuickSearch, onQuickPostJob }) => {
+var AppHeader = ({ activeTab, onSelectTab, unreadNotifications, userPhotoUrl, userName, isSignedIn = false, onOpenNotifications, onQuickSearch, onQuickPostJob, onShareApp }) => {
 	return /* @__PURE__ */ import_jsx_runtime.jsx("header", {
-		className: "sticky top-0 z-30 h-14 lg:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200",
+		className: "sticky top-0 z-30 h-16 lg:h-[70px] bg-[#FFFBF5]/95 backdrop-blur-md border-b border-[#E5D7C4] shadow-[0_2px_14px_-8px_rgba(139,94,60,0.18)]",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "max-w-7xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-4 lg:gap-8",
+			className: "max-w-7xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-3 lg:gap-6",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => onSelectTab("home"),
-					className: "flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 rounded-lg cursor-pointer",
-					"aria-label": "العودة إلى الرئيسية - فرصة FORSA",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ForsaLogo, { size: 32 }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "font-display text-lg font-extrabold text-[#0B2545] whitespace-nowrap shrink-0",
-						children: "فرصة"
+					className: "flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A6D] rounded-2xl cursor-pointer",
+					"aria-label": "العودة إلى الرئيسية - فرصة السوق المصري الأصيل",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ForsaLogo, {
+						size: 38,
+						className: "shadow-sm rounded-[11px]"
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col items-start leading-tight",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-display text-xl font-extrabold text-[#8B5E3C] whitespace-nowrap shrink-0",
+							children: "فرصة"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "hidden sm:block text-[11px] font-semibold text-[#A07855] whitespace-nowrap",
+							children: "السوق المصري الأصيل"
+						})]
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
@@ -12695,7 +12890,7 @@ var AppHeader = ({ activeTab, onSelectTab, unreadNotifications, userPhotoUrl, us
 						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => onSelectTab(item.id),
-							className: `relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2 ${isActive ? "text-[#0B2545] font-semibold" : "text-slate-600 hover:text-[#0B2545]"}`,
+							className: `relative py-2 text-[15px] whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2 ${isActive ? "text-[#8B5E3C] font-bold" : "text-[#6E4E34] hover:text-[#8B5E3C] font-medium"}`,
 							children: [
 								item.id === "account" && isSignedIn && userPhotoUrl && /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
 									src: userPhotoUrl,
@@ -12704,35 +12899,39 @@ var AppHeader = ({ activeTab, onSelectTab, unreadNotifications, userPhotoUrl, us
 									iconClass: "w-3 h-3"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item.label }),
-								isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute bottom-0 right-0 left-0 h-0.5 rounded-full bg-[#0EA5E9]" })
+								isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute bottom-0 right-0 left-0 h-[3px] rounded-full bg-[#D4A017]" })
 							]
 						}, item.id);
 					})
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-1 lg:gap-3 shrink-0",
+					className: "flex items-center gap-1.5 lg:gap-2.5 shrink-0",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: onQuickSearch,
-							className: "lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-[#0B2545] transition-colors cursor-pointer",
+							className: "min-w-[44px] min-h-[42px] lg:min-w-0 lg:px-3.5 flex items-center justify-center gap-1.5 rounded-full bg-[#F5EFE6] border border-[#E5D7C4] text-[#8B5E3C] hover:bg-[#EDE1D0] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
 							"aria-label": "بحث سريع",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-5 h-5" })
+							title: "بحث",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "hidden lg:inline",
+								children: "بحث"
+							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: onOpenNotifications,
-							className: "relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-[#0B2545] transition-colors cursor-pointer",
+							className: "relative min-w-[42px] min-h-[42px] flex items-center justify-center rounded-full text-[#6E4E34] hover:bg-[#F5EFE6] hover:text-[#8B5E3C] transition-colors cursor-pointer",
 							"aria-label": `الإشعارات${unreadNotifications > 0 ? ` (${unreadNotifications} غير مقروءة)` : ""}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-5 h-5" }), unreadNotifications > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "absolute top-2.5 left-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums",
+								className: "absolute top-1.5 left-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#D4A017] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm",
 								children: unreadNotifications
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => onSelectTab("account"),
-							className: "lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#0B2545] hover:bg-slate-100 transition-colors cursor-pointer",
+							className: "lg:hidden min-w-[42px] min-h-[42px] flex items-center justify-center rounded-full text-[#8B5E3C] hover:bg-[#F5EFE6] transition-colors cursor-pointer",
 							"aria-label": "حسابي",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
 								src: isSignedIn ? userPhotoUrl : null,
@@ -12743,8 +12942,19 @@ var AppHeader = ({ activeTab, onSelectTab, unreadNotifications, userPhotoUrl, us
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
+							onClick: onShareApp,
+							className: "min-w-[42px] min-h-[42px] lg:min-w-0 lg:min-h-[40px] lg:px-3.5 flex items-center justify-center gap-1.5 rounded-full text-[#6E4E34] lg:border lg:border-[#E5D7C4] lg:bg-white hover:bg-[#F5EFE6] hover:text-[#8B5E3C] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
+							"aria-label": "مشاركة التطبيق",
+							title: "مشاركة التطبيق",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Share2, { className: "w-4.5 h-4.5 lg:w-4 lg:h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "hidden lg:inline",
+								children: "مشاركة"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
 							onClick: onQuickPostJob,
-							className: "hidden lg:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
+							className: "hidden lg:inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold whitespace-nowrap shrink-0 shadow-[0_4px_12px_-4px_rgba(31,122,109,0.45)] transition-colors cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نشر وظيفة" })]
 						})
 					]
@@ -12784,27 +12994,27 @@ var TABS = [
 var BottomNav = ({ activeTab, onSelectTab, cartCount }) => {
 	return /* @__PURE__ */ import_jsx_runtime.jsx("nav", {
 		"aria-label": "شريط التنقل السفلي",
-		className: "lg:hidden fixed bottom-0 right-0 left-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe",
+		className: "lg:hidden fixed bottom-0 right-0 left-0 z-40 bg-[#FFFBF5]/95 backdrop-blur-md border-t border-[#E5D7C4] shadow-[0_-4px_18px_-8px_rgba(139,94,60,0.18)] pb-safe",
 		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-			className: "grid grid-cols-5 h-16 items-center",
+			className: "grid grid-cols-5 h-[68px] items-center",
 			children: TABS.map(({ id, label, Icon }) => {
 				const isActive = activeTab === id;
 				return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => onSelectTab(id),
-					className: `relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${isActive ? "text-[#0284C7]" : "text-slate-500 hover:text-slate-800"}`,
+					className: `relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${isActive ? "text-[#8B5E3C]" : "text-[#846348] hover:text-[#3E2A1E]"}`,
 					"aria-current": isActive ? "page" : void 0,
 					children: [
-						isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute top-0 right-4 left-4 h-0.5 rounded-b-full bg-[#0EA5E9]" }),
+						isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "absolute top-0 right-4 left-4 h-[3px] rounded-b-full bg-[#D4A017]" }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 							className: "relative",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: `w-5 h-5 ${isActive ? "stroke-[2.4]" : "stroke-[1.9]"}` }), id === "market" && cartCount > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "absolute -top-1.5 -left-2 min-w-[16px] h-4 px-1 rounded-full bg-[#16A34A] text-white text-[10px] font-bold flex items-center justify-center tabular-nums",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: `w-5 h-5 ${isActive ? "stroke-[2.5]" : "stroke-[1.9]"}` }), id === "market" && cartCount > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "absolute -top-1.5 -left-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#D4A017] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm",
 								children: cartCount
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: `text-[11px] leading-none whitespace-nowrap ${isActive ? "font-bold text-[#0B2545]" : "font-medium"}`,
+							className: `text-[12px] leading-none whitespace-nowrap ${isActive ? "font-extrabold text-[#8B5E3C]" : "font-medium"}`,
 							children: label
 						})
 					]
@@ -12822,7 +13032,7 @@ var SplashScreen = ({ onDismiss }) => {
 		return () => window.clearTimeout(timer);
 	}, [onDismiss]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0B2545] text-white px-6 py-12 select-none",
+		className: "fixed inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-b from-[#F5EFE6] via-[#FBF5EC] to-[#EEDFC8] text-[#3E2A1E] px-6 py-12 select-none",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-label": "شاشة بداية تطبيق فرصة",
@@ -12832,25 +13042,24 @@ var SplashScreen = ({ onDismiss }) => {
 				className: "flex flex-col items-center text-center animate-forsa-logo-pop",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "rounded-3xl shadow-2xl shadow-sky-950/60 p-1 bg-white/10",
+						className: "rounded-[28px] shadow-[0_18px_40px_-14px_rgba(139,94,60,0.45)] p-1.5 bg-white border border-[#E5D7C4]",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(ForsaLogo, { size: 96 })
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "mt-7 font-display text-5xl font-extrabold tracking-tight text-white",
+						className: "mt-7 font-display text-5xl font-extrabold tracking-tight text-[#8B5E3C]",
 						children: "فرصة"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-1 text-lg font-semibold tracking-[0.22em] text-sky-300",
-						dir: "ltr",
-						children: "FORSA"
+						className: "mt-1.5 text-base font-bold tracking-[0.14em] text-[#8C6708]",
+						children: "السوق المصري الأصيل"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-5 text-base text-slate-200 max-w-xs leading-relaxed",
+						className: "mt-5 text-[16px] text-[#5C3D25] max-w-xs leading-relaxed font-medium",
 						children: "الوظائف وسوق البيع والشراء والتوصيل بالموتوسيكلات في منصة واحدة"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-2 text-xs text-sky-200/80",
-						children: "ننطلق من طور سيناء وجنوب سيناء نحو جميع محافظات مصر"
+						className: "mt-2 text-xs text-[#7D5E44]",
+						children: "من دمنهور وجنوب سيناء إلى جميع محافظات مصر"
 					})
 				]
 			}),
@@ -12859,10 +13068,10 @@ var SplashScreen = ({ onDismiss }) => {
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: onDismiss,
-					className: "w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 cursor-pointer",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ابدأ الآن" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+					className: "w-full min-h-[50px] px-6 py-3 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white font-bold text-base flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(31,122,109,0.5)] transition-colors active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] cursor-pointer",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ابدأ الآن" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4.5 h-4.5" })]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "text-[11px] text-slate-300/80",
+					className: "text-xs text-[#7D5E44]",
 					children: "منصة فرص العمل والسوق والتوصيل في مصر"
 				})]
 			})
@@ -12882,9 +13091,9 @@ var Toast = ({ toast, onClose }) => {
 		role: "status",
 		"aria-live": "polite",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-[#0B2545] text-white rounded-xl px-4 py-3 shadow-xl flex items-center gap-3",
+			className: "bg-[#8B5E3C] text-white rounded-xl px-4 py-3 shadow-[0_12px_32px_-8px_rgba(74,48,28,0.24)] flex items-center gap-3",
 			children: [
-				toast.tone === "info" ? /* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-5 h-5 text-sky-300 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 text-[#4ADE80] shrink-0" }),
+				toast.tone === "info" ? /* @__PURE__ */ import_jsx_runtime.jsx(Info, { className: "w-5 h-5 text-[#F0C697] shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 text-[#4ADE80] shrink-0" }),
 				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: "text-sm font-medium flex-1 leading-snug",
 					children: toast.text
@@ -12892,7 +13101,7 @@ var Toast = ({ toast, onClose }) => {
 				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: onClose,
-					className: "min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
+					className: "min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-[#D4BDA2] hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
 					"aria-label": "إغلاق التنبيه",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
 				})
@@ -52285,6 +52494,8 @@ var EMPTY_SEEKER_PROFILE = {
 	hasOptionalPhoto: false,
 	jobSpecialty: "سياحة وفنادق"
 };
+var ADMIN_EMAIL = "aabdalwahab983@gmail.com";
+var SUPPORT_WHATSAPP_NUMBER = "201020215877";
 var SOUTH_SINAI_CITY_OPTIONS = [
 	{
 		value: "شرم الشيخ",
@@ -52365,6 +52576,42 @@ function formatEgp(amount) {
 }
 function createId(prefix) {
 	return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+// src/lib/shareApp.ts
+async function shareForsaApp() {
+	const url = typeof window !== "undefined" && window.location?.origin ? window.location.origin : "https://forsa.app";
+	const title = "فرصة — FORSA";
+	const text = "تطبيق فرصة للوظائف والسوق والتوصيل في جنوب سيناء ومصر. جرّبه الآن!";
+	if (typeof navigator !== "undefined" && typeof navigator.share === "function") try {
+		await navigator.share({
+			title,
+			text,
+			url
+		});
+		return { method: "native" };
+	} catch (err) {
+		if (err instanceof Error && err.name === "AbortError") return { method: "cancelled" };
+	}
+	const shareText = `${title}\n${text}\n${url}`;
+	if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) try {
+		await navigator.clipboard.writeText(shareText);
+		return { method: "clipboard" };
+	} catch {}
+	if (typeof document !== "undefined") try {
+		const textarea = document.createElement("textarea");
+		textarea.value = shareText;
+		textarea.setAttribute("readonly", "");
+		textarea.style.position = "fixed";
+		textarea.style.opacity = "0";
+		document.body.appendChild(textarea);
+		textarea.select();
+		const copied = document.execCommand("copy");
+		document.body.removeChild(textarea);
+		if (copied) return { method: "clipboard" };
+	} catch {
+		return { method: "failed" };
+	}
+	return { method: "failed" };
 }
 // node_modules/@firebase/storage/dist/index.esm.js
 /**
@@ -54481,7 +54728,7 @@ function isSafeVerificationImageSrc(src) {
 	return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src);
 }
 // src/pages/AccountPage.tsx
-var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUploadAvatar, authLoading, authError, accountType, verificationStatus, verificationNote, myRoleChangeRequest, onRequestRoleChange, cloudConnected, cloudSyncing, cloudSyncedStats, onSignInEmail, onSignUpEmail, onResubmitDocs, onResetPassword, onSignOut, onClearAuthError, onRefreshCloud, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onOpenAdminPage, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
+var AccountPage = ({ userName, user, userPhotoUrl, userCoverUrl, avatarUploading = false, coverUploading = false, onUploadAvatar, onUploadCover, authLoading, authError, accountType, verificationStatus, verificationNote, myRoleChangeRequest, onRequestRoleChange, cloudConnected, cloudSyncing, cloudSyncedStats, onSignInEmail, onSignUpEmail, onResubmitDocs, onResetPassword, onSignOut, onClearAuthError, onRefreshCloud, activeRoles, notifications, applicationsCount, favoriteJobsCount, orders, applications, onOpenAdminPage, onOpenFeedback, onOpenSupport, onShareApp, onMarkAllRead, onMarkRead, onNavigate, onReplaySplash }) => {
 	const [authMode, setAuthMode] = import_react.useState("closed");
 	const [nameInput, setNameInput] = import_react.useState("");
 	const [emailInput, setEmailInput] = import_react.useState("");
@@ -54503,9 +54750,14 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 	const [roleRequestSubmitting, setRoleRequestSubmitting] = import_react.useState(false);
 	const [roleRequestError, setRoleRequestError] = import_react.useState("");
 	const avatarInputRef = import_react.useRef(null);
+	const coverInputRef = import_react.useRef(null);
 	const openAvatarPicker = () => {
 		if (avatarUploading) return;
 		avatarInputRef.current?.click();
+	};
+	const openCoverPicker = () => {
+		if (coverUploading) return;
+		coverInputRef.current?.click();
 	};
 	const isAdminUser = Boolean(user?.email && user.email.toLowerCase() === "aabdalwahab983@gmail.com");
 	const currentSingleType = accountType && accountType !== "client" ? accountType : roleToAccountType(activeRoles[0]);
@@ -54609,21 +54861,21 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 			type: "button",
 			onClick: () => openMode("closed"),
-			className: "inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2545] hover:text-[#0284C7] cursor-pointer",
+			className: "inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B5E3C] hover:text-[#8C6708] cursor-pointer",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رجوع إلى حسابي" })]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-			className: "bg-white rounded-2xl border border-slate-200 p-6 space-y-5 shadow-sm",
+			className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 space-y-5 shadow-sm",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-start gap-3",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "w-12 h-12 rounded-2xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0",
+						className: "w-12 h-12 rounded-2xl bg-[#D4A017]/10 text-[#8C6708] flex items-center justify-center shrink-0",
 						children: authMode === "signup" ? /* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-6 h-6" }) : authMode === "reset" ? /* @__PURE__ */ import_jsx_runtime.jsx(KeyRound, { className: "w-6 h-6" }) : /* @__PURE__ */ import_jsx_runtime.jsx(LogIn, { className: "w-6 h-6" })
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "font-display text-xl font-extrabold text-[#0B2545]",
+						className: "font-display text-xl font-extrabold text-[#8B5E3C]",
 						children: authMode === "choose_role" ? "اختر فئة حسابك أولاً" : authMode === "signup" ? "إكمال إنشاء الحساب" : authMode === "reset" ? "نسيت كلمة السر" : "تسجيل الدخول"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-slate-600 mt-1 leading-relaxed",
+						className: "text-xs text-[#6E4E34] mt-1 leading-relaxed",
 						children: authMode === "choose_role" ? "حدد الفئة التي ستسجل بها الآن — بعد التسجيل لا يمكن تغيير الفئة إلا عبر طلب لفريق الدعم." : authMode === "signup" ? `التسجيل كـ «${getAccountTypeLabel(selectedType)}» بالإيميل وكلمة السر وصورة البطاقة الشخصية فقط.` : authMode === "reset" ? "أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة السر." : "أدخل بريدك الإلكتروني وكلمة السر للدخول إلى حسابك."
 					})] })]
 				}),
@@ -54637,7 +54889,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							children: ACCOUNT_TYPE_OPTIONS.map((opt) => {
 								const checked = selectedType === opt.value;
 								return /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									className: `flex items-start gap-3 p-3.5 rounded-xl border transition-colors cursor-pointer ${checked ? "border-[#0EA5E9] bg-sky-50/70" : "border-slate-200 bg-white hover:bg-slate-50"}`,
+									className: `flex items-start gap-3 p-3.5 rounded-xl border transition-colors cursor-pointer ${checked ? "border-[#D4A017] bg-[#FBF4DC]/70" : "border-[#E5D7C4] bg-white hover:bg-[#F5EFE6]"}`,
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "radio",
 										name: "pre-signup-account-type",
@@ -54647,20 +54899,20 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 											setSelectedType(opt.value);
 											setLocalFormError("");
 										},
-										className: "mt-1 w-4 h-4 accent-[#0284C7] shrink-0"
+										className: "mt-1 w-4 h-4 accent-[#8B5E3C] shrink-0"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "min-w-0 flex-1",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center justify-between gap-2",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-sm font-bold text-[#0B2545]",
+												className: "text-sm font-bold text-[#8B5E3C]",
 												children: opt.title
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-[11px] font-semibold text-slate-500",
+												className: "text-[11px] font-semibold text-[#7D5E44]",
 												children: opt.englishLabel
 											})]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-[11px] text-slate-600 mt-0.5",
+											className: "text-[11px] text-[#6E4E34] mt-0.5",
 											children: opt.summary
 										})]
 									})]
@@ -54668,7 +54920,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							})
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 leading-relaxed",
+							className: "rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-[11px] text-[#5C4304] leading-relaxed",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "تنبيه:" }),
 								" اختر فئتك بدقة قبل المتابعة، لأن الفئة تثبت بعد إنشاء الحساب ولا يمكن تغييرها إلا عبر طلب لفريق الدعم. الورق المطلوب للتسجيل هو ",
@@ -54679,7 +54931,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => openMode("signup"),
-							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer",
+							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 								"متابعة التسجيل كـ «",
 								getAccountTypeLabel(selectedType),
@@ -54687,14 +54939,14 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							] })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-center text-xs text-slate-600",
+							className: "text-center text-xs text-[#6E4E34]",
 							children: [
 								"لديك حساب بالفعل؟",
 								" ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => openMode("login"),
-									className: "font-bold text-[#0284C7] hover:underline cursor-pointer",
+									className: "font-bold text-[#8C6708] hover:underline cursor-pointer",
 									children: "تسجيل الدخول"
 								})
 							]
@@ -54707,7 +54959,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "forsa-login-email",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "الإيميل"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "forsa-login-email",
@@ -54718,11 +54970,11 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							value: emailInput,
 							onChange: (e) => setEmailInput(e.target.value),
 							placeholder: "name@example.com",
-							className: "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+							className: "w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "forsa-login-password",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "كلمة السر"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "forsa-login-password",
@@ -54733,12 +54985,12 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							value: passwordInput,
 							onChange: (e) => setPasswordInput(e.target.value),
 							placeholder: "••••••••",
-							className: "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+							className: "w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "submit",
 							disabled: authLoading,
-							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
+							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogIn, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري الدخول..." : "تسجيل الدخول" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -54746,12 +54998,12 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => openMode("reset"),
-								className: "font-semibold text-[#0284C7] hover:underline cursor-pointer",
+								className: "font-semibold text-[#8C6708] hover:underline cursor-pointer",
 								children: "نسيت كلمة السر؟"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => openMode("choose_role"),
-								className: "font-semibold text-[#15803D] hover:underline cursor-pointer",
+								className: "font-semibold text-[#8B5E3C] hover:underline cursor-pointer",
 								children: "إنشاء حساب جديد"
 							})]
 						})
@@ -54763,7 +55015,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "forsa-signup-name",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "الاسم"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "forsa-signup-name",
@@ -54773,11 +55025,11 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							value: nameInput,
 							onChange: (e) => setNameInput(e.target.value),
 							placeholder: "اكتب اسمك الكامل",
-							className: "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50"
+							className: "w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "forsa-signup-email",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "الإيميل"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "forsa-signup-email",
@@ -54788,11 +55040,11 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							value: emailInput,
 							onChange: (e) => setEmailInput(e.target.value),
 							placeholder: "name@example.com",
-							className: "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+							className: "w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "forsa-signup-password",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "كلمة السر"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "forsa-signup-password",
@@ -54804,23 +55056,23 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							value: passwordInput,
 							onChange: (e) => setPasswordInput(e.target.value),
 							placeholder: "6 أحرف على الأقل",
-							className: "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+							className: "w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "rounded-xl border border-[#0EA5E9]/40 bg-sky-50/70 p-3.5 flex items-center justify-between gap-3",
+							className: "rounded-xl border border-[#D4A017]/40 bg-[#FBF4DC]/70 p-3.5 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "min-w-0",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-[11px] font-semibold text-[#0284C7]",
+									className: "text-[11px] font-semibold text-[#8C6708]",
 									children: "الفئة المختارة للتسجيل"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-sm font-bold text-[#0B2545] mt-0.5",
+									className: "text-sm font-bold text-[#8B5E3C] mt-0.5",
 									children: getAccountTypeLabel(selectedType)
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => openMode("choose_role"),
-								className: "min-h-[34px] px-3 rounded-lg bg-white border border-sky-200 hover:bg-sky-50 text-[11px] font-bold text-[#0284C7] shrink-0 cursor-pointer",
+								className: "min-h-[34px] px-3 rounded-lg bg-white border border-[#EBD38A] hover:bg-[#FBF4DC] text-[11px] font-bold text-[#8C6708] shrink-0 cursor-pointer",
 								children: "تغيير الفئة"
 							})]
 						}),
@@ -54828,7 +55080,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 								htmlFor: "forsa-signup-city",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: ["المدينة ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-red-600",
 									children: "*"
@@ -54837,14 +55089,14 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 								id: "forsa-signup-city",
 								value: signupCity,
 								onChange: (e) => setSignupCity(e.target.value),
-								className: "w-full min-h-[44px] px-3 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50",
+								className: "w-full min-h-[44px] px-3 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50",
 								children: SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 									value: cityOpt.value,
 									children: cityOpt.label
 								}, cityOpt.value))
 							})] }), selectedType === "worker" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 								htmlFor: "forsa-signup-job-type",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: ["نوع الوظيفة / التخصص ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-red-600",
 									children: "*"
@@ -54853,7 +55105,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 								id: "forsa-signup-job-type",
 								value: signupJobSpecialty,
 								onChange: (e) => setSignupJobSpecialty(e.target.value),
-								className: "w-full min-h-[44px] px-3 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50",
+								className: "w-full min-h-[44px] px-3 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50",
 								children: WORKER_JOB_TYPES.map((jt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 									value: jt,
 									children: jt
@@ -54861,20 +55113,20 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							})] })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5",
+							className: "rounded-xl border border-[#E5D7C4] bg-[#F5EFE6]/70 p-3.5 space-y-2.5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-start justify-between gap-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs font-bold text-[#0B2545] flex items-center gap-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileImage, { className: "w-4 h-4 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["صورة البطاقة الشخصية ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-xs font-bold text-[#8B5E3C] flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileImage, { className: "w-4 h-4 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["صورة البطاقة الشخصية ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-red-600",
 										children: "*"
 									})] })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-[11px] text-slate-600 mt-0.5",
+									className: "text-[11px] text-[#6E4E34] mt-0.5",
 									children: "إجبارية لجميع الحسابات — تظهر للإدارة فقط للمراجعة والتوثيق."
 								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									className: "min-h-[36px] px-3 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-[#0B2545] inline-flex items-center gap-1.5 shrink-0 cursor-pointer",
+									className: "min-h-[36px] px-3 rounded-lg bg-white border border-[#DAC7AE] hover:bg-[#F2E7D8] text-xs font-semibold text-[#8B5E3C] inline-flex items-center gap-1.5 shrink-0 cursor-pointer",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: nationalIdDoc ? "تغيير" : "رفع الصورة" }),
@@ -54894,15 +55146,15 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 									/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 										src: nationalIdDoc.dataUrl,
 										alt: "معاينة البطاقة الشخصية",
-										className: "w-20 h-14 object-cover rounded-lg border border-slate-200 bg-white shrink-0"
+										className: "w-20 h-14 object-cover rounded-lg border border-[#E5D7C4] bg-white shrink-0"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "min-w-0 flex-1",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs font-semibold text-emerald-700 truncate",
+											className: "text-xs font-semibold text-[#8B5E3C] truncate",
 											children: nationalIdDoc.fileName
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-[11px] text-slate-500",
+											className: "text-[11px] text-[#7D5E44]",
 											children: [
 												"تم تجهيز الصورة للمراجعة (",
 												Math.max(1, Math.round(nationalIdDoc.sizeBytes / 1024)),
@@ -54931,18 +55183,18 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "submit",
 							disabled: authLoading || docProcessing,
-							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
+							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: docProcessing ? "جاري تجهيز الصورة..." : authLoading ? "جاري إنشاء الحساب..." : "إنشاء حساب جديد" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-center text-xs text-slate-600",
+							className: "text-center text-xs text-[#6E4E34]",
 							children: [
 								"لديك حساب بالفعل؟",
 								" ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => openMode("login"),
-									className: "font-bold text-[#0284C7] hover:underline cursor-pointer",
+									className: "font-bold text-[#8C6708] hover:underline cursor-pointer",
 									children: "تسجيل الدخول"
 								})
 							]
@@ -54955,7 +55207,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "forsa-reset-email",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "الإيميل المسجل"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "forsa-reset-email",
@@ -54966,16 +55218,16 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							value: emailInput,
 							onChange: (e) => setEmailInput(e.target.value),
 							placeholder: "name@example.com",
-							className: "w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+							className: "w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "submit",
 							disabled: authLoading,
-							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
+							className: "w-full min-h-[48px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Mail, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: authLoading ? "جاري الإرسال..." : "إرسال رابط إعادة التعيين" })]
 						}),
 						resetSent && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800 font-semibold",
+							className: "rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-xs text-[#6D472B] font-semibold",
 							children: "تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك الإلكتروني."
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -54983,7 +55235,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 							children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => openMode("login"),
-								className: "font-bold text-[#0284C7] hover:underline cursor-pointer",
+								className: "font-bold text-[#8C6708] hover:underline cursor-pointer",
 								children: "رجوع إلى تسجيل الدخول"
 							})
 						})
@@ -55011,129 +55263,237 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 		className: "space-y-6 animate-forsa-fade-up",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] overflow-hidden",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-col sm:flex-row items-center sm:items-start gap-4 min-w-0 text-center sm:text-right",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col items-center gap-2.5 shrink-0",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								disabled: avatarUploading,
-								onClick: () => {
-									if (user && onUploadAvatar) openAvatarPicker();
-									else openMode("login");
-								},
-								"aria-label": "تغيير الصورة الشخصية",
-								title: "اضغط لاختيار صورة شخصية من جهازك",
-								className: "relative group w-24 h-24 rounded-2xl cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0EA5E9] disabled:opacity-70",
-								children: [user && userPhotoUrl ? /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
-									src: userPhotoUrl,
-									name: displayTitle,
-									sizeClass: "w-24 h-24",
-									roundedClass: "rounded-2xl",
-									iconClass: "w-10 h-10"
-								}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "w-24 h-24 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center border-2 border-slate-100 shadow-sm group-hover:bg-[#133b6e] transition-colors",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(UserCheck, { className: "w-10 h-10" })
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									"aria-hidden": "true",
-									className: "absolute -bottom-1.5 -left-1.5 w-8 h-8 rounded-full bg-[#0284C7] border-2 border-white text-white flex items-center justify-center shadow-md group-hover:bg-[#0B2545] transition-colors",
-									children: avatarUploading ? /* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Camera, { className: "w-4 h-4" })
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								disabled: avatarUploading,
-								onClick: () => {
-									if (user && onUploadAvatar) openAvatarPicker();
-									else openMode("login");
-								},
-								className: "min-h-[38px] px-3.5 rounded-xl bg-[#0284C7] hover:bg-[#0B2545] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors cursor-pointer disabled:opacity-60",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Camera, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: avatarUploading ? "جاري الرفع..." : "تغيير الصورة الشخصية" })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-								ref: avatarInputRef,
-								type: "file",
-								accept: "image/*",
-								disabled: avatarUploading,
-								className: "hidden",
-								"aria-label": "اختيار الصورة الشخصية",
-								onChange: (e) => {
-									const file = e.target.files?.[0];
-									e.currentTarget.value = "";
-									if (file && onUploadAvatar) onUploadAvatar(file);
-								}
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "min-w-0 sm:pt-2",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-								className: "font-display text-2xl font-extrabold text-[#0B2545] truncate",
-								children: displayTitle
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-slate-500 mt-1 truncate",
-								children: user ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									dir: "ltr",
-									className: "inline-block font-semibold text-slate-700",
-									children: user.email ?? "حساب بريد إلكتروني"
-								}), accountType ? ` · ${getAccountTypeLabel(accountType)}` : ` · ${getAccountTypeLabel(currentSingleType)}`] }) : "سجّل الدخول بالإيميل لتغيير صورتك الشخصية وإدارة حسابك"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[11px] text-slate-500 mt-1",
-								children: user ? "اضغط على الصورة أو الزرار لاختيار صورة من موبايلك، وتتغير فوراً في كل مكان." : "متاح لكل الفئات: صاحب عمل، باحث عن عمل، بائع، مشتري، ومندوب."
-							})
-						]
-					})]
+					className: "relative h-40 sm:h-52 w-full bg-gradient-to-l from-[#8B5E3C] via-[#6D472B] to-[#D4A017] overflow-hidden",
+					children: [
+						user && userCoverUrl && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+							src: userCoverUrl,
+							alt: "صورة الغلاف",
+							className: "w-full h-full object-cover"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none" }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: coverUploading,
+							onClick: () => {
+								if (user && onUploadCover) openCoverPicker();
+								else openMode("login");
+							},
+							className: "absolute bottom-3 left-3 min-h-[38px] px-3.5 rounded-xl bg-white/95 hover:bg-white text-[#8B5E3C] text-xs font-bold inline-flex items-center gap-1.5 shadow-md transition-colors cursor-pointer disabled:opacity-70",
+							children: [coverUploading ? /* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(ImagePlus, { className: "w-4 h-4 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: coverUploading ? "جاري رفع الغلاف..." : "تغيير الغلاف" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							ref: coverInputRef,
+							type: "file",
+							accept: "image/*",
+							disabled: coverUploading,
+							className: "hidden",
+							"aria-label": "اختيار صورة الغلاف",
+							onChange: (e) => {
+								const file = e.target.files?.[0];
+								e.currentTarget.value = "";
+								if (file && onUploadCover) onUploadCover(file);
+							}
+						})
+					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0",
-					children: [user ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						disabled: authLoading,
-						onClick: onSignOut,
-						className: "min-h-[42px] px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل خروج" })]
-					}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => openMode("login"),
-						className: "min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogIn, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل الدخول" })]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => openMode("choose_role"),
-						className: "min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إنشاء حساب" })]
-					})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: onReplaySplash,
-						className: "min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "شاشة البداية" })]
+					className: "px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col sm:flex-row items-center sm:items-end gap-4 min-w-0 text-center sm:text-right",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "-mt-14 sm:-mt-16 relative z-10 flex flex-col items-center gap-2 shrink-0",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: avatarUploading,
+									onClick: () => {
+										if (user && onUploadAvatar) openAvatarPicker();
+										else openMode("login");
+									},
+									"aria-label": "تغيير الصورة الشخصية",
+									title: "اضغط لاختيار صورة شخصية من جهازك",
+									className: "relative group w-28 h-28 rounded-full border-4 border-white bg-white shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A6D] disabled:opacity-70",
+									children: [user && userPhotoUrl ? /* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
+										src: userPhotoUrl,
+										name: displayTitle,
+										sizeClass: "w-full h-full",
+										roundedClass: "rounded-full",
+										iconClass: "w-11 h-11"
+									}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "w-full h-full rounded-full bg-[#8B5E3C] text-white flex items-center justify-center group-hover:bg-[#6D472B] transition-colors",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(UserCheck, { className: "w-11 h-11" })
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "absolute bottom-0.5 left-0.5 w-8 h-8 rounded-full bg-[#1F7A6D] border-2 border-white text-white flex items-center justify-center shadow-md group-hover:bg-[#176156] transition-colors",
+										children: avatarUploading ? /* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Camera, { className: "w-4 h-4" })
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: avatarUploading,
+									onClick: () => {
+										if (user && onUploadAvatar) openAvatarPicker();
+										else openMode("login");
+									},
+									className: "min-h-[34px] px-3 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors cursor-pointer disabled:opacity-60",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Camera, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: avatarUploading ? "جاري الرفع..." : "تغيير الصورة الشخصية" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									ref: avatarInputRef,
+									type: "file",
+									accept: "image/*",
+									disabled: avatarUploading,
+									className: "hidden",
+									"aria-label": "اختيار الصورة الشخصية",
+									onChange: (e) => {
+										const file = e.target.files?.[0];
+										e.currentTarget.value = "";
+										if (file && onUploadAvatar) onUploadAvatar(file);
+									}
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0 sm:pb-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+									className: "font-display text-2xl font-extrabold text-[#8B5E3C] truncate",
+									children: displayTitle
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-[#7D5E44] mt-1 truncate",
+									children: user ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										dir: "ltr",
+										className: "inline-block font-semibold text-[#5C3D25]",
+										children: user.email ?? "حساب بريد إلكتروني"
+									}), accountType ? ` · ${getAccountTypeLabel(accountType)}` : ` · ${getAccountTypeLabel(currentSingleType)}`] }) : "سجّل الدخول بالإيميل لتغيير الغلاف والصورة الشخصية وإدارة حسابك"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-[#7D5E44] mt-1",
+									children: user ? "اضغط على الصورة أو الغلاف لاختيار صورة جديدة من موبايلك." : "متاح لكل الفئات: صاحب عمل، باحث عن عمل، بائع، مشتري، ومندوب."
+								})
+							]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0 sm:pb-1",
+						children: [user ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: authLoading,
+							onClick: onSignOut,
+							className: "min-h-[42px] px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل خروج" })]
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => openMode("login"),
+							className: "min-h-[42px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogIn, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تسجيل الدخول" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => openMode("choose_role"),
+							className: "min-h-[42px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إنشاء حساب" })]
+						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: onReplaySplash,
+							className: "min-h-[42px] px-4 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#3E2A1E] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "شاشة البداية" })]
+						})]
 					})]
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center justify-between gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "font-display text-base font-bold text-[#8B5E3C]",
+						children: "إجراءات سريعة"
+					}), user && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-xs font-semibold text-[#8C6708]",
+						children: ["حسب فئة حسابك: ", getAccountTypeLabel(currentSingleType)]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
+					children: [
+						currentSingleType === "worker" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("jobs", { jobsSubTab: "profile" }),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إكمال ملف الباحث والسيرة الذاتية" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("jobs", { jobsSubTab: "browse" }),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "التقديم على وظيفة" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						})] }),
+						currentSingleType === "employer" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("jobs", { jobsSubTab: "post" }),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نشر وظيفة براتب معلن" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("jobs", { jobsSubTab: "browse" }),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إدارة وظائفي" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						})] }),
+						currentSingleType === "delivery" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("delivery"),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طلب توصيل بالموتوسيكل" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("delivery"),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "حالة التوصيل" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						})] }),
+						currentSingleType === "seller" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("market", { marketTab: "add" }),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نشر منتج للبيع" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("market", { marketTab: "products" }),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إدارة منتجاتي" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						})] }),
+						currentSingleType === "buyer" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("market", { marketTab: "seller_posts" }),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تصفح منشورات البائعين والسوق" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onNavigate("delivery"),
+							className: "min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طلب توصيل بالموتوسيكل" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4 shrink-0" })]
+						})] })
+					]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${user && cloudConnected !== false ? "bg-emerald-50 text-emerald-700" : "bg-sky-50 text-[#0284C7]"}`,
+							className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${user && cloudConnected !== false ? "bg-[#FBF4DC] text-[#8B5E3C]" : "bg-[#FBF4DC] text-[#8C6708]"}`,
 							children: user && cloudConnected !== false ? /* @__PURE__ */ import_jsx_runtime.jsx(Cloud, { className: "w-5 h-5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CloudOff, { className: "w-5 h-5" })
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-base font-bold text-[#0B2545]",
+							className: "font-display text-base font-bold text-[#8B5E3C]",
 							children: "حالة ربط Firebase وقاعدة البيانات"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
+							className: "text-xs text-[#6E4E34] mt-0.5 leading-relaxed",
 							children: user ? `متصل بـ Cloud Firestore · الوظائف المحمّلة: ${cloudSyncedStats.jobs} · المنتجات المحمّلة: ${cloudSyncedStats.products} · طلبات التوصيل: ${cloudSyncedStats.deliveries}` : "التطبيق يعمل مباشرة على Firebase Auth وCloud Firestore. سجّل الدخول بالإيميل للوصول إلى بياناتك الخاصة وإضافة المحتوى."
 						})] })]
 					}), user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						disabled: cloudSyncing,
 						onClick: onRefreshCloud,
-						className: "min-h-[40px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
+						className: "min-h-[40px] px-3.5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#3E2A1E] text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${cloudSyncing ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: cloudSyncing ? "جاري التحديث..." : "تحديث من السحابة" })]
 					})]
 				}), authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -55155,34 +55515,34 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 					className: "lg:col-span-7 space-y-6",
 					children: [
 						isAdminUser && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "bg-white rounded-2xl border border-[#0EA5E9]/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+							className: "bg-white rounded-3xl border border-[#D4A017]/45 shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-start gap-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "w-11 h-11 rounded-xl bg-[#0B2545] text-white flex items-center justify-center shrink-0",
+									className: "w-11 h-11 rounded-xl bg-[#8B5E3C] text-white flex items-center justify-center shrink-0",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-5 h-5" })
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-base font-bold text-[#0B2545]",
+									className: "font-display text-base font-bold text-[#8B5E3C]",
 									children: "لوحة الإدارة — مراجعة المستخدمين"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-slate-600 mt-0.5 leading-relaxed",
+									className: "text-xs text-[#6E4E34] mt-0.5 leading-relaxed",
 									children: "مراجعة صور البطاقة الشخصية للمسجلين الجدد وطلبات تغيير الفئة."
 								})] })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: onOpenAdminPage,
-								className: "min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
+								className: "min-h-[42px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
 								children: "فتح صفحة الإدارة"
 							})]
 						}),
 						user && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-3",
+							className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: `w-5 h-5 shrink-0 ${verificationStatus === "approved" ? "text-[#16A34A]" : verificationStatus === "rejected" ? "text-rose-600" : "text-[#0284C7]"}` }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-										className: "font-display text-sm font-bold text-[#0B2545]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: `w-5 h-5 shrink-0 ${verificationStatus === "approved" ? "text-[#8C6708]" : verificationStatus === "rejected" ? "text-rose-600" : "text-[#8C6708]"}` }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+										className: "font-display text-sm font-bold text-[#8B5E3C]",
 										children: [
 											"حالة توثيق الحساب:",
 											" ",
@@ -55198,20 +55558,20 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 										setShowResubmitDocs((v) => !v);
 										setResubmitError("");
 									},
-									className: "min-h-[38px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0B2545] shrink-0 cursor-pointer",
+									className: "min-h-[38px] px-3.5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-xs font-semibold text-[#8B5E3C] shrink-0 cursor-pointer",
 									children: showResubmitDocs ? "إخفاء النموذج" : "رفع / تحديث المستندات"
 								})]
 							}), showResubmitDocs && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 								onSubmit: (e) => void handleResubmitSubmit(e),
-								className: "space-y-3 pt-3 border-t border-slate-100",
+								className: "space-y-3 pt-3 border-t border-[#EFE4D6]",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3",
+										className: "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] p-3",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-xs font-semibold text-[#0B2545]",
+											className: "text-xs font-semibold text-[#8B5E3C]",
 											children: resubmitIdDoc ? `البطاقة: ${resubmitIdDoc.fileName}` : "صورة البطاقة الشخصية (إجباري)"
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-											className: "min-h-[34px] px-3 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#0B2545] inline-flex items-center gap-1.5 cursor-pointer",
+											className: "min-h-[34px] px-3 rounded-lg bg-white border border-[#DAC7AE] text-xs font-semibold text-[#8B5E3C] inline-flex items-center gap-1.5 cursor-pointer",
 											children: [
 												/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }),
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "اختيار صورة" }),
@@ -55233,27 +55593,27 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "submit",
 										disabled: resubmitting || docProcessing,
-										className: "min-h-[40px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold cursor-pointer disabled:opacity-60",
+										className: "min-h-[40px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold cursor-pointer disabled:opacity-60",
 										children: resubmitting ? "جاري الإرسال..." : "إرسال للمراجعة"
 									})
 								]
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+							className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex flex-col sm:flex-row sm:items-start justify-between gap-3",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex items-start gap-3",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "w-10 h-10 rounded-xl bg-slate-100 text-[#0B2545] flex items-center justify-center shrink-0",
+											className: "w-10 h-10 rounded-xl bg-[#F2E7D8] text-[#8B5E3C] flex items-center justify-center shrink-0",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-5 h-5" })
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-											className: "font-display text-base font-bold text-[#0B2545]",
+											className: "font-display text-base font-bold text-[#8B5E3C]",
 											children: ["فئة حسابك: ", user ? getAccountTypeLabel(currentSingleType) : "تُختار قبل التسجيل"]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs text-slate-600 mt-1 leading-relaxed",
+											className: "text-xs text-[#6E4E34] mt-1 leading-relaxed",
 											children: user ? "لا يمكن تغيير الفئة من داخل التطبيق مباشرة. إذا كنت ترغب في تغييرها، أرسل طلباً لفريق الدعم وسيتولى الفريق مراجعته وتحديث حسابك." : "عند الضغط على «إنشاء حساب»، ستختار فئتك أولاً (صاحب عمل، باحث عن عمل، بائع، مشتري، أو مندوب توصيل) قبل إكمال البيانات."
 										})] })]
 									}), user && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -55262,12 +55622,12 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 											setShowRoleRequestForm((v) => !v);
 											setRoleRequestError("");
 										},
-										className: "min-h-[38px] px-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-[#0284C7] inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer",
+										className: "min-h-[38px] px-3.5 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] border border-[#EBD38A] text-xs font-semibold text-[#8C6708] inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageSquarePlus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: showRoleRequestForm ? "إخفاء النموذج" : "طلب تغيير الفئة" })]
 									})]
 								}),
 								user && myRoleChangeRequest && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: `rounded-xl border p-3 text-xs space-y-1 ${myRoleChangeRequest.status === "approved" ? "bg-emerald-50 border-emerald-200 text-emerald-900" : myRoleChangeRequest.status === "rejected" ? "bg-rose-50 border-rose-200 text-rose-900" : "bg-amber-50 border-amber-200 text-amber-900"}`,
+									className: `rounded-xl border p-3 text-xs space-y-1 ${myRoleChangeRequest.status === "approved" ? "bg-[#FBF4DC] border-[#EBD38A] text-[#6D472B]" : myRoleChangeRequest.status === "rejected" ? "bg-rose-50 border-rose-200 text-rose-900" : "bg-[#FBF4DC] border-[#EBD38A] text-[#5C4304]"}`,
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 											className: "font-bold",
@@ -55283,17 +55643,17 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 								}),
 								user && showRoleRequestForm && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 									onSubmit: (e) => void handleRoleChangeSubmit(e),
-									className: "space-y-3 pt-3 border-t border-slate-100",
+									className: "space-y-3 pt-3 border-t border-[#EFE4D6]",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 											htmlFor: "role-change-select",
-											className: "block text-xs font-semibold text-slate-700 mb-1.5",
+											className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 											children: "الفئة المطلوب التحويل إليها"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 											id: "role-change-select",
 											value: requestedRoleType,
 											onChange: (e) => setRequestedRoleType(e.target.value),
-											className: "w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+											className: "w-full min-h-[42px] px-3 rounded-xl border border-[#DAC7AE] bg-[#F5EFE6]/50 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 											children: ACCOUNT_TYPE_OPTIONS.filter((opt) => opt.value !== currentSingleType).map((opt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 												value: opt.value,
 												children: opt.title
@@ -55301,7 +55661,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 										})] }),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 											htmlFor: "role-change-reason",
-											className: "block text-xs font-semibold text-slate-700 mb-1.5",
+											className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 											children: "سبب طلب التغيير (اختياري)"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 											id: "role-change-reason",
@@ -55310,7 +55670,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 											value: roleRequestReason,
 											onChange: (e) => setRoleRequestReason(e.target.value),
 											placeholder: "اكتب باختصار سبب رغبتك في تغيير الفئة...",
-											className: "w-full p-3 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+											className: "w-full p-3 rounded-xl border border-[#DAC7AE] bg-[#F5EFE6]/50 text-xs text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 										})] }),
 										roleRequestError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 											className: "text-xs font-semibold text-rose-700",
@@ -55319,7 +55679,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "submit",
 											disabled: roleRequestSubmitting,
-											className: "min-h-[42px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-bold cursor-pointer disabled:opacity-60",
+											className: "min-h-[42px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-bold cursor-pointer disabled:opacity-60",
 											children: roleRequestSubmitting ? "جاري إرسال الطلب..." : "إرسال الطلب لفريق الدعم"
 										})
 									]
@@ -55332,53 +55692,82 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => onNavigate("jobs", { jobsSubTab: "saved" }),
-									className: "bg-white rounded-2xl border border-slate-200 p-4 text-center hover:border-[#0EA5E9] transition-colors cursor-pointer",
+									className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block font-display text-2xl font-extrabold text-[#0B2545] tabular-nums",
+										className: "block font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums",
 										children: applicationsCount
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-xs text-slate-500",
+										className: "text-xs text-[#7D5E44]",
 										children: "طلبات التوظيف"
 									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => onNavigate("jobs", { jobsSubTab: "saved" }),
-									className: "bg-white rounded-2xl border border-slate-200 p-4 text-center hover:border-[#0EA5E9] transition-colors cursor-pointer",
+									className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block font-display text-2xl font-extrabold text-[#0284C7] tabular-nums",
+										className: "block font-display text-2xl font-extrabold text-[#8C6708] tabular-nums",
 										children: favoriteJobsCount
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-xs text-slate-500",
+										className: "text-xs text-[#7D5E44]",
 										children: "الوظائف المحفوظة"
 									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => onNavigate("market"),
-									className: "bg-white rounded-2xl border border-slate-200 p-4 text-center hover:border-[#0EA5E9] transition-colors cursor-pointer",
+									className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block font-display text-2xl font-extrabold text-[#15803D] tabular-nums",
+										className: "block font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums",
 										children: orders.length
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-xs text-slate-500",
+										className: "text-xs text-[#7D5E44]",
 										children: "طلبات السوق"
 									})]
 								})
 							]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-3",
+							className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-base font-bold text-[#8B5E3C]",
+								children: "الدعم والآراء ومشاركة التطبيق"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",
+								children: [
+									onOpenFeedback && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: onOpenFeedback,
+										className: "min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#5C4304] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageSquareHeart, { className: "w-4 h-4 text-[#B58710]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "آراء واقتراحات" })]
+									}),
+									onOpenSupport && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: onOpenSupport,
+										className: "min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Headphones, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "فريق الدعم" })]
+									}),
+									onShareApp && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: onShareApp,
+										className: "min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Share2, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مشاركة التطبيق" })]
+									})
+								]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+							className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2 text-[#0B2545]",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-5 h-5 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+									className: "flex items-center gap-2 text-[#8B5E3C]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "w-5 h-5 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 										className: "font-display text-base font-bold",
 										children: "الخدمات المفعّلة وما يحتاج إعداداً يدوياً"
 									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("ul", {
-									className: "space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5",
+									className: "space-y-2 text-xs text-[#6E4E34] leading-relaxed list-disc pr-5",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "تم تفعيل تسجيل الدخول وإنشاء الحساب واستعادة كلمة السر بالإيميل فقط عبر Firebase Email/Password Auth مع ربط Cloud Firestore." }),
 										/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: "يتم حفظ الصور الشخصية وصور المنشورات مباشرة في Cloud Firestore بصيغة base64 (بدون الحاجة لـ Firebase Storage)، والفيديوهات تُضاف كروابط (https://)." }),
@@ -55386,7 +55775,7 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 									]
 								}),
 								applications.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-[11px] text-slate-500 pt-2 border-t border-slate-100",
+									className: "text-[11px] text-[#7D5E44] pt-2 border-t border-[#EFE4D6]",
 									children: [
 										"آخر تقديم وظيفي محفوظ في Cloud Firestore: ",
 										applications[0].jobTitle,
@@ -55397,23 +55786,23 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 						})
 					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-					className: "lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+					className: "lg:col-span-5 bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center justify-between gap-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-							className: "font-display text-lg font-bold text-[#0B2545] flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-5 h-5 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الإشعارات" })]
+							className: "font-display text-lg font-bold text-[#8B5E3C] flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bell, { className: "w-5 h-5 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "الإشعارات" })]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: onMarkAllRead,
-							className: "text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer",
+							className: "text-xs font-semibold text-[#8C6708] hover:underline cursor-pointer",
 							children: "تحديد الكل كمقروء"
 						})]
 					}), notifications.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-slate-500 py-4 text-center",
+						className: "text-xs text-[#7D5E44] py-4 text-center",
 						children: "لا توجد إشعارات جديدة في حسابك الآن."
 					}) : /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-						className: "divide-y divide-slate-100",
+						className: "divide-y divide-[#EFE4D6]",
 						children: notifications.map((n) => /* @__PURE__ */ import_jsx_runtime.jsx("li", {
 							className: "py-3 first:pt-0 last:pb-0",
 							children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -55425,15 +55814,15 @@ var AccountPage = ({ userName, user, userPhotoUrl, avatarUploading = false, onUp
 								className: "text-right w-full group cursor-pointer",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: `text-sm font-semibold group-hover:text-[#0284C7] ${n.read ? "text-slate-700" : "text-[#0B2545]"}`,
+										className: `text-sm font-semibold group-hover:text-[#8C6708] ${n.read ? "text-[#5C3D25]" : "text-[#8B5E3C]"}`,
 										children: n.title
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-xs text-slate-600 mt-1 leading-relaxed",
+										className: "text-xs text-[#6E4E34] mt-1 leading-relaxed",
 										children: n.body
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block text-[11px] text-slate-400 mt-1",
+										className: "block text-[11px] text-[#9A7B5F] mt-1",
 										children: n.time
 									})
 								]
@@ -55489,6 +55878,11 @@ function isMissingIndexError(err) {
 	const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
 	const msg = err instanceof Error ? err.message : String(err);
 	return code === "failed-precondition" || msg.toLowerCase().includes("requires an index");
+}
+function isPermissionDeniedError(err) {
+	const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
+	const msg = err instanceof Error ? err.message : String(err);
+	return code === "permission-denied" || msg.toLowerCase().includes("missing or insufficient permissions");
 }
 function toMillis(ts) {
 	if (!ts) return 0;
@@ -55602,6 +55996,7 @@ async function loadUserPublicAndPrivate(uid) {
 	let city = null;
 	let jobSpecialty = null;
 	let photoUrl = null;
+	let coverPhotoUrl = null;
 	let verificationStatus = null;
 	let verificationNote = null;
 	let profile = null;
@@ -55615,6 +56010,7 @@ async function loadUserPublicAndPrivate(uid) {
 			if (typeof data.city === "string" && data.city.trim()) city = data.city.trim();
 			if (typeof data.jobSpecialty === "string" && data.jobSpecialty.trim()) jobSpecialty = data.jobSpecialty.trim();
 			if (typeof data.photoUrl === "string" && data.photoUrl.trim()) photoUrl = data.photoUrl.trim();
+			if (typeof data.coverPhotoUrl === "string" && data.coverPhotoUrl.trim()) coverPhotoUrl = data.coverPhotoUrl.trim();
 			if (data.verificationStatus === "pending" || data.verificationStatus === "approved" || data.verificationStatus === "rejected") verificationStatus = data.verificationStatus;
 			if (typeof data.verificationNote === "string" && data.verificationNote.trim()) verificationNote = data.verificationNote.trim();
 		}
@@ -55651,6 +56047,7 @@ async function loadUserPublicAndPrivate(uid) {
 		city,
 		jobSpecialty,
 		photoUrl,
+		coverPhotoUrl,
 		verificationStatus,
 		verificationNote,
 		profile
@@ -55674,6 +56071,7 @@ async function saveUserPublicDoc(user, displayName, roles, governorate, city, ac
 			if (extras?.verificationStatus === "pending") updatePayload.verificationStatus = "pending";
 			if (typeof extras?.hasNationalId === "boolean") updatePayload.hasNationalId = extras.hasNationalId;
 			if (extras?.photoUrl) updatePayload.photoUrl = extras.photoUrl;
+			if (extras?.coverPhotoUrl) updatePayload.coverPhotoUrl = extras.coverPhotoUrl;
 			await updateDoc(ref, updatePayload);
 		} else {
 			const createPayload = {
@@ -55690,6 +56088,7 @@ async function saveUserPublicDoc(user, displayName, roles, governorate, city, ac
 			if (extras?.jobSpecialty) createPayload.jobSpecialty = safeTrim(extras.jobSpecialty, 80);
 			if (typeof extras?.hasNationalId === "boolean") createPayload.hasNationalId = extras.hasNationalId;
 			if (extras?.photoUrl) createPayload.photoUrl = extras.photoUrl;
+			if (extras?.coverPhotoUrl) createPayload.coverPhotoUrl = extras.coverPhotoUrl;
 			await setDoc(ref, createPayload);
 		}
 	} catch (err) {
@@ -55706,6 +56105,22 @@ async function saveUserAvatarUrl(user, photoUrl, fallbackDisplayName, fallbackRo
 		});
 		else await saveUserPublicDoc(user, fallbackDisplayName || user.displayName || "مستخدم فرصة", fallbackRoles, "جنوب سيناء", fallbackCity || "طور سيناء", accountType ?? "buyer", {
 			photoUrl,
+			verificationStatus: "pending"
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.WRITE, path);
+	}
+}
+async function saveUserCoverUrl(user, coverPhotoUrl, fallbackDisplayName, fallbackRoles, fallbackCity, accountType) {
+	const path = `users/${user.uid}`;
+	try {
+		const ref = Ye(db, "users", user.uid);
+		if ((await getDoc(ref)).exists()) await updateDoc(ref, {
+			coverPhotoUrl,
+			updatedAt: serverTimestamp()
+		});
+		else await saveUserPublicDoc(user, fallbackDisplayName || user.displayName || "مستخدم فرصة", fallbackRoles, "جنوب سيناء", fallbackCity || "طور سيناء", accountType ?? "buyer", {
+			coverPhotoUrl,
 			verificationStatus: "pending"
 		});
 	} catch (err) {
@@ -56198,6 +56613,58 @@ async function togglePostLikeAtomic(user, postId, currentlyLiked) {
 		await batch.commit();
 	} catch (err) {
 		handleFirestoreError(err, OperationType.WRITE, `posts/${postId}/likes/${user.uid}`);
+	}
+}
+async function fetchPostComments(postId) {
+	assertValidId(postId);
+	try {
+		return (await getDocs(query(collection(db, "posts", postId, "comments"), limit(50)))).docs.slice().sort((a, b) => toMillis(a.data().createdAt) - toMillis(b.data().createdAt)).map((docSnap) => {
+			const d = docSnap.data();
+			return {
+				id: docSnap.id,
+				postId,
+				authorId: String(d.authorId ?? ""),
+				authorName: String(d.authorName ?? "مستخدم فرصة"),
+				authorAvatar: d.authorAvatar ? String(d.authorAvatar) : void 0,
+				text: String(d.text ?? ""),
+				createdAt: formatTimestampArabic(d.createdAt)
+			};
+		});
+	} catch (err) {
+		if (isPermissionDeniedError(err)) throw new Error("قراءة التعليقات متوقفة حالياً لأن قواعد Firestore لا تتضمن قاعدة التعليقات بعد.");
+		handleFirestoreError(err, OperationType.LIST, `posts/${postId}/comments`);
+	}
+}
+async function createPostComment(user, postId, text, authorName, authorAvatar) {
+	assertValidId(postId);
+	const cleanText = safeTrim(text, 600);
+	if (!cleanText) throw new Error("اكتب نص التعليق أولاً.");
+	const cleanAuthor = safeTrim(authorName || user.displayName || "مستخدم فرصة", 120);
+	const finalAuthor = cleanAuthor.length >= 2 ? cleanAuthor : "مستخدم فرصة";
+	const commentRef = Ye(collection(db, "posts", postId, "comments"));
+	try {
+		const payload = {
+			postId,
+			authorId: user.uid,
+			authorName: finalAuthor,
+			text: cleanText,
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		};
+		if (authorAvatar) payload.authorAvatar = authorAvatar;
+		await setDoc(commentRef, payload);
+		return {
+			id: commentRef.id,
+			postId,
+			authorId: user.uid,
+			authorName: finalAuthor,
+			authorAvatar: authorAvatar || void 0,
+			text: cleanText,
+			createdAt: "الآن"
+		};
+	} catch (err) {
+		if (isPermissionDeniedError(err)) throw new Error("حفظ التعليق متوقف حالياً لأن قواعد Firestore لا تتضمن قاعدة التعليقات بعد.");
+		handleFirestoreError(err, OperationType.CREATE, `posts/${postId}/comments/${commentRef.id}`);
 	}
 }
 async function fetchMyOrders(uid) {
@@ -56695,6 +57162,121 @@ async function reviewRoleChangeRequest(adminUser, req, decision, adminNote = "")
 		handleFirestoreError(err, OperationType.UPDATE, `roleChangeRequests/${req.uid}`);
 	}
 }
+async function fetchFeedbacks() {
+	try {
+		return (await getDocs(query(collection(db, "feedbacks"), where("status", "in", ["new", "reviewed"]), limit(40)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+			const d = docSnap.data();
+			const rawCat = String(d.category ?? "رأي");
+			const category = rawCat === "اقتراح" || rawCat === "رأي" || rawCat === "إبلاغ عن مشكلة" || rawCat === "أخرى" ? rawCat : "رأي";
+			return {
+				id: docSnap.id,
+				userId: String(d.userId ?? ""),
+				authorName: String(d.authorName ?? "مستخدم فرصة"),
+				authorAvatar: d.authorAvatar ? String(d.authorAvatar) : void 0,
+				rating: Math.min(5, Math.max(1, Math.round(Number(d.rating ?? 5)))),
+				category,
+				message: String(d.message ?? ""),
+				status: d.status === "reviewed" ? "reviewed" : "new",
+				createdAt: formatTimestampArabic(d.createdAt)
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "feedbacks");
+	}
+}
+async function submitFeedback(user, params) {
+	const cleanMsg = safeTrim(params.message, 1e3);
+	if (cleanMsg.length < 5) throw new Error("اكتب رأيك أو اقتراحك (5 أحرف على الأقل).");
+	const safeRating = Math.min(5, Math.max(1, Math.round(params.rating)));
+	const cleanAuthor = safeTrim(params.authorName || user.displayName || "مستخدم فرصة", 120);
+	const finalAuthor = cleanAuthor.length >= 2 ? cleanAuthor : "مستخدم فرصة";
+	const ref = Ye(collection(db, "feedbacks"));
+	try {
+		const payload = {
+			userId: user.uid,
+			authorName: finalAuthor,
+			rating: safeRating,
+			category: params.category,
+			message: cleanMsg,
+			status: "new",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		};
+		if (params.authorAvatar) payload.authorAvatar = params.authorAvatar;
+		await setDoc(ref, payload);
+		return {
+			id: ref.id,
+			userId: user.uid,
+			authorName: finalAuthor,
+			authorAvatar: params.authorAvatar || void 0,
+			rating: safeRating,
+			category: params.category,
+			message: cleanMsg,
+			status: "new",
+			createdAt: "الآن"
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `feedbacks/${ref.id}`);
+	}
+}
+async function fetchMySupportMessages(uid) {
+	assertValidId(uid);
+	try {
+		return (await getDocs(query(collection(db, "supportMessages"), where("userId", "==", uid), limit(30)))).docs.slice().sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt)).map((docSnap) => {
+			const d = docSnap.data();
+			const rawStatus = String(d.status ?? "open");
+			const status = rawStatus === "replied" ? "replied" : rawStatus === "closed" ? "closed" : "open";
+			return {
+				id: docSnap.id,
+				userId: String(d.userId ?? ""),
+				fullName: String(d.fullName ?? "مستخدم فرصة"),
+				contactPhone: d.contactPhone ? String(d.contactPhone) : void 0,
+				subject: String(d.subject ?? ""),
+				message: String(d.message ?? ""),
+				status,
+				adminReply: d.adminReply ? String(d.adminReply) : void 0,
+				createdAt: formatTimestampArabic(d.createdAt)
+			};
+		});
+	} catch (err) {
+		handleFirestoreError(err, OperationType.LIST, "supportMessages");
+	}
+}
+async function submitSupportMessage(user, params) {
+	const cleanSubject = safeTrim(params.subject, 150);
+	const cleanMessage = safeTrim(params.message, 1500);
+	const cleanName = safeTrim(params.fullName || user.displayName || "مستخدم فرصة", 120);
+	const finalName = cleanName.length >= 2 ? cleanName : "مستخدم فرصة";
+	const cleanPhone = params.contactPhone ? safeTrim(params.contactPhone, 25) : void 0;
+	if (cleanSubject.length < 3) throw new Error("اكتب عنوان الرسالة (3 أحرف على الأقل).");
+	if (cleanMessage.length < 5) throw new Error("اكتب تفاصيل رسالتك (5 أحرف على الأقل).");
+	const ref = Ye(collection(db, "supportMessages"));
+	try {
+		const payload = {
+			userId: user.uid,
+			fullName: finalName,
+			subject: cleanSubject,
+			message: cleanMessage,
+			status: "open",
+			createdAt: serverTimestamp(),
+			updatedAt: serverTimestamp()
+		};
+		if (cleanPhone) payload.contactPhone = cleanPhone;
+		await setDoc(ref, payload);
+		return {
+			id: ref.id,
+			userId: user.uid,
+			fullName: finalName,
+			contactPhone: cleanPhone,
+			subject: cleanSubject,
+			message: cleanMessage,
+			status: "open",
+			createdAt: "الآن"
+		};
+	} catch (err) {
+		handleFirestoreError(err, OperationType.CREATE, `supportMessages/${ref.id}`);
+	}
+}
 // src/pages/AdminPage.tsx
 var FILTER_LABELS = [
 	{
@@ -56799,24 +57381,24 @@ var AdminPage = ({ user, onBack, onToast }) => {
 	if (!user || !isAdminEmail) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "max-w-xl mx-auto py-10 space-y-4 animate-forsa-fade-up",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3",
+			className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-8 text-center space-y-3",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-6 h-6" })
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-					className: "font-display text-xl font-extrabold text-[#0B2545]",
+					className: "font-display text-xl font-extrabold text-[#8B5E3C]",
 					children: "صفحة مخصصة للإدارة فقط"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-sm text-slate-600",
+					className: "text-sm text-[#6E4E34]",
 					children: "هذه الصفحة متاحة فقط لحساب مدير منصة فرصة لمراجعة مستندات المستخدمين الجدد."
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: onBack,
-					className: "min-h-[42px] px-5 rounded-xl bg-[#0B2545] text-white text-xs font-semibold cursor-pointer",
+					className: "min-h-[42px] px-5 rounded-xl bg-[#8B5E3C] text-white text-xs font-semibold cursor-pointer",
 					children: "رجوع إلى حسابي"
 				})
 			]
@@ -56826,22 +57408,22 @@ var AdminPage = ({ user, onBack, onToast }) => {
 		className: "space-y-6 animate-forsa-fade-up",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "space-y-1",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: onBack,
-							className: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284C7] hover:underline mb-1 cursor-pointer",
+							className: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C6708] hover:underline mb-1 cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رجوع إلى حسابي" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
-							className: "font-display text-2xl font-extrabold text-[#0B2545] flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-6 h-6 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "صفحة الإدارة — مراجعة المستخدمين" })]
+							className: "font-display text-2xl font-extrabold text-[#8B5E3C] flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-6 h-6 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "صفحة الإدارة — مراجعة المستخدمين" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-slate-600",
+							className: "text-xs text-[#6E4E34]",
 							children: "راجع صورة البطاقة الشخصية للمستخدمين الجدد أو طلبات تغيير الفئة ثم اضغط موافقة أو رفض."
 						})
 					]
@@ -56849,21 +57431,21 @@ var AdminPage = ({ user, onBack, onToast }) => {
 					type: "button",
 					disabled: loading,
 					onClick: () => void loadData(),
-					className: "min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
+					className: "min-h-[42px] px-4 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#3E2A1E] text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-4 h-4 ${loading ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تحديث القائمة" })]
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3",
+				className: "flex flex-wrap items-center gap-2 border-b border-[#E5D7C4] pb-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => setSection("users"),
-					className: `min-h-[42px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer ${section === "users" ? "bg-[#0284C7] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+					className: `min-h-[42px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer ${section === "users" ? "bg-[#1F7A6D] text-white" : "bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#F5EFE6]"}`,
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مراجعة المستخدمين" })]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => setSection("role_changes"),
-					className: `min-h-[42px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer ${section === "role_changes" ? "bg-[#0284C7] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+					className: `min-h-[42px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer ${section === "role_changes" ? "bg-[#1F7A6D] text-white" : "bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#F5EFE6]"}`,
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserCog, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طلبات تغيير الفئة" })]
 				})]
 			}),
@@ -56874,28 +57456,28 @@ var AdminPage = ({ user, onBack, onToast }) => {
 					return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: () => setFilter(tab.id),
-						className: `min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${active ? "bg-[#0B2545] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+						className: `min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${active ? "bg-[#8B5E3C] text-white" : "bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#F5EFE6]"}`,
 						children: tab.label
 					}, tab.id);
 				})
 			}),
 			error && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-2 text-xs text-amber-900",
+				className: "rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-4 flex items-start gap-2 text-xs text-[#5C4304]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "font-semibold",
 					children: error
 				})]
 			}),
 			loading ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center text-sm text-[#7D5E44]",
 				children: "جاري التحميل..."
 			}) : section === "users" ? requests.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-2",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "font-display text-base font-bold text-[#0B2545]",
+					className: "font-display text-base font-bold text-[#8B5E3C]",
 					children: "لا توجد طلبات في هذا القسم حالياً"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-xs text-slate-500",
+					className: "text-xs text-[#7D5E44]",
 					children: "سيظهر هنا كل مستخدم جديد يرفع صورة البطاقة الشخصية للمراجعة."
 				})]
 			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -56905,34 +57487,34 @@ var AdminPage = ({ user, onBack, onToast }) => {
 					const safeIdSrc = isSafeVerificationImageSrc(idSrc) ? idSrc : null;
 					const isBusy = busyUid === req.uid;
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-						className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 pb-3",
+								className: "flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[#EFE4D6] pb-3",
 								children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "space-y-1 min-w-0",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex flex-wrap items-center gap-2",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-												className: "font-display text-lg font-bold text-[#0B2545]",
+												className: "font-display text-lg font-bold text-[#8B5E3C]",
 												children: req.fullName
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "px-2.5 py-0.5 rounded-lg bg-sky-50 text-[#0284C7] text-xs font-semibold",
+												className: "px-2.5 py-0.5 rounded-lg bg-[#FBF4DC] text-[#8C6708] text-xs font-semibold",
 												children: getAccountTypeLabel(req.accountType)
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `px-2.5 py-0.5 rounded-lg text-xs font-semibold ${req.status === "approved" ? "bg-emerald-50 text-[#15803D]" : req.status === "rejected" ? "bg-rose-50 text-rose-700" : "bg-amber-50 text-amber-800"}`,
+												className: `px-2.5 py-0.5 rounded-lg text-xs font-semibold ${req.status === "approved" ? "bg-[#FBF4DC] text-[#8B5E3C]" : req.status === "rejected" ? "bg-rose-50 text-rose-700" : "bg-[#FBF4DC] text-[#705206]"}`,
 												children: req.status === "approved" ? "مقبول" : req.status === "rejected" ? "مرفوض" : "قيد المراجعة"
 											})
 										]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-xs text-slate-600",
+										className: "text-xs text-[#6E4E34]",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												dir: "ltr",
-												className: "inline-block font-medium text-slate-700",
+												className: "inline-block font-medium text-[#5C3D25]",
 												children: req.email || req.uid
 											}),
 											req.city ? ` · المدينة: ${req.city}` : "",
@@ -56943,9 +57525,9 @@ var AdminPage = ({ user, onBack, onToast }) => {
 								})
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2 max-w-xl",
+								className: "rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] p-3 space-y-2 max-w-xl",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs font-bold text-[#0B2545]",
+									className: "text-xs font-bold text-[#8B5E3C]",
 									children: [
 										"صورة البطاقة الشخصية (",
 										req.nationalIdFileName,
@@ -56957,19 +57539,19 @@ var AdminPage = ({ user, onBack, onToast }) => {
 										title: `البطاقة الشخصية — ${req.fullName}`,
 										src: safeIdSrc
 									}),
-									className: "w-full overflow-hidden rounded-lg border border-slate-200 bg-white cursor-pointer",
+									className: "w-full overflow-hidden rounded-lg border border-[#E5D7C4] bg-white cursor-pointer",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 										src: safeIdSrc,
 										alt: `البطاقة الشخصية للمستخدم ${req.fullName}`,
-										className: "w-full h-48 object-contain bg-slate-100"
+										className: "w-full h-48 object-contain bg-[#F2E7D8]"
 									})
 								}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-slate-500 py-8 text-center",
+									className: "text-xs text-[#7D5E44] py-8 text-center",
 									children: "لم يتم رفع صورة البطاقة بعد"
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100",
+								className: "flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-[#EFE4D6]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "text",
 									value: reasonDrafts[req.uid] ?? req.rejectionReason ?? "",
@@ -56978,14 +57560,14 @@ var AdminPage = ({ user, onBack, onToast }) => {
 										[req.uid]: e.target.value
 									})),
 									placeholder: "سبب الرفض (اختياري — يظهر للمستخدم عند الرفض)",
-									className: "flex-1 min-h-[42px] px-3.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+									className: "flex-1 min-h-[42px] px-3.5 rounded-xl border border-[#E5D7C4] text-xs text-[#3E2A1E] bg-[#F5EFE6] focus:bg-white focus:border-[#D4A017] focus:outline-none"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2 shrink-0",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										disabled: isBusy,
 										onClick: () => void handleDecision(req.uid, "approved"),
-										className: "min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60",
+										className: "min-h-[42px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "موافقة" })]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
@@ -57000,12 +57582,12 @@ var AdminPage = ({ user, onBack, onToast }) => {
 					}, req.uid);
 				})
 			}) : roleRequests.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-2",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "font-display text-base font-bold text-[#0B2545]",
+					className: "font-display text-base font-bold text-[#8B5E3C]",
 					children: "لا توجد طلبات تغيير فئة حالياً"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-xs text-slate-500",
+					className: "text-xs text-[#7D5E44]",
 					children: "عندما يرسل مستخدم طلب تغيير فئته لفريق الدعم سيظهر هنا للموافقة أو الرفض."
 				})]
 			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -57013,45 +57595,45 @@ var AdminPage = ({ user, onBack, onToast }) => {
 				children: roleRequests.map((req) => {
 					const isBusy = busyUid === req.uid;
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-						className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex flex-wrap items-start justify-between gap-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "space-y-1",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-										className: "font-display text-lg font-bold text-[#0B2545]",
+										className: "font-display text-lg font-bold text-[#8B5E3C]",
 										children: req.fullName
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-xs text-slate-600",
+										className: "text-xs text-[#6E4E34]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											dir: "ltr",
-											className: "inline-block font-medium text-slate-700",
+											className: "inline-block font-medium text-[#5C3D25]",
 											children: req.email || req.uid
 										}), ` · ${req.submittedAt}`]
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: `px-2.5 py-0.5 rounded-lg text-xs font-semibold ${req.status === "approved" ? "bg-emerald-50 text-[#15803D]" : req.status === "rejected" ? "bg-rose-50 text-rose-700" : "bg-amber-50 text-amber-800"}`,
+									className: `px-2.5 py-0.5 rounded-lg text-xs font-semibold ${req.status === "approved" ? "bg-[#FBF4DC] text-[#8B5E3C]" : req.status === "rejected" ? "bg-rose-50 text-rose-700" : "bg-[#FBF4DC] text-[#705206]"}`,
 									children: req.status === "approved" ? "مقبول" : req.status === "rejected" ? "مرفوض" : "قيد المراجعة"
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1.5",
+								className: "rounded-xl bg-[#F5EFE6] border border-[#E5D7C4] p-3 text-xs text-[#5C3D25] space-y-1.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 									"التحويل المطلوب:",
 									" ",
 									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "text-slate-900",
+										className: "text-[#3E2A1E]",
 										children: getAccountTypeLabel(req.currentType)
 									}),
 									" ← ",
 									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "text-[#0284C7]",
+										className: "text-[#8C6708]",
 										children: getAccountTypeLabel(req.requestedType)
 									})
 								] }), req.reason && /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "text-slate-800",
+										className: "text-[#3E2A1E]",
 										children: "السبب:"
 									}),
 									" ",
@@ -57068,14 +57650,14 @@ var AdminPage = ({ user, onBack, onToast }) => {
 										[req.uid]: e.target.value
 									})),
 									placeholder: "ملاحظة لفريق الدعم / المستخدم (اختياري)",
-									className: "flex-1 min-h-[42px] px-3.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+									className: "flex-1 min-h-[42px] px-3.5 rounded-xl border border-[#E5D7C4] text-xs text-[#3E2A1E] bg-[#F5EFE6] focus:bg-white focus:border-[#D4A017] focus:outline-none"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2 shrink-0",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										disabled: isBusy,
 										onClick: () => void handleRoleDecision(req, "approved"),
-										className: "min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60",
+										className: "min-h-[42px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "موافقة وتغيير الفئة" })]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
@@ -57091,7 +57673,7 @@ var AdminPage = ({ user, onBack, onToast }) => {
 				})
 			}),
 			previewImage && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "fixed inset-0 z-50 bg-slate-900/75 p-4 flex items-center justify-center",
+				className: "fixed inset-0 z-50 bg-[#3E2A1E]/75 p-4 flex items-center justify-center",
 				role: "dialog",
 				"aria-modal": "true",
 				onClick: () => setPreviewImage(null),
@@ -57101,19 +57683,19 @@ var AdminPage = ({ user, onBack, onToast }) => {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center justify-between gap-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-							className: "font-display text-sm font-bold text-[#0B2545]",
+							className: "font-display text-sm font-bold text-[#8B5E3C]",
 							children: previewImage.title
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => setPreviewImage(null),
-							className: "p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer",
+							className: "p-1.5 rounded-lg hover:bg-[#F2E7D8] text-[#6E4E34] cursor-pointer",
 							"aria-label": "إغلاق المعاينة",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-5 h-5" })
 						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 						src: previewImage.src,
 						alt: previewImage.title,
-						className: "w-full max-h-[75vh] object-contain rounded-xl bg-slate-100"
+						className: "w-full max-h-[75vh] object-contain rounded-xl bg-[#F2E7D8]"
 					})]
 				})
 			})
@@ -57131,7 +57713,7 @@ var SafeImage = ({ src, alt, className = "", fallbackLabel, fallbackIcon = "gene
 		onError: () => setFailed(true),
 		className
 	});
-	const iconClass = "w-10 h-10 text-[#0B2545]/70";
+	const iconClass = "w-10 h-10 text-[#8B5E3C]/70";
 	const iconNode = (() => {
 		switch (fallbackIcon) {
 			case "perfume": return /* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: iconClass });
@@ -57143,14 +57725,14 @@ var SafeImage = ({ src, alt, className = "", fallbackLabel, fallbackIcon = "gene
 		}
 	})();
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: `flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-sky-50 via-slate-100 to-emerald-50 text-center p-4 ${className}`,
+		className: `flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#FBF4E9] via-[#F2E7D8] to-[#FBEEDD] text-center p-4 ${className}`,
 		role: "img",
 		"aria-label": alt,
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-			className: "w-16 h-16 rounded-2xl bg-white/80 flex items-center justify-center shadow-sm",
+			className: "w-16 h-16 rounded-2xl bg-white/85 flex items-center justify-center shadow-sm",
 			children: iconNode
 		}), fallbackLabel && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-			className: "text-xs font-medium text-slate-600 max-w-[18ch] leading-snug",
+			className: "text-xs font-medium text-[#6E4E34] max-w-[18ch] leading-snug",
 			children: fallbackLabel
 		})]
 	});
@@ -57234,25 +57816,25 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 		className: "space-y-6 animate-forsa-fade-up",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "bg-white rounded-2xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] overflow-hidden grid grid-cols-1 lg:grid-cols-12",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "lg:col-span-7 p-5 sm:p-6 flex flex-col justify-center space-y-2.5",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs font-semibold text-[#0284C7]",
+							className: "text-xs font-semibold text-[#8C6708]",
 							children: "خدمة التوصيل بالموتوسيكلات"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "font-display text-2xl sm:text-3xl font-extrabold text-[#0B2545]",
+							className: "font-display text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]",
 							children: "اقترح السعر وقارن عروض المناديب بنفسك"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-sm text-slate-600 leading-relaxed",
+							className: "text-sm text-[#6E4E34] leading-relaxed",
 							children: "أنشئ طلبك واقترح السعر (مثال: 50 ج.م)، وتصلك عروض مختلفة من المناديب المعتمدين (60 أو 70 أو 100 ج.م) لتختار الأنسب حسب السعر والمسافة والتقييم."
 						})
 					]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "lg:col-span-5 h-44 lg:h-auto bg-slate-100 overflow-hidden",
+					className: "lg:col-span-5 h-44 lg:h-auto bg-[#F2E7D8] overflow-hidden",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 						src: COURIER_IMAGE,
 						alt: "مندوب توصيل موتوسيكل في جنوب سيناء",
@@ -57281,7 +57863,7 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 				].map(({ id, label, Icon }) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => setTab(id),
-					className: `min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer transition-colors ${tab === id ? "bg-[#0B2545] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+					className: `min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer transition-colors ${tab === id ? "bg-[#8B5E3C] text-white" : "bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#F5EFE6]"}`,
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
 				}, id))
 			}),
@@ -57290,14 +57872,14 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 				children: deliveries.map((del) => {
 					const accepted = del.bids.find((b) => b.id === del.acceptedBidId);
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-						className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex flex-wrap items-start justify-between gap-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "space-y-1",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-xs text-slate-500",
+										className: "text-xs text-[#7D5E44]",
 										children: [
 											del.customerName,
 											" · ",
@@ -57306,8 +57888,8 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 											del.postedAt
 										]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-										className: "font-display text-base sm:text-lg font-bold text-[#0B2545] flex items-start gap-2 leading-snug",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-4 h-4 text-[#0284C7] shrink-0 mt-1" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+										className: "font-display text-base sm:text-lg font-bold text-[#8B5E3C] flex items-start gap-2 leading-snug",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-4 h-4 text-[#8C6708] shrink-0 mt-1" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 											del.pickupLocation,
 											" ← ",
 											del.dropoffLocation
@@ -57316,29 +57898,29 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "text-right sm:text-left",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block text-[11px] text-slate-500",
+										className: "block text-[11px] text-[#7D5E44]",
 										children: "السعر المقترح من العميل"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "font-display text-xl font-extrabold text-[#15803D] tabular-nums",
+										className: "font-display text-xl font-extrabold text-[#8B5E3C] tabular-nums",
 										children: formatEgp(del.suggestedPriceEgp)
 									})]
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-slate-600",
+								className: "text-sm text-[#6E4E34]",
 								children: del.itemDescription
 							}),
 							accepted ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "rounded-xl bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-3",
+								className: "rounded-xl bg-[#FBF4DC] p-4 flex flex-wrap items-center justify-between gap-3",
 								children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2.5 text-[#15803D]",
+									className: "flex items-center gap-2.5 text-[#8B5E3C]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "text-sm",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
 											className: "font-bold",
 											children: ["تم تعيين المندوب: ", accepted.courierName]
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "block text-xs text-emerald-900/80",
+											className: "block text-xs text-[#6D472B]/80",
 											children: [
 												"السعر المتفق عليه ",
 												formatEgp(accepted.priceEgp),
@@ -57350,43 +57932,43 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 									})]
 								})
 							}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-3 border-t border-slate-100 pt-4",
+								className: "space-y-3 border-t border-[#EFE4D6] pt-4",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex items-center justify-between text-xs",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "font-semibold text-[#0B2545]",
+											className: "font-semibold text-[#8B5E3C]",
 											children: [
 												"عروض المناديب المتاحة (",
 												del.bids.length,
 												")"
 											]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-slate-500",
+											className: "text-[#7D5E44]",
 											children: "اختر بناءً على السعر والمسافة والتقييم"
 										})]
 									}),
 									del.bids.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "grid grid-cols-1 md:grid-cols-3 gap-3",
 										children: del.bids.map((bid) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "rounded-xl bg-slate-50 p-3.5 flex flex-col justify-between gap-3",
+											className: "rounded-xl bg-[#F5EFE6] p-3.5 flex flex-col justify-between gap-3",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 												/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 													className: "flex items-center justify-between gap-2",
 													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "font-semibold text-sm text-[#0B2545]",
+														className: "font-semibold text-sm text-[#8B5E3C]",
 														children: bid.courierName
 													}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-														className: "inline-flex items-center gap-0.5 text-xs tabular-nums text-slate-700",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-amber-400 text-amber-400" }), bid.courierRating.toFixed(1)]
+														className: "inline-flex items-center gap-0.5 text-xs tabular-nums text-[#5C3D25]",
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-[#D4A017] text-[#D4A017]" }), bid.courierRating.toFixed(1)]
 													})]
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-													className: "mt-1 font-display text-xl font-extrabold text-[#15803D] tabular-nums",
+													className: "mt-1 font-display text-xl font-extrabold text-[#8B5E3C] tabular-nums",
 													children: formatEgp(bid.priceEgp)
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-													className: "text-xs text-slate-500 mt-0.5",
+													className: "text-xs text-[#7D5E44] mt-0.5",
 													children: [
 														bid.distanceKm,
 														" كم · الوصول خلال ",
@@ -57395,18 +57977,18 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 													]
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-													className: "text-xs text-slate-600 mt-1.5",
+													className: "text-xs text-[#6E4E34] mt-1.5",
 													children: bid.note
 												})
 											] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 												type: "button",
 												onClick: () => onAcceptBid(del.id, bid.id),
-												className: "w-full min-h-[42px] rounded-lg bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer transition-colors",
+												className: "w-full min-h-[42px] rounded-lg bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold cursor-pointer transition-colors",
 												children: "اختيار هذا المندوب"
 											})]
 										}, bid.id))
 									}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-xs text-slate-500",
+										className: "text-xs text-[#7D5E44]",
 										children: "في انتظار عروض المناديب لهذا الطلب."
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -57428,11 +58010,11 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 													}));
 												},
 												placeholder: "أدخل عرض السعر الخاص بك كمندوب (مثال: 65)",
-												className: "flex-1 min-h-[42px] rounded-xl border border-slate-200 px-3.5 text-xs tabular-nums focus:outline-none focus:border-[#0EA5E9]"
+												className: "flex-1 min-h-[42px] rounded-xl border border-[#E5D7C4] px-3.5 text-xs tabular-nums focus:outline-none focus:border-[#D4A017]"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 												type: "button",
 												onClick: () => handleAddDemoBid(del.id),
-												className: "min-h-[42px] px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold whitespace-nowrap cursor-pointer",
+												className: "min-h-[42px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold whitespace-nowrap cursor-pointer",
 												children: "إرسال عرض سعر"
 											})]
 										}), bidErrors[del.id] && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -57447,22 +58029,22 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 					}, del.id);
 				})
 			}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-2",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "font-display text-lg font-bold text-[#0B2545]",
+					className: "font-display text-lg font-bold text-[#8B5E3C]",
 					children: "لا توجد طلبات توصيل مفتوحة حالياً"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-sm text-slate-600",
+					className: "text-sm text-[#6E4E34]",
 					children: "أنشئ طلب توصيل جديد لاستقبال عروض المناديب مباشرة."
 				})]
 			})),
 			tab === "new" && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 				onSubmit: handleCreate,
-				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-5",
 				noValidate: true,
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "font-display text-xl font-bold text-[#0B2545]",
+						className: "font-display text-xl font-bold text-[#8B5E3C]",
 						children: "إنشاء طلب توصيل جديد"
 					}),
 					formError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -57475,7 +58057,7 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "del-pickup",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "موقع الاستلام *"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "del-pickup",
@@ -57483,11 +58065,11 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 								value: pickup,
 								onChange: (e) => setPickup(e.target.value),
 								placeholder: "مثال: حي المنشية، طور سيناء",
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "del-dropoff",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "موقع التسليم *"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "del-dropoff",
@@ -57495,22 +58077,22 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 								value: dropoff,
 								onChange: (e) => setDropoff(e.target.value),
 								placeholder: "مثال: حي الزهراء، عمارة 12",
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "del-city",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "المدينة"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "del-city",
 								type: "text",
 								value: city,
 								onChange: (e) => setCity(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "del-price",
-								className: "block text-xs font-bold text-[#15803D] mb-1.5",
+								className: "block text-xs font-bold text-[#8B5E3C] mb-1.5",
 								children: "أجرة التوصيل المقترحة (ج.م) *"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "del-price",
@@ -57518,13 +58100,13 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 								min: "1",
 								value: suggestedPrice,
 								onChange: (e) => setSuggestedPrice(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-emerald-300 bg-emerald-50/40 px-3.5 text-base font-bold tabular-nums focus:outline-none focus:border-[#16A34A]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E4C295] bg-[#FBF4E9] px-3.5 text-base font-bold tabular-nums focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "md:col-span-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 									htmlFor: "del-desc",
-									className: "block text-xs font-semibold text-slate-700 mb-1.5",
+									className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 									children: "وصف الطلب *"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 									id: "del-desc",
@@ -57532,7 +58114,7 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 									value: desc,
 									onChange: (e) => setDesc(e.target.value),
 									placeholder: "مثال: استلام حقيبة ملابس أو مستندات أو طلب صيدلية...",
-									className: "w-full rounded-xl border border-slate-200 p-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+									className: "w-full rounded-xl border border-[#E5D7C4] p-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 								})]
 							})
 						]
@@ -57541,7 +58123,7 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 						className: "flex justify-end",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "submit",
-							className: "min-h-[46px] px-7 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold cursor-pointer",
+							className: "min-h-[46px] px-7 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold cursor-pointer",
 							children: "نشر طلب التوصيل واستقبال العروض"
 						})
 					})
@@ -57550,20 +58132,20 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 			tab === "couriers" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "space-y-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "rounded-2xl bg-slate-100 p-4 text-xs text-slate-700 leading-relaxed",
+					className: "rounded-2xl bg-[#F2E7D8] p-4 text-xs text-[#5C3D25] leading-relaxed",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "خصوصية وأمان المستندات:" }), " بيانات البطاقة الشخصية ورخصة القيادة تخضع لمراجعة الإدارة المخولة فقط، ولا تظهر المستندات للعامة إطلاقاً."]
 				}), couriers.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "grid grid-cols-1 md:grid-cols-3 gap-4",
 					children: couriers.map((courier) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-						className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-3",
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-start justify-between gap-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-									className: "font-display text-base font-bold text-[#0B2545] flex items-center gap-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: courier.name }), courier.phoneVerified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#0284C7]" })]
+									className: "font-display text-base font-bold text-[#8B5E3C] flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: courier.name }), courier.phoneVerified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#8C6708]" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs text-slate-500 mt-0.5",
+									className: "text-xs text-[#7D5E44] mt-0.5",
 									children: [
 										courier.city,
 										" · ",
@@ -57571,15 +58153,15 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 									]
 								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 									className: "inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3.5 h-3.5 fill-amber-400 text-amber-400" }), courier.rating.toFixed(1)]
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3.5 h-3.5 fill-[#D4A017] text-[#D4A017]" }), courier.rating.toFixed(1)]
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3",
+								className: "space-y-1.5 text-xs text-[#6E4E34] border-t border-[#EFE4D6] pt-3",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-											className: "text-slate-800",
+											className: "text-[#3E2A1E]",
 											children: "الموتوسيكل:"
 										}),
 										" ",
@@ -57590,7 +58172,7 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 									] }),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-											className: "text-slate-800",
+											className: "text-[#3E2A1E]",
 											children: "رقم اللوحة:"
 										}),
 										" ",
@@ -57598,7 +58180,7 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 									] }),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-											className: "text-slate-800",
+											className: "text-[#3E2A1E]",
 											children: "الرحلات المكتملة:"
 										}),
 										" ",
@@ -57610,18 +58192,18 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "border-t border-slate-100 pt-3 space-y-1 text-xs text-[#15803D] font-medium",
+								className: "border-t border-[#EFE4D6] pt-3 space-y-1 text-xs text-[#8B5E3C] font-medium",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: courier.licenseVerified ? "✓ رخصة القيادة: مُراجعة" : "رخصة القيادة: قيد المراجعة" })
 							})
 						]
 					}, courier.id))
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "font-display text-lg font-bold text-[#0B2545]",
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
 						children: "لا يوجد مناديب متاحون حالياً"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-600",
+						className: "text-sm text-[#6E4E34]",
 						children: "يمكنك اختيار فئة «مندوب توصيل» عند إنشاء الحساب أو إرسال طلب تغيير الفئة لفريق الدعم من صفحة حسابي."
 					})]
 				})]
@@ -57629,6 +58211,306 @@ var DeliveryPage = ({ deliveries, couriers, currentUserName, onCreateDelivery, o
 		]
 	});
 };
+// src/pages/FeedbackPage.tsx
+var CATEGORIES = [
+	"رأي",
+	"اقتراح",
+	"إبلاغ عن مشكلة",
+	"أخرى"
+];
+var RATING_LABELS = {
+	1: "ضعيف",
+	2: "مقبول",
+	3: "جيد",
+	4: "جيد جداً",
+	5: "ممتاز"
+};
+var FeedbackPage = ({ user, userName, userPhotoUrl = null, onBack, onRequireSignIn, onToast }) => {
+	const [feedbacks, setFeedbacks] = import_react.useState([]);
+	const [loading, setLoading] = import_react.useState(true);
+	const [loadError, setLoadError] = import_react.useState(null);
+	const [rating, setRating] = import_react.useState(5);
+	const [hoveredRating, setHoveredRating] = import_react.useState(null);
+	const [category, setCategory] = import_react.useState("رأي");
+	const [message, setMessage] = import_react.useState("");
+	const [submitting, setSubmitting] = import_react.useState(false);
+	const [formError, setFormError] = import_react.useState("");
+	const loadList = import_react.useCallback(async () => {
+		setLoading(true);
+		setLoadError(null);
+		try {
+			const items = await fetchFeedbacks();
+			setFeedbacks(items);
+		} catch {
+			setLoadError("تعذر تحميل الآراء والاقتراحات حالياً.");
+		} finally {
+			setLoading(false);
+		}
+	}, []);
+	import_react.useEffect(() => {
+		loadList();
+	}, [loadList]);
+	const averageRating = import_react.useMemo(() => {
+		if (feedbacks.length === 0) return 0;
+		return feedbacks.reduce((acc, item) => acc + item.rating, 0) / feedbacks.length;
+	}, [feedbacks]);
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		setFormError("");
+		if (!user) {
+			onRequireSignIn();
+			return;
+		}
+		const clean = message.trim();
+		if (clean.length < 5) {
+			setFormError("اكتب رأيك أو اقتراحك (5 أحرف على الأقل).");
+			return;
+		}
+		setSubmitting(true);
+		try {
+			const saved = await submitFeedback(user, {
+				authorName: userName || user.displayName || "مستخدم فرصة",
+				authorAvatar: userPhotoUrl,
+				rating,
+				category,
+				message: clean
+			});
+			setFeedbacks((prev) => [saved, ...prev]);
+			setMessage("");
+			setRating(5);
+			setCategory("رأي");
+			onToast("شكراً لك! تم حفظ رأيك وتقييمك بنجاح");
+		} catch (err) {
+			const msg = err instanceof Error && /[\u0600-\u06FF]/.test(err.message) ? err.message : "تعذر حفظ رأيك الآن. حاول مرة أخرى.";
+			setFormError(msg);
+			onToast(msg, "info");
+		} finally {
+			setSubmitting(false);
+		}
+	};
+	const activeStars = hoveredRating ?? rating;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "max-w-4xl mx-auto space-y-6 animate-forsa-fade-up",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				type: "button",
+				onClick: onBack,
+				className: "inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B5E3C] hover:text-[#8C6708] cursor-pointer",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رجوع" })]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-1",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "inline-flex items-center gap-2 text-xs font-semibold text-[#8C6708]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageSquareHeart, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رأيك يفرق معانا" })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+							className: "font-display text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]",
+							children: "آراء واقتراحات المستخدمين"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-[#6E4E34]",
+							children: "قيّم تجربتك في تطبيق فرصة وشاركنا أي اقتراح لتطوير التطبيق."
+						})
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-[#F5EFE6] border border-[#E5D7C4] rounded-2xl px-5 py-3 text-center shrink-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-center gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-5 h-5 fill-[#D4A017] text-[#D4A017]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums",
+							children: feedbacks.length > 0 ? averageRating.toFixed(1) : "—"
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "text-xs text-[#7D5E44] mt-0.5 tabular-nums",
+						children: [
+							"من ",
+							feedbacks.length,
+							" تقييم"
+						]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+					className: "font-display text-lg font-bold text-[#8B5E3C]",
+					children: "أضف تقييمك أو اقتراحك"
+				}), user ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: (e) => void handleSubmit(e),
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "block text-xs font-semibold text-[#5C3D25]",
+								children: "تقييمك للتطبيق"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "inline-flex items-center gap-1",
+									onMouseLeave: () => setHoveredRating(null),
+									children: [
+										1,
+										2,
+										3,
+										4,
+										5
+									].map((star) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setRating(star),
+										onMouseEnter: () => setHoveredRating(star),
+										"aria-label": `تقييم ${star} من 5`,
+										className: "min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center hover:bg-[#FBF4DC] cursor-pointer transition-colors",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-7 h-7 transition-colors ${star <= activeStars ? "fill-[#D4A017] text-[#D4A017]" : "text-[#D4BDA2]"}` })
+									}, star))
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-sm font-bold text-[#8B5E3C]",
+									children: [
+										RATING_LABELS[activeStars],
+										" (",
+										activeStars,
+										"/5)"
+									]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "block text-xs font-semibold text-[#5C3D25]",
+								children: "نوع المشاركة"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex flex-wrap items-center gap-2",
+								children: CATEGORIES.map((cat) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setCategory(cat),
+									className: `min-h-[38px] px-4 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${category === cat ? "bg-[#8B5E3C] text-white" : "bg-[#F2E7D8] text-[#5C3D25] hover:bg-[#E7D5BC]"}`,
+									children: cat
+								}, cat))
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "feedback-message",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
+							children: "رأيك أو اقتراحك *"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+							id: "feedback-message",
+							rows: 4,
+							maxLength: 1e3,
+							value: message,
+							onChange: (e) => setMessage(e.target.value),
+							placeholder: "اكتب رأيك بصراحة أو الميزة التي تتمنى إضافتها...",
+							className: "w-full rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white p-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+						})] }),
+						formError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-center gap-2 text-xs text-rose-700",
+							role: "alert",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formError })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "submit",
+							disabled: submitting,
+							className: "min-h-[44px] px-6 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors",
+							children: [submitting ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Send, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: submitting ? "جاري الإرسال..." : "إرسال الرأي والتقييم" })]
+						})
+					]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-sm text-[#5C3D25]",
+						children: "سجّل الدخول بحسابك لإرسال رأيك وتقييم التطبيق بالنجوم."
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: onRequireSignIn,
+						className: "min-h-[40px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold cursor-pointer shrink-0",
+						children: "تسجيل الدخول"
+					})]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "space-y-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex items-center justify-between px-1",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
+						children: [
+							"أحدث الآراء والتقييمات (",
+							feedbacks.length,
+							")"
+						]
+					})
+				}), loading ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-8 flex items-center justify-center gap-2 text-sm text-[#7D5E44]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "جاري تحميل التقييمات..." })]
+				}) : loadError ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-[#FBF4DC] border border-[#EBD38A] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 text-sm text-[#5C4304]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: loadError }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => void loadList(),
+						className: "font-semibold text-[#8B5E3C] hover:underline cursor-pointer",
+						children: "إعادة المحاولة"
+					})]
+				}) : feedbacks.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "space-y-3",
+					children: feedbacks.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-3 min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
+									src: item.authorAvatar,
+									name: item.authorName,
+									sizeClass: "w-10 h-10",
+									iconClass: "w-5 h-5"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "font-display text-sm font-bold text-[#8B5E3C] truncate",
+										children: item.authorName
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-xs text-[#7D5E44]",
+										children: [
+											item.category,
+											" · ",
+											item.createdAt
+										]
+									})]
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex items-center gap-0.5 shrink-0",
+								"aria-label": `${item.rating} من 5 نجوم`,
+								children: [
+									1,
+									2,
+									3,
+									4,
+									5
+								].map((s) => /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `w-4 h-4 ${s <= item.rating ? "fill-[#D4A017] text-[#D4A017]" : "text-[#EFE4D6]"}` }, s))
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-[#5C3D25] leading-relaxed whitespace-pre-line break-words",
+							children: item.message
+						})]
+					}, item.id))
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-8 text-center text-sm text-[#6E4E34]",
+					children: "لا توجد آراء أو تقييمات بعد. كن أول من يشاركنا رأيه في تطبيق فرصة!"
+				})]
+			})
+		]
+	});
+};
+// src/assets/images/damanhour_crafts_1798684746108.jpg
+var damanhour_crafts_1798684746108_default = "/assets/damanhour_crafts_1798684746108-KQg7JLeQ.jpg";
+// src/assets/images/damanhour_pottery_1798684746908.jpg
+var damanhour_pottery_1798684746908_default = "/assets/damanhour_pottery_1798684746908-HM2hZOKv.jpg";
+// src/assets/images/damanhour_tagine_1798684745761.jpg
+var damanhour_tagine_1798684745761_default = "/assets/damanhour_tagine_1798684745761-DPSjX6uq.jpg";
 // src/components/SellerPostComposer.tsx
 var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaultPhone = "", forceSellerMode = false, onSubmitPost, onRequireSignIn }) => {
 	const showSellerFields = forceSellerMode || isSeller;
@@ -57725,7 +58607,7 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 		onSubmit: (e) => void handleSubmit(e),
-		className: "bg-white rounded-2xl border border-slate-200 p-4 space-y-3",
+		className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 space-y-3",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-start gap-3",
@@ -57737,7 +58619,7 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex-1 space-y-1",
 					children: [showSellerFields && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-bold text-[#15803D]",
+						className: "text-xs font-bold text-[#8B5E3C]",
 						children: "نشر إعلان متجر / بائع (صورة أو رابط فيديو + السعر + رقم التواصل)"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 						rows: showSellerFields ? 3 : 2,
@@ -57745,14 +58627,14 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 						onChange: (e) => setContent(e.target.value),
 						maxLength: 1500,
 						placeholder: !isSignedIn ? "سجّل الدخول بالإيميل لنشر منشور..." : showSellerFields ? "اكتب تفاصيل المنتج أو العرض، الحالة، والمقاسات أو المميزات..." : "شارك خبراً أو إعلاناً أو عرضاً مع مجتمع فرصة...",
-						className: "w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+						className: "w-full rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] p-3 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:bg-white focus:border-[#D4A017] focus:outline-none"
 					})]
 				})]
 			}),
 			showSellerFields && isSignedIn && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-					className: "block text-[11px] font-bold text-[#15803D] mb-1",
+					className: "block text-[11px] font-bold text-[#8B5E3C] mb-1",
 					children: "السعر بالجنيه المصري (ج.م) *"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 					type: "number",
@@ -57760,37 +58642,37 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 					value: priceInput,
 					onChange: (e) => setPriceInput(e.target.value),
 					placeholder: "مثال: 450",
-					className: "w-full min-h-[42px] rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 text-sm font-bold tabular-nums text-slate-900 focus:outline-none focus:border-[#16A34A]"
+					className: "w-full min-h-[42px] rounded-xl border border-[#E4C295] bg-[#FBF4E9] px-3 text-sm font-bold tabular-nums text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 				})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-					className: "block text-[11px] font-bold text-[#0B2545] mb-1",
+					className: "block text-[11px] font-bold text-[#8B5E3C] mb-1",
 					children: "رقم التواصل (اتصال / واتساب) *"
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "relative flex items-center",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-4 h-4 text-[#9A7B5F] absolute right-3 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "tel",
 						dir: "ltr",
 						value: phoneInput,
 						onChange: (e) => setPhoneInput(e.target.value),
 						placeholder: "01012345678",
-						className: "w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 pr-9 pl-3 text-sm text-slate-900 text-left focus:bg-white focus:outline-none focus:border-[#0EA5E9]"
+						className: "w-full min-h-[42px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] pr-9 pl-3 text-sm text-[#3E2A1E] text-left focus:bg-white focus:outline-none focus:border-[#D4A017]"
 					})]
 				})] })]
 			}),
 			showVideoInput && isSignedIn && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "rounded-xl border border-sky-200 bg-sky-50/60 p-3 space-y-2",
+				className: "rounded-xl border border-[#EBD38A] bg-[#FBF4DC]/70 p-3 space-y-2",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center justify-between gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 						htmlFor: "seller-video-url",
-						className: "text-xs font-bold text-[#0B2545] inline-flex items-center gap-1.5",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Link2, { className: "w-4 h-4 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رابط الفيديو (يوتيوب أو رابط mp4 مباشر)" })]
+						className: "text-xs font-bold text-[#8B5E3C] inline-flex items-center gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Link2, { className: "w-4 h-4 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رابط الفيديو (يوتيوب أو رابط mp4 مباشر)" })]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: () => {
 							setShowVideoInput(false);
 							setVideoUrlInput("");
 						},
-						className: "text-xs font-semibold text-slate-500 hover:text-rose-600 cursor-pointer",
+						className: "text-xs font-semibold text-[#7D5E44] hover:text-rose-600 cursor-pointer",
 						children: "إلغاء"
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -57800,20 +58682,20 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 					value: videoUrlInput,
 					onChange: (e) => setVideoUrlInput(e.target.value),
 					placeholder: "https://youtube.com/watch?v=... أو https://.../video.mp4",
-					className: "w-full min-h-[40px] rounded-xl border border-sky-200 bg-white px-3 text-xs text-slate-900 text-left focus:outline-none focus:border-[#0EA5E9]"
+					className: "w-full min-h-[40px] rounded-xl border border-[#EBD38A] bg-white px-3 text-xs text-[#3E2A1E] text-left focus:outline-none focus:border-[#D4A017]"
 				})]
 			}),
 			previewUrl && mediaFile && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "relative rounded-xl overflow-hidden border border-slate-200 bg-slate-950/5",
+				className: "relative rounded-xl overflow-hidden border border-[#E5D7C4] bg-slate-950/5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 					src: previewUrl,
 					alt: "معاينة الصورة",
-					className: "w-full max-h-72 object-contain bg-slate-100"
+					className: "w-full max-h-72 object-contain bg-[#F2E7D8]"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => setMediaFile(null),
 					"aria-label": "إزالة الصورة",
-					className: "absolute top-2 left-2 w-8 h-8 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-slate-900 cursor-pointer",
+					className: "absolute top-2 left-2 w-8 h-8 rounded-full bg-[#3E2A1E]/75 text-white flex items-center justify-center hover:bg-[#3E2A1E] cursor-pointer",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-4 h-4" })
 				})]
 			}),
@@ -57823,13 +58705,13 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 				children: error
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100",
+				className: "flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#EFE4D6]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "flex flex-wrap items-center gap-2",
 					children: isSignedIn && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-						className: "min-h-[36px] px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer",
+						className: "min-h-[36px] px-3 rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer",
 						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx(Image$1, { className: "w-4 h-4 text-[#16A34A]" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx(Image$1, { className: "w-4 h-4 text-[#8C6708]" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "صورة" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "file",
@@ -57849,13 +58731,13 @@ var SellerPostComposer = ({ isSignedIn, isSeller, userPhotoUrl, userName, defaul
 							setMediaFile(null);
 							setShowVideoInput((prev) => !prev);
 						},
-						className: `min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${showVideoInput ? "bg-sky-100 text-[#0284C7]" : "bg-slate-100 hover:bg-slate-200 text-slate-700"}`,
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Video, { className: "w-4 h-4 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رابط فيديو" })]
+						className: `min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${showVideoInput ? "bg-[#F5E0C3] text-[#8C6708]" : "bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25]"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Video, { className: "w-4 h-4 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رابط فيديو" })]
 					})] })
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "submit",
 					disabled: submitting || isSignedIn && content.trim().length < 5,
-					className: "min-h-[38px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer disabled:opacity-50",
+					className: "min-h-[38px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors",
 					children: isSignedIn ? submitting ? "جاري النشر..." : "نشر المنشور" : "تسجيل الدخول للنشر"
 				})]
 			})
@@ -57869,7 +58751,57 @@ function toWhatsAppHref(phone) {
 	return `https://wa.me/${digits}`;
 }
 // src/components/PostCard.tsx
-var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
+var PostCard = ({ post, isLiked, onToggleLike, onNavigate, currentUser = null, isSignedIn = false, currentUserName = "", currentUserAvatar = null, onRequireSignIn, onToast }) => {
+	const [commentsOpen, setCommentsOpen] = import_react.useState(false);
+	const [comments, setComments] = import_react.useState([]);
+	const [commentsLoaded, setCommentsLoaded] = import_react.useState(false);
+	const [commentsLoading, setCommentsLoading] = import_react.useState(false);
+	const [commentsError, setCommentsError] = import_react.useState(null);
+	const [commentText, setCommentText] = import_react.useState("");
+	const [commentSubmitting, setCommentSubmitting] = import_react.useState(false);
+	const loadComments = import_react.useCallback(async () => {
+		setCommentsLoading(true);
+		setCommentsError(null);
+		try {
+			const items = await fetchPostComments(post.id);
+			setComments(items);
+			setCommentsLoaded(true);
+		} catch (err) {
+			setCommentsError(err instanceof Error ? err.message : "تعذر تحميل التعليقات الآن.");
+		} finally {
+			setCommentsLoading(false);
+		}
+	}, [post.id]);
+	const handleToggleComments = () => {
+		const nextOpen = !commentsOpen;
+		setCommentsOpen(nextOpen);
+		if (nextOpen && !commentsLoaded && !commentsLoading) loadComments();
+	};
+	const handleSubmitComment = async (e) => {
+		e.preventDefault();
+		if (!isSignedIn || !currentUser) {
+			onRequireSignIn?.();
+			return;
+		}
+		const clean = commentText.trim();
+		if (!clean || commentSubmitting) return;
+		setCommentSubmitting(true);
+		setCommentsError(null);
+		try {
+			const saved = await createPostComment(currentUser, post.id, clean, currentUserName || currentUser.displayName || "مستخدم فرصة", currentUserAvatar);
+			setComments((prev) => [...prev, saved]);
+			setCommentsLoaded(true);
+			setCommentText("");
+			onToast?.("تم نشر تعليقك بنجاح");
+		} catch (err) {
+			const msg = err instanceof Error ? err.message : "تعذر إرسال التعليق الآن.";
+			setCommentsError(msg);
+			onToast?.(msg, "info");
+		} finally {
+			setCommentSubmitting(false);
+		}
+	};
+	const displayedCommentsCount = commentsLoaded ? comments.length : post.comments;
 	const isSellerPost = post.postType === "seller" || Boolean(post.priceEgp) || Boolean(post.contactPhone);
 	const showImage = post.mediaType === "image" && isSafeMediaUrl(post.mediaUrl);
 	const showVideo = post.mediaType === "video" && isSafeVideoUrl(post.mediaUrl);
@@ -57877,7 +58809,7 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 	const isDirectVideo = showVideo && post.mediaUrl ? isDirectVideoFileUrl(post.mediaUrl) : false;
 	const safePhone = post.contactPhone ? post.contactPhone.replace(/[^\d+]/g, "") : "";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-		className: "bg-white rounded-2xl border border-slate-200 overflow-hidden",
+		className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] overflow-hidden",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "p-5 space-y-3",
@@ -57895,11 +58827,11 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-1.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-display text-sm font-bold text-[#0B2545] truncate",
+									className: "font-display text-sm font-bold text-[#8B5E3C] truncate",
 									children: post.authorName
-								}), /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 text-[#0284C7] shrink-0" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 text-[#8C6708] shrink-0" })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-slate-500 truncate",
+								className: "text-xs text-[#7D5E44] truncate",
 								children: [
 									post.authorRole,
 									" · ",
@@ -57910,16 +58842,16 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 							})]
 						})]
 					}), isSellerPost && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-[#15803D] text-[11px] font-bold shrink-0",
+						className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FBF4DC] border border-[#EBD38A] text-[#8C6708] text-[11px] font-bold shrink-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Store, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إعلان متجر" })]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-sm text-slate-700 leading-relaxed whitespace-pre-line",
+					className: "text-sm text-[#5C3D25] leading-relaxed whitespace-pre-line",
 					children: post.content
 				})]
 			}),
 			showImage && post.mediaUrl && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "bg-slate-100 border-y border-slate-100",
+				className: "bg-[#F2E7D8] border-y border-[#EFE4D6]",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 					src: post.mediaUrl,
 					alt: `صورة منشور ${post.authorName}`,
@@ -57927,7 +58859,7 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 				})
 			}),
 			showVideo && post.mediaUrl && (youtubeEmbedUrl ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "bg-black border-y border-slate-200 aspect-video w-full",
+				className: "bg-black border-y border-[#E5D7C4] aspect-video w-full",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 					src: youtubeEmbedUrl,
 					title: `فيديو منشور ${post.authorName}`,
@@ -57937,7 +58869,7 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 					className: "w-full h-full border-0"
 				})
 			}) : isDirectVideo ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "bg-black border-y border-slate-200",
+				className: "bg-black border-y border-[#E5D7C4]",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("video", {
 					src: post.mediaUrl,
 					controls: true,
@@ -57946,15 +58878,15 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 					className: "w-full max-h-[460px] mx-auto"
 				})
 			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "px-5 py-3.5 bg-sky-50 border-y border-sky-100",
+				className: "px-5 py-3.5 bg-[#FBF4DC] border-y border-[#F0D8B8]",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 					href: post.mediaUrl,
 					target: "_blank",
 					rel: "noopener noreferrer",
-					className: "inline-flex items-center gap-2 text-xs font-bold text-[#0284C7] hover:underline break-all",
+					className: "inline-flex items-center gap-2 text-xs font-bold text-[#8C6708] hover:underline break-all",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مشاهدة الفيديو" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 						dir: "ltr",
-						className: "font-normal text-slate-500",
+						className: "font-normal text-[#7D5E44]",
 						children: [
 							"(",
 							post.mediaUrl,
@@ -57964,24 +58896,24 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 				})
 			})),
 			(post.priceEgp || safePhone) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "px-5 py-3.5 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3",
+				className: "px-5 py-3.5 bg-[#F5EFE6] border-b border-[#EFE4D6] flex flex-wrap items-center justify-between gap-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: post.priceEgp ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-baseline gap-1.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-xs text-slate-500",
+						className: "text-xs text-[#7D5E44]",
 						children: "السعر:"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-						className: "font-display text-lg font-extrabold text-[#15803D] tabular-nums",
+						className: "font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums",
 						children: formatEgp(post.priceEgp)
 					})]
 				}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "text-xs text-slate-600",
+					className: "text-xs text-[#6E4E34]",
 					children: "تواصل مباشرة مع البائع"
 				}) }), safePhone && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 						href: `tel:${safePhone}`,
-						className: "min-h-[38px] px-3.5 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors",
+						className: "min-h-[38px] px-3.5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Phone, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							dir: "ltr",
 							children: safePhone
@@ -57996,33 +58928,136 @@ var PostCard = ({ post, isLiked, onToggleLike, onNavigate }) => {
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "px-5 py-3 border-t border-slate-100 flex items-center justify-between gap-3",
+				className: "px-5 py-3 border-t border-[#EFE4D6] flex items-center justify-between gap-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: () => onToggleLike(post.id),
-						className: `min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${isLiked ? "text-rose-600" : "text-slate-600 hover:text-rose-600"}`,
+						className: `min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${isLiked ? "text-rose-600" : "text-[#6E4E34] hover:text-rose-600"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heart, { className: `w-4 h-4 ${isLiked ? "fill-rose-600" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "tabular-nums",
 							children: post.likes
 						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "text-xs text-slate-500 tabular-nums",
-						children: [post.comments, " تعليق"]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: handleToggleComments,
+						className: `min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${commentsOpen ? "text-[#8C6708]" : "text-[#6E4E34] hover:text-[#8C6708]"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageSquare, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "tabular-nums",
+							children: [displayedCommentsCount, " تعليق"]
+						})]
 					})]
 				}), post.linkedTab && onNavigate && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => onNavigate(post.linkedTab),
-					className: "text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer",
+					className: "text-xs font-semibold text-[#8C6708] hover:underline cursor-pointer",
 					children: post.linkedLabel
+				})]
+			}),
+			commentsOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-5 py-4 bg-[#F5EFE6] border-t border-[#EFE4D6] space-y-3",
+				children: [commentsLoading ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2 text-xs text-[#7D5E44] py-1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "جاري تحميل التعليقات..." })]
+				}) : commentsError ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "rounded-xl bg-[#FBF4DC] border border-[#EBD38A] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C4304]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: commentsError }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => void loadComments(),
+						className: "font-semibold text-[#8B5E3C] hover:underline cursor-pointer shrink-0",
+						children: "إعادة المحاولة"
+					})]
+				}) : comments.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+					className: "space-y-2.5",
+					children: comments.map((comment) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+						className: "flex items-start gap-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
+							src: comment.authorAvatar,
+							name: comment.authorName,
+							sizeClass: "w-8 h-8",
+							iconClass: "w-4 h-4"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex-1 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "bg-white border border-[#E5D7C4] rounded-3xl shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] px-3.5 py-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs font-bold text-[#8B5E3C] truncate",
+									children: comment.authorName
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "mt-0.5 text-sm text-[#5C3D25] leading-relaxed whitespace-pre-line break-words",
+									children: comment.text
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "mt-1 px-2 text-[11px] text-[#7D5E44]",
+								children: comment.createdAt
+							})]
+						})]
+					}, comment.id))
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-xs text-[#7D5E44] py-1",
+					children: "لا توجد تعليقات بعد. كن أول من يكتب تعليقاً!"
+				}), isSignedIn && currentUser ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: (e) => void handleSubmitComment(e),
+					className: "flex items-center gap-2 pt-1",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(UserAvatar, {
+							src: currentUserAvatar,
+							name: currentUserName || currentUser.displayName || "أنت",
+							sizeClass: "w-8 h-8",
+							iconClass: "w-4 h-4"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "text",
+							value: commentText,
+							onChange: (e) => setCommentText(e.target.value),
+							maxLength: 600,
+							placeholder: "اكتب تعليقاً...",
+							className: "flex-1 min-h-[40px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:border-[#D4A017]"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "submit",
+							disabled: commentSubmitting || !commentText.trim(),
+							"aria-label": "إرسال التعليق",
+							className: "min-h-[40px] px-3.5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors shrink-0",
+							children: [commentSubmitting ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Send, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إرسال" })]
+						})
+					]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: () => onRequireSignIn?.(),
+					className: "w-full min-h-[40px] rounded-xl bg-white border border-[#E5D7C4] hover:border-[#D4A017] text-xs font-semibold text-[#8C6708] cursor-pointer transition-colors",
+					children: "سجّل الدخول لكتابة تعليق"
 				})]
 			})
 		]
 	});
 };
 // src/pages/HomePage.tsx
-var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, likedPostIds, isSignedIn, isSeller, userPhotoUrl, userName, userPhone, postsHasMore, postsLoadingMore, onLoadMorePosts, onCreatePost, onToggleLikePost, onToggleFavoriteJob, onAddToCart, onNavigate }) => {
+var DAMANHOUR_HIGHLIGHTS = [
+	{
+		id: "crafts",
+		title: "المنتجات اليدوية",
+		subtitle: "سلال ومنسوجات وتطريز مصري أصيل",
+		image: damanhour_crafts_1798684746108_default,
+		alt: "منتجات يدوية مصرية من سوق دمنهور"
+	},
+	{
+		id: "tagines",
+		title: "الطواجن الفخار",
+		subtitle: "طواجن طبخ بلدي جاهزة للفرن والمائدة",
+		image: damanhour_tagine_1798684745761_default,
+		alt: "طواجن فخار مصرية تقليدية من دمنهور"
+	},
+	{
+		id: "pottery",
+		title: "الفخار والخزف",
+		subtitle: "أوانٍ وأباريق وخزف مزجج بصناعة يدوية",
+		image: damanhour_pottery_1798684746908_default,
+		alt: "فخار وأوانٍ خزفية مصرية مصنوعة يدوياً"
+	}
+];
+var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, likedPostIds, currentUser = null, isSignedIn, isSeller, userPhotoUrl, userName, userPhone, postsHasMore, postsLoadingMore, onLoadMorePosts, onCreatePost, onToggleLikePost, onToggleFavoriteJob, onAddToCart, onToast, onOpenFeedback, onOpenSupport, onShareApp, onNavigate }) => {
 	const [searchInput, setSearchInput] = import_react.useState("");
 	const [feedFilter, setFeedFilter] = import_react.useState("all");
 	const likedSet = import_react.useMemo(() => new Set(likedPostIds), [likedPostIds]);
@@ -58036,490 +59071,551 @@ var HomePage = ({ posts, jobs, products, stores, deliveries, favoriteJobIds, lik
 			jobsSubTab: "browse"
 		});
 	};
-	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "space-y-6 animate-forsa-fade-up",
-		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "relative rounded-3xl overflow-hidden bg-[#0B2545] min-h-[220px] lg:min-h-[260px] flex items-end",
+	const handleFocusCommunity = () => {
+		setFeedFilter("posts");
+		document.getElementById("community-feed")?.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "space-y-7 animate-forsa-fade-up",
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "lg:col-span-8 space-y-7",
 				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-						src: HERO_TOR_SINAI_IMAGE,
-						alt: "كورنيش طور سيناء وجنوب سيناء على البحر الأحمر",
-						className: "absolute inset-0 w-full h-full object-cover"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-[#0B2545]/95 via-[#0B2545]/55 to-[#0B2545]/20" }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "relative z-10 w-full p-5 sm:p-7 lg:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "max-w-2xl space-y-2",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-1.5 text-xs text-sky-200 font-medium",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طور سيناء · جنوب سيناء · مصر" })]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-									className: "font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight [text-wrap:balance]",
-									children: "منصتك الأولى للوظائف والسوق والتوصيل في مصر"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-sm text-slate-200 max-w-xl leading-relaxed",
-									children: "تواصل مع فرص عمل برواتب معلنة، وتسوق من متاجر محلية موثقة، واطلب مندوب موتوسيكل بأفضل عرض سعر."
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						id: "community-feed",
+						className: "space-y-5 scroll-mt-20",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex flex-wrap items-center justify-between gap-2 px-1",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+									className: "font-display text-2xl sm:text-[28px] font-extrabold text-[#8B5E3C] leading-snug",
+									children: feedFilter === "seller_posts" ? "منشورات وإعلانات البائعين" : "منشورات وإعلانات المجتمع"
 								})
-							]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-							onSubmit: handleSearchSubmit,
-							className: "w-full lg:max-w-sm",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-								htmlFor: "home-search",
-								className: "sr-only",
-								children: "ابحث في فرص العمل أو السوق"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "relative flex items-center",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-slate-400 absolute right-3.5 pointer-events-none" }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										id: "home-search",
-										type: "search",
-										value: searchInput,
-										onChange: (e) => setSearchInput(e.target.value),
-										placeholder: "ابحث عن وظيفة أو منتج...",
-										className: "w-full min-h-[46px] rounded-xl bg-white pr-10 pl-20 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "submit",
-										className: "absolute left-1.5 min-h-[36px] px-3.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold cursor-pointer transition-colors",
-										children: "بحث"
-									})
-								]
-							})]
-						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				"aria-label": "الأقسام الرئيسية",
-				className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => onNavigate("jobs", { jobsSubTab: "browse" }),
-						className: "text-right bg-white rounded-2xl border border-slate-200 hover:border-[#0EA5E9] p-5 transition-colors flex flex-col justify-between gap-4 cursor-pointer group",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-11 h-11 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Briefcase, { className: "w-5 h-5" })
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-lg font-bold text-[#0B2545] group-hover:text-[#0284C7] transition-colors",
-							children: "فرص العمل والتوظيف"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "mt-1 text-xs text-slate-600",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "tabular-nums font-semibold text-[#0B2545]",
-								children: jobs.length
-							}), " وظيفة براتب معلن وإجباري"]
-						})] })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => onNavigate("market"),
-						className: "text-right bg-white rounded-2xl border border-slate-200 hover:border-[#0EA5E9] p-5 transition-colors flex flex-col justify-between gap-4 cursor-pointer group",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-11 h-11 rounded-xl bg-emerald-50 text-[#15803D] flex items-center justify-center",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(ShoppingBag, { className: "w-5 h-5" })
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-lg font-bold text-[#0B2545] group-hover:text-[#15803D] transition-colors",
-							children: "سوق فرصة"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "mt-1 text-xs text-slate-600",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "tabular-nums font-semibold text-[#0B2545]",
-								children: products.length
-							}), " منتج متاح في السوق"]
-						})] })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => onNavigate("delivery"),
-						className: "text-right bg-white rounded-2xl border border-slate-200 hover:border-[#0EA5E9] p-5 transition-colors flex flex-col justify-between gap-4 cursor-pointer group",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-11 h-11 rounded-xl bg-slate-100 text-[#0B2545] flex items-center justify-center",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Bike, { className: "w-5 h-5" })
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "font-display text-lg font-bold text-[#0B2545] group-hover:text-[#0284C7] transition-colors",
-							children: "التوصيل بالموتوسيكل"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "mt-1 text-xs text-slate-600",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "tabular-nums font-semibold text-[#0B2545]",
-								children: deliveries.length
-							}), " طلبات مفتوحة لعروض الأسعار"]
-						})] })]
-					})
-				]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "lg:col-span-8 space-y-5",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "flex items-center gap-2 overflow-x-auto pb-1",
-							children: [
-								{
-									id: "all",
-									label: "الكل"
-								},
-								{
-									id: "jobs",
-									label: "أحدث الوظائف"
-								},
-								{
-									id: "market",
-									label: "أحدث المنتجات"
-								},
-								{
-									id: "delivery",
-									label: "خدمات التوصيل"
-								},
-								{
-									id: "seller_posts",
-									label: "منشورات البائعين"
-								},
-								{
-									id: "posts",
-									label: "منشورات المجتمع"
-								}
-							].map((item) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: () => setFeedFilter(item.id),
-								className: `min-h-[40px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${feedFilter === item.id ? "bg-[#0B2545] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
-								children: item.label
-							}, item.id))
-						}),
-						(feedFilter === "all" || feedFilter === "jobs") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "space-y-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center justify-between px-1",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-lg font-bold text-[#0B2545]",
-									children: "أحدث الوظائف المضافة"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => onNavigate("jobs", { jobsSubTab: "browse" }),
-									className: "text-xs font-semibold text-[#0284C7] hover:underline inline-flex items-center gap-1 cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "عرض الكل" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5" })]
-								})]
-							}), jobs.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-								children: jobs.slice(0, 2).map((job) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-									className: "bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-start justify-between gap-2",
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx(SellerPostComposer, {
+								isSignedIn,
+								isSeller,
+								userPhotoUrl,
+								userName,
+								defaultPhone: userPhone,
+								onSubmitPost: onCreatePost,
+								onRequireSignIn: () => onNavigate("account")
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
+								"aria-label": "أقسام السوق السريعة",
+								className: "bg-white/75 rounded-3xl border border-[#E5D7C4] p-4 shadow-[0_4px_20px_-8px_rgba(139,94,60,0.12)]",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "grid grid-cols-4 gap-3 text-center",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => onNavigate("jobs", { jobsSubTab: "browse" }),
+											className: "flex flex-col items-center gap-2 group cursor-pointer",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-xs text-slate-500",
-												children: job.employerName
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => onToggleFavoriteJob(job.id),
-												"aria-label": favJobSet.has(job.id) ? "إزالة من المفضلة" : "حفظ الوظيفة",
-												className: "min-w-[40px] min-h-[40px] -m-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 cursor-pointer",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: `w-4 h-4 ${favJobSet.has(job.id) ? "fill-[#0284C7] text-[#0284C7]" : ""}` })
+												className: "w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-[#8B5E3C] group-hover:bg-[#6D472B] text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(139,94,60,0.45)] transition-transform group-hover:-translate-y-0.5",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(Briefcase, { className: "w-7 h-7" })
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]",
+												children: "وظائف"
 											})]
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 											type: "button",
-											onClick: () => onNavigate("jobs", {
-												jobsSubTab: "browse",
-												jobId: job.id
-											}),
-											className: "mt-1 text-right block font-display text-base font-bold text-[#0B2545] hover:text-[#0284C7] leading-snug cursor-pointer",
-											children: job.title
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "mt-1 text-xs text-slate-500",
-											children: [
-												job.city,
-												" · ",
-												job.jobType,
-												" · ",
-												job.postedAt
-											]
-										})
-									] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "pt-3 border-t border-slate-100 flex items-center justify-between gap-2",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-display text-base font-extrabold text-[#15803D] tabular-nums",
-											children: formatEgp(job.salaryEgp)
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => onNavigate("jobs", {
-												jobsSubTab: "browse",
-												jobId: job.id
-											}),
-											className: "min-h-[36px] px-2 text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer",
-											children: "التفاصيل"
-										})]
-									})]
-								}, job.id))
-							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600",
-								children: "لا توجد وظائف منشورة حالياً. كن أول من ينشر وظيفة براتب معلن."
-							})]
-						}),
-						(feedFilter === "all" || feedFilter === "market") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "space-y-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center justify-between px-1",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-lg font-bold text-[#0B2545]",
-									children: "أحدث منتجات سوق فرصة"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => onNavigate("market"),
-									className: "text-xs font-semibold text-[#0284C7] hover:underline inline-flex items-center gap-1 cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تصفح السوق" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5" })]
-								})]
-							}), products.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-								children: products.slice(0, 2).map((product) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-									className: "bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "aspect-[4/3] bg-slate-100 overflow-hidden",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-											src: product.image,
-											alt: product.title,
-											fallbackIcon: product.fallbackIcon,
-											fallbackLabel: product.title,
-											className: "w-full h-full object-cover"
-										})
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "p-4 flex-1 flex flex-col justify-between gap-3",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-xs text-slate-500",
-											children: [
-												product.storeName,
-												" · ",
-												product.city
-											]
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-											className: "mt-1 font-display text-base font-bold text-[#0B2545]",
-											children: product.title
-										})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between gap-2 pt-2 border-t border-slate-100",
+											onClick: () => onNavigate("market"),
+											className: "flex flex-col items-center gap-2 group cursor-pointer",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "font-display text-base font-extrabold text-[#15803D] tabular-nums",
-												children: formatEgp(product.priceEgp)
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => onAddToCart(product.id),
-												className: "min-h-[38px] px-3.5 rounded-lg bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer transition-colors",
-												children: "أضف للسلة"
+												className: "w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-[#D4A017] group-hover:bg-[#B58710] text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(212,160,23,0.45)] transition-transform group-hover:-translate-y-0.5",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(ShoppingBag, { className: "w-7 h-7" })
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]",
+												children: "سوق"
 											})]
-										})]
-									})]
-								}, product.id))
-							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600",
-								children: "لا توجد منتجات معروضة حالياً. يمكنك إضافة أول منتج من قسم السوق."
-							})]
-						}),
-						(feedFilter === "all" || feedFilter === "delivery") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "space-y-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center justify-between px-1",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-lg font-bold text-[#0B2545]",
-									children: "طلبات التوصيل المفتوحة"
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => onNavigate("delivery"),
-									className: "text-xs font-semibold text-[#0284C7] hover:underline inline-flex items-center gap-1 cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "كل الطلبات" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5" })]
-								})]
-							}), deliveries.length > 0 ? deliveries.slice(0, 1).map((del) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-								className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-3",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-2",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-xs text-slate-500",
-											children: [
-												del.city,
-												" · ",
-												del.postedAt
-											]
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-xs font-semibold text-[#15803D] tabular-nums",
-											children: ["السعر المقترح: ", formatEgp(del.suggestedPriceEgp)]
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "font-display text-base font-bold text-[#0B2545]",
-										children: [
-											del.pickupLocation,
-											" ← ",
-											del.dropoffLocation
-										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-sm text-slate-600",
-										children: del.itemDescription
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "text-xs text-slate-600",
-											children: [
-												"عروض المناديب الحالية:",
-												" ",
-												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "font-bold text-[#0B2545] tabular-nums",
-													children: del.bids.length > 0 ? del.bids.map((b) => formatEgp(b.priceEgp)).join(" · ") : "في انتظار العروض"
-												})
-											]
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 											type: "button",
 											onClick: () => onNavigate("delivery"),
-											className: "min-h-[38px] px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold cursor-pointer",
-											children: "مقارنة العروض"
-										})]
-									})
-								]
-							}, del.id)) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600",
-								children: "لا توجد طلبات توصيل مفتوحة حالياً. أنشئ طلبك وحدد السعر المقترح."
-							})]
-						}),
-						(feedFilter === "all" || feedFilter === "posts" || feedFilter === "seller_posts") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-							className: "space-y-4",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-lg font-bold text-[#0B2545] px-1",
-									children: feedFilter === "seller_posts" ? "منشورات وإعلانات البائعين" : "منشورات وإعلانات المجتمع"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx(SellerPostComposer, {
-									isSignedIn,
-									isSeller,
-									userPhotoUrl,
-									userName,
-									defaultPhone: userPhone,
-									onSubmitPost: onCreatePost,
-									onRequireSignIn: () => onNavigate("account")
-								}),
-								visiblePosts.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [visiblePosts.map((post) => /* @__PURE__ */ import_jsx_runtime.jsx(PostCard, {
+											className: "flex flex-col items-center gap-2 group cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-[#FBF4E9] group-hover:bg-[#F2E5D3] text-[#8B5E3C] border-2 border-[#D4A017]/60 flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(139,94,60,0.2)] transition-transform group-hover:-translate-y-0.5",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(Bike, { className: "w-7 h-7" })
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]",
+												children: "توصيل"
+											})]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: handleFocusCommunity,
+											className: "flex flex-col items-center gap-2 group cursor-pointer",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-white group-hover:bg-[#FBF4E9] text-[#8B5E3C] border-2 border-[#8B5E3C]/35 flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(139,94,60,0.18)] transition-transform group-hover:-translate-y-0.5",
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(Users, { className: "w-7 h-7" })
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]",
+												children: "مجتمع"
+											})]
+										})
+									]
+								})
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex items-center gap-2 overflow-x-auto pb-1",
+								children: [
+									{
+										id: "all",
+										label: "الكل"
+									},
+									{
+										id: "posts",
+										label: "منشورات المجتمع"
+									},
+									{
+										id: "seller_posts",
+										label: "منشورات البائعين"
+									},
+									{
+										id: "jobs",
+										label: "أحدث الوظائف"
+									},
+									{
+										id: "market",
+										label: "أحدث المنتجات"
+									},
+									{
+										id: "delivery",
+										label: "خدمات التوصيل"
+									}
+								].map((item) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setFeedFilter(item.id),
+									className: `min-h-[42px] px-4 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${feedFilter === item.id ? "bg-[#8B5E3C] text-white shadow-[0_4px_12px_-4px_rgba(139,94,60,0.4)]" : "bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#FBF4E9]"}`,
+									children: item.label
+								}, item.id))
+							}),
+							(feedFilter === "all" || feedFilter === "posts" || feedFilter === "seller_posts") && (visiblePosts.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-4",
+								children: [visiblePosts.map((post) => /* @__PURE__ */ import_jsx_runtime.jsx(PostCard, {
 									post,
 									isLiked: likedSet.has(post.id),
 									onToggleLike: onToggleLikePost,
-									onNavigate: (tab) => onNavigate(tab)
+									onNavigate: (tab) => onNavigate(tab),
+									currentUser,
+									isSignedIn,
+									currentUserName: userName,
+									currentUserAvatar: userPhotoUrl,
+									onRequireSignIn: () => onNavigate("account"),
+									onToast
 								}, post.id)), postsHasMore && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "flex justify-center pt-2",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										disabled: postsLoadingMore,
 										onClick: onLoadMorePosts,
-										className: "min-h-[42px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60",
+										className: "min-h-[44px] px-6 rounded-full bg-white border border-[#E5D7C4] hover:border-[#D4A017] text-sm font-bold text-[#8B5E3C] shadow-sm cursor-pointer disabled:opacity-60",
 										children: postsLoadingMore ? "جاري تحميل المزيد..." : "عرض المزيد من المنشورات"
 									})
-								})] }) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600",
-									children: feedFilter === "seller_posts" ? "لا توجد منشورات بائعين بعد. يمكن لأي بائع نشر منتج بصورة أو فيديو مع السعر ورقم التواصل." : "لا توجد منشورات بعد. شارك أول منشور في مجتمع فرصة!"
-								})
-							]
-						})
-					]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
-					className: "lg:col-span-4 space-y-5",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+								})]
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "souq-card p-8 text-center text-[15px] text-[#6E4E34]",
+								children: feedFilter === "seller_posts" ? "لا توجد منشورات بائعين بعد. يمكن لأي بائع نشر منتج بصورة أو فيديو مع السعر ورقم التواصل." : "لا توجد منشورات بعد. شارك أول منشور في مجتمع فرصة!"
+							}))
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "space-y-4",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between px-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-xl sm:text-2xl font-extrabold text-[#8B5E3C]",
+								children: "اكتشف في دمنهور"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-sm text-[#7D5E44] mt-0.5",
+								children: "روائع الصناعة المصرية الأصيلة: منتجات يدوية وطواجن وفخار"
+							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onNavigate("market"),
+								className: "text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "ادخل السوق" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
+							children: DAMANHOUR_HIGHLIGHTS.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onNavigate("market"),
+								className: "souq-card overflow-hidden text-right flex flex-col group cursor-pointer hover:border-[#D4A017] hover:-translate-y-0.5 transition-all",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "aspect-[4/3] w-full bg-[#FBF4E9] overflow-hidden",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+										src: item.image,
+										alt: item.alt,
+										fallbackLabel: item.title,
+										className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "p-4 space-y-1 flex-1 flex flex-col justify-between",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+										className: "font-display text-lg font-extrabold text-[#8B5E3C] group-hover:text-[#6D472B]",
+										children: item.title
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-sm text-[#6E4E34] leading-snug",
+										children: item.subtitle
+									})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "pt-2 inline-flex items-center gap-1 text-xs font-bold text-[#8C6708]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تصفح في السوق" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-3.5 h-3.5" })]
+									})]
+								})]
+							}, item.id))
+						})]
+					}),
+					(feedFilter === "all" || feedFilter === "jobs") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "space-y-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between px-1",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "font-display text-base font-bold text-[#0B2545]",
-								children: "إجراءات سريعة"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-2.5",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onNavigate("jobs", { jobsSubTab: "post" }),
-										className: "w-full min-h-[44px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "نشر وظيفة براتب معلن" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+								className: "font-display text-xl font-extrabold text-[#8B5E3C]",
+								children: "أحدث الوظائف المضافة"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onNavigate("jobs", { jobsSubTab: "browse" }),
+								className: "text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "عرض الكل" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+							})]
+						}), jobs.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							children: jobs.slice(0, 2).map((job) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+								className: "souq-card p-5 flex flex-col justify-between gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-start justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-sm text-[#7D5E44] font-medium",
+											children: job.employerName
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => onToggleFavoriteJob(job.id),
+											"aria-label": favJobSet.has(job.id) ? "إزالة من المفضلة" : "حفظ الوظيفة",
+											className: "min-w-[40px] min-h-[40px] -m-1.5 rounded-full flex items-center justify-center text-[#846348] hover:bg-[#FBF4E9] cursor-pointer",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: `w-4.5 h-4.5 ${favJobSet.has(job.id) ? "fill-[#D4A017] text-[#D4A017]" : ""}` })
+										})]
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
-										onClick: () => onNavigate("jobs", { jobsSubTab: "profile" }),
-										className: "w-full min-h-[44px] px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إكمال ملف الباحث والسيرة الذاتية" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+										onClick: () => onNavigate("jobs", {
+											jobsSubTab: "browse",
+											jobId: job.id
+										}),
+										className: "mt-1 text-right block font-display text-lg font-extrabold text-[#3E2A1E] hover:text-[#8B5E3C] leading-snug cursor-pointer",
+										children: job.title
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "mt-1 text-sm text-[#7D5E44]",
+										children: [
+											job.city,
+											" · ",
+											job.jobType,
+											" · ",
+											job.postedAt
+										]
+									})
+								] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "pt-3 border-t border-[#EFE4D6] flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums",
+										children: formatEgp(job.salaryEgp)
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => onNavigate("jobs", {
+											jobsSubTab: "browse",
+											jobId: job.id
+										}),
+										className: "min-h-[38px] px-4 rounded-full bg-[#FBF4E9] hover:bg-[#F2E5D3] text-sm font-bold text-[#8B5E3C] cursor-pointer transition-colors",
+										children: "التفاصيل"
+									})]
+								})]
+							}, job.id))
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "souq-card p-6 text-center text-[15px] text-[#6E4E34]",
+							children: "لا توجد وظائف منشورة حالياً. كن أول من ينشر وظيفة براتب معلن."
+						})]
+					}),
+					(feedFilter === "all" || feedFilter === "market") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "space-y-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between px-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-xl font-extrabold text-[#8B5E3C]",
+								children: "أحدث منتجات سوق فرصة"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onNavigate("market"),
+								className: "text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تصفح السوق" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+							})]
+						}), products.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							children: products.slice(0, 2).map((product) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+								className: "souq-card overflow-hidden flex flex-col",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "aspect-[4/3] bg-[#FBF4E9] overflow-hidden",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+										src: product.image,
+										alt: product.title,
+										fallbackIcon: product.fallbackIcon,
+										fallbackLabel: product.title,
+										className: "w-full h-full object-cover"
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "p-5 flex-1 flex flex-col justify-between gap-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-sm text-[#7D5E44]",
+										children: [
+											product.storeName,
+											" · ",
+											product.city
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+										className: "mt-1 font-display text-lg font-extrabold text-[#3E2A1E]",
+										children: product.title
+									})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2 pt-3 border-t border-[#EFE4D6]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums",
+											children: formatEgp(product.priceEgp)
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => onAddToCart(product.id),
+											className: "min-h-[40px] px-4 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold cursor-pointer transition-colors shadow-sm",
+											children: "شراء / للسلة"
+										})]
+									})]
+								})]
+							}, product.id))
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "souq-card p-6 text-center text-[15px] text-[#6E4E34]",
+							children: "لا توجد منتجات معروضة حالياً. يمكنك إضافة أول منتج من قسم السوق."
+						})]
+					}),
+					(feedFilter === "all" || feedFilter === "delivery") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "space-y-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between px-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-xl font-extrabold text-[#8B5E3C]",
+								children: "طلبات التوصيل المفتوحة"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onNavigate("delivery"),
+								className: "text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "كل الطلبات" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+							})]
+						}), deliveries.length > 0 ? deliveries.slice(0, 1).map((del) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+							className: "souq-card p-5 space-y-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-sm text-[#7D5E44]",
+										children: [
+											del.city,
+											" · ",
+											del.postedAt
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-sm font-bold text-[#8B5E3C] tabular-nums",
+										children: ["السعر المقترح: ", formatEgp(del.suggestedPriceEgp)]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "font-display text-lg font-extrabold text-[#3E2A1E]",
+									children: [
+										del.pickupLocation,
+										" ← ",
+										del.dropoffLocation
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[15px] text-[#5C3D25]",
+									children: del.itemDescription
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EFE4D6]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "text-sm text-[#6E4E34]",
+										children: [
+											"عروض المناديب الحالية:",
+											" ",
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-bold text-[#8B5E3C] tabular-nums",
+												children: del.bids.length > 0 ? del.bids.map((b) => formatEgp(b.priceEgp)).join(" · ") : "في انتظار العروض"
+											})
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: () => onNavigate("delivery"),
-										className: "w-full min-h-[44px] px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "طلب توصيل بالموتوسيكل" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
-									})
-								]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center justify-between",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-									className: "font-display text-base font-bold text-[#0B2545]",
-									children: "متاجر مميزة بجنوب سيناء"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => onNavigate("market"),
-									className: "text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer",
-									children: "السوق"
-								})]
-							}), stores.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-								className: "divide-y divide-slate-100",
-								children: stores.slice(0, 4).map((store) => /* @__PURE__ */ import_jsx_runtime.jsx("li", {
-									className: "py-1 first:pt-0 last:pb-0",
-									children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onNavigate("market", { storeId: store.id }),
-										className: "w-full py-2 flex items-center justify-between gap-3 text-right hover:bg-slate-50 rounded-lg px-1.5 -mx-1.5 transition-colors cursor-pointer",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "min-w-0",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-sm font-semibold text-[#0B2545] truncate",
-												children: store.name
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-												className: "text-xs text-slate-500",
-												children: [
-													store.specialty,
-													" · ",
-													store.city
-												]
-											})]
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "inline-flex items-center gap-1 text-xs font-semibold text-slate-700 tabular-nums shrink-0",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3.5 h-3.5 fill-amber-400 text-amber-400" }), store.rating.toFixed(1)]
-										})]
-									})
-								}, store.id))
-							}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-slate-500",
-								children: "ستظهر هنا المتاجر المسجلة تلقائياً فور إضافة أول منتج."
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-slate-100 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-semibold text-[#0B2545] mb-1",
-									children: "بيانات حية ومباشرة"
-								}),
-								"جميع الوظائف والمنتجات والمنشورات وطلبات التوصيل المعروضة هنا تأتي مباشرة من ",
-								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Firebase Cloud Firestore" }),
-								" بدون أي بيانات تجريبية."
+										className: "min-h-[40px] px-4 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold cursor-pointer transition-colors",
+										children: "مقارنة العروض"
+									})]
+								})
 							]
-						})
-					]
-				})]
-			})
-		]
+						}, del.id)) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "souq-card p-6 text-center text-[15px] text-[#6E4E34]",
+							children: "لا توجد طلبات توصيل مفتوحة حالياً. أنشئ طلبك وحدد السعر المقترح."
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "relative rounded-3xl overflow-hidden bg-[#6D472B] min-h-[200px] flex items-end shadow-[0_8px_24px_-8px_rgba(139,94,60,0.35)]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+								src: HERO_TOR_SINAI_IMAGE,
+								alt: "كورنيش طور سيناء وجنوب سيناء على البحر الأحمر",
+								className: "absolute inset-0 w-full h-full object-cover"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-[#3E2A1E]/95 via-[#6D472B]/65 to-[#8B5E3C]/25" }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "relative z-10 w-full p-5 sm:p-6 flex flex-col gap-4",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-1.5 text-sm text-[#FBE6C5] font-medium",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "دمنهور · طور سيناء · جميع محافظات مصر" })]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "font-display text-xl sm:text-2xl font-extrabold text-white",
+										children: "ابحث بسرعة في فرص العمل أو السوق"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+									onSubmit: handleSearchSubmit,
+									className: "w-full max-w-md",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+										htmlFor: "home-search",
+										className: "sr-only",
+										children: "ابحث في فرص العمل أو السوق"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "relative flex items-center",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4.5 h-4.5 text-[#846348] absolute right-4 pointer-events-none" }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												id: "home-search",
+												type: "search",
+												value: searchInput,
+												onChange: (e) => setSearchInput(e.target.value),
+												placeholder: "ابحث عن وظيفة أو منتج...",
+												className: "w-full min-h-[48px] rounded-full bg-white pr-11 pl-24 text-[15px] text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:ring-2 focus:ring-[#1F7A6D]"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "submit",
+												className: "absolute left-1.5 min-h-[38px] px-5 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold cursor-pointer transition-colors",
+												children: "بحث"
+											})
+										]
+									})]
+								})]
+							})
+						]
+					})
+				]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
+				className: "lg:col-span-4 space-y-5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "souq-card p-5 space-y-4",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-lg font-extrabold text-[#8B5E3C]",
+								children: "متاجر مميزة في السوق"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => onNavigate("market"),
+								className: "text-sm font-bold text-[#8C6708] hover:underline cursor-pointer",
+								children: "السوق"
+							})]
+						}), stores.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+							className: "divide-y divide-[#EFE4D6]",
+							children: stores.slice(0, 4).map((store) => /* @__PURE__ */ import_jsx_runtime.jsx("li", {
+								className: "py-1 first:pt-0 last:pb-0",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => onNavigate("market", { storeId: store.id }),
+									className: "w-full py-2.5 flex items-center justify-between gap-3 text-right hover:bg-[#FBF4E9] rounded-xl px-2 -mx-2 transition-colors cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-[15px] font-bold text-[#3E2A1E] truncate",
+											children: store.name
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "text-xs text-[#7D5E44]",
+											children: [
+												store.specialty,
+												" · ",
+												store.city
+											]
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1 text-xs font-bold text-[#5C3D25] tabular-nums shrink-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-4 h-4 fill-[#D4A017] text-[#D4A017]" }), store.rating.toFixed(1)]
+									})]
+								})
+							}, store.id))
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-[#7D5E44]",
+							children: "ستظهر هنا المتاجر المسجلة تلقائياً فور إضافة أول منتج."
+						})]
+					}),
+					(onOpenFeedback || onOpenSupport || onShareApp) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "souq-card p-5 space-y-2.5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-base font-extrabold text-[#8B5E3C] mb-1",
+								children: "مساعدة ومشاركة"
+							}),
+							onOpenFeedback && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: onOpenFeedback,
+								className: "w-full min-h-[46px] px-4 rounded-2xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#6D472B] text-sm font-bold flex items-center justify-between cursor-pointer transition-colors",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageSquareHeart, { className: "w-4.5 h-4.5 text-[#D4A017]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "آراء واقتراحات وتقييم التطبيق" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+							}),
+							onOpenSupport && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: onOpenSupport,
+								className: "w-full min-h-[46px] px-4 rounded-2xl bg-[#F5EFE6] hover:bg-[#EDE1D0] text-[#3E2A1E] text-sm font-bold flex items-center justify-between cursor-pointer transition-colors",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Headphones, { className: "w-4.5 h-4.5 text-[#8B5E3C]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "فريق الدعم الفني" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+							}),
+							onShareApp && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: onShareApp,
+								className: "w-full min-h-[46px] px-4 rounded-2xl border border-[#E5D7C4] hover:bg-[#FBF4E9] text-[#8B5E3C] text-sm font-bold flex items-center justify-between cursor-pointer transition-colors",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Share2, { className: "w-4.5 h-4.5 text-[#D4A017]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مشاركة التطبيق" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, { className: "w-4 h-4" })]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "bg-[#EFE4D4] rounded-3xl p-4 text-xs text-[#5C3D25] leading-relaxed border border-[#E2D2BA]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "font-bold text-[#8B5E3C] mb-1",
+								children: "بيانات حية ومباشرة"
+							}),
+							"جميع الوظائف والمنتجات والمنشورات وطلبات التوصيل المعروضة هنا تأتي مباشرة من ",
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Firebase Cloud Firestore" }),
+							" بدون أي بيانات تجريبية."
+						]
+					})
+				]
+			})]
+		})
 	});
 };
 // src/components/jobs/EmployerPostJobForm.tsx
@@ -58601,16 +59697,16 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 		onSubmit: handleSubmit,
-		className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-6",
+		className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-6",
 		noValidate: true,
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100",
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EFE4D6]",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-					className: "font-display text-xl font-bold text-[#0B2545]",
+					className: "font-display text-xl font-bold text-[#8B5E3C]",
 					children: "نشر إعلان وظيفة جديد"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "mt-1 text-sm text-slate-600",
+					className: "mt-1 text-sm text-[#6E4E34]",
 					children: "لضمان الشفافية، حقل الراتب بالجنيه المصري إجباري ولا يتم نشر أي إعلان بدونه."
 				})] })
 			}),
@@ -58635,7 +59731,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 							htmlFor: "job-title",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: ["المسمى الوظيفي ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-red-600",
 								children: "*"
@@ -58653,7 +59749,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 								}));
 							},
 							placeholder: "مثال: موظف مبيعات / سائق / فني صيانة",
-							className: `w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0EA5E9] ${errors.title ? "border-red-400 bg-red-50/40" : "border-slate-200 bg-white"}`
+							className: `w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:border-[#D4A017] ${errors.title ? "border-red-400 bg-red-50/40" : "border-[#E5D7C4] bg-white"}`
 						}),
 						errors.title && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "mt-1 text-xs text-red-600",
@@ -58663,7 +59759,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 							htmlFor: "employer-name",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: ["اسم الشركة / المتجر / صاحب العمل ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-red-600",
 								children: "*"
@@ -58681,7 +59777,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 								}));
 							},
 							placeholder: "مثال: مطعم ومقهى شاطئ الطور",
-							className: `w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0EA5E9] ${errors.employerName ? "border-red-400 bg-red-50/40" : "border-slate-200 bg-white"}`
+							className: `w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:border-[#D4A017] ${errors.employerName ? "border-red-400 bg-red-50/40" : "border-[#E5D7C4] bg-white"}`
 						}),
 						errors.employerName && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "mt-1 text-xs text-red-600",
@@ -58689,13 +59785,13 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 						})
 					] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "md:col-span-2 bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4",
+						className: "md:col-span-2 bg-[#FBF4DC]/60 border border-[#EBD38A]/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "sm:col-span-2",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "job-salary",
-									className: "block text-xs font-bold text-[#15803D] mb-1.5",
+									className: "block text-xs font-bold text-[#8B5E3C] mb-1.5",
 									children: ["الراتب بالجنيه المصري (إجباري — لا يمكن النشر بدونه) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-red-600",
 										children: "*"
@@ -58716,7 +59812,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 										}));
 									},
 									placeholder: "مثال: 6500",
-									className: `w-full min-h-[46px] rounded-xl border px-3.5 text-base font-bold text-[#0B2545] tabular-nums placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#16A34A] ${errors.salary ? "border-red-500 bg-white" : "border-emerald-300 bg-white"}`
+									className: `w-full min-h-[46px] rounded-xl border px-3.5 text-base font-bold text-[#8B5E3C] tabular-nums placeholder:text-[#9A7B5F] placeholder:font-normal focus:outline-none focus:border-[#D4A017] ${errors.salary ? "border-red-500 bg-white" : "border-emerald-300 bg-white"}`
 								}),
 								errors.salary && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "mt-1.5 text-xs font-semibold text-red-600",
@@ -58726,13 +59822,13 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 							]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "salary-period",
-							className: "block text-xs font-semibold text-emerald-900 mb-1.5",
+							className: "block text-xs font-semibold text-[#6D472B] mb-1.5",
 							children: "دورية الصرف"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 							id: "salary-period",
 							value: salaryPeriod,
 							onChange: (e) => setSalaryPeriod(e.target.value),
-							className: "w-full min-h-[46px] rounded-xl border border-emerald-300 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#16A34A]",
+							className: "w-full min-h-[46px] rounded-xl border border-emerald-300 bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 									value: "شهرياً",
@@ -58751,7 +59847,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 						htmlFor: "job-category",
-						className: "block text-xs font-semibold text-slate-700 mb-1.5",
+						className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 						children: ["نوع الوظيفة / التخصص ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "text-red-600",
 							children: "*"
@@ -58760,7 +59856,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 						id: "job-category",
 						value: category,
 						onChange: (e) => setCategory(e.target.value),
-						className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+						className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 						children: POST_CATEGORIES.map((c) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 							value: c,
 							children: c
@@ -58768,13 +59864,13 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 					})] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 						htmlFor: "job-type",
-						className: "block text-xs font-semibold text-slate-700 mb-1.5",
+						className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 						children: "نوع الدوام"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 						id: "job-type",
 						value: jobType,
 						onChange: (e) => setJobType(e.target.value),
-						className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+						className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 						children: JOB_TYPES.map((t) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 							value: t,
 							children: t
@@ -58782,13 +59878,13 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 					})] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 						htmlFor: "job-gov",
-						className: "block text-xs font-semibold text-slate-700 mb-1.5",
+						className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 						children: "المحافظة"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 						id: "job-gov",
 						value: governorate,
 						onChange: (e) => setGovernorate(e.target.value),
-						className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+						className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 						children: GOVERNORATES.map((g) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 							value: g,
 							children: g
@@ -58797,7 +59893,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 							htmlFor: "job-city",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: ["المدينة ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-red-600",
 								children: "*"
@@ -58813,7 +59909,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 									city: ""
 								}));
 							},
-							className: `w-full min-h-[44px] rounded-xl border px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9] ${errors.city ? "border-red-400 bg-red-50/40" : "border-slate-200 bg-white"}`,
+							className: `w-full min-h-[44px] rounded-xl border px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] ${errors.city ? "border-red-400 bg-red-50/40" : "border-[#E5D7C4] bg-white"}`,
 							children: SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 								value: cityOpt.value,
 								children: cityOpt.label
@@ -58826,7 +59922,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 					] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 						htmlFor: "job-district",
-						className: "block text-xs font-semibold text-slate-700 mb-1.5",
+						className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 						children: "المنطقة / الحي"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						id: "job-district",
@@ -58834,34 +59930,34 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 						value: district,
 						onChange: (e) => setDistrict(e.target.value),
 						placeholder: "مثال: حي المنشية / الكورنيش",
-						className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+						className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 					})] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 						htmlFor: "job-hours",
-						className: "block text-xs font-semibold text-slate-700 mb-1.5",
+						className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 						children: "ساعات العمل"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						id: "job-hours",
 						type: "text",
 						value: workHours,
 						onChange: (e) => setWorkHours(e.target.value),
-						className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+						className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 					})] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 						htmlFor: "job-age",
-						className: "block text-xs font-semibold text-slate-700 mb-1.5",
+						className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 						children: "السن المطلوب"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						id: "job-age",
 						type: "text",
 						value: ageRequirement,
 						onChange: (e) => setAgeRequirement(e.target.value),
-						className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+						className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 					})] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "job-workers",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "عدد العمال المطلوبين"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -58876,7 +59972,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 									workersNeeded: ""
 								}));
 							},
-							className: `w-full min-h-[44px] rounded-xl border px-3.5 text-sm tabular-nums text-slate-900 focus:outline-none focus:border-[#0EA5E9] ${errors.workersNeeded ? "border-red-400 bg-red-50/40" : "border-slate-200 bg-white"}`
+							className: `w-full min-h-[44px] rounded-xl border px-3.5 text-sm tabular-nums text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] ${errors.workersNeeded ? "border-red-400 bg-red-50/40" : "border-[#E5D7C4] bg-white"}`
 						}),
 						errors.workersNeeded && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "mt-1 text-xs text-red-600",
@@ -58887,7 +59983,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 						className: "md:col-span-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "job-exp",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "الخبرة المطلوبة"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "job-exp",
@@ -58895,7 +59991,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 							value: experienceRequired,
 							onChange: (e) => setExperienceRequired(e.target.value),
 							placeholder: "مثال: سنة خبرة في خدمة العملاء أو بدون خبرة مع تدريب",
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -58903,7 +59999,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 								htmlFor: "job-desc",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: ["تفاصيل الوظيفة والمزايا ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-red-600",
 									children: "*"
@@ -58921,7 +60017,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 									}));
 								},
 								placeholder: "اكتب وصف المهام، المزايا المتاحة مثل الوجبات أو السكن أو المواصلات، وطريقة التواصل المفضلة...",
-								className: `w-full rounded-xl border p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0EA5E9] ${errors.description ? "border-red-400 bg-red-50/40" : "border-slate-200 bg-white"}`
+								className: `w-full rounded-xl border p-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:border-[#D4A017] ${errors.description ? "border-red-400 bg-red-50/40" : "border-[#E5D7C4] bg-white"}`
 							}),
 							errors.description && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "mt-1 text-xs text-red-600",
@@ -58932,13 +60028,13 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100",
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#EFE4D6]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-					className: "text-xs text-slate-500 flex items-center gap-1.5",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#16A34A] shrink-0" }), "سيُنشر الإعلان مباشرة في قاعدة بيانات فرصة براتب واضح ومعلن."]
+					className: "text-xs text-[#7D5E44] flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#8C6708] shrink-0" }), "سيُنشر الإعلان مباشرة في قاعدة بيانات فرصة براتب واضح ومعلن."]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "submit",
-					className: "min-h-[46px] px-7 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
+					className: "min-h-[46px] px-7 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
 					children: "نشر إعلان الوظيفة"
 				})]
 			})
@@ -58948,7 +60044,7 @@ var EmployerPostJobForm = ({ onCreateJob }) => {
 // src/components/jobs/JobCard.tsx
 var JobCard = ({ job, isFavorite, isApplied, onToggleFavorite, onOpenDetails }) => {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-		className: "bg-white rounded-2xl border border-slate-200 p-5 hover:border-sky-300 transition-colors flex flex-col justify-between gap-4",
+		className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 hover:border-sky-300 transition-colors flex flex-col justify-between gap-4",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "space-y-3",
 			children: [
@@ -58957,14 +60053,14 @@ var JobCard = ({ job, isFavorite, isApplied, onToggleFavorite, onOpenDetails }) 
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0 flex-1",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-1.5 text-xs text-slate-500",
+							className: "flex items-center gap-1.5 text-xs text-[#7D5E44]",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "truncate font-medium text-slate-700",
+									className: "truncate font-medium text-[#5C3D25]",
 									children: job.employerName
 								}),
 								job.employerVerified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
-									className: "w-3.5 h-3.5 text-[#0284C7] shrink-0",
+									className: "w-3.5 h-3.5 text-[#8C6708] shrink-0",
 									"aria-label": "صاحب عمل موثق"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -58972,14 +60068,14 @@ var JobCard = ({ job, isFavorite, isApplied, onToggleFavorite, onOpenDetails }) 
 									children: "·"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-0.5 tabular-nums text-slate-600 shrink-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-amber-400 text-amber-400" }), job.employerRating.toFixed(1)]
+									className: "inline-flex items-center gap-0.5 tabular-nums text-[#6E4E34] shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-[#D4A017] text-[#D4A017]" }), job.employerRating.toFixed(1)]
 								})
 							]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => onOpenDetails(job),
-							className: "mt-1.5 text-right block w-full font-display text-lg font-bold text-[#0B2545] hover:text-[#0284C7] transition-colors leading-snug cursor-pointer",
+							className: "mt-1.5 text-right block w-full font-display text-lg font-bold text-[#8B5E3C] hover:text-[#8C6708] transition-colors leading-snug cursor-pointer",
 							children: job.title
 						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -58987,16 +60083,16 @@ var JobCard = ({ job, isFavorite, isApplied, onToggleFavorite, onOpenDetails }) 
 						onClick: () => onToggleFavorite(job.id),
 						"aria-label": isFavorite ? "إزالة من المفضلة" : "حفظ في المفضلة",
 						"aria-pressed": isFavorite,
-						className: `min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isFavorite ? "bg-sky-50 text-[#0284C7]" : "text-slate-400 hover:bg-slate-100 hover:text-slate-700"}`,
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: `w-5 h-5 ${isFavorite ? "fill-[#0284C7]" : ""}` })
+						className: `min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isFavorite ? "bg-[#FBF4DC] text-[#8C6708]" : "text-[#9A7B5F] hover:bg-[#F2E7D8] hover:text-[#5C3D25]"}`,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: `w-5 h-5 ${isFavorite ? "fill-[#D4A017] text-[#D4A017]" : ""}` })
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-sm text-slate-600 leading-relaxed line-clamp-2",
+					className: "text-sm text-[#6E4E34] leading-relaxed line-clamp-2",
 					children: job.description
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500",
+					className: "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#7D5E44]",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 							job.city,
@@ -59030,17 +60126,17 @@ var JobCard = ({ job, isFavorite, isApplied, onToggleFavorite, onOpenDetails }) 
 				})
 			]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "pt-3 border-t border-slate-100 flex items-center justify-between gap-3",
+			className: "pt-3 border-t border-[#EFE4D6] flex items-center justify-between gap-3",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-				className: "block text-[11px] text-slate-500",
+				className: "block text-[11px] text-[#7D5E44]",
 				children: ["الراتب ", job.salaryPeriod]
 			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-				className: "font-display text-lg font-extrabold text-[#15803D] tabular-nums",
+				className: "font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums",
 				children: formatEgp(job.salaryEgp)
 			})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				type: "button",
 				onClick: () => onOpenDetails(job),
-				className: `min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${isApplied ? "bg-emerald-50 text-[#15803D] hover:bg-emerald-100" : "bg-[#0B2545] text-white hover:bg-[#133B6B]"}`,
+				className: `min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${isApplied ? "bg-[#FBF4DC] text-[#8B5E3C] hover:bg-[#F6E8B8]" : "bg-[#1F7A6D] text-white hover:bg-[#176156]"}`,
 				children: isApplied ? "تم التقديم — عرض التفاصيل" : "التفاصيل والتقديم"
 			})]
 		})]
@@ -59079,16 +60175,16 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "lg:hidden w-10 h-1.5 bg-slate-300 rounded-full mx-auto mt-3 shrink-0" }),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "px-6 py-4 border-b border-slate-100 flex items-start justify-between gap-4",
+					className: "px-6 py-4 border-b border-[#EFE4D6] flex items-start justify-between gap-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-1.5 text-xs text-slate-500",
+						className: "flex items-center gap-1.5 text-xs text-[#7D5E44]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-semibold text-slate-700",
+								className: "font-semibold text-[#5C3D25]",
 								children: job.employerName
 							}),
 							job.employerVerified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
-								className: "w-3.5 h-3.5 text-[#0284C7]",
+								className: "w-3.5 h-3.5 text-[#8C6708]",
 								"aria-label": "صاحب عمل موثق"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -59097,12 +60193,12 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: "inline-flex items-center gap-0.5 tabular-nums",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-amber-400 text-amber-400" }), job.employerRating.toFixed(1)]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-[#D4A017] text-[#D4A017]" }), job.employerRating.toFixed(1)]
 							})
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 						id: "job-modal-title",
-						className: "mt-1 font-display text-xl font-extrabold text-[#0B2545]",
+						className: "mt-1 font-display text-xl font-extrabold text-[#8B5E3C]",
 						children: job.title
 					})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-1 shrink-0",
@@ -59110,13 +60206,13 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 							type: "button",
 							onClick: () => onToggleFavorite(job.id),
 							"aria-label": isFavorite ? "إزالة من المفضلة" : "حفظ في المفضلة",
-							className: `min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors cursor-pointer ${isFavorite ? "bg-sky-50 text-[#0284C7]" : "text-slate-400 hover:bg-slate-100"}`,
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: `w-5 h-5 ${isFavorite ? "fill-[#0284C7]" : ""}` })
+							className: `min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors cursor-pointer ${isFavorite ? "bg-[#FBF4DC] text-[#8C6708]" : "text-[#9A7B5F] hover:bg-[#F2E7D8]"}`,
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: `w-5 h-5 ${isFavorite ? "fill-[#D4A017] text-[#D4A017]" : ""}` })
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: onClose,
 							"aria-label": "إغلاق النافذة",
-							className: "min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer",
+							className: "min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center text-[#7D5E44] hover:bg-[#F2E7D8] cursor-pointer",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-5 h-5" })
 						})]
 					})]
@@ -59125,19 +60221,19 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 					className: "overflow-y-auto px-6 py-5 space-y-6",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-emerald-50/70 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3",
+							className: "bg-[#FBF4DC]/70 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "text-xs text-emerald-900/80 block",
+								className: "text-xs text-[#6D472B]/80 block",
 								children: [
 									"الراتب المحدد (",
 									job.salaryPeriod,
 									")"
 								]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-display text-2xl font-extrabold text-[#15803D] tabular-nums",
+								className: "font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums",
 								children: formatEgp(job.salaryEgp)
 							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "text-xs text-emerald-900/80 text-left",
+								className: "text-xs text-[#6D472B]/80 text-left",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: job.jobType }),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -59153,9 +60249,9 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 							className: "grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-start gap-2.5 text-slate-700",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-4 h-4 text-[#0284C7] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block text-xs text-slate-500",
+									className: "flex items-start gap-2.5 text-[#5C3D25]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-4 h-4 text-[#8C6708] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "block text-xs text-[#7D5E44]",
 										children: "الموقع"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "font-medium",
@@ -59169,9 +60265,9 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 									})] })]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-start gap-2.5 text-slate-700",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-4 h-4 text-[#0284C7] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block text-xs text-slate-500",
+									className: "flex items-start gap-2.5 text-[#5C3D25]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-4 h-4 text-[#8C6708] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "block text-xs text-[#7D5E44]",
 										children: "ساعات العمل"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "font-medium",
@@ -59179,9 +60275,9 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 									})] })]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-start gap-2.5 text-slate-700",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Users, { className: "w-4 h-4 text-[#0284C7] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block text-xs text-slate-500",
+									className: "flex items-start gap-2.5 text-[#5C3D25]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Users, { className: "w-4 h-4 text-[#8C6708] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "block text-xs text-[#7D5E44]",
 										children: "العدد المطلوب"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "font-medium tabular-nums",
@@ -59194,9 +60290,9 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 									})] })]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "text-slate-700",
+									className: "text-[#5C3D25]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "block text-xs text-slate-500",
+										className: "block text-xs text-[#7D5E44]",
 										children: "السن والخبرة"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "font-medium",
@@ -59210,22 +60306,22 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 							]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "border-t border-slate-100 pt-5",
+							className: "border-t border-[#EFE4D6] pt-5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "font-display text-sm font-bold text-[#0B2545] mb-2",
+								className: "font-display text-sm font-bold text-[#8B5E3C] mb-2",
 								children: "تفاصيل الوظيفة والمهام"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-slate-600 leading-relaxed whitespace-pre-line",
+								className: "text-sm text-[#6E4E34] leading-relaxed whitespace-pre-line",
 								children: job.description
 							})]
 						}),
 						!isApplied ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 							onSubmit: handleSubmit,
-							className: "space-y-3 border-t border-slate-100 pt-5",
+							className: "space-y-3 border-t border-[#EFE4D6] pt-5",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "apply-note",
-									className: "block text-xs font-semibold text-[#0B2545]",
+									className: "block text-xs font-semibold text-[#8B5E3C]",
 									children: [
 										"رسالة سريعة مع ملفك (",
 										seekerName || "باحث عن عمل",
@@ -59238,26 +60334,26 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 									value: note,
 									onChange: (e) => setNote(e.target.value),
 									placeholder: "مثال: لدي خبرة سابقة وجاهز للبدء فوراً في طور سيناء...",
-									className: "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0EA5E9] focus:outline-none"
+									className: "w-full rounded-xl border border-[#E5D7C4] bg-white px-3.5 py-2.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:border-[#D4A017] focus:outline-none"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-3",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "submit",
-										className: "flex-1 min-h-[46px] rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-colors cursor-pointer",
+										className: "flex-1 min-h-[46px] rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold transition-colors cursor-pointer",
 										children: "تقديم على الوظيفة الآن"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: onClose,
-										className: "min-h-[46px] px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer",
+										className: "min-h-[46px] px-5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25] text-sm font-semibold transition-colors cursor-pointer",
 										children: "إغلاق"
 									})]
 								})
 							]
 						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "bg-emerald-50 rounded-2xl p-4 flex items-center justify-between gap-3",
+							className: "bg-[#FBF4DC] rounded-2xl p-4 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2.5 text-[#15803D]",
+								className: "flex items-center gap-2.5 text-[#8B5E3C]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "text-sm font-semibold",
 									children: "تم إرسال طلبك لهذه الوظيفة بنجاح"
@@ -59265,7 +60361,7 @@ var JobDetailModal = ({ job, isFavorite, isApplied, seekerName, onClose, onToggl
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: onClose,
-								className: "min-h-[40px] px-4 rounded-xl bg-white text-slate-700 text-xs font-semibold hover:bg-slate-100 cursor-pointer",
+								className: "min-h-[40px] px-4 rounded-xl bg-white text-[#5C3D25] text-xs font-semibold hover:bg-[#F2E7D8] cursor-pointer",
 								children: "حسناً"
 							})]
 						})
@@ -59357,16 +60453,16 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 		className: "grid grid-cols-1 xl:grid-cols-3 gap-6 items-start",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 			onSubmit: handleSubmit,
-			className: "xl:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-6",
+			className: "xl:col-span-2 bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-6",
 			noValidate: true,
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100",
+					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EFE4D6]",
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "font-display text-xl font-bold text-[#0B2545]",
+						className: "font-display text-xl font-bold text-[#8B5E3C]",
 						children: "ملف الباحث عن عمل والسيرة الذاتية"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-1 text-sm text-slate-600",
+						className: "mt-1 text-sm text-[#6E4E34]",
 						children: "أكمل بياناتك ومهاراتك لتتمكن من التقديم على الوظائف مباشرة. الصورة الشخصية اختيارية."
 					})] })
 				}),
@@ -59380,7 +60476,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 							htmlFor: "seeker-name",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: ["الاسم الكامل ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-red-600",
 								children: "*"
@@ -59393,11 +60489,11 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								fullName: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 							htmlFor: "seeker-phone",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: ["رقم الهاتف ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-red-600",
 								children: "*"
@@ -59412,11 +60508,11 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								phone: e.target.value
 							}),
 							placeholder: "01012345678",
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-right tabular-nums text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-right tabular-nums text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "seeker-gov",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "المحافظة"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 							id: "seeker-gov",
@@ -59425,7 +60521,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								governorate: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 							children: GOVERNORATES.map((g) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 								value: g,
 								children: g
@@ -59433,7 +60529,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "seeker-city",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "المدينة"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 							id: "seeker-city",
@@ -59442,7 +60538,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								city: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 							children: [SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 								value: cityOpt.value,
 								children: cityOpt.label
@@ -59453,7 +60549,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "seeker-job-specialty",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "نوع الوظيفة المطلوبة (لوظائف قريبة منك)"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 							id: "seeker-job-specialty",
@@ -59462,7 +60558,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								jobSpecialty: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]",
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]",
 							children: WORKER_JOB_TYPES.map((jt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 								value: jt,
 								children: jt
@@ -59470,7 +60566,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "seeker-district",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "المنطقة / الحي"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "seeker-district",
@@ -59480,11 +60576,11 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								district: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 							htmlFor: "seeker-profession",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: ["المهنة / المجال المستهدف ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-red-600",
 								children: "*"
@@ -59497,11 +60593,11 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								profession: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "seeker-qual",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "المؤهل الدراسي"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "seeker-qual",
@@ -59511,11 +60607,11 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								qualification: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "seeker-exp",
-							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 							children: "الخبرات السابقة"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							id: "seeker-exp",
@@ -59525,14 +60621,14 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 								...draft,
 								experience: e.target.value
 							}),
-							className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+							className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 						})] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "md:col-span-2 space-y-2.5",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 									htmlFor: "seeker-skill-input",
-									className: "block text-xs font-semibold text-slate-700",
+									className: "block text-xs font-semibold text-[#5C3D25]",
 									children: "المهارات المهنية"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -59549,11 +60645,11 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 											}
 										},
 										placeholder: "أضف مهارة مثل: خدمة عملاء، Excel، قيادة...",
-										className: "flex-1 min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+										className: "flex-1 min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: handleAddSkill,
-										className: "min-h-[44px] px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer",
+										className: "min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة" })]
 									})]
 								}),
@@ -59562,9 +60658,9 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 									children: skillsList.map((skill) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										onClick: () => handleRemoveSkill(skill),
-										className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-800 transition-colors cursor-pointer",
+										className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-xs font-medium text-[#3E2A1E] transition-colors cursor-pointer",
 										title: "اضغط لإزالة المهارة",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: skill }), /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-3 h-3 text-slate-500" })]
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: skill }), /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "w-3 h-3 text-[#7D5E44]" })]
 									}, skill))
 								})
 							]
@@ -59573,7 +60669,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 							className: "md:col-span-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "seeker-cv",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "ملخص السيرة الذاتية"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 								id: "seeker-cv",
@@ -59583,22 +60679,22 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 									...draft,
 									cvSummary: e.target.value
 								}),
-								className: "w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full rounded-xl border border-[#E5D7C4] bg-white p-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "md:col-span-2 rounded-2xl bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+							className: "md:col-span-2 rounded-2xl bg-[#F5EFE6] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-start gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-5 h-5 text-[#0284C7] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-sm font-semibold text-[#0B2545]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-5 h-5 text-[#8C6708] mt-0.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-sm font-semibold text-[#8B5E3C]",
 									children: cvFileName ? `تم اختيار الملف: ${cvFileName}` : "إرفاق ملف السيرة الذاتية (PDF / Word — اختياري)"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs text-slate-500 mt-0.5",
+									className: "text-xs text-[#7D5E44] mt-0.5",
 									children: "يُحفظ اسم الملف في بياناتك الخاصة داخل Firebase؛ رفع الملف نفسه يُفعّل عند تفعيل Firebase Storage."
 								})] })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-								className: "min-h-[40px] px-4 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-800 inline-flex items-center justify-center shrink-0 cursor-pointer",
+								className: "min-h-[40px] px-4 rounded-xl bg-white border border-[#E5D7C4] hover:bg-[#F2E7D8] text-xs font-semibold text-[#3E2A1E] inline-flex items-center justify-center shrink-0 cursor-pointer",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "اختيار ملف" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "file",
 									accept: ".pdf,.doc,.docx",
@@ -59614,7 +60710,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 							})]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-							className: "md:col-span-2 flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer",
+							className: "md:col-span-2 flex items-center gap-2.5 text-sm text-[#5C3D25] cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "checkbox",
 								checked: draft.hasOptionalPhoto,
@@ -59622,30 +60718,30 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 									...draft,
 									hasOptionalPhoto: e.target.checked
 								}),
-								className: "w-4 h-4 rounded accent-[#0284C7]"
+								className: "w-4 h-4 rounded accent-[#8B5E3C]"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تفعيل عرض الصورة الشخصية الاختيارية في ملفي المهني عند إضافتها" })]
 						})
 					]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "pt-4 border-t border-slate-100 flex justify-end",
+					className: "pt-4 border-t border-[#EFE4D6] flex justify-end",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "submit",
-						className: "min-h-[46px] px-7 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-colors cursor-pointer",
+						className: "min-h-[46px] px-7 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold transition-colors cursor-pointer",
 						children: "حفظ ملف الباحث عن عمل"
 					})
 				})
 			]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
-			className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-5",
+			className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-5",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center justify-between gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-xs font-semibold text-slate-500",
+						className: "text-xs font-semibold text-[#7D5E44]",
 						children: "معاينة بطاقة الباحث"
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "font-display text-sm font-extrabold text-[#0284C7] tabular-nums",
+						className: "font-display text-sm font-extrabold text-[#8C6708] tabular-nums",
 						children: [
 							"اكتمال ",
 							completeness,
@@ -59654,34 +60750,34 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "h-2 rounded-full bg-slate-100 overflow-hidden",
+					className: "h-2 rounded-full bg-[#F2E7D8] overflow-hidden",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "h-full bg-[#16A34A] rounded-full transition-all duration-300",
+						className: "h-full bg-[#D4A017] rounded-full transition-all duration-300",
 						style: { width: `${completeness}%` }
 					})
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-3",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "w-12 h-12 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center shrink-0",
+						className: "w-12 h-12 rounded-2xl bg-[#8B5E3C] text-white flex items-center justify-center shrink-0",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(UserCheck, { className: "w-6 h-6" })
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-							className: "font-display text-base font-bold text-[#0B2545] truncate",
+							className: "font-display text-base font-bold text-[#8B5E3C] truncate",
 							children: draft.fullName || "الاسم الكامل"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-slate-600 truncate",
+							className: "text-xs text-[#6E4E34] truncate",
 							children: draft.profession || "المهنة المستهدفة"
 						})]
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-4",
+					className: "space-y-2 text-xs text-[#6E4E34] border-t border-[#EFE4D6] pt-4",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-slate-800",
+								className: "text-[#3E2A1E]",
 								children: "الموقع:"
 							}),
 							" ",
@@ -59692,7 +60788,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 						] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-slate-800",
+								className: "text-[#3E2A1E]",
 								children: "المؤهل:"
 							}),
 							" ",
@@ -59700,7 +60796,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 						] }),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-slate-800",
+								className: "text-[#3E2A1E]",
 								children: "الخبرة:"
 							}),
 							" ",
@@ -59708,7 +60804,7 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 						] }),
 						skillsList.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "text-slate-800",
+								className: "text-[#3E2A1E]",
 								children: "المهارات:"
 							}),
 							" ",
@@ -59717,11 +60813,11 @@ var JobSeekerProfileForm = ({ profile, onSaveProfile }) => {
 					]
 				}),
 				draft.cvSummary && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-4",
+					className: "text-xs text-[#6E4E34] leading-relaxed border-t border-[#EFE4D6] pt-4",
 					children: draft.cvSummary
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-[11px] text-slate-500 border-t border-slate-100 pt-3",
+					className: "text-[11px] text-[#7D5E44] border-t border-[#EFE4D6] pt-3",
 					children: "تُحفظ التعديلات بشكل خاص وآمن داخل حسابك على Firebase."
 				})
 			]
@@ -59819,18 +60915,18 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 		className: "space-y-6 animate-forsa-fade-up",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-semibold text-[#0284C7]",
+						className: "text-xs font-semibold text-[#8C6708]",
 						children: "قسم فرص العمل والتوظيف"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#0B2545]",
+						className: "mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]",
 						children: "فرص عمل برواتب واضحة ومعلنة"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed",
+						className: "mt-2 text-sm text-[#6E4E34] max-w-2xl leading-relaxed",
 						children: "ابحث وصفّ الوظائف في طور سيناء وجنوب سيناء وجميع محافظات مصر، أو أنشئ ملف الباحث عن عمل، أو انشر وظيفة براتب إجباري بالجنيه المصري."
 					})
 				] })
@@ -59872,7 +60968,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 						role: "tab",
 						"aria-selected": active,
 						onClick: () => setSubTab(id),
-						className: `min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-2 transition-colors cursor-pointer ${active ? "bg-[#0B2545] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+						className: `min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-2 transition-colors cursor-pointer ${active ? "bg-[#8B5E3C] text-white" : "bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#F5EFE6]"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
 					}, id);
 				})
@@ -59881,18 +60977,18 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 				className: "space-y-5",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4",
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 sm:p-5 space-y-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "grid grid-cols-1 md:grid-cols-12 gap-3",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "md:col-span-5 relative",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-[#9A7B5F] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "search",
 										value: searchQuery,
 										onChange: (e) => setSearchQuery(e.target.value),
 										placeholder: "ابحث بالمسمى الوظيفي أو اسم الشركة أو الحي...",
-										className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 pr-10 pl-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+										className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] pr-10 pl-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:bg-white focus:border-[#D4A017] focus:outline-none"
 									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -59905,7 +61001,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 										id: "filter-city",
 										value: selectedCity,
 										onChange: (e) => setSelectedCity(e.target.value),
-										className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+										className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:border-[#D4A017] focus:outline-none",
 										children: LOCATIONS.map((loc) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 											value: loc,
 											children: loc === "الكل" ? "كل المدن" : loc
@@ -59922,7 +61018,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 										id: "filter-type",
 										value: selectedJobType,
 										onChange: (e) => setSelectedJobType(e.target.value),
-										className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+										className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:border-[#D4A017] focus:outline-none",
 										children: JOB_TYPE_OPTIONS.map((t) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 											value: t,
 											children: t === "الكل" ? "كل أنواع الدوام" : t
@@ -59939,7 +61035,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 										id: "filter-sort",
 										value: sortBy,
 										onChange: (e) => setSortBy(e.target.value),
-										className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+										className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:border-[#D4A017] focus:outline-none",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 												value: "newest",
@@ -59958,22 +61054,22 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 								})
 							]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100",
+							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#EFE4D6]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0",
 								children: JOB_CATEGORIES.map((cat) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => setSelectedCategory(cat),
-									className: `min-h-[36px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${selectedCategory === cat ? "bg-[#0EA5E9] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`,
+									className: `min-h-[36px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${selectedCategory === cat ? "bg-[#D4A017] text-white" : "bg-[#F2E7D8] text-[#5C3D25] hover:bg-[#E7D5BC]"}`,
 									children: cat
 								}, cat))
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-3 shrink-0",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "min-salary",
-									className: "text-xs text-slate-600 whitespace-nowrap",
+									className: "text-xs text-[#6E4E34] whitespace-nowrap",
 									children: ["أقل راتب: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "tabular-nums text-[#0B2545]",
+										className: "tabular-nums text-[#8B5E3C]",
 										children: minSalary === 0 ? "الكل" : formatEgp(minSalary)
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -59990,18 +61086,18 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-between text-xs text-slate-600 px-1",
+						className: "flex items-center justify-between text-xs text-[#6E4E34] px-1",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 							"عرض ",
 							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "tabular-nums text-[#0B2545]",
+								className: "tabular-nums text-[#8B5E3C]",
 								children: filteredJobs.length
 							}),
 							" وظيفة متاحة"
 						] }), (searchQuery || selectedCity !== "الكل" || selectedCategory !== "الكل" || selectedJobType !== "الكل" || minSalary > 0) && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: resetFilters,
-							className: "inline-flex items-center gap-1 text-[#0284C7] hover:underline font-medium cursor-pointer",
+							className: "inline-flex items-center gap-1 text-[#8C6708] hover:underline font-medium cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" }), "إعادة ضبط التصفية"]
 						})]
 					}),
@@ -60020,24 +61116,24 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 							type: "button",
 							disabled: jobsLoadingMore,
 							onClick: onLoadMoreJobs,
-							className: "min-h-[44px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60",
+							className: "min-h-[44px] px-6 rounded-xl bg-white border border-[#E5D7C4] hover:border-[#D4A017] text-sm font-semibold text-[#8B5E3C] cursor-pointer disabled:opacity-60",
 							children: jobsLoadingMore ? "جاري تحميل المزيد..." : "عرض المزيد من الوظائف"
 						})
 					})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3",
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "font-display text-lg font-bold text-[#0B2545]",
+								className: "font-display text-lg font-bold text-[#8B5E3C]",
 								children: "لا توجد وظائف مطابقة لخيارات البحث الحالية"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-slate-600",
+								className: "text-sm text-[#6E4E34]",
 								children: "جرّب تقليل الحد الأدنى للراتب أو اختيار مدينة أخرى."
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: resetFilters,
-								className: "min-h-[42px] px-5 rounded-xl bg-[#0B2545] text-white text-xs font-semibold hover:bg-[#133B6B] cursor-pointer",
+								className: "min-h-[42px] px-5 rounded-xl bg-[#8B5E3C] text-white text-xs font-semibold hover:bg-[#6D472B] cursor-pointer",
 								children: "عرض جميع الوظائف"
 							})
 						]
@@ -60047,17 +61143,17 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 			subTab === "near_you" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "space-y-5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-					className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-							className: "font-display text-lg font-bold text-[#0B2545] flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-5 h-5 text-[#0284C7]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Jobs near you · وظائف قريبة منك" })]
+							className: "font-display text-lg font-bold text-[#8B5E3C] flex items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-5 h-5 text-[#8C6708]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Jobs near you · وظائف قريبة منك" })]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-slate-600 mt-1",
+							className: "text-xs text-[#6E4E34] mt-1",
 							children: "تظهر هنا فقط الوظائف المطابقة تماماً لنفس مدينتك ونفس نوع الوظيفة."
 						})] }), isSignedIn && isWorker && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "text-xs font-semibold text-[#15803D] shrink-0",
+							className: "text-xs font-semibold text-[#8B5E3C] shrink-0",
 							children: [
 								prefCity,
 								" · ",
@@ -60065,37 +61161,37 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 							]
 						})]
 					}), !isSignedIn ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-xl bg-slate-50 border border-slate-200 p-6 text-center space-y-3",
+						className: "rounded-xl bg-[#F5EFE6] border border-[#E5D7C4] p-6 text-center space-y-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-sm font-semibold text-[#0B2545]",
+							className: "text-sm font-semibold text-[#8B5E3C]",
 							children: "سجّل الدخول بحساب عامل (Worker) لعرض الوظائف القريبة منك"
 						}), onGoToAccount && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: onGoToAccount,
-							className: "min-h-[42px] px-5 rounded-xl bg-[#0B2545] text-white text-xs font-semibold cursor-pointer",
+							className: "min-h-[42px] px-5 rounded-xl bg-[#8B5E3C] text-white text-xs font-semibold cursor-pointer",
 							children: "الذهاب إلى حسابي"
 						})]
 					}) : !isWorker ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-xl bg-slate-50 border border-slate-200 p-6 text-center space-y-2",
+						className: "rounded-xl bg-[#F5EFE6] border border-[#E5D7C4] p-6 text-center space-y-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-sm font-semibold text-[#0B2545]",
+							className: "text-sm font-semibold text-[#8B5E3C]",
 							children: "هذه الصفحة مخصصة لحسابات العمال (Worker)"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-slate-600",
+							className: "text-xs text-[#6E4E34]",
 							children: "يمكنك اختيار نوع الحساب \"عامل / باحث عن عمل\" من صفحة حسابي لتصلك وظائف مدينتك ونوع وظيفتك هنا."
 						})]
 					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-2 border-t border-slate-100",
+						className: "grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-2 border-t border-[#EFE4D6]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "near-city",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "مدينتك"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 								id: "near-city",
 								value: prefCity,
 								onChange: (e) => setPrefCity(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:border-[#D4A017] focus:outline-none",
 								children: SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 									value: cityOpt.value,
 									children: cityOpt.label
@@ -60103,13 +61199,13 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "near-job-type",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "نوع الوظيفة"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 								id: "near-job-type",
 								value: prefJobType,
 								onChange: (e) => setPrefJobType(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:border-[#D4A017] focus:outline-none",
 								children: WORKER_JOB_TYPES.map((jt) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 									value: jt,
 									children: jt
@@ -60118,13 +61214,13 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 							onSaveWorkerPreferences && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => onSaveWorkerPreferences(prefCity, prefJobType),
-								className: "min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer",
+								className: "min-h-[44px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold cursor-pointer",
 								children: "حفظ المدينة والتخصص"
 							})
 						]
 					})]
 				}), isSignedIn && isWorker && (nearLoading ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center text-sm text-[#7D5E44]",
 					children: [
 						"جاري البحث عن وظائف مطابقة في ",
 						prefCity,
@@ -60140,9 +61236,9 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 						onOpenDetails: (j) => setActiveJobId(j.id)
 					}, job.id))
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "font-display text-base font-bold text-[#0B2545]",
+						className: "font-display text-base font-bold text-[#8B5E3C]",
 						children: [
 							"لا توجد وظائف مطابقة في ",
 							prefCity,
@@ -60151,7 +61247,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 							"\" حالياً"
 						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-slate-600",
+						className: "text-xs text-[#6E4E34]",
 						children: "بمجرد نشر صاحب عمل لوظيفة بنفس المدينة ونفس نوع الوظيفة ستظهر لك هنا مباشرة."
 					})]
 				}))]
@@ -60167,30 +61263,30 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 			subTab === "saved" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "grid grid-cols-1 lg:grid-cols-2 gap-6 items-start",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-					className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-						className: "font-display text-lg font-bold text-[#0B2545]",
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
 						children: [
 							"طلبات التقديم الخاصة بي (",
 							applications.length,
 							")"
 						]
 					}), applications.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-500 py-4",
+						className: "text-sm text-[#7D5E44] py-4",
 						children: "لم تتقدم لأي وظيفة بعد. تصفح الوظائف المتاحة وأرسل طلبك بضغطة واحدة."
 					}) : /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-						className: "divide-y divide-slate-100",
+						className: "divide-y divide-[#EFE4D6]",
 						children: applications.map((app) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 							className: "py-3.5 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "min-w-0",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "font-semibold text-sm text-[#0B2545]",
+										className: "font-semibold text-sm text-[#8B5E3C]",
 										children: app.jobTitle
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-xs text-slate-500 mt-0.5",
+										className: "text-xs text-[#7D5E44] mt-0.5",
 										children: [
 											app.employerName,
 											" · ",
@@ -60203,46 +61299,46 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 										]
 									}),
 									app.note && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-xs text-slate-600 mt-1 leading-relaxed",
+										className: "text-xs text-[#6E4E34] mt-1 leading-relaxed",
 										children: ["رسالتك: ", app.note]
 									})
 								]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-xs font-semibold text-[#15803D] shrink-0",
+								className: "text-xs font-semibold text-[#8B5E3C] shrink-0",
 								children: app.status
 							})]
 						}, app.id))
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-					className: "bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-						className: "font-display text-lg font-bold text-[#0B2545]",
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
 						children: [
 							"الوظائف المحفوظة في المفضلة (",
 							favoriteJobs.length,
 							")"
 						]
 					}), favoriteJobs.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-500 py-4",
+						className: "text-sm text-[#7D5E44] py-4",
 						children: "احفظ الوظائف التي تهمك للعودة إليها لاحقاً في أي وقت."
 					}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "space-y-3",
 						children: favoriteJobs.map((job) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0",
+							className: "flex items-center justify-between gap-3 py-2.5 border-b border-[#EFE4D6] last:border-b-0",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => setActiveJobId(job.id),
 								className: "text-right min-w-0 flex-1 cursor-pointer",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-semibold text-sm text-[#0B2545] hover:text-[#0284C7] truncate",
+									className: "font-semibold text-sm text-[#8B5E3C] hover:text-[#8C6708] truncate",
 									children: job.title
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs text-slate-500 mt-0.5",
+									className: "text-xs text-[#7D5E44] mt-0.5",
 									children: [
 										job.city,
 										" · ",
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "tabular-nums font-semibold text-[#15803D]",
+											className: "tabular-nums font-semibold text-[#8B5E3C]",
 											children: formatEgp(job.salaryEgp)
 										})
 									]
@@ -60250,7 +61346,7 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => onToggleFavoriteJob(job.id),
-								className: "min-h-[38px] px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 shrink-0 cursor-pointer",
+								className: "min-h-[38px] px-3 rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-xs text-[#5C3D25] shrink-0 cursor-pointer",
 								children: "إزالة"
 							})]
 						}, job.id))
@@ -60272,8 +61368,8 @@ var JobsPage = ({ jobs, favoriteJobIds, applications, seekerProfile, jobsHasMore
 	});
 };
 // src/pages/MarketPage.tsx
-var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller, userPhotoUrl, userName, userPhone, cart, orders, productsHasMore, productsLoadingMore, onLoadMoreProducts, initialStoreId = null, onAddToCart, onUpdateCartQty, onPlaceOrder, onCreateProduct, onCreatePost, onToggleLikePost, onGoToAccount }) => {
-	const [tab, setTab] = import_react.useState("products");
+var MarketPage = ({ products, stores, posts, likedPostIds, currentUser = null, isSignedIn, isSeller, userPhotoUrl, userName, userPhone, cart, orders, productsHasMore, productsLoadingMore, onLoadMoreProducts, initialStoreId = null, initialTab = null, onAddToCart, onUpdateCartQty, onPlaceOrder, onCreateProduct, onCreatePost, onToggleLikePost, onGoToAccount, onToast }) => {
+	const [tab, setTab] = import_react.useState(initialStoreId ? "products" : initialTab ?? "seller_posts");
 	const likedSet = import_react.useMemo(() => new Set(likedPostIds), [likedPostIds]);
 	const sellerPosts = import_react.useMemo(() => posts.filter((p) => p.postType === "seller" || Boolean(p.priceEgp) || Boolean(p.contactPhone)), [posts]);
 	const [search, setSearch] = import_react.useState("");
@@ -60376,18 +61472,18 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 		className: "space-y-6 animate-forsa-fade-up",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-semibold text-[#15803D]",
+						className: "text-xs font-semibold text-[#8B5E3C]",
 						children: "سوق فرصة الإلكتروني"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#0B2545]",
+						className: "mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]",
 						children: "منتجات محلية بأسعار واضحة بالجنيه المصري"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-2 text-sm text-slate-600 max-w-2xl",
+						className: "mt-2 text-sm text-[#6E4E34] max-w-2xl",
 						children: "ملابس، عطور، إكسسوارات، مشغولات يدوية، منتجات منزلية وهدايا مع التواصل المباشر مع البائعين."
 					})
 				] })
@@ -60395,11 +61491,6 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "flex items-center gap-2 overflow-x-auto pb-1",
 				children: [
-					{
-						id: "products",
-						label: `المنتجات (${products.length})`,
-						Icon: ShoppingBag
-					},
 					{
 						id: "seller_posts",
 						label: `منشورات البائعين (${sellerPosts.length})`,
@@ -60409,6 +61500,11 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 						id: "stores",
 						label: `المتاجر (${stores.length})`,
 						Icon: Store
+					},
+					{
+						id: "products",
+						label: `المنتجات (${products.length})`,
+						Icon: ShoppingBag
 					},
 					{
 						id: "cart",
@@ -60426,32 +61522,32 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 						setTab(id);
 						if (id === "stores") setSelectedStoreId(null);
 					},
-					className: `min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer transition-colors ${tab === id ? "bg-[#0B2545] text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+					className: `min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer transition-colors ${tab === id ? "bg-[#8B5E3C] text-white" : "bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#F5EFE6]"}`,
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
 				}, id))
 			}),
 			tab === "products" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "space-y-5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "bg-white rounded-2xl border border-slate-200 p-4 space-y-3",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 space-y-3",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "grid grid-cols-1 md:grid-cols-12 gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "md:col-span-8 relative",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-[#9A7B5F] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "search",
 									value: search,
 									onChange: (e) => setSearch(e.target.value),
 									placeholder: "ابحث عن منتج أو متجر...",
-									className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 pr-10 pl-3.5 text-sm focus:bg-white focus:border-[#0EA5E9] focus:outline-none"
+									className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] pr-10 pl-3.5 text-sm focus:bg-white focus:border-[#D4A017] focus:outline-none"
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "md:col-span-4",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 									value: city,
 									onChange: (e) => setCity(e.target.value),
-									className: "w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:bg-white focus:border-[#0EA5E9] focus:outline-none",
+									className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:border-[#D4A017] focus:outline-none",
 									children: LOCATIONS.map((loc) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 										value: loc,
 										children: loc === "الكل" ? "كل المدن" : loc
@@ -60464,22 +61560,22 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 							children: ["الكل", ...PRODUCT_CATEGORIES].map((cat) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => setCategory(cat),
-								className: `min-h-[36px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${category === cat ? "bg-[#16A34A] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`,
+								className: `min-h-[36px] px-3 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${category === cat ? "bg-[#D4A017] text-white" : "bg-[#F2E7D8] text-[#5C3D25] hover:bg-[#E7D5BC]"}`,
 								children: cat
 							}, cat))
 						}),
 						activeStore && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs",
+							className: "flex items-center justify-between gap-3 pt-2 border-t border-[#EFE4D6] text-xs",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "text-slate-700",
+								className: "text-[#5C3D25]",
 								children: ["تصفح منتجات متجر: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-									className: "text-[#0B2545]",
+									className: "text-[#8B5E3C]",
 									children: activeStore.name
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => setSelectedStoreId(null),
-								className: "text-[#0284C7] font-semibold hover:underline cursor-pointer",
+								className: "text-[#8C6708] font-semibold hover:underline cursor-pointer",
 								children: "عرض كل المتاجر"
 							})]
 						})
@@ -60487,9 +61583,9 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 				}), filteredProducts.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5",
 					children: filteredProducts.map((product) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-						className: "bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col",
+						className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] overflow-hidden flex flex-col",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "aspect-[4/3] bg-slate-100 overflow-hidden",
+							className: "aspect-[4/3] bg-[#F2E7D8] overflow-hidden",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 								src: product.image,
 								alt: product.title,
@@ -60503,25 +61599,25 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								className: "space-y-1.5",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between gap-2 text-xs text-slate-500",
+										className: "flex items-center justify-between gap-2 text-xs text-[#7D5E44]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: "truncate flex items-center gap-1",
-											children: [product.storeName, product.sellerVerified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 text-[#0284C7] shrink-0" })]
+											children: [product.storeName, product.sellerVerified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 text-[#8C6708] shrink-0" })]
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: "inline-flex items-center gap-0.5 tabular-nums shrink-0",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-amber-400 text-amber-400" }), product.rating.toFixed(1)]
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3 h-3 fill-[#D4A017] text-[#D4A017]" }), product.rating.toFixed(1)]
 										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-										className: "font-display text-base font-bold text-[#0B2545] leading-snug",
+										className: "font-display text-base font-bold text-[#8B5E3C] leading-snug",
 										children: product.title
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-xs text-slate-600 line-clamp-2 leading-relaxed",
+										className: "text-xs text-[#6E4E34] line-clamp-2 leading-relaxed",
 										children: product.description
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-xs text-slate-500",
+										className: "text-xs text-[#7D5E44]",
 										children: [
 											product.category,
 											" · ",
@@ -60535,15 +61631,28 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 									})
 								]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "pt-3 border-t border-slate-100 flex items-center justify-between gap-2",
+								className: "pt-3 border-t border-[#EFE4D6] flex items-center justify-between gap-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-display text-lg font-extrabold text-[#15803D] tabular-nums",
+									className: "font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums",
 									children: formatEgp(product.priceEgp)
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => onAddToCart(product.id),
-									className: "min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-xs font-semibold cursor-pointer transition-colors",
-									children: "أضف للسلة"
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											onAddToCart(product.id);
+											if (isSignedIn) setTab("cart");
+										},
+										className: "min-h-[42px] px-3.5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold cursor-pointer transition-colors",
+										children: "شراء"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => onAddToCart(product.id),
+										"aria-label": "أضف للسلة",
+										title: "أضف للسلة",
+										className: "min-w-[42px] min-h-[42px] rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white flex items-center justify-center cursor-pointer transition-colors",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(ShoppingCart, { className: "w-4 h-4" })
+									})]
 								})]
 							})]
 						})]
@@ -60554,24 +61663,24 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 						type: "button",
 						disabled: productsLoadingMore,
 						onClick: onLoadMoreProducts,
-						className: "min-h-[44px] px-6 rounded-xl bg-white border border-slate-200 hover:border-[#0EA5E9] text-sm font-semibold text-[#0B2545] cursor-pointer disabled:opacity-60",
+						className: "min-h-[44px] px-6 rounded-xl bg-white border border-[#E5D7C4] hover:border-[#D4A017] text-sm font-semibold text-[#8B5E3C] cursor-pointer disabled:opacity-60",
 						children: productsLoadingMore ? "جاري تحميل المزيد..." : "عرض المزيد من المنتجات"
 					})
 				})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-3",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "font-display text-lg font-bold text-[#0B2545]",
+							className: "font-display text-lg font-bold text-[#8B5E3C]",
 							children: "لا توجد منتجات مطابقة لخيارات البحث الحالية"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-sm text-slate-600",
+							className: "text-sm text-[#6E4E34]",
 							children: "جرّب تصنيفاً آخر أو أعد ضبط عوامل التصفية لعرض جميع المنتجات."
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: resetFilters,
-							className: "min-h-[44px] px-5 rounded-xl bg-[#0B2545] text-white text-xs font-semibold hover:bg-[#133B6B] cursor-pointer",
+							className: "min-h-[44px] px-5 rounded-xl bg-[#8B5E3C] text-white text-xs font-semibold hover:bg-[#6D472B] cursor-pointer",
 							children: "عرض كل المنتجات"
 						})
 					]
@@ -60589,7 +61698,7 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 					onSubmitPost: onCreatePost,
 					onRequireSignIn: onGoToAccount
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-slate-700 leading-relaxed",
+					className: "bg-[#FBF4DC] border border-[#EBD38A] rounded-2xl p-4 text-xs text-[#5C3D25] leading-relaxed",
 					children: [
 						"منشورات البائعين متاحة للمشاهدة والتواصل لكل المستخدمين. لنشر منشور متجر بصورة أو فيديو، اختر نوع الحساب ",
 						/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "«بائع / صاحب متجر»" }),
@@ -60600,15 +61709,21 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 					children: sellerPosts.map((post) => /* @__PURE__ */ import_jsx_runtime.jsx(PostCard, {
 						post,
 						isLiked: likedSet.has(post.id),
-						onToggleLike: onToggleLikePost
+						onToggleLike: onToggleLikePost,
+						currentUser,
+						isSignedIn,
+						currentUserName: userName,
+						currentUserAvatar: userPhotoUrl,
+						onRequireSignIn: onGoToAccount,
+						onToast
 					}, post.id))
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "font-display text-lg font-bold text-[#0B2545]",
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
 						children: "لا توجد منشورات بائعين بعد"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-600",
+						className: "text-sm text-[#6E4E34]",
 						children: "يمكن للبائع نشر منتج بصورة أو فيديو مع السعر ورقم التواصل ليظهر هنا لكل المستخدمين."
 					})]
 				})]
@@ -60616,9 +61731,9 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 			tab === "stores" && (stores.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 gap-5",
 				children: stores.map((store) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-					className: "bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col",
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] overflow-hidden flex flex-col",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "h-36 bg-slate-100 overflow-hidden",
+						className: "h-36 bg-[#F2E7D8] overflow-hidden",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 							src: store.image,
 							alt: store.name,
@@ -60631,12 +61746,12 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center justify-between gap-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-									className: "font-display text-lg font-bold text-[#0B2545] flex items-center gap-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: store.name }), store.verified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#0284C7]" })]
+									className: "font-display text-lg font-bold text-[#8B5E3C] flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: store.name }), store.verified && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#8C6708]" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-slate-700",
+									className: "inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-[#5C3D25]",
 									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3.5 h-3.5 fill-amber-400 text-amber-400" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-3.5 h-3.5 fill-[#D4A017] text-[#D4A017]" }),
 										store.rating.toFixed(1),
 										" (",
 										store.reviewsCount,
@@ -60645,7 +61760,7 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-slate-500 mt-1",
+								className: "text-xs text-[#7D5E44] mt-1",
 								children: [
 									store.specialty,
 									" · ",
@@ -60655,7 +61770,7 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-slate-600 mt-2 leading-relaxed",
+								className: "text-sm text-[#6E4E34] mt-2 leading-relaxed",
 								children: store.description
 							})
 						] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -60664,42 +61779,42 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								setSelectedStoreId(store.id);
 								setTab("products");
 							},
-							className: "min-h-[42px] w-full rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] text-xs font-semibold cursor-pointer transition-colors",
+							className: "min-h-[42px] w-full rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold cursor-pointer transition-colors",
 							children: "عرض منتجات المتجر"
 						})]
 					})]
 				}, store.id))
 			}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-10 text-center space-y-2",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "font-display text-lg font-bold text-[#0B2545]",
+					className: "font-display text-lg font-bold text-[#8B5E3C]",
 					children: "لا توجد متاجر مسجلة بعد"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-sm text-slate-600",
+					className: "text-sm text-[#6E4E34]",
 					children: "يتم إنشاء متجرك تلقائياً بمجرد نشر أول منتج في السوق."
 				})]
 			})),
 			tab === "cart" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-					className: "lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+					className: "lg:col-span-7 bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "font-display text-lg font-bold text-[#0B2545]",
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
 						children: "سلة الشراء"
 					}), cartDetails.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-500 py-6 text-center",
+						className: "text-sm text-[#7D5E44] py-6 text-center",
 						children: "سلتك فارغة حالياً. أضف منتجات من السوق لإرسال طلبك."
 					}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-						className: "divide-y divide-slate-100",
+						className: "divide-y divide-[#EFE4D6]",
 						children: cartDetails.map(({ product, quantity }) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 							className: "py-3.5 flex items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "min-w-0",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-sm font-bold text-[#0B2545] truncate",
+									className: "text-sm font-bold text-[#8B5E3C] truncate",
 									children: product.title
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs text-slate-500 mt-0.5 tabular-nums",
+									className: "text-xs text-[#7D5E44] mt-0.5 tabular-nums",
 									children: [
 										formatEgp(product.priceEgp),
 										" × ",
@@ -60713,7 +61828,7 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 										type: "button",
 										onClick: () => onUpdateCartQty(product.id, -1),
 										"aria-label": "تقليل الكمية",
-										className: "min-w-[40px] min-h-[40px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer",
+										className: "min-w-[40px] min-h-[40px] rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25] font-bold flex items-center justify-center cursor-pointer",
 										children: quantity === 1 ? /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-4 h-4" }) : "-"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -60724,21 +61839,21 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 										type: "button",
 										onClick: () => onUpdateCartQty(product.id, 1),
 										"aria-label": "زيادة الكمية",
-										className: "min-w-[40px] min-h-[40px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer",
+										className: "min-w-[40px] min-h-[40px] rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25] font-bold flex items-center justify-center cursor-pointer",
 										children: "+"
 									})
 								]
 							})]
 						}, product.id))
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "border-t border-slate-100 pt-4 space-y-3",
+						className: "border-t border-[#EFE4D6] pt-4 space-y-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center justify-between text-sm",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-slate-600",
+								className: "text-[#6E4E34]",
 								children: "الإجمالي"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-								className: "font-display text-xl font-extrabold text-[#15803D] tabular-nums",
+								className: "font-display text-xl font-extrabold text-[#8B5E3C] tabular-nums",
 								children: formatEgp(cartTotal)
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -60748,42 +61863,42 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								value: deliveryCity,
 								onChange: (e) => setDeliveryCity(e.target.value),
 								placeholder: "مدينة وعنوان التسليم",
-								className: "flex-1 min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+								className: "flex-1 min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => onPlaceOrder(deliveryCity.trim() || "طور سيناء"),
-								className: "min-h-[44px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold whitespace-nowrap cursor-pointer",
+								className: "min-h-[44px] px-6 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold whitespace-nowrap cursor-pointer",
 								children: "تأكيد الطلب"
 							})]
 						})]
 					})] })]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-					className: "lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4",
+					className: "lg:col-span-5 bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-						className: "font-display text-lg font-bold text-[#0B2545]",
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
 						children: [
 							"طلبات الشراء السابقة (",
 							orders.length,
 							")"
 						]
 					}), orders.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-500",
+						className: "text-sm text-[#7D5E44]",
 						children: "لا توجد طلبات مسجلة بعد."
 					}) : /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-						className: "divide-y divide-slate-100",
+						className: "divide-y divide-[#EFE4D6]",
 						children: orders.map((order) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 							className: "py-3 space-y-1",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center justify-between gap-2 text-sm",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-bold text-[#0B2545] tabular-nums",
+									className: "font-bold text-[#8B5E3C] tabular-nums",
 									children: formatEgp(order.totalEgp)
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-xs font-semibold text-[#15803D]",
+									className: "text-xs font-semibold text-[#8B5E3C]",
 									children: order.status
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-slate-500",
+								className: "text-xs text-[#7D5E44]",
 								children: [
 									order.deliveryCity,
 									" · ",
@@ -60796,14 +61911,14 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 			}),
 			tab === "add" && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 				onSubmit: handlePublishProduct,
-				className: "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5",
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-5",
 				noValidate: true,
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "font-display text-xl font-bold text-[#0B2545]",
+						className: "font-display text-xl font-bold text-[#8B5E3C]",
 						children: "إضافة منتج جديد إلى السوق"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-1 text-sm text-slate-600",
+						className: "mt-1 text-sm text-[#6E4E34]",
 						children: "السعر بالجنيه المصري إجباري ولا يسمح بنشر أي منتج دون سعر واضح."
 					})] }),
 					formError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -60816,18 +61931,18 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-title",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "اسم المنتج *"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "p-title",
 								type: "text",
 								value: pTitle,
 								onChange: (e) => setPTitle(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-store",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "اسم متجرك"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "p-store",
@@ -60835,11 +61950,11 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								value: pStoreName,
 								onChange: (e) => setPStoreName(e.target.value),
 								placeholder: "مثال: متجر النور (يُنشأ تلقائياً)",
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-price",
-								className: "block text-xs font-bold text-[#15803D] mb-1.5",
+								className: "block text-xs font-bold text-[#8B5E3C] mb-1.5",
 								children: "السعر بالجنيه المصري (إجباري) *"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "p-price",
@@ -60849,17 +61964,17 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								value: pPrice,
 								onChange: (e) => setPPrice(e.target.value),
 								placeholder: "مثال: 350",
-								className: "w-full min-h-[44px] rounded-xl border border-emerald-300 bg-emerald-50/40 px-3.5 text-base font-bold tabular-nums focus:outline-none focus:border-[#16A34A]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E4C295] bg-[#FBF4E9] px-3.5 text-base font-bold tabular-nums focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-cat",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "التصنيف"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 								id: "p-cat",
 								value: pCategory,
 								onChange: (e) => setPCategory(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3 text-sm focus:outline-none focus:border-[#0EA5E9]",
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3 text-sm focus:outline-none focus:border-[#D4A017]",
 								children: PRODUCT_CATEGORIES.map((c) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 									value: c,
 									children: c
@@ -60867,7 +61982,7 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-qty",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "الكمية المتاحة"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "p-qty",
@@ -60875,31 +61990,31 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 								min: "1",
 								value: pQuantity,
 								onChange: (e) => setPQuantity(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm tabular-nums focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm tabular-nums focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "p-city",
-								className: "block text-xs font-semibold text-slate-700 mb-1.5",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 								children: "الموقع / المدينة"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "p-city",
 								type: "text",
 								value: pCity,
 								onChange: (e) => setPCity(e.target.value),
-								className: "w-full min-h-[44px] rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "md:col-span-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 									htmlFor: "p-desc",
-									className: "block text-xs font-semibold text-slate-700 mb-1.5",
+									className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
 									children: "وصف المنتج *"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 									id: "p-desc",
 									rows: 3,
 									value: pDesc,
 									onChange: (e) => setPDesc(e.target.value),
-									className: "w-full rounded-xl border border-slate-200 p-3.5 text-sm focus:outline-none focus:border-[#0EA5E9]"
+									className: "w-full rounded-xl border border-[#E5D7C4] p-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
 								})]
 							})
 						]
@@ -60908,11 +62023,280 @@ var MarketPage = ({ products, stores, posts, likedPostIds, isSignedIn, isSeller,
 						className: "flex justify-end",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "submit",
-							className: "min-h-[46px] px-7 rounded-xl bg-[#0B2545] hover:bg-[#133B6B] text-white text-sm font-semibold cursor-pointer",
+							className: "min-h-[46px] px-7 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold cursor-pointer transition-colors",
 							children: "نشر المنتج في السوق"
 						})
 					})
 				]
+			})
+		]
+	});
+};
+// src/pages/SupportPage.tsx
+var STATUS_LABELS = {
+	open: {
+		label: "تم الإرسال",
+		cls: "bg-[#FBF4DC] text-[#8C6708]"
+	},
+	replied: {
+		label: "تم الرد",
+		cls: "bg-[#FBF4DC] text-[#8B5E3C]"
+	},
+	closed: {
+		label: "مغلقة",
+		cls: "bg-[#F2E7D8] text-[#6E4E34]"
+	}
+};
+function buildSupportWhatsAppUrl(name, subject) {
+	const digits = SUPPORT_WHATSAPP_NUMBER.replace(/[^\d]/g, "");
+	const parts = ["مرحبا، ما هي المساعدة التي تحتاجها"];
+	if (name.trim()) parts.push(`الاسم: ${name.trim()}`);
+	if (subject.trim()) parts.push(`الموضوع: ${subject.trim()}`);
+	const encoded = encodeURIComponent(parts.join("\n"));
+	return digits ? `https://wa.me/${digits}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+}
+var SupportPage = ({ user, userName, userPhone = "", onBack, onRequireSignIn, onToast }) => {
+	const [messages, setMessages] = import_react.useState([]);
+	const [loading, setLoading] = import_react.useState(false);
+	const [subject, setSubject] = import_react.useState("");
+	const [contactPhone, setContactPhone] = import_react.useState(userPhone);
+	const [message, setMessage] = import_react.useState("");
+	const [submitting, setSubmitting] = import_react.useState(false);
+	const [formError, setFormError] = import_react.useState("");
+	import_react.useEffect(() => {
+		if (userPhone && !contactPhone) setContactPhone(userPhone);
+	}, [userPhone, contactPhone]);
+	const loadMyMessages = import_react.useCallback(async () => {
+		if (!user) {
+			setMessages([]);
+			return;
+		}
+		setLoading(true);
+		try {
+			const items = await fetchMySupportMessages(user.uid);
+			setMessages(items);
+		} catch {} finally {
+			setLoading(false);
+		}
+	}, [user]);
+	import_react.useEffect(() => {
+		loadMyMessages();
+	}, [loadMyMessages]);
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		setFormError("");
+		if (!user) {
+			onRequireSignIn();
+			return;
+		}
+		if (subject.trim().length < 3) {
+			setFormError("اكتب عنواناً واضحاً للرسالة (3 أحرف على الأقل).");
+			return;
+		}
+		if (message.trim().length < 5) {
+			setFormError("اكتب تفاصيل مشكلتك أو سؤالك (5 أحرف على الأقل).");
+			return;
+		}
+		setSubmitting(true);
+		try {
+			const saved = await submitSupportMessage(user, {
+				fullName: userName || user.displayName || "مستخدم فرصة",
+				contactPhone: contactPhone.trim() || void 0,
+				subject: subject.trim(),
+				message: message.trim()
+			});
+			setMessages((prev) => [saved, ...prev]);
+			setSubject("");
+			setMessage("");
+			onToast("تم إرسال رسالتك لفريق الدعم وحفظها بنجاح");
+		} catch (err) {
+			const msg = err instanceof Error && /[\u0600-\u06FF]/.test(err.message) ? err.message : "تعذر إرسال الرسالة الآن. حاول مرة أخرى.";
+			setFormError(msg);
+			onToast(msg, "info");
+		} finally {
+			setSubmitting(false);
+		}
+	};
+	const whatsappHref = buildSupportWhatsAppUrl(userName || user?.displayName || "", subject);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "max-w-4xl mx-auto space-y-6 animate-forsa-fade-up",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				type: "button",
+				onClick: onBack,
+				className: "inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B5E3C] hover:text-[#8C6708] cursor-pointer",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "رجوع" })]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-1",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "inline-flex items-center gap-2 text-xs font-semibold text-[#8B5E3C]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Headphones, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مساعدة مباشرة" })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+								className: "font-display text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]",
+								children: "فريق دعم تطبيق فرصة"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-sm text-[#6E4E34] leading-relaxed",
+								children: "لو واجهتك أي مشكلة أو محتاج مساعدة في حسابك، تواصل معنا مباشرة عبر واتساب أو ابعتلنا رسالة وهنرد عليك."
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-center gap-3 pt-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+							href: whatsappHref,
+							target: "_blank",
+							rel: "noopener noreferrer",
+							className: "min-h-[46px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, { className: "w-5 h-5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تواصل مع الدعم عبر واتساب" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+							href: `mailto:${ADMIN_EMAIL}`,
+							className: "min-h-[46px] px-5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#8B5E3C] text-sm font-semibold inline-flex items-center gap-2 transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Mail, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								dir: "ltr",
+								children: ADMIN_EMAIL
+							})]
+						})]
+					}),
+					false
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+					className: "font-display text-lg font-bold text-[#8B5E3C]",
+					children: "إرسال رسالة لفريق الدعم"
+				}), user ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: (e) => void handleSubmit(e),
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								htmlFor: "support-subject",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
+								children: "عنوان الرسالة *"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "support-subject",
+								type: "text",
+								maxLength: 150,
+								value: subject,
+								onChange: (e) => setSubject(e.target.value),
+								placeholder: "مثال: استفسار عن الحساب أو إعلان",
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+								htmlFor: "support-phone",
+								className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
+								children: "رقم هاتف للتواصل (اختياري)"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "support-phone",
+								type: "tel",
+								maxLength: 25,
+								value: contactPhone,
+								onChange: (e) => setContactPhone(e.target.value),
+								placeholder: "01012345678",
+								dir: "ltr",
+								className: "w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white px-3.5 text-sm text-[#3E2A1E] text-right focus:outline-none focus:border-[#D4A017]"
+							})] })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "support-message",
+							className: "block text-xs font-semibold text-[#5C3D25] mb-1.5",
+							children: "تفاصيل الرسالة *"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+							id: "support-message",
+							rows: 4,
+							maxLength: 1500,
+							value: message,
+							onChange: (e) => setMessage(e.target.value),
+							placeholder: "اكتب مشكلتك أو طلبك بالتفصيل...",
+							className: "w-full rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white p-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+						})] }),
+						formError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-center gap-2 text-xs text-rose-700",
+							role: "alert",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formError })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "submit",
+							disabled: submitting,
+							className: "min-h-[44px] px-6 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors",
+							children: [submitting ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Send, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: submitting ? "جاري الإرسال..." : "إرسال الرسالة" })]
+						})
+					]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-sm text-[#5C3D25]",
+						children: "يمكنك التواصل مباشرة عبر واتساب في الأعلى، أو تسجيل الدخول لإرسال رسالة محفوظة ومتابعتها."
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: onRequireSignIn,
+						className: "min-h-[40px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold cursor-pointer shrink-0",
+						children: "تسجيل الدخول"
+					})]
+				})]
+			}),
+			user && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "space-y-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+					className: "font-display text-lg font-bold text-[#8B5E3C] px-1",
+					children: [
+						"رسائلك السابقة (",
+						messages.length,
+						")"
+					]
+				}), loading ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 flex items-center justify-center gap-2 text-sm text-[#7D5E44]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "جاري تحميل رسائلك..." })]
+				}) : messages.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "space-y-3",
+					children: messages.map((item) => {
+						const st = STATUS_LABELS[item.status];
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+							className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+										className: "font-display text-sm font-bold text-[#8B5E3C]",
+										children: item.subject
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: `px-2.5 py-1 rounded-lg text-[11px] font-bold ${st.cls}`,
+										children: st.label
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-sm text-[#5C3D25] leading-relaxed whitespace-pre-line break-words",
+									children: item.message
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-[#7D5E44]",
+									children: item.createdAt
+								}),
+								item.adminReply && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "mt-2 rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-xs text-[#6D472B]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "block mb-1",
+										children: "رد فريق الدعم:"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "leading-relaxed whitespace-pre-line",
+										children: item.adminReply
+									})]
+								})
+							]
+						}, item.id);
+					})
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 text-center text-sm text-[#6E4E34]",
+					children: "لم ترسل أي رسائل لفريق الدعم بعد."
+				})]
 			})
 		]
 	});
@@ -60933,11 +62317,13 @@ function App() {
 	const [showSplash, setShowSplash] = import_react.useState(true);
 	const [activeTab, setActiveTab] = import_react.useState("home");
 	const [showAdminView, setShowAdminView] = import_react.useState(false);
+	const [secondaryView, setSecondaryView] = import_react.useState("none");
 	const [jobsInitialSubTab, setJobsInitialSubTab] = import_react.useState("browse");
 	const [jobsInitialSearch, setJobsInitialSearch] = import_react.useState("");
 	const [jobsInitialJobId, setJobsInitialJobId] = import_react.useState(null);
 	const [jobsMountKey, setJobsMountKey] = import_react.useState(0);
 	const [marketInitialStoreId, setMarketInitialStoreId] = import_react.useState(null);
+	const [marketInitialTab, setMarketInitialTab] = import_react.useState(null);
 	const [marketMountKey, setMarketMountKey] = import_react.useState(0);
 	const [toast, setToast] = import_react.useState(null);
 	const [cloudConnected, setCloudConnected] = import_react.useState(null);
@@ -60964,7 +62350,9 @@ function App() {
 	const [userCity, setUserCity] = import_react.useState("طور سيناء");
 	const [userJobSpecialty, setUserJobSpecialty] = import_react.useState(WORKER_JOB_TYPES[0]);
 	const [userPhotoUrl, setUserPhotoUrl] = import_react.useState(null);
+	const [userCoverUrl, setUserCoverUrl] = import_react.useState(null);
 	const [avatarUploading, setAvatarUploading] = import_react.useState(false);
+	const [coverUploading, setCoverUploading] = import_react.useState(false);
 	const [activeRoles, setActiveRoles] = import_react.useState(["buyer"]);
 	const [seekerProfile, setSeekerProfile] = import_react.useState(EMPTY_SEEKER_PROFILE);
 	const [favoriteJobIds, setFavoriteJobIds] = import_react.useState([]);
@@ -61055,6 +62443,7 @@ function App() {
 				if (userDocsRes.value.city) setUserCity(userDocsRes.value.city);
 				if (userDocsRes.value.jobSpecialty) setUserJobSpecialty(userDocsRes.value.jobSpecialty);
 				setUserPhotoUrl(userDocsRes.value.photoUrl || user.photoURL || null);
+				setUserCoverUrl(userDocsRes.value.coverPhotoUrl || null);
 				setVerificationStatus(userDocsRes.value.verificationStatus);
 				setVerificationNote(userDocsRes.value.verificationNote);
 				if (userDocsRes.value.profile) {
@@ -61104,6 +62493,7 @@ function App() {
 			setUserCity("طور سيناء");
 			setUserJobSpecialty(WORKER_JOB_TYPES[0]);
 			setUserPhotoUrl(null);
+			setUserCoverUrl(null);
 			setActiveRoles(["buyer"]);
 			setSeekerProfile(EMPTY_SEEKER_PROFILE);
 			setFavoriteJobIds([]);
@@ -61196,6 +62586,7 @@ function App() {
 	const totalCartItems = import_react.useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
 	const handleNavigate = import_react.useCallback((tab, options) => {
 		setShowAdminView(false);
+		setSecondaryView("none");
 		if (tab === "jobs") {
 			setJobsInitialSubTab(options?.jobsSubTab ?? "browse");
 			setJobsInitialSearch(options?.search ?? "");
@@ -61204,6 +62595,7 @@ function App() {
 		}
 		if (tab === "market") {
 			setMarketInitialStoreId(options?.storeId ?? null);
+			setMarketInitialTab(options?.marketTab ?? null);
 			setMarketMountKey((k) => k + 1);
 		}
 		setActiveTab(tab);
@@ -61212,6 +62604,28 @@ function App() {
 			behavior: "smooth"
 		});
 	}, []);
+	const handleOpenFeedback = import_react.useCallback(() => {
+		setShowAdminView(false);
+		setSecondaryView("feedback");
+		window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+	}, []);
+	const handleOpenSupport = import_react.useCallback(() => {
+		setShowAdminView(false);
+		setSecondaryView("support");
+		window.scrollTo({
+			top: 0,
+			behavior: "smooth"
+		});
+	}, []);
+	const handleShareApp = import_react.useCallback(() => {
+		shareForsaApp().then((res) => {
+			if (res.method === "clipboard") showToast("تم نسخ رابط تطبيق فرصة للمشاركة");
+			else if (res.method === "failed") showToast("تعذر مشاركة الرابط الآن. يمكنك نسخه من شريط المتصفح.", "info");
+		});
+	}, [showToast]);
 	const handleToggleFavoriteJob = import_react.useCallback((jobId) => {
 		if (!requireAuth("حفظ الوظائف في المفضلة") || !user) return;
 		const currentlyFav = favoriteJobIds.includes(jobId);
@@ -61402,6 +62816,29 @@ function App() {
 			showToast(extractSafeErrorMessage(err, "تعذر تحديث الصورة الشخصية الآن."), "info");
 		} finally {
 			setAvatarUploading(false);
+		}
+	}, [
+		requireAuth,
+		user,
+		seekerProfile.fullName,
+		seekerProfile.city,
+		activeRoles,
+		userCity,
+		accountType,
+		showToast
+	]);
+	const handleUploadCover = import_react.useCallback(async (file) => {
+		if (!requireAuth("تغيير صورة الغلاف") || !user) return;
+		setCoverUploading(true);
+		try {
+			const uploaded = await uploadUserCover(user.uid, file);
+			await saveUserCoverUrl(user, uploaded.coverPhotoUrl, seekerProfile.fullName || user.displayName || "مستخدم فرصة", activeRoles, userCity || seekerProfile.city, accountType);
+			setUserCoverUrl(uploaded.coverPhotoUrl);
+			showToast("تم تحديث صورة الغلاف بنجاح");
+		} catch (err) {
+			showToast(extractSafeErrorMessage(err, "تعذر تحديث صورة الغلاف الآن."), "info");
+		} finally {
+			setCoverUploading(false);
 		}
 	}, [
 		requireAuth,
@@ -61650,7 +63087,7 @@ function App() {
 		markFirestoreNotificationRead(notifId).catch(() => {});
 	}, [user]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "min-h-screen bg-slate-50 text-slate-900 flex flex-col",
+		className: "min-h-screen bg-[#F5EFE6] text-[#3E2A1E] flex flex-col",
 		children: [
 			showSplash && /* @__PURE__ */ import_jsx_runtime.jsx(SplashScreen, { onDismiss: () => setShowSplash(false) }),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AppHeader, {
@@ -61662,13 +63099,28 @@ function App() {
 				isSignedIn: Boolean(user),
 				onOpenNotifications: () => handleNavigate("account"),
 				onQuickSearch: () => handleNavigate("jobs", { jobsSubTab: "browse" }),
-				onQuickPostJob: () => handleNavigate("jobs", { jobsSubTab: "post" })
+				onQuickPostJob: () => handleNavigate("jobs", { jobsSubTab: "post" }),
+				onShareApp: handleShareApp
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("main", {
 				className: "flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-24 lg:pb-12",
 				children: showAdminView ? /* @__PURE__ */ import_jsx_runtime.jsx(AdminPage, {
 					user,
 					onBack: () => setShowAdminView(false),
+					onToast: showToast
+				}) : secondaryView === "feedback" ? /* @__PURE__ */ import_jsx_runtime.jsx(FeedbackPage, {
+					user,
+					userName: seekerProfile.fullName || user?.displayName || "",
+					userPhotoUrl,
+					onBack: () => setSecondaryView("none"),
+					onRequireSignIn: () => handleNavigate("account"),
+					onToast: showToast
+				}) : secondaryView === "support" ? /* @__PURE__ */ import_jsx_runtime.jsx(SupportPage, {
+					user,
+					userName: seekerProfile.fullName || user?.displayName || "",
+					userPhone: seekerProfile.phone,
+					onBack: () => setSecondaryView("none"),
+					onRequireSignIn: () => handleNavigate("account"),
 					onToast: showToast
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
 					activeTab === "home" && /* @__PURE__ */ import_jsx_runtime.jsx(HomePage, {
@@ -61679,6 +63131,7 @@ function App() {
 						deliveries,
 						favoriteJobIds,
 						likedPostIds,
+						currentUser: user,
 						isSignedIn: Boolean(user),
 						isSeller: accountType === "seller" || activeRoles.includes("seller"),
 						userPhotoUrl,
@@ -61691,6 +63144,10 @@ function App() {
 						onToggleLikePost: handleToggleLikePost,
 						onToggleFavoriteJob: handleToggleFavoriteJob,
 						onAddToCart: handleAddToCart,
+						onToast: showToast,
+						onOpenFeedback: handleOpenFeedback,
+						onOpenSupport: handleOpenSupport,
+						onShareApp: handleShareApp,
 						onNavigate: handleNavigate
 					}),
 					activeTab === "jobs" && /* @__PURE__ */ import_jsx_runtime.jsx(JobsPage, {
@@ -61720,6 +63177,7 @@ function App() {
 						stores,
 						posts,
 						likedPostIds,
+						currentUser: user,
 						isSignedIn: Boolean(user),
 						isSeller: accountType === "seller" || activeRoles.includes("seller"),
 						userPhotoUrl,
@@ -61731,13 +63189,15 @@ function App() {
 						productsLoadingMore,
 						onLoadMoreProducts: handleLoadMoreProducts,
 						initialStoreId: marketInitialStoreId,
+						initialTab: marketInitialTab,
 						onAddToCart: handleAddToCart,
 						onUpdateCartQty: handleUpdateCartQty,
 						onPlaceOrder: handlePlaceOrder,
 						onCreateProduct: handleCreateProduct,
 						onCreatePost: handleCreatePost,
 						onToggleLikePost: handleToggleLikePost,
-						onGoToAccount: () => handleNavigate("account")
+						onGoToAccount: () => handleNavigate("account"),
+						onToast: showToast
 					}, marketMountKey),
 					activeTab === "delivery" && /* @__PURE__ */ import_jsx_runtime.jsx(DeliveryPage, {
 						deliveries,
@@ -61751,8 +63211,11 @@ function App() {
 						userName: seekerProfile.fullName || user?.displayName || "",
 						user,
 						userPhotoUrl,
+						userCoverUrl,
 						avatarUploading,
+						coverUploading,
 						onUploadAvatar: (file) => void handleUploadAvatar(file),
+						onUploadCover: (file) => void handleUploadCover(file),
 						authLoading,
 						authError,
 						accountType,
@@ -61797,11 +63260,15 @@ function App() {
 						applications,
 						onOpenAdminPage: () => {
 							setShowAdminView(true);
+							setSecondaryView("none");
 							window.scrollTo({
 								top: 0,
 								behavior: "smooth"
 							});
 						},
+						onOpenFeedback: handleOpenFeedback,
+						onOpenSupport: handleOpenSupport,
+						onShareApp: handleShareApp,
 						onMarkAllRead: handleMarkAllRead,
 						onMarkRead: handleMarkRead,
 						onNavigate: (tab, options) => handleNavigate(tab, options),
@@ -61810,10 +63277,32 @@ function App() {
 				] })
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
-				className: "hidden lg:block border-t border-slate-200 bg-white mt-auto",
+				className: "hidden lg:block border-t border-[#E5D7C4] bg-white mt-auto",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-slate-500",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "متصل مباشرة بـ Firebase Auth & Cloud Firestore" })]
+					className: "max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-[#7D5E44]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-4",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleOpenFeedback,
+								className: "hover:text-[#8B5E3C] font-medium cursor-pointer",
+								children: "آراء واقتراحات"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleOpenSupport,
+								className: "hover:text-[#8B5E3C] font-medium cursor-pointer",
+								children: "فريق الدعم"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleShareApp,
+								className: "hover:text-[#8B5E3C] font-medium cursor-pointer",
+								children: "مشاركة التطبيق"
+							})
+						]
+					})]
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(BottomNav, {
@@ -61861,26 +63350,26 @@ var ErrorBoundary = class extends import_react.Component {
 	render() {
 		if (this.state.hasError) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			dir: "rtl",
-			className: "min-h-screen bg-slate-50 flex items-center justify-center p-4",
+			className: "min-h-screen bg-[#F5EFE6] flex items-center justify-center p-4",
 			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "max-w-md w-full bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-4 shadow-sm",
+				className: "max-w-md w-full bg-white border border-[#E5D7C4] rounded-3xl shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 text-center space-y-4 shadow-sm",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center",
+						className: "w-12 h-12 mx-auto rounded-2xl bg-[#FBF4DC] text-[#B58710] flex items-center justify-center",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-6 h-6" })
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "font-display text-lg font-bold text-[#0B2545]",
+						className: "font-display text-lg font-bold text-[#8B5E3C]",
 						children: "تعذر تحميل هذا الجزء"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-600 leading-relaxed",
+						className: "text-sm text-[#6E4E34] leading-relaxed",
 						children: this.state.message
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: this.handleReload,
-						className: "min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
+						className: "min-h-[44px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إعادة المحاولة" })]
 					})
 				]

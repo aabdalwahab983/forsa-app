@@ -11,6 +11,7 @@ export interface UploadedPostMediaResult {
 
 const MAX_IMAGE_RAW_BYTES = 10 * 1024 * 1024; // 10 MB
 const MAX_AVATAR_DATA_URL_LENGTH = 110_000; // Strictly under Firestore rules' 120,000 limit
+const MAX_COVER_DATA_URL_LENGTH = 280_000; // Strictly under Firestore rules' 310,000 limit
 const MAX_POST_IMAGE_DATA_URL_LENGTH = 300_000; // Strictly under Firestore rules' 310,000 limit
 const MAX_VIDEO_URL_LENGTH = 600; // Matches Firestore rules' https URL max length
 
@@ -153,6 +154,61 @@ export async function uploadUserAvatar(
 ): Promise<UploadedAvatarResult> {
   const { dataUrl } = await compressAvatarImage(file);
   return { photoUrl: dataUrl, storageMode: 'firestore_base64' };
+}
+
+export async function uploadUserCover(
+  _userId: string,
+  file: File
+): Promise<{ coverPhotoUrl: string; storageMode: 'firestore_base64' }> {
+  if (!isValidImageFile(file)) {
+    throw new Error('يرجى اختيار ملف صورة صالح للغلاف.');
+  }
+  if (file.size <= 0 || file.size > MAX_IMAGE_RAW_BYTES) {
+    throw new Error('حجم صورة الغلاف يجب ألا يتجاوز 10 ميجابايت.');
+  }
+
+  const rawDataUrl = await readFileAsDataUrl(file);
+  const img = await loadImageElement(rawDataUrl);
+
+  // Crop to wide 16:6 banner ratio like Facebook cover
+  const targetRatio = 16 / 6;
+  const imgRatio = img.width / Math.max(img.height, 1);
+  let sx = 0;
+  let sy = 0;
+  let sw = img.width;
+  let sh = img.height;
+  if (imgRatio > targetRatio) {
+    sw = Math.round(img.height * targetRatio);
+    sx = Math.max(0, Math.round((img.width - sw) / 2));
+  } else {
+    sh = Math.round(img.width / targetRatio);
+    sy = Math.max(0, Math.round((img.height - sh) / 2));
+  }
+
+  for (const width of [1200, 960, 800, 640]) {
+    const height = Math.max(1, Math.round(width / targetRatio));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('تعذر معالجة صورة الغلاف.');
+    ctx.fillStyle = '#8B5E3C';
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+
+    for (const quality of [0.76, 0.62, 0.48, 0.34]) {
+      const blob = await canvasToBlob(canvas, quality);
+      const dataUrl = await readFileAsDataUrl(blob);
+      if (
+        dataUrl.length <= MAX_COVER_DATA_URL_LENGTH &&
+        dataUrl.startsWith('data:image/jpeg;base64,')
+      ) {
+        return { coverPhotoUrl: dataUrl, storageMode: 'firestore_base64' };
+      }
+    }
+  }
+
+  throw new Error('تعذر ضغط صورة الغلاف. جرّب اختيار صورة أخرى.');
 }
 
 async function compressPostImage(file: File): Promise<{ blob: Blob; dataUrl: string }> {

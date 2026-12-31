@@ -28,16 +28,20 @@ import type {
   CourierProfile,
   DeliveryBid,
   DeliveryRequest,
+  FeedbackCategory,
+  FeedbackRecord,
   JobApplication,
   JobListing,
   JobSeekerProfile,
   MarketOrder,
   MarketProduct,
+  PostComment,
   ProductCategory,
   RoleChangeRequestRecord,
   SingleAccountType,
   SocialPost,
   Storefront,
+  SupportMessageRecord,
   UserRole,
   VerificationRequestRecord,
   VerificationStatus,
@@ -82,6 +86,18 @@ function isMissingIndexError(err: unknown): boolean {
       : '';
   const msg = err instanceof Error ? err.message : String(err);
   return code === 'failed-precondition' || msg.toLowerCase().includes('requires an index');
+}
+
+function isPermissionDeniedError(err: unknown): boolean {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code)
+      : '';
+  const msg = err instanceof Error ? err.message : String(err);
+  return (
+    code === 'permission-denied' ||
+    msg.toLowerCase().includes('missing or insufficient permissions')
+  );
 }
 
 function toMillis(ts: unknown): number {
@@ -223,6 +239,7 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
   city: string | null;
   jobSpecialty: string | null;
   photoUrl: string | null;
+  coverPhotoUrl: string | null;
   verificationStatus: VerificationStatus | null;
   verificationNote: string | null;
   profile: JobSeekerProfile | null;
@@ -237,6 +254,7 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
   let city: string | null = null;
   let jobSpecialty: string | null = null;
   let photoUrl: string | null = null;
+  let coverPhotoUrl: string | null = null;
   let verificationStatus: VerificationStatus | null = null;
   let verificationNote: string | null = null;
   let profile: JobSeekerProfile | null = null;
@@ -260,6 +278,9 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
       }
       if (typeof data.photoUrl === 'string' && data.photoUrl.trim()) {
         photoUrl = data.photoUrl.trim();
+      }
+      if (typeof data.coverPhotoUrl === 'string' && data.coverPhotoUrl.trim()) {
+        coverPhotoUrl = data.coverPhotoUrl.trim();
       }
       if (
         data.verificationStatus === 'pending' ||
@@ -307,6 +328,7 @@ export async function loadUserPublicAndPrivate(uid: string): Promise<{
     city,
     jobSpecialty,
     photoUrl,
+    coverPhotoUrl,
     verificationStatus,
     verificationNote,
     profile,
@@ -325,6 +347,7 @@ export async function saveUserPublicDoc(
     verificationStatus?: 'pending';
     hasNationalId?: boolean;
     photoUrl?: string;
+    coverPhotoUrl?: string;
   }
 ): Promise<void> {
   const path = `users/${user.uid}`;
@@ -355,6 +378,9 @@ export async function saveUserPublicDoc(
       if (extras?.photoUrl) {
         updatePayload.photoUrl = extras.photoUrl;
       }
+      if (extras?.coverPhotoUrl) {
+        updatePayload.coverPhotoUrl = extras.coverPhotoUrl;
+      }
       await updateDoc(ref, updatePayload);
     } else {
       const createPayload: Record<string, unknown> = {
@@ -378,6 +404,9 @@ export async function saveUserPublicDoc(
       }
       if (extras?.photoUrl) {
         createPayload.photoUrl = extras.photoUrl;
+      }
+      if (extras?.coverPhotoUrl) {
+        createPayload.coverPhotoUrl = extras.coverPhotoUrl;
       }
       await setDoc(ref, createPayload);
     }
@@ -412,6 +441,39 @@ export async function saveUserAvatarUrl(
         fallbackCity || 'طور سيناء',
         accountType ?? 'buyer',
         { photoUrl, verificationStatus: 'pending' }
+      );
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function saveUserCoverUrl(
+  user: User,
+  coverPhotoUrl: string,
+  fallbackDisplayName: string,
+  fallbackRoles: UserRole[],
+  fallbackCity: string,
+  accountType?: AccountType | null
+): Promise<void> {
+  const path = `users/${user.uid}`;
+  try {
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      await updateDoc(ref, {
+        coverPhotoUrl,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await saveUserPublicDoc(
+        user,
+        fallbackDisplayName || user.displayName || 'مستخدم فرصة',
+        fallbackRoles,
+        'جنوب سيناء',
+        fallbackCity || 'طور سيناء',
+        accountType ?? 'buyer',
+        { coverPhotoUrl, verificationStatus: 'pending' }
       );
     }
   } catch (err) {
@@ -1132,6 +1194,84 @@ export async function togglePostLikeAtomic(
   }
 }
 
+export async function fetchPostComments(postId: string): Promise<PostComment[]> {
+  assertValidId(postId);
+  try {
+    const snap = await getDocs(
+      query(collection(db, 'posts', postId, 'comments'), limit(50))
+    );
+    return snap.docs
+      .slice()
+      .sort((a, b) => toMillis(a.data().createdAt) - toMillis(b.data().createdAt))
+      .map((docSnap) => {
+        const d = docSnap.data();
+        return {
+          id: docSnap.id,
+          postId,
+          authorId: String(d.authorId ?? ''),
+          authorName: String(d.authorName ?? 'مستخدم فرصة'),
+          authorAvatar: d.authorAvatar ? String(d.authorAvatar) : undefined,
+          text: String(d.text ?? ''),
+          createdAt: formatTimestampArabic(d.createdAt),
+        };
+      });
+  } catch (err) {
+    if (isPermissionDeniedError(err)) {
+      throw new Error(
+        'قراءة التعليقات متوقفة حالياً لأن قواعد Firestore لا تتضمن قاعدة التعليقات بعد.'
+      );
+    }
+    handleFirestoreError(err, OperationType.LIST, `posts/${postId}/comments`);
+  }
+}
+
+export async function createPostComment(
+  user: User,
+  postId: string,
+  text: string,
+  authorName: string,
+  authorAvatar?: string | null
+): Promise<PostComment> {
+  assertValidId(postId);
+  const cleanText = safeTrim(text, 600);
+  if (!cleanText) {
+    throw new Error('اكتب نص التعليق أولاً.');
+  }
+  const cleanAuthor = safeTrim(authorName || user.displayName || 'مستخدم فرصة', 120);
+  const finalAuthor = cleanAuthor.length >= 2 ? cleanAuthor : 'مستخدم فرصة';
+  const commentRef = doc(collection(db, 'posts', postId, 'comments'));
+  try {
+    const payload: Record<string, unknown> = {
+      postId,
+      authorId: user.uid,
+      authorName: finalAuthor,
+      text: cleanText,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (authorAvatar) {
+      payload.authorAvatar = authorAvatar;
+    }
+    await setDoc(commentRef, payload);
+    return {
+      id: commentRef.id,
+      postId,
+      authorId: user.uid,
+      authorName: finalAuthor,
+      authorAvatar: authorAvatar || undefined,
+      text: cleanText,
+      createdAt: 'الآن',
+    };
+  } catch (err) {
+    if (isPermissionDeniedError(err)) {
+      throw new Error(
+        'حفظ التعليق متوقف حالياً لأن قواعد Firestore لا تتضمن قاعدة التعليقات بعد.'
+      );
+    }
+    handleFirestoreError(err, OperationType.CREATE, `posts/${postId}/comments/${commentRef.id}`);
+  }
+}
+
 // ---- Orders ----
 export async function fetchMyOrders(uid: string): Promise<MarketOrder[]> {
   try {
@@ -1845,3 +1985,181 @@ export async function reviewRoleChangeRequest(
     handleFirestoreError(err, OperationType.UPDATE, `roleChangeRequests/${req.uid}`);
   }
 }
+
+// ---- Feedback & Suggestions (Public community ratings, no PII) ----
+export async function fetchFeedbacks(): Promise<FeedbackRecord[]> {
+  try {
+    const q = query(
+      collection(db, 'feedbacks'),
+      where('status', 'in', ['new', 'reviewed']),
+      limit(40)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .slice()
+      .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
+      .map((docSnap) => {
+        const d = docSnap.data();
+        const rawCat = String(d.category ?? 'رأي');
+        const category: FeedbackCategory =
+          rawCat === 'اقتراح' ||
+          rawCat === 'رأي' ||
+          rawCat === 'إبلاغ عن مشكلة' ||
+          rawCat === 'أخرى'
+            ? rawCat
+            : 'رأي';
+        return {
+          id: docSnap.id,
+          userId: String(d.userId ?? ''),
+          authorName: String(d.authorName ?? 'مستخدم فرصة'),
+          authorAvatar: d.authorAvatar ? String(d.authorAvatar) : undefined,
+          rating: Math.min(5, Math.max(1, Math.round(Number(d.rating ?? 5)))),
+          category,
+          message: String(d.message ?? ''),
+          status: d.status === 'reviewed' ? 'reviewed' : 'new',
+          createdAt: formatTimestampArabic(d.createdAt),
+        };
+      });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'feedbacks');
+  }
+}
+
+export async function submitFeedback(
+  user: User,
+  params: {
+    authorName: string;
+    authorAvatar?: string | null;
+    rating: number;
+    category: FeedbackCategory;
+    message: string;
+  }
+): Promise<FeedbackRecord> {
+  const cleanMsg = safeTrim(params.message, 1000);
+  if (cleanMsg.length < 5) {
+    throw new Error('اكتب رأيك أو اقتراحك (5 أحرف على الأقل).');
+  }
+  const safeRating = Math.min(5, Math.max(1, Math.round(params.rating)));
+  const cleanAuthor = safeTrim(params.authorName || user.displayName || 'مستخدم فرصة', 120);
+  const finalAuthor = cleanAuthor.length >= 2 ? cleanAuthor : 'مستخدم فرصة';
+  const ref = doc(collection(db, 'feedbacks'));
+  try {
+    const payload: Record<string, unknown> = {
+      userId: user.uid,
+      authorName: finalAuthor,
+      rating: safeRating,
+      category: params.category,
+      message: cleanMsg,
+      status: 'new',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (params.authorAvatar) {
+      payload.authorAvatar = params.authorAvatar;
+    }
+    await setDoc(ref, payload);
+    return {
+      id: ref.id,
+      userId: user.uid,
+      authorName: finalAuthor,
+      authorAvatar: params.authorAvatar || undefined,
+      rating: safeRating,
+      category: params.category,
+      message: cleanMsg,
+      status: 'new',
+      createdAt: 'الآن',
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `feedbacks/${ref.id}`);
+  }
+}
+
+// ---- Support Team Messages (Private to owner and admin) ----
+export async function fetchMySupportMessages(uid: string): Promise<SupportMessageRecord[]> {
+  assertValidId(uid);
+  try {
+    const q = query(
+      collection(db, 'supportMessages'),
+      where('userId', '==', uid),
+      limit(30)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .slice()
+      .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
+      .map((docSnap) => {
+        const d = docSnap.data();
+        const rawStatus = String(d.status ?? 'open');
+        const status: SupportMessageRecord['status'] =
+          rawStatus === 'replied'
+            ? 'replied'
+            : rawStatus === 'closed'
+            ? 'closed'
+            : 'open';
+        return {
+          id: docSnap.id,
+          userId: String(d.userId ?? ''),
+          fullName: String(d.fullName ?? 'مستخدم فرصة'),
+          contactPhone: d.contactPhone ? String(d.contactPhone) : undefined,
+          subject: String(d.subject ?? ''),
+          message: String(d.message ?? ''),
+          status,
+          adminReply: d.adminReply ? String(d.adminReply) : undefined,
+          createdAt: formatTimestampArabic(d.createdAt),
+        };
+      });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'supportMessages');
+  }
+}
+
+export async function submitSupportMessage(
+  user: User,
+  params: {
+    fullName: string;
+    contactPhone?: string;
+    subject: string;
+    message: string;
+  }
+): Promise<SupportMessageRecord> {
+  const cleanSubject = safeTrim(params.subject, 150);
+  const cleanMessage = safeTrim(params.message, 1500);
+  const cleanName = safeTrim(params.fullName || user.displayName || 'مستخدم فرصة', 120);
+  const finalName = cleanName.length >= 2 ? cleanName : 'مستخدم فرصة';
+  const cleanPhone = params.contactPhone ? safeTrim(params.contactPhone, 25) : undefined;
+  if (cleanSubject.length < 3) {
+    throw new Error('اكتب عنوان الرسالة (3 أحرف على الأقل).');
+  }
+  if (cleanMessage.length < 5) {
+    throw new Error('اكتب تفاصيل رسالتك (5 أحرف على الأقل).');
+  }
+  const ref = doc(collection(db, 'supportMessages'));
+  try {
+    const payload: Record<string, unknown> = {
+      userId: user.uid,
+      fullName: finalName,
+      subject: cleanSubject,
+      message: cleanMessage,
+      status: 'open',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (cleanPhone) {
+      payload.contactPhone = cleanPhone;
+    }
+    await setDoc(ref, payload);
+    return {
+      id: ref.id,
+      userId: user.uid,
+      fullName: finalName,
+      contactPhone: cleanPhone,
+      subject: cleanSubject,
+      message: cleanMessage,
+      status: 'open',
+      createdAt: 'الآن',
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `supportMessages/${ref.id}`);
+  }
+}
+

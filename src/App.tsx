@@ -13,12 +13,15 @@ import {
 } from './data/constants';
 import { testFirestoreConnection } from './firebase';
 import { createId } from './lib/format';
+import { shareForsaApp } from './lib/shareApp';
 import { AccountPage, type SignUpPayload } from './pages/AccountPage';
 import { AdminPage } from './pages/AdminPage';
 import { DeliveryPage } from './pages/DeliveryPage';
+import { FeedbackPage } from './pages/FeedbackPage';
 import { HomePage } from './pages/HomePage';
 import { JobsPage } from './pages/JobsPage';
 import { MarketPage } from './pages/MarketPage';
+import { SupportPage } from './pages/SupportPage';
 import {
   acceptFirestoreBid,
   clearCartInFirestore,
@@ -47,6 +50,7 @@ import {
   POSTS_PAGE_SIZE,
   PRODUCTS_PAGE_SIZE,
   saveUserAvatarUrl,
+  saveUserCoverUrl,
   saveUserPrivateProfile,
   saveUserPublicDoc,
   setCartItemQtyInFirestore,
@@ -62,7 +66,11 @@ import {
   type FirestoreProductRecord,
   type FirestoreStoreRecord,
 } from './services/forsaFirestore';
-import { uploadSellerPostMedia, uploadUserAvatar } from './services/mediaUpload';
+import {
+  uploadSellerPostMedia,
+  uploadUserAvatar,
+  uploadUserCover,
+} from './services/mediaUpload';
 import {
   uploadVerificationDocument,
   type ProcessedVerificationDoc,
@@ -116,11 +124,13 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [activeTab, setActiveTab] = useState<AppTab>('home');
   const [showAdminView, setShowAdminView] = useState(false);
+  const [secondaryView, setSecondaryView] = useState<'none' | 'feedback' | 'support'>('none');
   const [jobsInitialSubTab, setJobsInitialSubTab] = useState<'browse' | 'post' | 'profile' | 'saved' | 'near_you'>('browse');
   const [jobsInitialSearch, setJobsInitialSearch] = useState('');
   const [jobsInitialJobId, setJobsInitialJobId] = useState<string | null>(null);
   const [jobsMountKey, setJobsMountKey] = useState(0);
   const [marketInitialStoreId, setMarketInitialStoreId] = useState<string | null>(null);
+  const [marketInitialTab, setMarketInitialTab] = useState<'seller_posts' | 'stores' | 'products' | 'cart' | 'add' | null>(null);
   const [marketMountKey, setMarketMountKey] = useState(0);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
@@ -156,7 +166,9 @@ export default function App() {
   const [userCity, setUserCity] = useState<string>('طور سيناء');
   const [userJobSpecialty, setUserJobSpecialty] = useState<string>(WORKER_JOB_TYPES[0]);
   const [userPhotoUrl, setUserPhotoUrl] = useState<string | null>(null);
+  const [userCoverUrl, setUserCoverUrl] = useState<string | null>(null);
   const [avatarUploading, setAvatarUploading] = useState(false);
+  const [coverUploading, setCoverUploading] = useState(false);
   const [activeRoles, setActiveRoles] = useState<UserRole[]>(['buyer']);
   const [seekerProfile, setSeekerProfile] = useState<JobSeekerProfile>(EMPTY_SEEKER_PROFILE);
   const [favoriteJobIds, setFavoriteJobIds] = useState<string[]>([]);
@@ -261,6 +273,7 @@ export default function App() {
         if (userDocsRes.value.city) setUserCity(userDocsRes.value.city);
         if (userDocsRes.value.jobSpecialty) setUserJobSpecialty(userDocsRes.value.jobSpecialty);
         setUserPhotoUrl(userDocsRes.value.photoUrl || user.photoURL || null);
+        setUserCoverUrl(userDocsRes.value.coverPhotoUrl || null);
         setVerificationStatus(userDocsRes.value.verificationStatus);
         setVerificationNote(userDocsRes.value.verificationNote);
         if (userDocsRes.value.profile) {
@@ -329,6 +342,7 @@ export default function App() {
       setUserCity('طور سيناء');
       setUserJobSpecialty(WORKER_JOB_TYPES[0]);
       setUserPhotoUrl(null);
+      setUserCoverUrl(null);
       setActiveRoles(['buyer']);
       setSeekerProfile(EMPTY_SEEKER_PROFILE);
       setFavoriteJobIds([]);
@@ -428,9 +442,11 @@ export default function App() {
         jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved' | 'near_you';
         jobId?: string;
         storeId?: string;
+        marketTab?: 'seller_posts' | 'stores' | 'products' | 'cart' | 'add';
       }
     ) => {
       setShowAdminView(false);
+      setSecondaryView('none');
       if (tab === 'jobs') {
         setJobsInitialSubTab(options?.jobsSubTab ?? 'browse');
         setJobsInitialSearch(options?.search ?? '');
@@ -439,6 +455,7 @@ export default function App() {
       }
       if (tab === 'market') {
         setMarketInitialStoreId(options?.storeId ?? null);
+        setMarketInitialTab(options?.marketTab ?? null);
         setMarketMountKey((k) => k + 1);
       }
       setActiveTab(tab);
@@ -446,6 +463,28 @@ export default function App() {
     },
     []
   );
+
+  const handleOpenFeedback = useCallback(() => {
+    setShowAdminView(false);
+    setSecondaryView('feedback');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenSupport = useCallback(() => {
+    setShowAdminView(false);
+    setSecondaryView('support');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleShareApp = useCallback(() => {
+    void shareForsaApp().then((res) => {
+      if (res.method === 'clipboard') {
+        showToast('تم نسخ رابط تطبيق فرصة للمشاركة');
+      } else if (res.method === 'failed') {
+        showToast('تعذر مشاركة الرابط الآن. يمكنك نسخه من شريط المتصفح.', 'info');
+      }
+    });
+  }, [showToast]);
 
   const handleToggleFavoriteJob = useCallback(
     (jobId: string) => {
@@ -671,6 +710,31 @@ export default function App() {
         showToast(extractSafeErrorMessage(err, 'تعذر تحديث الصورة الشخصية الآن.'), 'info');
       } finally {
         setAvatarUploading(false);
+      }
+    },
+    [requireAuth, user, seekerProfile.fullName, seekerProfile.city, activeRoles, userCity, accountType, showToast]
+  );
+
+  const handleUploadCover = useCallback(
+    async (file: File) => {
+      if (!requireAuth('تغيير صورة الغلاف') || !user) return;
+      setCoverUploading(true);
+      try {
+        const uploaded = await uploadUserCover(user.uid, file);
+        await saveUserCoverUrl(
+          user,
+          uploaded.coverPhotoUrl,
+          seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
+          activeRoles,
+          userCity || seekerProfile.city,
+          accountType
+        );
+        setUserCoverUrl(uploaded.coverPhotoUrl);
+        showToast('تم تحديث صورة الغلاف بنجاح');
+      } catch (err) {
+        showToast(extractSafeErrorMessage(err, 'تعذر تحديث صورة الغلاف الآن.'), 'info');
+      } finally {
+        setCoverUploading(false);
       }
     },
     [requireAuth, user, seekerProfile.fullName, seekerProfile.city, activeRoles, userCity, accountType, showToast]
@@ -989,7 +1053,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#F5EFE6] text-[#3E2A1E] flex flex-col">
       {showSplash && <SplashScreen onDismiss={() => setShowSplash(false)} />}
 
       <AppHeader
@@ -1002,6 +1066,7 @@ export default function App() {
         onOpenNotifications={() => handleNavigate('account')}
         onQuickSearch={() => handleNavigate('jobs', { jobsSubTab: 'browse' })}
         onQuickPostJob={() => handleNavigate('jobs', { jobsSubTab: 'post' })}
+        onShareApp={handleShareApp}
       />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-24 lg:pb-12">
@@ -1009,6 +1074,24 @@ export default function App() {
           <AdminPage
             user={user}
             onBack={() => setShowAdminView(false)}
+            onToast={showToast}
+          />
+        ) : secondaryView === 'feedback' ? (
+          <FeedbackPage
+            user={user}
+            userName={seekerProfile.fullName || user?.displayName || ''}
+            userPhotoUrl={userPhotoUrl}
+            onBack={() => setSecondaryView('none')}
+            onRequireSignIn={() => handleNavigate('account')}
+            onToast={showToast}
+          />
+        ) : secondaryView === 'support' ? (
+          <SupportPage
+            user={user}
+            userName={seekerProfile.fullName || user?.displayName || ''}
+            userPhone={seekerProfile.phone}
+            onBack={() => setSecondaryView('none')}
+            onRequireSignIn={() => handleNavigate('account')}
             onToast={showToast}
           />
         ) : (
@@ -1022,6 +1105,7 @@ export default function App() {
                 deliveries={deliveries}
                 favoriteJobIds={favoriteJobIds}
                 likedPostIds={likedPostIds}
+                currentUser={user}
                 isSignedIn={Boolean(user)}
                 isSeller={accountType === 'seller' || activeRoles.includes('seller')}
                 userPhotoUrl={userPhotoUrl}
@@ -1034,6 +1118,10 @@ export default function App() {
                 onToggleLikePost={handleToggleLikePost}
                 onToggleFavoriteJob={handleToggleFavoriteJob}
                 onAddToCart={handleAddToCart}
+                onToast={showToast}
+                onOpenFeedback={handleOpenFeedback}
+                onOpenSupport={handleOpenSupport}
+                onShareApp={handleShareApp}
                 onNavigate={handleNavigate}
               />
             )}
@@ -1071,6 +1159,7 @@ export default function App() {
                 stores={stores}
                 posts={posts}
                 likedPostIds={likedPostIds}
+                currentUser={user}
                 isSignedIn={Boolean(user)}
                 isSeller={accountType === 'seller' || activeRoles.includes('seller')}
                 userPhotoUrl={userPhotoUrl}
@@ -1082,6 +1171,7 @@ export default function App() {
                 productsLoadingMore={productsLoadingMore}
                 onLoadMoreProducts={handleLoadMoreProducts}
                 initialStoreId={marketInitialStoreId}
+                initialTab={marketInitialTab}
                 onAddToCart={handleAddToCart}
                 onUpdateCartQty={handleUpdateCartQty}
                 onPlaceOrder={handlePlaceOrder}
@@ -1089,6 +1179,7 @@ export default function App() {
                 onCreatePost={handleCreatePost}
                 onToggleLikePost={handleToggleLikePost}
                 onGoToAccount={() => handleNavigate('account')}
+                onToast={showToast}
               />
             )}
 
@@ -1108,8 +1199,11 @@ export default function App() {
                 userName={seekerProfile.fullName || user?.displayName || ''}
                 user={user}
                 userPhotoUrl={userPhotoUrl}
+                userCoverUrl={userCoverUrl}
                 avatarUploading={avatarUploading}
+                coverUploading={coverUploading}
                 onUploadAvatar={(file) => void handleUploadAvatar(file)}
+                onUploadCover={(file) => void handleUploadCover(file)}
                 authLoading={authLoading}
                 authError={authError}
                 accountType={accountType}
@@ -1156,8 +1250,12 @@ export default function App() {
                 applications={applications}
                 onOpenAdminPage={() => {
                   setShowAdminView(true);
+                  setSecondaryView('none');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
+                onOpenFeedback={handleOpenFeedback}
+                onOpenSupport={handleOpenSupport}
+                onShareApp={handleShareApp}
                 onMarkAllRead={handleMarkAllRead}
                 onMarkRead={handleMarkRead}
                 onNavigate={(tab, options) => handleNavigate(tab, options)}
@@ -1168,10 +1266,32 @@ export default function App() {
         )}
       </main>
 
-      <footer className="hidden lg:block border-t border-slate-200 bg-white mt-auto">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-slate-500">
+      <footer className="hidden lg:block border-t border-[#E5D7C4] bg-white mt-auto">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-[#7D5E44]">
           <span>© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر</span>
-          <span>متصل مباشرة بـ Firebase Auth &amp; Cloud Firestore</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={handleOpenFeedback}
+              className="hover:text-[#8B5E3C] font-medium cursor-pointer"
+            >
+              آراء واقتراحات
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenSupport}
+              className="hover:text-[#8B5E3C] font-medium cursor-pointer"
+            >
+              فريق الدعم
+            </button>
+            <button
+              type="button"
+              onClick={handleShareApp}
+              className="hover:text-[#8B5E3C] font-medium cursor-pointer"
+            >
+              مشاركة التطبيق
+            </button>
+          </div>
         </div>
       </footer>
 

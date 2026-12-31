@@ -1,20 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
+  ArrowLeft,
   ArrowRight,
   Bell,
   Camera,
   Cloud,
   CloudOff,
   FileImage,
+  Headphones,
+  ImagePlus,
   KeyRound,
   Lock,
   LogIn,
   LogOut,
   Mail,
+  MessageSquareHeart,
   MessageSquarePlus,
   RefreshCw,
   RotateCcw,
+  Share2,
   Shield,
   ShieldCheck,
   Trash2,
@@ -64,8 +69,11 @@ interface AccountPageProps {
   userName: string;
   user: User | null;
   userPhotoUrl?: string | null;
+  userCoverUrl?: string | null;
   avatarUploading?: boolean;
+  coverUploading?: boolean;
   onUploadAvatar?: (file: File) => void;
+  onUploadCover?: (file: File) => void;
   authLoading: boolean;
   authError: string | null;
   accountType: AccountType | null;
@@ -102,11 +110,17 @@ interface AccountPageProps {
   orders: MarketOrder[];
   applications: JobApplication[];
   onOpenAdminPage: () => void;
+  onOpenFeedback?: () => void;
+  onOpenSupport?: () => void;
+  onShareApp?: () => void;
   onMarkAllRead: () => void;
   onMarkRead: (notifId: string) => void;
   onNavigate: (
     tab: AppTab,
-    options?: { jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved' | 'near_you' }
+    options?: {
+      jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved' | 'near_you';
+      marketTab?: 'seller_posts' | 'stores' | 'products' | 'cart' | 'add';
+    }
   ) => void;
   onReplaySplash: () => void;
 }
@@ -115,8 +129,11 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   userName,
   user,
   userPhotoUrl,
+  userCoverUrl,
   avatarUploading = false,
+  coverUploading = false,
   onUploadAvatar,
+  onUploadCover,
   authLoading,
   authError,
   accountType,
@@ -141,6 +158,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   orders,
   applications,
   onOpenAdminPage,
+  onOpenFeedback,
+  onOpenSupport,
+  onShareApp,
   onMarkAllRead,
   onMarkRead,
   onNavigate,
@@ -167,10 +187,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   const [roleRequestSubmitting, setRoleRequestSubmitting] = useState(false);
   const [roleRequestError, setRoleRequestError] = useState('');
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
+  const coverInputRef = useRef<HTMLInputElement | null>(null);
 
   const openAvatarPicker = () => {
     if (avatarUploading) return;
     avatarInputRef.current?.click();
+  };
+
+  const openCoverPicker = () => {
+    if (coverUploading) return;
+    coverInputRef.current?.click();
   };
 
   const isAdminUser = Boolean(user?.email && user.email.toLowerCase() === ADMIN_EMAIL);
@@ -308,15 +334,15 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         <button
           type="button"
           onClick={() => openMode('closed')}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2545] hover:text-[#0284C7] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B5E3C] hover:text-[#8C6708] cursor-pointer"
         >
           <ArrowRight className="w-4 h-4" />
           <span>رجوع إلى حسابي</span>
         </button>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5 shadow-sm">
+        <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 space-y-5 shadow-sm">
           <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#0EA5E9]/10 text-[#0284C7] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#D4A017]/10 text-[#8C6708] flex items-center justify-center shrink-0">
               {authMode === 'signup' ? (
                 <UserPlus className="w-6 h-6" />
               ) : authMode === 'reset' ? (
@@ -326,7 +352,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               )}
             </div>
             <div>
-              <h1 className="font-display text-xl font-extrabold text-[#0B2545]">
+              <h1 className="font-display text-xl font-extrabold text-[#8B5E3C]">
                 {authMode === 'choose_role'
                   ? 'اختر فئة حسابك أولاً'
                   : authMode === 'signup'
@@ -335,7 +361,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   ? 'نسيت كلمة السر'
                   : 'تسجيل الدخول'}
               </h1>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              <p className="text-xs text-[#6E4E34] mt-1 leading-relaxed">
                 {authMode === 'choose_role'
                   ? 'حدد الفئة التي ستسجل بها الآن — بعد التسجيل لا يمكن تغيير الفئة إلا عبر طلب لفريق الدعم.'
                   : authMode === 'signup'
@@ -357,8 +383,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       key={opt.value}
                       className={`flex items-start gap-3 p-3.5 rounded-xl border transition-colors cursor-pointer ${
                         checked
-                          ? 'border-[#0EA5E9] bg-sky-50/70'
-                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                          ? 'border-[#D4A017] bg-[#FBF4DC]/70'
+                          : 'border-[#E5D7C4] bg-white hover:bg-[#F5EFE6]'
                       }`}
                     >
                       <input
@@ -370,41 +396,41 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                           setSelectedType(opt.value);
                           setLocalFormError('');
                         }}
-                        className="mt-1 w-4 h-4 accent-[#0284C7] shrink-0"
+                        className="mt-1 w-4 h-4 accent-[#8B5E3C] shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold text-[#0B2545]">{opt.title}</span>
-                          <span className="text-[11px] font-semibold text-slate-500">
+                          <span className="text-sm font-bold text-[#8B5E3C]">{opt.title}</span>
+                          <span className="text-[11px] font-semibold text-[#7D5E44]">
                             {opt.englishLabel}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-600 mt-0.5">{opt.summary}</p>
+                        <p className="text-[11px] text-[#6E4E34] mt-0.5">{opt.summary}</p>
                       </div>
                     </label>
                   );
                 })}
               </div>
 
-              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 leading-relaxed">
+              <div className="rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-[11px] text-[#5C4304] leading-relaxed">
                 <strong>تنبيه:</strong> اختر فئتك بدقة قبل المتابعة، لأن الفئة تثبت بعد إنشاء الحساب ولا يمكن تغييرها إلا عبر طلب لفريق الدعم. الورق المطلوب للتسجيل هو <strong>صورة البطاقة الشخصية فقط</strong>.
               </div>
 
               <button
                 type="button"
                 onClick={() => openMode('signup')}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>متابعة التسجيل كـ «{getAccountTypeLabel(selectedType)}»</span>
               </button>
 
-              <p className="text-center text-xs text-slate-600">
+              <p className="text-center text-xs text-[#6E4E34]">
                 لديك حساب بالفعل؟{' '}
                 <button
                   type="button"
                   onClick={() => openMode('login')}
-                  className="font-bold text-[#0284C7] hover:underline cursor-pointer"
+                  className="font-bold text-[#8C6708] hover:underline cursor-pointer"
                 >
                   تسجيل الدخول
                 </button>
@@ -417,7 +443,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div>
                 <label
                   htmlFor="forsa-login-email"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                 >
                   الإيميل
                 </label>
@@ -430,14 +456,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="forsa-login-password"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                 >
                   كلمة السر
                 </label>
@@ -450,14 +476,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <LogIn className="w-4 h-4" />
                 <span>{authLoading ? 'جاري الدخول...' : 'تسجيل الدخول'}</span>
@@ -467,14 +493,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => openMode('reset')}
-                  className="font-semibold text-[#0284C7] hover:underline cursor-pointer"
+                  className="font-semibold text-[#8C6708] hover:underline cursor-pointer"
                 >
                   نسيت كلمة السر؟
                 </button>
                 <button
                   type="button"
                   onClick={() => openMode('choose_role')}
-                  className="font-semibold text-[#15803D] hover:underline cursor-pointer"
+                  className="font-semibold text-[#8B5E3C] hover:underline cursor-pointer"
                 >
                   إنشاء حساب جديد
                 </button>
@@ -487,7 +513,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div>
                 <label
                   htmlFor="forsa-signup-name"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                 >
                   الاسم
                 </label>
@@ -499,14 +525,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
                   placeholder="اكتب اسمك الكامل"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="forsa-signup-email"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                 >
                   الإيميل
                 </label>
@@ -519,14 +545,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="forsa-signup-password"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                 >
                   كلمة السر
                 </label>
@@ -540,22 +566,22 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="6 أحرف على الأقل"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
                 />
               </div>
 
               {/* Selected Category Banner (chosen before signup) */}
-              <div className="rounded-xl border border-[#0EA5E9]/40 bg-sky-50/70 p-3.5 flex items-center justify-between gap-3">
+              <div className="rounded-xl border border-[#D4A017]/40 bg-[#FBF4DC]/70 p-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-[#0284C7]">الفئة المختارة للتسجيل</p>
-                  <p className="text-sm font-bold text-[#0B2545] mt-0.5">
+                  <p className="text-[11px] font-semibold text-[#8C6708]">الفئة المختارة للتسجيل</p>
+                  <p className="text-sm font-bold text-[#8B5E3C] mt-0.5">
                     {getAccountTypeLabel(selectedType)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => openMode('choose_role')}
-                  className="min-h-[34px] px-3 rounded-lg bg-white border border-sky-200 hover:bg-sky-50 text-[11px] font-bold text-[#0284C7] shrink-0 cursor-pointer"
+                  className="min-h-[34px] px-3 rounded-lg bg-white border border-[#EBD38A] hover:bg-[#FBF4DC] text-[11px] font-bold text-[#8C6708] shrink-0 cursor-pointer"
                 >
                   تغيير الفئة
                 </button>
@@ -565,7 +591,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <div>
                   <label
                     htmlFor="forsa-signup-city"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                   >
                     المدينة <span className="text-red-600">*</span>
                   </label>
@@ -573,7 +599,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     id="forsa-signup-city"
                     value={signupCity}
                     onChange={(e) => setSignupCity(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50"
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50"
                   >
                     {SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => (
                       <option key={cityOpt.value} value={cityOpt.value}>
@@ -587,7 +613,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <div>
                     <label
                       htmlFor="forsa-signup-job-type"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                     >
                       نوع الوظيفة / التخصص <span className="text-red-600">*</span>
                     </label>
@@ -595,7 +621,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       id="forsa-signup-job-type"
                       value={signupJobSpecialty}
                       onChange={(e) => setSignupJobSpecialty(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50"
+                      className="w-full min-h-[44px] px-3 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50"
                     >
                       {WORKER_JOB_TYPES.map((jt) => (
                         <option key={jt} value={jt}>
@@ -608,20 +634,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </div>
 
               {/* Required National ID photo */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+              <div className="rounded-xl border border-[#E5D7C4] bg-[#F5EFE6]/70 p-3.5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-[#0B2545] flex items-center gap-1.5">
-                      <FileImage className="w-4 h-4 text-[#0284C7]" />
+                    <p className="text-xs font-bold text-[#8B5E3C] flex items-center gap-1.5">
+                      <FileImage className="w-4 h-4 text-[#8C6708]" />
                       <span>
                         صورة البطاقة الشخصية <span className="text-red-600">*</span>
                       </span>
                     </p>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
+                    <p className="text-[11px] text-[#6E4E34] mt-0.5">
                       إجبارية لجميع الحسابات — تظهر للإدارة فقط للمراجعة والتوثيق.
                     </p>
                   </div>
-                  <label className="min-h-[36px] px-3 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-[#0B2545] inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
+                  <label className="min-h-[36px] px-3 rounded-lg bg-white border border-[#DAC7AE] hover:bg-[#F2E7D8] text-xs font-semibold text-[#8B5E3C] inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{nationalIdDoc ? 'تغيير' : 'رفع الصورة'}</span>
                     <input
@@ -639,13 +665,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     <img
                       src={nationalIdDoc.dataUrl}
                       alt="معاينة البطاقة الشخصية"
-                      className="w-20 h-14 object-cover rounded-lg border border-slate-200 bg-white shrink-0"
+                      className="w-20 h-14 object-cover rounded-lg border border-[#E5D7C4] bg-white shrink-0"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-emerald-700 truncate">
+                      <p className="text-xs font-semibold text-[#8B5E3C] truncate">
                         {nationalIdDoc.fileName}
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[#7D5E44]">
                         تم تجهيز الصورة للمراجعة ({Math.max(1, Math.round(nationalIdDoc.sizeBytes / 1024))} KB)
                       </p>
                     </div>
@@ -673,7 +699,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="submit"
                 disabled={authLoading || docProcessing}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>
@@ -685,12 +711,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 </span>
               </button>
 
-              <p className="text-center text-xs text-slate-600">
+              <p className="text-center text-xs text-[#6E4E34]">
                 لديك حساب بالفعل؟{' '}
                 <button
                   type="button"
                   onClick={() => openMode('login')}
-                  className="font-bold text-[#0284C7] hover:underline cursor-pointer"
+                  className="font-bold text-[#8C6708] hover:underline cursor-pointer"
                 >
                   تسجيل الدخول
                 </button>
@@ -703,7 +729,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div>
                 <label
                   htmlFor="forsa-reset-email"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                 >
                   الإيميل المسجل
                 </label>
@@ -716,21 +742,21 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-slate-300 focus:border-[#0EA5E9] focus:outline-none text-sm text-slate-900 bg-slate-50/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <Mail className="w-4 h-4" />
                 <span>{authLoading ? 'جاري الإرسال...' : 'إرسال رابط إعادة التعيين'}</span>
               </button>
 
               {resetSent && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800 font-semibold">
+                <div className="rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-xs text-[#6D472B] font-semibold">
                   تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك الإلكتروني.
                 </div>
               )}
@@ -739,7 +765,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => openMode('login')}
-                  className="font-bold text-[#0284C7] hover:underline cursor-pointer"
+                  className="font-bold text-[#8C6708] hover:underline cursor-pointer"
                 >
                   رجوع إلى تسجيل الدخول
                 </button>
@@ -769,156 +795,320 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
   return (
     <div className="space-y-6 animate-forsa-fade-up">
-      {/* Account Hero */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 min-w-0 text-center sm:text-right">
-          <div className="flex flex-col items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              disabled={avatarUploading}
-              onClick={() => {
-                if (user && onUploadAvatar) {
-                  openAvatarPicker();
-                } else {
-                  openMode('login');
-                }
-              }}
-              aria-label="تغيير الصورة الشخصية"
-              title="اضغط لاختيار صورة شخصية من جهازك"
-              className="relative group w-24 h-24 rounded-2xl cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0EA5E9] disabled:opacity-70"
-            >
-              {user && userPhotoUrl ? (
-                <UserAvatar
-                  src={userPhotoUrl}
-                  name={displayTitle}
-                  sizeClass="w-24 h-24"
-                  roundedClass="rounded-2xl"
-                  iconClass="w-10 h-10"
-                />
-              ) : (
-                <div className="w-24 h-24 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center border-2 border-slate-100 shadow-sm group-hover:bg-[#133b6e] transition-colors">
-                  <UserCheck className="w-10 h-10" />
-                </div>
-              )}
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1.5 -left-1.5 w-8 h-8 rounded-full bg-[#0284C7] border-2 border-white text-white flex items-center justify-center shadow-md group-hover:bg-[#0B2545] transition-colors"
-              >
-                {avatarUploading ? (
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Camera className="w-4 h-4" />
-                )}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              disabled={avatarUploading}
-              onClick={() => {
-                if (user && onUploadAvatar) {
-                  openAvatarPicker();
-                } else {
-                  openMode('login');
-                }
-              }}
-              className="min-h-[38px] px-3.5 rounded-xl bg-[#0284C7] hover:bg-[#0B2545] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors cursor-pointer disabled:opacity-60"
-            >
-              <Camera className="w-3.5 h-3.5 shrink-0" />
-              <span>{avatarUploading ? 'جاري الرفع...' : 'تغيير الصورة الشخصية'}</span>
-            </button>
-
-            <input
-              ref={avatarInputRef}
-              type="file"
-              accept="image/*"
-              disabled={avatarUploading}
-              className="hidden"
-              aria-label="اختيار الصورة الشخصية"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.currentTarget.value = '';
-                if (file && onUploadAvatar) onUploadAvatar(file);
-              }}
+      {/* Account Hero with Facebook-style Cover Photo & Overlapping Avatar */}
+      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] overflow-hidden">
+        {/* Cover Banner */}
+        <div className="relative h-40 sm:h-52 w-full bg-gradient-to-l from-[#8B5E3C] via-[#6D472B] to-[#D4A017] overflow-hidden">
+          {user && userCoverUrl && (
+            <img
+              src={userCoverUrl}
+              alt="صورة الغلاف"
+              className="w-full h-full object-cover"
             />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none" />
+
+          <button
+            type="button"
+            disabled={coverUploading}
+            onClick={() => {
+              if (user && onUploadCover) {
+                openCoverPicker();
+              } else {
+                openMode('login');
+              }
+            }}
+            className="absolute bottom-3 left-3 min-h-[38px] px-3.5 rounded-xl bg-white/95 hover:bg-white text-[#8B5E3C] text-xs font-bold inline-flex items-center gap-1.5 shadow-md transition-colors cursor-pointer disabled:opacity-70"
+          >
+            {coverUploading ? (
+              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <ImagePlus className="w-4 h-4 text-[#8C6708]" />
+            )}
+            <span>{coverUploading ? 'جاري رفع الغلاف...' : 'تغيير الغلاف'}</span>
+          </button>
+
+          <input
+            ref={coverInputRef}
+            type="file"
+            accept="image/*"
+            disabled={coverUploading}
+            className="hidden"
+            aria-label="اختيار صورة الغلاف"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.currentTarget.value = '';
+              if (file && onUploadCover) onUploadCover(file);
+            }}
+          />
+        </div>
+
+        {/* Profile Info Overlapping Cover */}
+        <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 min-w-0 text-center sm:text-right">
+            <div className="-mt-14 sm:-mt-16 relative z-10 flex flex-col items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={avatarUploading}
+                onClick={() => {
+                  if (user && onUploadAvatar) {
+                    openAvatarPicker();
+                  } else {
+                    openMode('login');
+                  }
+                }}
+                aria-label="تغيير الصورة الشخصية"
+                title="اضغط لاختيار صورة شخصية من جهازك"
+                className="relative group w-28 h-28 rounded-full border-4 border-white bg-white shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A6D] disabled:opacity-70"
+              >
+                {user && userPhotoUrl ? (
+                  <UserAvatar
+                    src={userPhotoUrl}
+                    name={displayTitle}
+                    sizeClass="w-full h-full"
+                    roundedClass="rounded-full"
+                    iconClass="w-11 h-11"
+                  />
+                ) : (
+                  <div className="w-full h-full rounded-full bg-[#8B5E3C] text-white flex items-center justify-center group-hover:bg-[#6D472B] transition-colors">
+                    <UserCheck className="w-11 h-11" />
+                  </div>
+                )}
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0.5 left-0.5 w-8 h-8 rounded-full bg-[#1F7A6D] border-2 border-white text-white flex items-center justify-center shadow-md group-hover:bg-[#176156] transition-colors"
+                >
+                  {avatarUploading ? (
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Camera className="w-4 h-4" />
+                  )}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={avatarUploading}
+                onClick={() => {
+                  if (user && onUploadAvatar) {
+                    openAvatarPicker();
+                  } else {
+                    openMode('login');
+                  }
+                }}
+                className="min-h-[34px] px-3 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+              >
+                <Camera className="w-3.5 h-3.5 shrink-0" />
+                <span>{avatarUploading ? 'جاري الرفع...' : 'تغيير الصورة الشخصية'}</span>
+              </button>
+
+              <input
+                ref={avatarInputRef}
+                type="file"
+                accept="image/*"
+                disabled={avatarUploading}
+                className="hidden"
+                aria-label="اختيار الصورة الشخصية"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.currentTarget.value = '';
+                  if (file && onUploadAvatar) onUploadAvatar(file);
+                }}
+              />
+            </div>
+
+            <div className="min-w-0 sm:pb-1">
+              <h1 className="font-display text-2xl font-extrabold text-[#8B5E3C] truncate">
+                {displayTitle}
+              </h1>
+              <p className="text-xs text-[#7D5E44] mt-1 truncate">
+                {user ? (
+                  <>
+                    <span dir="ltr" className="inline-block font-semibold text-[#5C3D25]">
+                      {user.email ?? 'حساب بريد إلكتروني'}
+                    </span>
+                    {accountType
+                      ? ` · ${getAccountTypeLabel(accountType)}`
+                      : ` · ${getAccountTypeLabel(currentSingleType)}`}
+                  </>
+                ) : (
+                  'سجّل الدخول بالإيميل لتغيير الغلاف والصورة الشخصية وإدارة حسابك'
+                )}
+              </p>
+              <p className="text-[11px] text-[#7D5E44] mt-1">
+                {user
+                  ? 'اضغط على الصورة أو الغلاف لاختيار صورة جديدة من موبايلك.'
+                  : 'متاح لكل الفئات: صاحب عمل، باحث عن عمل، بائع، مشتري، ومندوب.'}
+              </p>
+            </div>
           </div>
 
-          <div className="min-w-0 sm:pt-2">
-            <h1 className="font-display text-2xl font-extrabold text-[#0B2545] truncate">
-              {displayTitle}
-            </h1>
-            <p className="text-xs text-slate-500 mt-1 truncate">
-              {user ? (
-                <>
-                  <span dir="ltr" className="inline-block font-semibold text-slate-700">
-                    {user.email ?? 'حساب بريد إلكتروني'}
-                  </span>
-                  {accountType
-                    ? ` · ${getAccountTypeLabel(accountType)}`
-                    : ` · ${getAccountTypeLabel(currentSingleType)}`}
-                </>
-              ) : (
-                'سجّل الدخول بالإيميل لتغيير صورتك الشخصية وإدارة حسابك'
-              )}
-            </p>
-            <p className="text-[11px] text-slate-500 mt-1">
-              {user
-                ? 'اضغط على الصورة أو الزرار لاختيار صورة من موبايلك، وتتغير فوراً في كل مكان.'
-                : 'متاح لكل الفئات: صاحب عمل، باحث عن عمل، بائع، مشتري، ومندوب.'}
-            </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0 sm:pb-1">
+            {user ? (
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={onSignOut}
+                className="min-h-[42px] px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>تسجيل خروج</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => openMode('login')}
+                  className="min-h-[42px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>تسجيل الدخول</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openMode('choose_role')}
+                  className="min-h-[42px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span>إنشاء حساب</span>
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={onReplaySplash}
+              className="min-h-[42px] px-4 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#3E2A1E] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>شاشة البداية</span>
+            </button>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 shrink-0">
-          {user ? (
-            <button
-              type="button"
-              disabled={authLoading}
-              onClick={onSignOut}
-              className="min-h-[42px] px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-            >
-              <LogOut className="w-4 h-4" />
-              <span>تسجيل خروج</span>
-            </button>
-          ) : (
+      </section>
+
+      {/* Role-Specific Quick Actions (moved from HomePage) */}
+      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-base font-bold text-[#8B5E3C]">إجراءات سريعة</h2>
+          {user && (
+            <span className="text-xs font-semibold text-[#8C6708]">
+              حسب فئة حسابك: {getAccountTypeLabel(currentSingleType)}
+            </span>
+          )}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {currentSingleType === 'worker' && (
             <>
               <button
                 type="button"
-                onClick={() => openMode('login')}
-                className="min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                onClick={() => onNavigate('jobs', { jobsSubTab: 'profile' })}
+                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
-                <LogIn className="w-4 h-4" />
-                <span>تسجيل الدخول</span>
+                <span>إكمال ملف الباحث والسيرة الذاتية</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
               </button>
               <button
                 type="button"
-                onClick={() => openMode('choose_role')}
-                className="min-h-[42px] px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                onClick={() => onNavigate('jobs', { jobsSubTab: 'browse' })}
+                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
-                <UserPlus className="w-4 h-4" />
-                <span>إنشاء حساب</span>
+                <span>التقديم على وظيفة</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
               </button>
             </>
           )}
-          <button
-            type="button"
-            onClick={onReplaySplash}
-            className="min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>شاشة البداية</span>
-          </button>
+          {currentSingleType === 'employer' && (
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate('jobs', { jobsSubTab: 'post' })}
+                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>نشر وظيفة براتب معلن</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('jobs', { jobsSubTab: 'browse' })}
+                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>إدارة وظائفي</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+            </>
+          )}
+          {currentSingleType === 'delivery' && (
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate('delivery')}
+                className="min-h-[46px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>طلب توصيل بالموتوسيكل</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('delivery')}
+                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>حالة التوصيل</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+            </>
+          )}
+          {currentSingleType === 'seller' && (
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate('market', { marketTab: 'add' })}
+                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>نشر منتج للبيع</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('market', { marketTab: 'products' })}
+                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>إدارة منتجاتي</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+            </>
+          )}
+          {currentSingleType === 'buyer' && (
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate('market', { marketTab: 'seller_posts' })}
+                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>تصفح منشورات البائعين والسوق</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('delivery')}
+                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>طلب توصيل بالموتوسيكل</span>
+                <ArrowLeft className="w-4 h-4 shrink-0" />
+              </button>
+            </>
+          )}
         </div>
       </section>
 
       {/* Firebase Connection & Migration Panel */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                 user && cloudConnected !== false
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'bg-sky-50 text-[#0284C7]'
+                  ? 'bg-[#FBF4DC] text-[#8B5E3C]'
+                  : 'bg-[#FBF4DC] text-[#8C6708]'
               }`}
             >
               {user && cloudConnected !== false ? (
@@ -928,10 +1118,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               )}
             </div>
             <div>
-              <h2 className="font-display text-base font-bold text-[#0B2545]">
+              <h2 className="font-display text-base font-bold text-[#8B5E3C]">
                 حالة ربط Firebase وقاعدة البيانات
               </h2>
-              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              <p className="text-xs text-[#6E4E34] mt-0.5 leading-relaxed">
                 {user
                   ? `متصل بـ Cloud Firestore · الوظائف المحمّلة: ${cloudSyncedStats.jobs} · المنتجات المحمّلة: ${cloudSyncedStats.products} · طلبات التوصيل: ${cloudSyncedStats.deliveries}`
                   : 'التطبيق يعمل مباشرة على Firebase Auth وCloud Firestore. سجّل الدخول بالإيميل للوصول إلى بياناتك الخاصة وإضافة المحتوى.'}
@@ -944,7 +1134,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               type="button"
               disabled={cloudSyncing}
               onClick={onRefreshCloud}
-              className="min-h-[40px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#3E2A1E] text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${cloudSyncing ? 'animate-spin' : ''}`} />
               <span>{cloudSyncing ? 'جاري التحديث...' : 'تحديث من السحابة'}</span>
@@ -974,16 +1164,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         <div className="lg:col-span-7 space-y-6">
           {/* Admin-only access card (shown ONLY to aabdalwahab983@gmail.com) */}
           {isAdminUser && (
-            <section className="bg-white rounded-2xl border border-[#0EA5E9]/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <section className="bg-white rounded-3xl border border-[#D4A017]/45 shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#0B2545] text-white flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[#8B5E3C] text-white flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#0B2545]">
+                  <h2 className="font-display text-base font-bold text-[#8B5E3C]">
                     لوحة الإدارة — مراجعة المستخدمين
                   </h2>
-                  <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#6E4E34] mt-0.5 leading-relaxed">
                     مراجعة صور البطاقة الشخصية للمسجلين الجدد وطلبات تغيير الفئة.
                   </p>
                 </div>
@@ -991,7 +1181,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenAdminPage}
-                className="min-h-[42px] px-4 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[42px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 فتح صفحة الإدارة
               </button>
@@ -1000,20 +1190,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
           {/* Account verification status */}
           {user && (
-            <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck
                     className={`w-5 h-5 shrink-0 ${
                       verificationStatus === 'approved'
-                        ? 'text-[#16A34A]'
+                        ? 'text-[#8C6708]'
                         : verificationStatus === 'rejected'
                         ? 'text-rose-600'
-                        : 'text-[#0284C7]'
+                        : 'text-[#8C6708]'
                     }`}
                   />
                   <div>
-                    <h2 className="font-display text-sm font-bold text-[#0B2545]">
+                    <h2 className="font-display text-sm font-bold text-[#8B5E3C]">
                       حالة توثيق الحساب:{' '}
                       {verificationStatus === 'approved'
                         ? 'تمت الموافقة (موثّق)'
@@ -1033,7 +1223,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       setShowResubmitDocs((v) => !v);
                       setResubmitError('');
                     }}
-                    className="min-h-[38px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0B2545] shrink-0 cursor-pointer"
+                    className="min-h-[38px] px-3.5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-xs font-semibold text-[#8B5E3C] shrink-0 cursor-pointer"
                   >
                     {showResubmitDocs ? 'إخفاء النموذج' : 'رفع / تحديث المستندات'}
                   </button>
@@ -1041,12 +1231,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </div>
 
               {showResubmitDocs && (
-                <form onSubmit={(e) => void handleResubmitSubmit(e)} className="space-y-3 pt-3 border-t border-slate-100">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                    <span className="text-xs font-semibold text-[#0B2545]">
+                <form onSubmit={(e) => void handleResubmitSubmit(e)} className="space-y-3 pt-3 border-t border-[#EFE4D6]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] p-3">
+                    <span className="text-xs font-semibold text-[#8B5E3C]">
                       {resubmitIdDoc ? `البطاقة: ${resubmitIdDoc.fileName}` : 'صورة البطاقة الشخصية (إجباري)'}
                     </span>
-                    <label className="min-h-[34px] px-3 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#0B2545] inline-flex items-center gap-1.5 cursor-pointer">
+                    <label className="min-h-[34px] px-3 rounded-lg bg-white border border-[#DAC7AE] text-xs font-semibold text-[#8B5E3C] inline-flex items-center gap-1.5 cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       <span>اختيار صورة</span>
                       <input
@@ -1067,7 +1257,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="submit"
                     disabled={resubmitting || docProcessing}
-                    className="min-h-[40px] px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                    className="min-h-[40px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
                   >
                     {resubmitting ? 'جاري الإرسال...' : 'إرسال للمراجعة'}
                   </button>
@@ -1077,17 +1267,17 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {/* Locked account category + Support request flow */}
-          <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#0B2545] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F2E7D8] text-[#8B5E3C] flex items-center justify-center shrink-0">
                   <Lock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#0B2545]">
+                  <h2 className="font-display text-base font-bold text-[#8B5E3C]">
                     فئة حسابك: {user ? getAccountTypeLabel(currentSingleType) : 'تُختار قبل التسجيل'}
                   </h2>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <p className="text-xs text-[#6E4E34] mt-1 leading-relaxed">
                     {user
                       ? 'لا يمكن تغيير الفئة من داخل التطبيق مباشرة. إذا كنت ترغب في تغييرها، أرسل طلباً لفريق الدعم وسيتولى الفريق مراجعته وتحديث حسابك.'
                       : 'عند الضغط على «إنشاء حساب»، ستختار فئتك أولاً (صاحب عمل، باحث عن عمل، بائع، مشتري، أو مندوب توصيل) قبل إكمال البيانات.'}
@@ -1101,7 +1291,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     setShowRoleRequestForm((v) => !v);
                     setRoleRequestError('');
                   }}
-                  className="min-h-[38px] px-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-[#0284C7] inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                  className="min-h-[38px] px-3.5 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] border border-[#EBD38A] text-xs font-semibold text-[#8C6708] inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   <MessageSquarePlus className="w-4 h-4" />
                   <span>{showRoleRequestForm ? 'إخفاء النموذج' : 'طلب تغيير الفئة'}</span>
@@ -1113,10 +1303,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div
                 className={`rounded-xl border p-3 text-xs space-y-1 ${
                   myRoleChangeRequest.status === 'approved'
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    ? 'bg-[#FBF4DC] border-[#EBD38A] text-[#6D472B]'
                     : myRoleChangeRequest.status === 'rejected'
                     ? 'bg-rose-50 border-rose-200 text-rose-900'
-                    : 'bg-amber-50 border-amber-200 text-amber-900'
+                    : 'bg-[#FBF4DC] border-[#EBD38A] text-[#5C4304]'
                 }`}
               >
                 <p className="font-bold">
@@ -1139,12 +1329,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             {user && showRoleRequestForm && (
               <form
                 onSubmit={(e) => void handleRoleChangeSubmit(e)}
-                className="space-y-3 pt-3 border-t border-slate-100"
+                className="space-y-3 pt-3 border-t border-[#EFE4D6]"
               >
                 <div>
                   <label
                     htmlFor="role-change-select"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                   >
                     الفئة المطلوب التحويل إليها
                   </label>
@@ -1152,7 +1342,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     id="role-change-select"
                     value={requestedRoleType}
                     onChange={(e) => setRequestedRoleType(e.target.value as SingleAccountType)}
-                    className="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+                    className="w-full min-h-[42px] px-3 rounded-xl border border-[#DAC7AE] bg-[#F5EFE6]/50 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
                   >
                     {ACCOUNT_TYPE_OPTIONS.filter((opt) => opt.value !== currentSingleType).map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -1165,7 +1355,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <div>
                   <label
                     htmlFor="role-change-reason"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
                   >
                     سبب طلب التغيير (اختياري)
                   </label>
@@ -1176,7 +1366,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     value={roleRequestReason}
                     onChange={(e) => setRoleRequestReason(e.target.value)}
                     placeholder="اكتب باختصار سبب رغبتك في تغيير الفئة..."
-                    className="w-full p-3 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-900 focus:outline-none focus:border-[#0EA5E9]"
+                    className="w-full p-3 rounded-xl border border-[#DAC7AE] bg-[#F5EFE6]/50 text-xs text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
                   />
                 </div>
 
@@ -1187,7 +1377,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="submit"
                   disabled={roleRequestSubmitting}
-                  className="min-h-[42px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                  className="min-h-[42px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
                 >
                   {roleRequestSubmitting ? 'جاري إرسال الطلب...' : 'إرسال الطلب لفريق الدعم'}
                 </button>
@@ -1200,47 +1390,85 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('jobs', { jobsSubTab: 'saved' })}
-              className="bg-white rounded-2xl border border-slate-200 p-4 text-center hover:border-[#0EA5E9] transition-colors cursor-pointer"
+              className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer"
             >
-              <span className="block font-display text-2xl font-extrabold text-[#0B2545] tabular-nums">
+              <span className="block font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums">
                 {applicationsCount}
               </span>
-              <span className="text-xs text-slate-500">طلبات التوظيف</span>
+              <span className="text-xs text-[#7D5E44]">طلبات التوظيف</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('jobs', { jobsSubTab: 'saved' })}
-              className="bg-white rounded-2xl border border-slate-200 p-4 text-center hover:border-[#0EA5E9] transition-colors cursor-pointer"
+              className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer"
             >
-              <span className="block font-display text-2xl font-extrabold text-[#0284C7] tabular-nums">
+              <span className="block font-display text-2xl font-extrabold text-[#8C6708] tabular-nums">
                 {favoriteJobsCount}
               </span>
-              <span className="text-xs text-slate-500">الوظائف المحفوظة</span>
+              <span className="text-xs text-[#7D5E44]">الوظائف المحفوظة</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('market')}
-              className="bg-white rounded-2xl border border-slate-200 p-4 text-center hover:border-[#0EA5E9] transition-colors cursor-pointer"
+              className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer"
             >
-              <span className="block font-display text-2xl font-extrabold text-[#15803D] tabular-nums">
+              <span className="block font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums">
                 {orders.length}
               </span>
-              <span className="text-xs text-slate-500">طلبات السوق</span>
+              <span className="text-xs text-[#7D5E44]">طلبات السوق</span>
             </button>
           </section>
 
-          <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <div className="flex items-center gap-2 text-[#0B2545]">
-              <Shield className="w-5 h-5 text-[#0284C7]" />
+          <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
+            <h2 className="font-display text-base font-bold text-[#8B5E3C]">
+              الدعم والآراء ومشاركة التطبيق
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {onOpenFeedback && (
+                <button
+                  type="button"
+                  onClick={onOpenFeedback}
+                  className="min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#5C4304] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <MessageSquareHeart className="w-4 h-4 text-[#B58710]" />
+                  <span>آراء واقتراحات</span>
+                </button>
+              )}
+              {onOpenSupport && (
+                <button
+                  type="button"
+                  onClick={onOpenSupport}
+                  className="min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <Headphones className="w-4 h-4" />
+                  <span>فريق الدعم</span>
+                </button>
+              )}
+              {onShareApp && (
+                <button
+                  type="button"
+                  onClick={onShareApp}
+                  className="min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <Share2 className="w-4 h-4" />
+                  <span>مشاركة التطبيق</span>
+                </button>
+              )}
+            </div>
+          </section>
+
+          <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
+            <div className="flex items-center gap-2 text-[#8B5E3C]">
+              <Shield className="w-5 h-5 text-[#8C6708]" />
               <h2 className="font-display text-base font-bold">الخدمات المفعّلة وما يحتاج إعداداً يدوياً</h2>
             </div>
-            <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-disc pr-5">
+            <ul className="space-y-2 text-xs text-[#6E4E34] leading-relaxed list-disc pr-5">
               <li>تم تفعيل تسجيل الدخول وإنشاء الحساب واستعادة كلمة السر بالإيميل فقط عبر Firebase Email/Password Auth مع ربط Cloud Firestore.</li>
               <li>يتم حفظ الصور الشخصية وصور المنشورات مباشرة في Cloud Firestore بصيغة base64 (بدون الحاجة لـ Firebase Storage)، والفيديوهات تُضاف كروابط (https://).</li>
               <li>يمكن للبائع نشر منشورات بالصور أو رابط الفيديو مع السعر ورقم التواصل لتظهر لجميع المستخدمين.</li>
             </ul>
             {applications.length > 0 && (
-              <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+              <p className="text-[11px] text-[#7D5E44] pt-2 border-t border-[#EFE4D6]">
                 آخر تقديم وظيفي محفوظ في Cloud Firestore: {applications[0].jobTitle}.
               </p>
             )}
@@ -1248,26 +1476,26 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         </div>
 
         {/* Notifications Panel */}
-        <section className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <section className="lg:col-span-5 bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-bold text-[#0B2545] flex items-center gap-2">
-              <Bell className="w-5 h-5 text-[#0284C7]" />
+            <h2 className="font-display text-lg font-bold text-[#8B5E3C] flex items-center gap-2">
+              <Bell className="w-5 h-5 text-[#8C6708]" />
               <span>الإشعارات</span>
             </h2>
             <button
               type="button"
               onClick={onMarkAllRead}
-              className="text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#8C6708] hover:underline cursor-pointer"
             >
               تحديد الكل كمقروء
             </button>
           </div>
           {notifications.length === 0 ? (
-            <p className="text-xs text-slate-500 py-4 text-center">
+            <p className="text-xs text-[#7D5E44] py-4 text-center">
               لا توجد إشعارات جديدة في حسابك الآن.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-[#EFE4D6]">
               {notifications.map((n) => (
                 <li key={n.id} className="py-3 first:pt-0 last:pb-0">
                   <button
@@ -1279,14 +1507,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     className="text-right w-full group cursor-pointer"
                   >
                     <p
-                      className={`text-sm font-semibold group-hover:text-[#0284C7] ${
-                        n.read ? 'text-slate-700' : 'text-[#0B2545]'
+                      className={`text-sm font-semibold group-hover:text-[#8C6708] ${
+                        n.read ? 'text-[#5C3D25]' : 'text-[#8B5E3C]'
                       }`}
                     >
                       {n.title}
                     </p>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{n.body}</p>
-                    <span className="block text-[11px] text-slate-400 mt-1">{n.time}</span>
+                    <p className="text-xs text-[#6E4E34] mt-1 leading-relaxed">{n.body}</p>
+                    <span className="block text-[11px] text-[#9A7B5F] mt-1">{n.time}</span>
                   </button>
                 </li>
               ))}

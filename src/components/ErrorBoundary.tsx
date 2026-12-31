@@ -44,22 +44,22 @@ export class ErrorBoundary extends React.Component<
       return (
         <div
           dir="rtl"
-          className="min-h-screen bg-slate-50 flex items-center justify-center p-4"
+          className="min-h-screen bg-[#F5EFE6] flex items-center justify-center p-4"
         >
-          <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-4 shadow-sm">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <div className="max-w-md w-full bg-white border border-[#E5D7C4] rounded-3xl shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 text-center space-y-4 shadow-sm">
+            <div className="w-12 h-12 mx-auto rounded-2xl bg-[#FBF4DC] text-[#B58710] flex items-center justify-center">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h1 className="font-display text-lg font-bold text-[#0B2545]">
+            <h1 className="font-display text-lg font-bold text-[#8B5E3C]">
               تعذر تحميل هذا الجزء
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#6E4E34] leading-relaxed">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={this.handleReload}
-              className="min-h-[44px] px-5 rounded-xl bg-[#0B2545] hover:bg-[#133b6e] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               <span>إعادة المحاولة</span>

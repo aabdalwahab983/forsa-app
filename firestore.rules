@@ -75,6 +75,7 @@ service cloud.firestore {
         (!('verificationNote' in data) || isValidString(data.verificationNote, 0, 500)) &&
         (!('hasNationalId' in data) || data.hasNationalId is bool) &&
         (!('photoUrl' in data) || isValidPhotoSrc(data.photoUrl, 120000)) &&
+        (!('coverPhotoUrl' in data) || isValidPhotoSrc(data.coverPhotoUrl, 310000)) &&
         isValidRolesList(data.roles) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -287,6 +288,18 @@ service cloud.firestore {
         data.createdAt is timestamp;
     }
 
+    function isValidPostComment(data) {
+      return data.postId is string &&
+        isValidId(data.postId) &&
+        data.authorId is string &&
+        isValidId(data.authorId) &&
+        isValidString(data.authorName, 2, 120) &&
+        (!('authorAvatar' in data) || isValidPhotoSrc(data.authorAvatar, 120000)) &&
+        isValidString(data.text, 1, 600) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
     function isValidOrder(data) {
       return data.buyerId is string &&
         isValidId(data.buyerId) &&
@@ -364,6 +377,32 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidFeedback(data) {
+      return data.userId is string &&
+        isValidId(data.userId) &&
+        isValidString(data.authorName, 2, 120) &&
+        (!('authorAvatar' in data) || isValidPhotoSrc(data.authorAvatar, 120000)) &&
+        data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+        data.category in ['اقتراح', 'رأي', 'إبلاغ عن مشكلة', 'أخرى'] &&
+        isValidString(data.message, 5, 1000) &&
+        data.status in ['new', 'reviewed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSupportMessage(data) {
+      return data.userId is string &&
+        isValidId(data.userId) &&
+        isValidString(data.fullName, 2, 120) &&
+        (!('contactPhone' in data) || isValidString(data.contactPhone, 0, 25)) &&
+        isValidString(data.subject, 3, 150) &&
+        isValidString(data.message, 5, 1500) &&
+        data.status in ['open', 'replied', 'closed'] &&
+        (!('adminReply' in data) || isValidString(data.adminReply, 0, 1500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
     // ---- Test connection document (startup probe) ----
     match /test/connection {
       allow get: if isSignedIn();
@@ -386,7 +425,7 @@ service cloud.firestore {
         incoming().uid == request.auth.uid &&
         (!('verificationStatus' in incoming()) || incoming().verificationStatus == 'pending') &&
         incoming().keys().hasAll(['uid', 'displayName', 'roles', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['uid', 'displayName', 'city', 'governorate', 'roles', 'accountType', 'jobSpecialty', 'verificationStatus', 'hasNationalId', 'photoUrl', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'displayName', 'city', 'governorate', 'roles', 'accountType', 'jobSpecialty', 'verificationStatus', 'hasNationalId', 'photoUrl', 'coverPhotoUrl', 'createdAt', 'updatedAt']) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(userId) &&
@@ -400,7 +439,7 @@ service cloud.firestore {
           (
             isOwner(userId) &&
             (!('verificationStatus' in incoming()) || incoming().verificationStatus == existing().verificationStatus || incoming().verificationStatus == 'pending') &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'city', 'governorate', 'jobSpecialty', 'hasNationalId', 'photoUrl', 'verificationStatus', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'city', 'governorate', 'jobSpecialty', 'hasNationalId', 'photoUrl', 'coverPhotoUrl', 'verificationStatus', 'updatedAt'])
           )
         );
       allow delete: if isValidId(userId) && isAdmin();
@@ -662,6 +701,44 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if isValidId(postId) && isValidId(userId) && (isOwner(userId) || isAdmin());
       }
+
+      match /comments/{commentId} {
+        allow get: if isValidId(postId) && isValidId(commentId) && (
+          get(/databases/$(database)/documents/posts/$(postId)).data.status == 'active' ||
+          (isSignedIn() && existing().authorId == request.auth.uid) ||
+          isAdmin()
+        );
+        allow list: if isValidId(postId) && (
+          get(/databases/$(database)/documents/posts/$(postId)).data.status == 'active' ||
+          (isSignedIn() && existing().authorId == request.auth.uid) ||
+          isAdmin()
+        );
+        allow create: if isValidId(postId) && isValidId(commentId) &&
+          isVerifiedUser() &&
+          isValidPostComment(incoming()) &&
+          incoming().postId == postId &&
+          incoming().authorId == request.auth.uid &&
+          incoming().keys().hasAll(['postId', 'authorId', 'authorName', 'text', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['postId', 'authorId', 'authorName', 'authorAvatar', 'text', 'createdAt', 'updatedAt']) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/posts/$(postId));
+        allow update: if isValidId(postId) && isValidId(commentId) &&
+          isVerifiedUser() &&
+          isValidPostComment(incoming()) &&
+          incoming().postId == existing().postId &&
+          incoming().authorId == existing().authorId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(existing().authorId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['text', 'authorName', 'authorAvatar', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(postId) && isValidId(commentId) && isVerifiedUser() && (isOwner(existing().authorId) || isAdmin());
+      }
     }
 
     // ---- Orders (Private to buyer and admin) ----
@@ -919,6 +996,53 @@ service cloud.firestore {
           )
         );
       allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // ---- Feedback & Suggestions (Public ratings with no PII) ----
+    match /feedbacks/{feedbackId} {
+      allow get: if isValidId(feedbackId) && (existing().status in ['new', 'reviewed'] || isAdmin());
+      allow list: if existing().status in ['new', 'reviewed'] || isAdmin();
+      allow create: if isValidId(feedbackId) &&
+        isVerifiedUser() &&
+        isValidFeedback(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'new' &&
+        incoming().keys().hasAll(['userId', 'authorName', 'rating', 'category', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'authorName', 'authorAvatar', 'rating', 'category', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(feedbackId) &&
+        isVerifiedUser() &&
+        isAdmin() &&
+        isValidFeedback(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(feedbackId) && isVerifiedUser() && (isOwner(existing().userId) || isAdmin());
+    }
+
+    // ---- Support Team Messages (Private to owner and admin) ----
+    match /supportMessages/{messageId} {
+      allow get: if isValidId(messageId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(messageId) &&
+        isVerifiedUser() &&
+        isValidSupportMessage(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'open' &&
+        !('adminReply' in incoming()) &&
+        incoming().keys().hasAll(['userId', 'fullName', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'fullName', 'contactPhone', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(messageId) &&
+        isVerifiedUser() &&
+        isAdmin() &&
+        isValidSupportMessage(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(messageId) && isAdmin();
     }
   }
 }

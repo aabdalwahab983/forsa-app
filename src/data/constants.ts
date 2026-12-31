@@ -87,6 +87,8 @@ export const EMPTY_SEEKER_PROFILE: JobSeekerProfile = {
 };
 
 export const ADMIN_EMAIL = 'aabdalwahab983@gmail.com';
+// أضف رقم واتساب الدعم الرسمي هنا بصيغة دولية مثل: 2010XXXXXXXX
+export const SUPPORT_WHATSAPP_NUMBER = '201020215877';
 
 export const SOUTH_SINAI_CITIES = [
   'شرم الشيخ',
