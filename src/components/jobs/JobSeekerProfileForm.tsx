@@ -107,15 +107,15 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
       <form
         onSubmit={handleSubmit}
-        className="xl:col-span-2 bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-6"
+        className="xl:col-span-2 bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 sm:p-6 space-y-6"
         noValidate
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EFE4D6]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#DCE7F5]">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#8B5E3C]">
+            <h2 className="font-display text-xl font-bold text-[#0A2463]">
               ملف الباحث عن عمل والسيرة الذاتية
             </h2>
-            <p className="mt-1 text-sm text-[#6E4E34]">
+            <p className="mt-1 text-sm text-[#6B7A90]">
               أكمل بياناتك ومهاراتك لتتمكن من التقديم على الوظائف مباشرة. الصورة الشخصية اختيارية.
             </p>
           </div>
@@ -129,7 +129,7 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="seeker-name" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-name" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               الاسم الكامل <span className="text-red-600">*</span>
             </label>
             <input
@@ -137,12 +137,12 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
               type="text"
               value={draft.fullName}
               onChange={(e) => setDraft({ ...draft, fullName: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div>
-            <label htmlFor="seeker-phone" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-phone" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               رقم الهاتف <span className="text-red-600">*</span>
             </label>
             <input
@@ -152,19 +152,19 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
               value={draft.phone}
               onChange={(e) => setDraft({ ...draft, phone: e.target.value })}
               placeholder="01012345678"
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-right tabular-nums text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-right tabular-nums text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div>
-            <label htmlFor="seeker-gov" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-gov" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               المحافظة
             </label>
             <select
               id="seeker-gov"
               value={draft.governorate}
               onChange={(e) => setDraft({ ...draft, governorate: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             >
               {GOVERNORATES.map((g) => (
                 <option key={g} value={g}>{g}</option>
@@ -173,14 +173,14 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
           </div>
 
           <div>
-            <label htmlFor="seeker-city" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-city" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               المدينة
             </label>
             <select
               id="seeker-city"
               value={draft.city}
               onChange={(e) => setDraft({ ...draft, city: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             >
               {SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => (
                 <option key={cityOpt.value} value={cityOpt.value}>
@@ -194,14 +194,14 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
           </div>
 
           <div>
-            <label htmlFor="seeker-job-specialty" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-job-specialty" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               نوع الوظيفة المطلوبة (لوظائف قريبة منك)
             </label>
             <select
               id="seeker-job-specialty"
               value={draft.jobSpecialty || WORKER_JOB_TYPES[0]}
               onChange={(e) => setDraft({ ...draft, jobSpecialty: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             >
               {WORKER_JOB_TYPES.map((jt) => (
                 <option key={jt} value={jt}>
@@ -212,7 +212,7 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
           </div>
 
           <div>
-            <label htmlFor="seeker-district" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-district" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               المنطقة / الحي
             </label>
             <input
@@ -220,12 +220,12 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
               type="text"
               value={draft.district}
               onChange={(e) => setDraft({ ...draft, district: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div>
-            <label htmlFor="seeker-profession" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-profession" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               المهنة / المجال المستهدف <span className="text-red-600">*</span>
             </label>
             <input
@@ -233,12 +233,12 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
               type="text"
               value={draft.profession}
               onChange={(e) => setDraft({ ...draft, profession: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div>
-            <label htmlFor="seeker-qual" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-qual" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               المؤهل الدراسي
             </label>
             <input
@@ -246,12 +246,12 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
               type="text"
               value={draft.qualification}
               onChange={(e) => setDraft({ ...draft, qualification: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div>
-            <label htmlFor="seeker-exp" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-exp" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               الخبرات السابقة
             </label>
             <input
@@ -259,13 +259,13 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
               type="text"
               value={draft.experience}
               onChange={(e) => setDraft({ ...draft, experience: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           {/* Interactive skills editor */}
           <div className="md:col-span-2 space-y-2.5">
-            <label htmlFor="seeker-skill-input" className="block text-xs font-semibold text-[#5C3D25]">
+            <label htmlFor="seeker-skill-input" className="block text-xs font-semibold text-[#0A2463]">
               المهارات المهنية
             </label>
             <div className="flex gap-2">
@@ -281,12 +281,12 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
                   }
                 }}
                 placeholder="أضف مهارة مثل: خدمة عملاء، Excel، قيادة..."
-                className="flex-1 min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+                className="flex-1 min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
               />
               <button
                 type="button"
                 onClick={handleAddSkill}
-                className="min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="min-h-[44px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>إضافة</span>
@@ -299,11 +299,11 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
                     key={skill}
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-xs font-medium text-[#3E2A1E] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#DBEAFE] hover:bg-[#BFDBFE] text-xs font-medium text-[#0A2463] transition-colors cursor-pointer"
                     title="اضغط لإزالة المهارة"
                   >
                     <span>{skill}</span>
-                    <X className="w-3 h-3 text-[#7D5E44]" />
+                    <X className="w-3 h-3 text-[#6B7A90]" />
                   </button>
                 ))}
               </div>
@@ -311,7 +311,7 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
           </div>
 
           <div className="md:col-span-2">
-            <label htmlFor="seeker-cv" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+            <label htmlFor="seeker-cv" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
               ملخص السيرة الذاتية
             </label>
             <textarea
@@ -319,24 +319,24 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
               rows={4}
               value={draft.cvSummary}
               onChange={(e) => setDraft({ ...draft, cvSummary: e.target.value })}
-              className="w-full rounded-xl border border-[#E5D7C4] bg-white p-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full rounded-xl border border-[#DCE7F5] bg-white p-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
           {/* Local CV attachment preview (explicitly honest about Phase 2 storage) */}
-          <div className="md:col-span-2 rounded-2xl bg-[#F5EFE6] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="md:col-span-2 rounded-2xl bg-[#F4F9FF] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <FileText className="w-5 h-5 text-[#8C6708] mt-0.5 shrink-0" />
+              <FileText className="w-5 h-5 text-[#1D4ED8] mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-[#8B5E3C]">
+                <p className="text-sm font-semibold text-[#0A2463]">
                   {cvFileName ? `تم اختيار الملف: ${cvFileName}` : 'إرفاق ملف السيرة الذاتية (PDF / Word — اختياري)'}
                 </p>
-                <p className="text-xs text-[#7D5E44] mt-0.5">
+                <p className="text-xs text-[#6B7A90] mt-0.5">
                   يُحفظ اسم الملف في بياناتك الخاصة داخل Firebase؛ رفع الملف نفسه يُفعّل عند تفعيل Firebase Storage.
                 </p>
               </div>
             </div>
-            <label className="min-h-[40px] px-4 rounded-xl bg-white border border-[#E5D7C4] hover:bg-[#F2E7D8] text-xs font-semibold text-[#3E2A1E] inline-flex items-center justify-center shrink-0 cursor-pointer">
+            <label className="min-h-[40px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-xs font-semibold text-[#0A2463] inline-flex items-center justify-center shrink-0 cursor-pointer">
               <span>اختيار ملف</span>
               <input
                 type="file"
@@ -353,21 +353,21 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
             </label>
           </div>
 
-          <label className="md:col-span-2 flex items-center gap-2.5 text-sm text-[#5C3D25] cursor-pointer">
+          <label className="md:col-span-2 flex items-center gap-2.5 text-sm text-[#0A2463] cursor-pointer">
             <input
               type="checkbox"
               checked={draft.hasOptionalPhoto}
               onChange={(e) => setDraft({ ...draft, hasOptionalPhoto: e.target.checked })}
-              className="w-4 h-4 rounded accent-[#8B5E3C]"
+              className="w-4 h-4 rounded accent-[#0A2463]"
             />
             <span>تفعيل عرض الصورة الشخصية الاختيارية في ملفي المهني عند إضافتها</span>
           </label>
         </div>
 
-        <div className="pt-4 border-t border-[#EFE4D6] flex justify-end">
+        <div className="pt-4 border-t border-[#DCE7F5] flex justify-end">
           <button
             type="submit"
-            className="min-h-[46px] px-7 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold transition-colors cursor-pointer"
+            className="min-h-[46px] px-7 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-semibold transition-colors cursor-pointer"
           >
             حفظ ملف الباحث عن عمل
           </button>
@@ -375,54 +375,54 @@ export const JobSeekerProfileForm: React.FC<JobSeekerProfileFormProps> = ({
       </form>
 
       {/* Live CV Preview Card */}
-      <aside className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-5">
+      <aside className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#7D5E44]">معاينة بطاقة الباحث</span>
-          <span className="font-display text-sm font-extrabold text-[#8C6708] tabular-nums">
+          <span className="text-xs font-semibold text-[#6B7A90]">معاينة بطاقة الباحث</span>
+          <span className="font-display text-sm font-extrabold text-[#1D4ED8] tabular-nums">
             اكتمال {completeness}%
           </span>
         </div>
 
-        <div className="h-2 rounded-full bg-[#F2E7D8] overflow-hidden">
+        <div className="h-2 rounded-full bg-[#DBEAFE] overflow-hidden">
           <div
-            className="h-full bg-[#D4A017] rounded-full transition-all duration-300"
+            className="h-full bg-gradient-to-l from-[#2563EB] to-[#00BFA6] rounded-full transition-all duration-300"
             style={{ width: `${completeness}%` }}
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#8B5E3C] text-white flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#0A2463] text-white flex items-center justify-center shrink-0">
             <UserCheck className="w-6 h-6" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display text-base font-bold text-[#8B5E3C] truncate">
+            <h3 className="font-display text-base font-bold text-[#0A2463] truncate">
               {draft.fullName || 'الاسم الكامل'}
             </h3>
-            <p className="text-xs text-[#6E4E34] truncate">
+            <p className="text-xs text-[#6B7A90] truncate">
               {draft.profession || 'المهنة المستهدفة'}
             </p>
           </div>
         </div>
 
-        <div className="space-y-2 text-xs text-[#6E4E34] border-t border-[#EFE4D6] pt-4">
-          <p><strong className="text-[#3E2A1E]">الموقع:</strong> {draft.governorate} · {draft.city}{draft.district ? ` — ${draft.district}` : ''}</p>
-          <p><strong className="text-[#3E2A1E]">المؤهل:</strong> {draft.qualification || 'لم يُحدد'}</p>
-          <p><strong className="text-[#3E2A1E]">الخبرة:</strong> {draft.experience || 'لم تُحدد'}</p>
+        <div className="space-y-2 text-xs text-[#6B7A90] border-t border-[#DCE7F5] pt-4">
+          <p><strong className="text-[#0A2463]">الموقع:</strong> {draft.governorate} · {draft.city}{draft.district ? ` — ${draft.district}` : ''}</p>
+          <p><strong className="text-[#0A2463]">المؤهل:</strong> {draft.qualification || 'لم يُحدد'}</p>
+          <p><strong className="text-[#0A2463]">الخبرة:</strong> {draft.experience || 'لم تُحدد'}</p>
           {skillsList.length > 0 && (
             <p>
-              <strong className="text-[#3E2A1E]">المهارات:</strong>{' '}
+              <strong className="text-[#0A2463]">المهارات:</strong>{' '}
               {skillsList.join(' · ')}
             </p>
           )}
         </div>
 
         {draft.cvSummary && (
-          <p className="text-xs text-[#6E4E34] leading-relaxed border-t border-[#EFE4D6] pt-4">
+          <p className="text-xs text-[#6B7A90] leading-relaxed border-t border-[#DCE7F5] pt-4">
             {draft.cvSummary}
           </p>
         )}
 
-        <p className="text-[11px] text-[#7D5E44] border-t border-[#EFE4D6] pt-3">
+        <p className="text-[11px] text-[#6B7A90] border-t border-[#DCE7F5] pt-3">
           تُحفظ التعديلات بشكل خاص وآمن داخل حسابك على Firebase.
         </p>
       </aside>

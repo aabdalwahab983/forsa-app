@@ -31,7 +31,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
     );
   }
 
-  const iconClass = 'w-10 h-10 text-[#8B5E3C]/70';
+  const iconClass = 'w-10 h-10 text-[#0A2463]/70';
   const iconNode = (() => {
     switch (fallbackIcon) {
       case 'perfume':
@@ -51,7 +51,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#FBF4E9] via-[#F2E7D8] to-[#FBEEDD] text-center p-4 ${className}`}
+      className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#F4F9FF] via-[#DBEAFE] to-[#CCFBF1] text-center p-4 ${className}`}
       role="img"
       aria-label={alt}
     >
@@ -59,7 +59,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
         {iconNode}
       </div>
       {fallbackLabel && (
-        <span className="text-xs font-medium text-[#6E4E34] max-w-[18ch] leading-snug">
+        <span className="text-xs font-medium text-[#6B7A90] max-w-[18ch] leading-snug">
           {fallbackLabel}
         </span>
       )}

@@ -111,13 +111,13 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-6" noValidate>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EFE4D6]">
+    <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 sm:p-6 space-y-6" noValidate>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#DCE7F5]">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#8B5E3C]">
+          <h2 className="font-display text-xl font-bold text-[#0A2463]">
             نشر إعلان وظيفة جديد
           </h2>
-          <p className="mt-1 text-sm text-[#6E4E34]">
+          <p className="mt-1 text-sm text-[#6B7A90]">
             لضمان الشفافية، حقل الراتب بالجنيه المصري إجباري ولا يتم نشر أي إعلان بدونه.
           </p>
         </div>
@@ -137,7 +137,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="job-title" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-title" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             المسمى الوظيفي <span className="text-red-600">*</span>
           </label>
           <input
@@ -149,15 +149,15 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
               if (errors.title) setErrors((prev) => ({ ...prev, title: '' }));
             }}
             placeholder="مثال: موظف مبيعات / سائق / فني صيانة"
-            className={`w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:border-[#D4A017] ${
-              errors.title ? 'border-red-400 bg-red-50/40' : 'border-[#E5D7C4] bg-white'
+            className={`w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-[#0A2463] placeholder:text-[#6B7A90] focus:outline-none focus:border-[#2563EB] ${
+              errors.title ? 'border-red-400 bg-red-50/40' : 'border-[#DCE7F5] bg-white'
             }`}
           />
           {errors.title && <p className="mt-1 text-xs text-red-600">{errors.title}</p>}
         </div>
 
         <div>
-          <label htmlFor="employer-name" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="employer-name" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             اسم الشركة / المتجر / صاحب العمل <span className="text-red-600">*</span>
           </label>
           <input
@@ -169,17 +169,17 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
               if (errors.employerName) setErrors((prev) => ({ ...prev, employerName: '' }));
             }}
             placeholder="مثال: مطعم ومقهى شاطئ الطور"
-            className={`w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:border-[#D4A017] ${
-              errors.employerName ? 'border-red-400 bg-red-50/40' : 'border-[#E5D7C4] bg-white'
+            className={`w-full min-h-[44px] rounded-xl border px-3.5 text-sm text-[#0A2463] placeholder:text-[#6B7A90] focus:outline-none focus:border-[#2563EB] ${
+              errors.employerName ? 'border-red-400 bg-red-50/40' : 'border-[#DCE7F5] bg-white'
             }`}
           />
           {errors.employerName && <p className="mt-1 text-xs text-red-600">{errors.employerName}</p>}
         </div>
 
         {/* MANDATORY SALARY FIELD */}
-        <div className="md:col-span-2 bg-[#FBF4DC]/60 border border-[#EBD38A]/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="md:col-span-2 bg-[#DBEAFE]/60 border border-[#BFDBFE]/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
-            <label htmlFor="job-salary" className="block text-xs font-bold text-[#8B5E3C] mb-1.5">
+            <label htmlFor="job-salary" className="block text-xs font-bold text-[#0A2463] mb-1.5">
               الراتب بالجنيه المصري (إجباري — لا يمكن النشر بدونه) <span className="text-red-600">*</span>
             </label>
             <input
@@ -194,7 +194,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
                 if (errors.salary) setErrors((prev) => ({ ...prev, salary: '' }));
               }}
               placeholder="مثال: 6500"
-              className={`w-full min-h-[46px] rounded-xl border px-3.5 text-base font-bold text-[#8B5E3C] tabular-nums placeholder:text-[#9A7B5F] placeholder:font-normal focus:outline-none focus:border-[#D4A017] ${
+              className={`w-full min-h-[46px] rounded-xl border px-3.5 text-base font-bold text-[#0A2463] tabular-nums placeholder:text-[#6B7A90] placeholder:font-normal focus:outline-none focus:border-[#2563EB] ${
                 errors.salary ? 'border-red-500 bg-white' : 'border-emerald-300 bg-white'
               }`}
             />
@@ -206,14 +206,14 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
           </div>
 
           <div>
-            <label htmlFor="salary-period" className="block text-xs font-semibold text-[#6D472B] mb-1.5">
+            <label htmlFor="salary-period" className="block text-xs font-semibold text-[#1E3A8A] mb-1.5">
               دورية الصرف
             </label>
             <select
               id="salary-period"
               value={salaryPeriod}
               onChange={(e) => setSalaryPeriod(e.target.value as 'شهرياً' | 'يومياً' | 'أسبوعياً')}
-              className="w-full min-h-[46px] rounded-xl border border-emerald-300 bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[46px] rounded-xl border border-emerald-300 bg-white px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             >
               <option value="شهرياً">شهرياً</option>
               <option value="أسبوعياً">أسبوعياً</option>
@@ -223,14 +223,14 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
         </div>
 
         <div>
-          <label htmlFor="job-category" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-category" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             نوع الوظيفة / التخصص <span className="text-red-600">*</span>
           </label>
           <select
             id="job-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+            className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
           >
             {POST_CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -239,14 +239,14 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
         </div>
 
         <div>
-          <label htmlFor="job-type" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-type" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             نوع الدوام
           </label>
           <select
             id="job-type"
             value={jobType}
             onChange={(e) => setJobType(e.target.value as JobType)}
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+            className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
           >
             {JOB_TYPES.map((t) => (
               <option key={t} value={t}>{t}</option>
@@ -255,7 +255,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
         </div>
 
         <div>
-          <label htmlFor="job-gov" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-gov" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             المحافظة (من جميع محافظات مصر) *
           </label>
           <select
@@ -268,7 +268,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
               setCity(firstCity);
               if (errors.city) setErrors((prev) => ({ ...prev, city: '' }));
             }}
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] cursor-pointer"
+            className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB] cursor-pointer"
           >
             {GOVERNORATES.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -277,7 +277,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
         </div>
 
         <div>
-          <label htmlFor="job-city" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-city" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             المدينة / المركز <span className="text-red-600">*</span>
           </label>
           <select
@@ -287,8 +287,8 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
               setCity(e.target.value);
               if (errors.city) setErrors((prev) => ({ ...prev, city: '' }));
             }}
-            className={`w-full min-h-[44px] rounded-xl border px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] cursor-pointer ${
-              errors.city ? 'border-red-400 bg-red-50/40' : 'border-[#E5D7C4] bg-white'
+            className={`w-full min-h-[44px] rounded-xl border px-3 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB] cursor-pointer ${
+              errors.city ? 'border-red-400 bg-red-50/40' : 'border-[#DCE7F5] bg-white'
             }`}
           >
             {(EGYPT_CITIES_BY_GOVERNORATE[governorate as EgyptGovernorate] || [city]).map((cityName) => (
@@ -301,7 +301,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
         </div>
 
         <div>
-          <label htmlFor="job-district" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-district" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             المنطقة / الحي
           </label>
           <input
@@ -310,12 +310,12 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
             placeholder="مثال: حي المنشية / الكورنيش"
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+            className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
           />
         </div>
 
         <div>
-          <label htmlFor="job-hours" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-hours" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             ساعات العمل
           </label>
           <input
@@ -323,12 +323,12 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
             type="text"
             value={workHours}
             onChange={(e) => setWorkHours(e.target.value)}
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+            className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
           />
         </div>
 
         <div>
-          <label htmlFor="job-age" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-age" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             السن المطلوب
           </label>
           <input
@@ -336,12 +336,12 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
             type="text"
             value={ageRequirement}
             onChange={(e) => setAgeRequirement(e.target.value)}
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+            className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
           />
         </div>
 
         <div>
-          <label htmlFor="job-workers" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-workers" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             عدد العمال المطلوبين
           </label>
           <input
@@ -353,15 +353,15 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
               setWorkersNeeded(e.target.value);
               if (errors.workersNeeded) setErrors((prev) => ({ ...prev, workersNeeded: '' }));
             }}
-            className={`w-full min-h-[44px] rounded-xl border px-3.5 text-sm tabular-nums text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] ${
-              errors.workersNeeded ? 'border-red-400 bg-red-50/40' : 'border-[#E5D7C4] bg-white'
+            className={`w-full min-h-[44px] rounded-xl border px-3.5 text-sm tabular-nums text-[#0A2463] focus:outline-none focus:border-[#2563EB] ${
+              errors.workersNeeded ? 'border-red-400 bg-red-50/40' : 'border-[#DCE7F5] bg-white'
             }`}
           />
           {errors.workersNeeded && <p className="mt-1 text-xs text-red-600">{errors.workersNeeded}</p>}
         </div>
 
         <div className="md:col-span-2">
-          <label htmlFor="job-exp" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-exp" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             الخبرة المطلوبة
           </label>
           <input
@@ -370,12 +370,12 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
             value={experienceRequired}
             onChange={(e) => setExperienceRequired(e.target.value)}
             placeholder="مثال: سنة خبرة في خدمة العملاء أو بدون خبرة مع تدريب"
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+            className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
           />
         </div>
 
         <div className="md:col-span-2">
-          <label htmlFor="job-desc" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+          <label htmlFor="job-desc" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
             تفاصيل الوظيفة والمزايا <span className="text-red-600">*</span>
           </label>
           <textarea
@@ -387,22 +387,22 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
               if (errors.description) setErrors((prev) => ({ ...prev, description: '' }));
             }}
             placeholder="اكتب وصف المهام، المزايا المتاحة مثل الوجبات أو السكن أو المواصلات، وطريقة التواصل المفضلة..."
-            className={`w-full rounded-xl border p-3.5 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:border-[#D4A017] ${
-              errors.description ? 'border-red-400 bg-red-50/40' : 'border-[#E5D7C4] bg-white'
+            className={`w-full rounded-xl border p-3.5 text-sm text-[#0A2463] placeholder:text-[#6B7A90] focus:outline-none focus:border-[#2563EB] ${
+              errors.description ? 'border-red-400 bg-red-50/40' : 'border-[#DCE7F5] bg-white'
             }`}
           />
           {errors.description && <p className="mt-1 text-xs text-red-600">{errors.description}</p>}
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#EFE4D6]">
-        <p className="text-xs text-[#7D5E44] flex items-center gap-1.5">
-          <CheckCircle2 className="w-4 h-4 text-[#8C6708] shrink-0" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#DCE7F5]">
+        <p className="text-xs text-[#6B7A90] flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0" />
           سيُنشر الإعلان مباشرة في قاعدة بيانات فرصة براتب واضح ومعلن.
         </p>
         <button
           type="submit"
-          className="min-h-[46px] px-7 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+          className="min-h-[46px] px-7 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
           نشر إعلان الوظيفة
         </button>

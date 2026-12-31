@@ -162,7 +162,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
   return (
     <form
       onSubmit={(e) => void handleSubmit(e)}
-      className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 space-y-3"
+      className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-4 space-y-3"
     >
       <div className="flex items-start gap-3">
         <UserAvatar
@@ -173,7 +173,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         />
         <div className="flex-1 space-y-1">
           {showSellerFields && (
-            <p className="text-xs font-bold text-[#8B5E3C]">
+            <p className="text-xs font-bold text-[#0A2463]">
               نشر إعلان متجر / بائع (صورة أو رابط فيديو + السعر + رقم التواصل)
             </p>
           )}
@@ -189,7 +189,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                 ? 'اكتب تفاصيل المنتج أو العرض، الحالة، والمقاسات أو المميزات...'
                 : 'شارك خبراً أو إعلاناً أو عرضاً مع مجتمع فرصة...'
             }
-            className="w-full rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] p-3 text-sm text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:bg-white focus:border-[#D4A017] focus:outline-none"
+            className="w-full rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] p-3 text-sm text-[#0A2463] placeholder:text-[#6B7A90] focus:bg-white focus:border-[#2563EB] focus:outline-none"
           />
         </div>
       </div>
@@ -197,8 +197,8 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
       {isSignedIn && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div>
-            <label className="block text-[11px] font-bold text-[#8B5E3C] mb-1 flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-[#1F7A6D]" />
+            <label className="block text-[11px] font-bold text-[#0A2463] mb-1 flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-[#0FA3A3]" />
               <span>المحافظة (إجباري من جميع محافظات مصر) *</span>
             </label>
             <select
@@ -209,7 +209,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                 const firstCity = EGYPT_CITIES_BY_GOVERNORATE[g]?.[0] || '';
                 setSelectedCity(firstCity);
               }}
-              className="w-full min-h-[42px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:outline-none focus:border-[#D4A017] cursor-pointer"
+              className="w-full min-h-[42px] rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] px-3 text-sm text-[#0A2463] focus:bg-white focus:outline-none focus:border-[#2563EB] cursor-pointer"
             >
               {GOVERNORATES.map((g) => (
                 <option key={g} value={g}>{g}</option>
@@ -217,13 +217,13 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-bold text-[#8B5E3C] mb-1">
+            <label className="block text-[11px] font-bold text-[#0A2463] mb-1">
               المدينة / المركز (اختياري)
             </label>
             <select
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
-              className="w-full min-h-[42px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:outline-none focus:border-[#D4A017] cursor-pointer"
+              className="w-full min-h-[42px] rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] px-3 text-sm text-[#0A2463] focus:bg-white focus:outline-none focus:border-[#2563EB] cursor-pointer"
             >
               <option value="">(الكل / بدون تحديد مركز)</option>
               {(EGYPT_CITIES_BY_GOVERNORATE[selectedGovernorate] || []).map((c) => (
@@ -237,7 +237,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
       {showSellerFields && isSignedIn && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-[11px] font-bold text-[#8B5E3C] mb-1">
+            <label className="block text-[11px] font-bold text-[#0A2463] mb-1">
               السعر بالجنيه المصري (ج.م) *
             </label>
             <input
@@ -246,22 +246,22 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
               value={priceInput}
               onChange={(e) => setPriceInput(e.target.value)}
               placeholder="مثال: 450"
-              className="w-full min-h-[42px] rounded-xl border border-[#E4C295] bg-[#FBF4E9] px-3 text-sm font-bold tabular-nums text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+              className="w-full min-h-[42px] rounded-xl border border-[#93C5FD] bg-[#EEF6FF] px-3 text-sm font-bold tabular-nums text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-bold text-[#8B5E3C] mb-1">
+            <label className="block text-[11px] font-bold text-[#0A2463] mb-1">
               رقم التواصل (اتصال / واتساب) *
             </label>
             <div className="relative flex items-center">
-              <Phone className="w-4 h-4 text-[#9A7B5F] absolute right-3 pointer-events-none" />
+              <Phone className="w-4 h-4 text-[#6B7A90] absolute right-3 pointer-events-none" />
               <input
                 type="tel"
                 dir="ltr"
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
                 placeholder="01012345678"
-                className="w-full min-h-[42px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] pr-9 pl-3 text-sm text-[#3E2A1E] text-left focus:bg-white focus:outline-none focus:border-[#D4A017]"
+                className="w-full min-h-[42px] rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] pr-9 pl-3 text-sm text-[#0A2463] text-left focus:bg-white focus:outline-none focus:border-[#2563EB]"
               />
             </div>
           </div>
@@ -269,13 +269,13 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
       )}
 
       {showVideoInput && isSignedIn && (
-        <div className="rounded-xl border border-[#EBD38A] bg-[#FBF4DC]/70 p-3 space-y-2">
+        <div className="rounded-xl border border-[#BFDBFE] bg-[#DBEAFE]/70 p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="seller-video-url"
-              className="text-xs font-bold text-[#8B5E3C] inline-flex items-center gap-1.5"
+              className="text-xs font-bold text-[#0A2463] inline-flex items-center gap-1.5"
             >
-              <Link2 className="w-4 h-4 text-[#8C6708]" />
+              <Link2 className="w-4 h-4 text-[#1D4ED8]" />
               <span>رابط الفيديو (يوتيوب أو رابط mp4 مباشر)</span>
             </label>
             <button
@@ -284,7 +284,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                 setShowVideoInput(false);
                 setVideoUrlInput('');
               }}
-              className="text-xs font-semibold text-[#7D5E44] hover:text-rose-600 cursor-pointer"
+              className="text-xs font-semibold text-[#6B7A90] hover:text-rose-600 cursor-pointer"
             >
               إلغاء
             </button>
@@ -296,7 +296,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
             value={videoUrlInput}
             onChange={(e) => setVideoUrlInput(e.target.value)}
             placeholder="https://youtube.com/watch?v=... أو https://.../video.mp4"
-            className="w-full min-h-[40px] rounded-xl border border-[#EBD38A] bg-white px-3 text-xs text-[#3E2A1E] text-left focus:outline-none focus:border-[#D4A017]"
+            className="w-full min-h-[40px] rounded-xl border border-[#BFDBFE] bg-white px-3 text-xs text-[#0A2463] text-left focus:outline-none focus:border-[#2563EB]"
           />
         </div>
       )}
@@ -307,7 +307,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
             {previewUrls.map((url, index) => (
               <div
                 key={url}
-                className="relative rounded-[18px] overflow-hidden border border-[#E5D7C4] bg-[#F2E7D8] aspect-[16/10] w-full"
+                className="relative rounded-[18px] overflow-hidden border border-[#DCE7F5] bg-[#DBEAFE] aspect-[16/10] w-full"
               >
                 <img
                   src={url}
@@ -320,7 +320,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                     setMediaFiles((prev) => prev.filter((_, i) => i !== index))
                   }
                   aria-label="إزالة الصورة"
-                  className="absolute top-2 left-2 w-7 h-7 rounded-full bg-[#3E2A1E]/80 text-white flex items-center justify-center hover:bg-[#3E2A1E] cursor-pointer"
+                  className="absolute top-2 left-2 w-7 h-7 rounded-full bg-[#0A2463]/80 text-white flex items-center justify-center hover:bg-[#0A2463] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -328,7 +328,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
             ))}
           </div>
           {previewUrls.length > 1 && (
-            <p className="text-[11px] font-semibold text-[#1F7A6D]">
+            <p className="text-[11px] font-semibold text-[#0FA3A3]">
               تم اختيار {previewUrls.length} صور — ستظهر الصورة الأولى كبيرة والباقي بالتقليب بالسحب.
             </p>
           )}
@@ -341,12 +341,12 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#EFE4D6]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#DCE7F5]">
         <div className="flex flex-wrap items-center gap-2">
           {isSignedIn && (
             <>
-              <label className="min-h-[36px] px-3 rounded-lg bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-                <ImageIcon className="w-4 h-4 text-[#8C6708]" />
+              <label className="min-h-[36px] px-3 rounded-lg bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                <ImageIcon className="w-4 h-4 text-[#1D4ED8]" />
                 <span>{mediaFiles.length > 0 ? `صور (${mediaFiles.length}/4)` : 'صور'}</span>
                 <input
                   type="file"
@@ -369,11 +369,11 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
                 }}
                 className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   showVideoInput
-                    ? 'bg-[#F5E0C3] text-[#8C6708]'
-                    : 'bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#5C3D25]'
+                    ? 'bg-[#CCFBF1] text-[#1D4ED8]'
+                    : 'bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#1D4ED8]'
                 }`}
               >
-                <Video className="w-4 h-4 text-[#8C6708]" />
+                <Video className="w-4 h-4 text-[#1D4ED8]" />
                 <span>رابط فيديو</span>
               </button>
             </>
@@ -383,7 +383,7 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
         <button
           type="submit"
           disabled={submitting || (isSignedIn && content.trim().length < 5)}
-          className="min-h-[38px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+          className="min-h-[38px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
         >
           {isSignedIn ? (submitting ? 'جاري النشر...' : 'نشر المنشور') : 'تسجيل الدخول للنشر'}
         </button>

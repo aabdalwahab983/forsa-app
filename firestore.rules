@@ -667,10 +667,18 @@ service cloud.firestore {
       allow delete: if isValidId(productId) && isVerifiedUser() && (isOwner(existing().ownerId) || isAdmin());
     }
 
-    // ---- Community Social Posts (Active posts publicly readable, atomic likes) ----
+    // ---- Community Social Posts (Public read, signed-in create & atomic likes, owner/admin claim update & delete) ----
     match /posts/{postId} {
-      allow get: if isValidId(postId) && (existing().status == 'active' || (isSignedIn() && existing().authorId == request.auth.uid) || isAdmin());
-      allow list: if existing().status == 'active' || (isSignedIn() && existing().authorId == request.auth.uid) || isAdmin();
+      function isPostOwner() {
+        return isSignedIn() && existing().authorId == request.auth.uid;
+      }
+
+      function isPostAdmin() {
+        return isSignedIn() && ('admin' in request.auth.token) && request.auth.token.admin == true;
+      }
+
+      allow get: if isValidId(postId) && (existing().status == 'active' || isPostOwner() || isPostAdmin());
+      allow list: if existing().status == 'active' || isPostOwner() || isPostAdmin();
       allow create: if isValidId(postId) &&
         isVerifiedUser() &&
         isValidPost(incoming()) &&
@@ -689,10 +697,9 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
         (
-          isAdmin() ||
+          isPostAdmin() ||
           (
-            existing().status == 'active' &&
-            existing().authorId == request.auth.uid &&
+            isPostOwner() &&
             incoming().diff(existing()).affectedKeys().hasOnly(['content', 'location', 'governorate', 'city', 'authorAvatar', 'priceEgp', 'contactPhone', 'status', 'updatedAt'])
           ) ||
           (
@@ -711,7 +718,7 @@ service cloud.firestore {
             !existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
           )
         );
-      allow delete: if isValidId(postId) && isVerifiedUser() && (isOwner(existing().authorId) || isAdmin());
+      allow delete: if isValidId(postId) && isVerifiedUser() && (isPostOwner() || isPostAdmin());
 
       match /likes/{userId} {
         allow get: if isValidId(postId) && isValidId(userId) && (isOwner(userId) || isAdmin());
@@ -733,12 +740,12 @@ service cloud.firestore {
         allow get: if isValidId(postId) && isValidId(commentId) && (
           get(/databases/$(database)/documents/posts/$(postId)).data.status == 'active' ||
           (isSignedIn() && existing().authorId == request.auth.uid) ||
-          isAdmin()
+          isPostAdmin()
         );
         allow list: if isValidId(postId) && (
           get(/databases/$(database)/documents/posts/$(postId)).data.status == 'active' ||
           (isSignedIn() && existing().authorId == request.auth.uid) ||
-          isAdmin()
+          isPostAdmin()
         );
         allow create: if isValidId(postId) && isValidId(commentId) &&
           isVerifiedUser() &&
@@ -758,13 +765,13 @@ service cloud.firestore {
           incoming().createdAt == existing().createdAt &&
           incoming().updatedAt == request.time &&
           (
-            isAdmin() ||
+            isPostAdmin() ||
             (
               isOwner(existing().authorId) &&
               incoming().diff(existing()).affectedKeys().hasOnly(['text', 'authorName', 'authorAvatar', 'updatedAt'])
             )
           );
-        allow delete: if isValidId(postId) && isValidId(commentId) && isVerifiedUser() && (isOwner(existing().authorId) || isAdmin());
+        allow delete: if isValidId(postId) && isValidId(commentId) && isVerifiedUser() && (isOwner(existing().authorId) || isPostAdmin());
       }
     }
 

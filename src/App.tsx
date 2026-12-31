@@ -1084,7 +1084,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-[#3E2A1E] flex flex-col">
+    <div className="min-h-screen bg-[#F4F9FF] text-[#0A2463] flex flex-col">
       {showSplash && (
         <SplashScreen
           onDismiss={(tab) => {
@@ -1345,28 +1345,28 @@ export default function App() {
         )}
       </main>
 
-      <footer className="hidden lg:block border-t border-[#E5D7C4] bg-white mt-auto">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-[#7D5E44]">
+      <footer className="hidden lg:block border-t border-[#DCE7F5] bg-white mt-auto">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4 text-xs text-[#6B7A90]">
           <span>© 2026 فرصة — FORSA · انطلاقاً من طور سيناء وجنوب سيناء إلى كل مصر</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={handleOpenFeedback}
-              className="hover:text-[#8B5E3C] font-medium cursor-pointer"
+              className="hover:text-[#1D4ED8] font-medium cursor-pointer"
             >
               آراء واقتراحات
             </button>
             <button
               type="button"
               onClick={handleOpenSupport}
-              className="hover:text-[#8B5E3C] font-medium cursor-pointer"
+              className="hover:text-[#1D4ED8] font-medium cursor-pointer"
             >
               فريق الدعم
             </button>
             <button
               type="button"
               onClick={handleShareApp}
-              className="hover:text-[#8B5E3C] font-medium cursor-pointer"
+              className="hover:text-[#1D4ED8] font-medium cursor-pointer"
             >
               مشاركة التطبيق
             </button>
@@ -1406,28 +1406,28 @@ export default function App() {
           onClick={() => setNotificationsOpen(false)}
         >
           <div
-            className="w-full sm:max-w-md bg-[#FAF6F0] rounded-t-3xl sm:rounded-3xl border border-[#E5D7C4] shadow-2xl p-5 pb-8 sm:pb-6 space-y-4 animate-forsa-sheet-up"
+            className="w-full sm:max-w-md bg-[#F4F9FF] rounded-t-3xl sm:rounded-3xl border border-[#DCE7F5] shadow-2xl p-5 pb-8 sm:pb-6 space-y-4 animate-forsa-sheet-up"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-10 h-1.5 rounded-full bg-[#DAC7AE] mx-auto sm:hidden" />
+            <div className="w-10 h-1.5 rounded-full bg-[#DCE7F5] mx-auto sm:hidden" />
 
-            <div className="flex items-center justify-between border-b border-[#E5D7C4] pb-3">
-              <h2 className="font-display text-lg font-extrabold text-[#8B5E3C] flex items-center gap-2">
-                <MessageCircle className="w-5 h-5 text-[#1F7A6D]" />
+            <div className="flex items-center justify-between border-b border-[#DCE7F5] pb-3">
+              <h2 className="font-display text-lg font-extrabold text-[#0A2463] flex items-center gap-2">
+                <MessageCircle className="w-5 h-5 text-[#2563EB]" />
                 <span>الإشعارات والرسائل</span>
               </h2>
               <button
                 type="button"
                 onClick={() => setNotificationsOpen(false)}
                 aria-label="إغلاق"
-                className="w-9 h-9 rounded-full bg-white border border-[#E5D7C4] flex items-center justify-center text-[#5C3D25] cursor-pointer"
+                className="w-9 h-9 rounded-full bg-white border border-[#DCE7F5] flex items-center justify-center text-[#0A2463] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {notifications.length > 0 ? (
-              <ul className="divide-y divide-[#EFE4D6] max-h-60 overflow-y-auto bg-white rounded-2xl border border-[#E5D7C4] p-3">
+              <ul className="divide-y divide-[#DCE7F5] max-h-60 overflow-y-auto bg-white rounded-2xl border border-[#DCE7F5] p-3">
                 {notifications.slice(0, 8).map((n) => (
                   <li key={n.id} className="py-2.5 first:pt-0 last:pb-0">
                     <button
@@ -1441,18 +1441,18 @@ export default function App() {
                     >
                       <p
                         className={`text-xs font-bold ${
-                          n.read ? 'text-[#5C3D25]' : 'text-[#1F7A6D]'
+                          n.read ? 'text-[#0A2463]' : 'text-[#1D4ED8]'
                         }`}
                       >
                         {n.title}
                       </p>
-                      <p className="text-[11px] text-[#6E4E34] mt-0.5 line-clamp-2">{n.body}</p>
+                      <p className="text-[11px] text-[#6B7A90] mt-0.5 line-clamp-2">{n.body}</p>
                     </button>
                   </li>
                 ))}
               </ul>
             ) : (
-              <div className="bg-white rounded-2xl border border-[#E5D7C4] p-5 text-center text-xs text-[#7D5E44]">
+              <div className="bg-white rounded-2xl border border-[#DCE7F5] p-5 text-center text-xs text-[#6B7A90]">
                 {user
                   ? 'لا توجد رسائل أو إشعارات جديدة حالياً.'
                   : 'سجّل الدخول لمتابعة رسائلك وإشعارات طلباتك.'}
@@ -1466,7 +1466,7 @@ export default function App() {
                   setNotificationsOpen(false);
                   handleOpenSupport();
                 }}
-                className="min-h-[44px] px-3 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Headphones className="w-4 h-4" />
                 <span>مراسلة فريق الدعم</span>
@@ -1477,7 +1477,7 @@ export default function App() {
                   setNotificationsOpen(false);
                   handleNavigate('account');
                 }}
-                className="min-h-[44px] px-3 rounded-xl bg-white border border-[#E5D7C4] text-[#8B5E3C] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl bg-white border border-[#DCE7F5] text-[#1D4ED8] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>حسابي وكل الإشعارات</span>
               </button>

@@ -360,17 +360,17 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         <button
           type="button"
           onClick={() => openMode('closed')}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B5E3C] hover:text-[#8C6708] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2463] hover:text-[#1D4ED8] cursor-pointer"
         >
           <ArrowRight className="w-4 h-4" />
           <span>رجوع إلى حسابي</span>
         </button>
 
-        <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 space-y-5 shadow-sm">
+        <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-6 space-y-5 shadow-sm">
           <div className="flex items-start gap-3.5">
             <ForsaLogo size={54} className="shadow-md shrink-0" />
             <div>
-              <h1 className="font-display text-xl font-extrabold text-[#8B5E3C]">
+              <h1 className="font-display text-xl font-extrabold text-[#0A2463]">
                 {authMode === 'choose_role'
                   ? 'اختر فئة حسابك أولاً'
                   : authMode === 'signup'
@@ -379,7 +379,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   ? 'نسيت كلمة السر'
                   : 'تسجيل الدخول'}
               </h1>
-              <p className="text-xs text-[#6E4E34] mt-1 leading-relaxed">
+              <p className="text-xs text-[#6B7A90] mt-1 leading-relaxed">
                 {authMode === 'choose_role'
                   ? 'حدد الفئة التي ستسجل بها الآن — بعد التسجيل لا يمكن تغيير الفئة إلا عبر طلب لفريق الدعم.'
                   : authMode === 'signup'
@@ -401,8 +401,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       key={opt.value}
                       className={`flex items-start gap-3 p-3.5 rounded-xl border transition-colors cursor-pointer ${
                         checked
-                          ? 'border-[#D4A017] bg-[#FBF4DC]/70'
-                          : 'border-[#E5D7C4] bg-white hover:bg-[#F5EFE6]'
+                          ? 'border-[#2563EB] bg-[#DBEAFE]/70'
+                          : 'border-[#DCE7F5] bg-white hover:bg-[#F4F9FF]'
                       }`}
                     >
                       <input
@@ -414,41 +414,41 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                           setSelectedType(opt.value);
                           setLocalFormError('');
                         }}
-                        className="mt-1 w-4 h-4 accent-[#8B5E3C] shrink-0"
+                        className="mt-1 w-4 h-4 accent-[#0A2463] shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold text-[#8B5E3C]">{opt.title}</span>
-                          <span className="text-[11px] font-semibold text-[#7D5E44]">
+                          <span className="text-sm font-bold text-[#0A2463]">{opt.title}</span>
+                          <span className="text-[11px] font-semibold text-[#6B7A90]">
                             {opt.englishLabel}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#6E4E34] mt-0.5">{opt.summary}</p>
+                        <p className="text-[11px] text-[#6B7A90] mt-0.5">{opt.summary}</p>
                       </div>
                     </label>
                   );
                 })}
               </div>
 
-              <div className="rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-[11px] text-[#5C4304] leading-relaxed">
+              <div className="rounded-xl bg-[#DBEAFE] border border-[#BFDBFE] p-3 text-[11px] text-[#0A2463] leading-relaxed">
                 <strong>تنبيه:</strong> اختر فئتك بدقة قبل المتابعة، لأن الفئة تثبت بعد إنشاء الحساب ولا يمكن تغييرها إلا عبر طلب لفريق الدعم. الورق المطلوب للتسجيل هو <strong>صورة البطاقة الشخصية فقط</strong>.
               </div>
 
               <button
                 type="button"
                 onClick={() => openMode('signup')}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>متابعة التسجيل كـ «{getAccountTypeLabel(selectedType)}»</span>
               </button>
 
-              <p className="text-center text-xs text-[#6E4E34]">
+              <p className="text-center text-xs text-[#6B7A90]">
                 لديك حساب بالفعل؟{' '}
                 <button
                   type="button"
                   onClick={() => openMode('login')}
-                  className="font-bold text-[#8C6708] hover:underline cursor-pointer"
+                  className="font-bold text-[#1D4ED8] hover:underline cursor-pointer"
                 >
                   تسجيل الدخول
                 </button>
@@ -461,7 +461,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div>
                 <label
                   htmlFor="forsa-login-email"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   الإيميل
                 </label>
@@ -474,14 +474,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50 text-left"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="forsa-login-password"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   كلمة السر
                 </label>
@@ -494,14 +494,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50 text-left"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <LogIn className="w-4 h-4" />
                 <span>{authLoading ? 'جاري الدخول...' : 'تسجيل الدخول'}</span>
@@ -511,14 +511,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => openMode('reset')}
-                  className="font-semibold text-[#8C6708] hover:underline cursor-pointer"
+                  className="font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
                 >
                   نسيت كلمة السر؟
                 </button>
                 <button
                   type="button"
                   onClick={() => openMode('choose_role')}
-                  className="font-semibold text-[#8B5E3C] hover:underline cursor-pointer"
+                  className="font-semibold text-[#0A2463] hover:underline cursor-pointer"
                 >
                   إنشاء حساب جديد
                 </button>
@@ -531,7 +531,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div>
                 <label
                   htmlFor="forsa-signup-name"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   الاسم
                 </label>
@@ -543,14 +543,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
                   placeholder="اكتب اسمك الكامل"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="forsa-signup-email"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   الإيميل
                 </label>
@@ -563,14 +563,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50 text-left"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="forsa-signup-password"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   كلمة السر
                 </label>
@@ -584,22 +584,22 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="6 أحرف على الأقل"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50 text-left"
                 />
               </div>
 
               {/* Selected Category Banner (chosen before signup) */}
-              <div className="rounded-xl border border-[#D4A017]/40 bg-[#FBF4DC]/70 p-3.5 flex items-center justify-between gap-3">
+              <div className="rounded-xl border border-[#2563EB]/30 bg-[#DBEAFE]/70 p-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-[#8C6708]">الفئة المختارة للتسجيل</p>
-                  <p className="text-sm font-bold text-[#8B5E3C] mt-0.5">
+                  <p className="text-[11px] font-semibold text-[#1D4ED8]">الفئة المختارة للتسجيل</p>
+                  <p className="text-sm font-bold text-[#0A2463] mt-0.5">
                     {getAccountTypeLabel(selectedType)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => openMode('choose_role')}
-                  className="min-h-[34px] px-3 rounded-lg bg-white border border-[#EBD38A] hover:bg-[#FBF4DC] text-[11px] font-bold text-[#8C6708] shrink-0 cursor-pointer"
+                  className="min-h-[34px] px-3 rounded-lg bg-white border border-[#BFDBFE] hover:bg-[#DBEAFE] text-[11px] font-bold text-[#1D4ED8] shrink-0 cursor-pointer"
                 >
                   تغيير الفئة
                 </button>
@@ -609,7 +609,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <div>
                   <label
                     htmlFor="forsa-signup-city"
-                    className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                   >
                     المدينة <span className="text-red-600">*</span>
                   </label>
@@ -617,7 +617,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     id="forsa-signup-city"
                     value={signupCity}
                     onChange={(e) => setSignupCity(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50"
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50"
                   >
                     {SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => (
                       <option key={cityOpt.value} value={cityOpt.value}>
@@ -631,7 +631,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <div>
                     <label
                       htmlFor="forsa-signup-job-type"
-                      className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                      className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                     >
                       نوع الوظيفة / التخصص <span className="text-red-600">*</span>
                     </label>
@@ -639,7 +639,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       id="forsa-signup-job-type"
                       value={signupJobSpecialty}
                       onChange={(e) => setSignupJobSpecialty(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50"
+                      className="w-full min-h-[44px] px-3 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50"
                     >
                       {WORKER_JOB_TYPES.map((jt) => (
                         <option key={jt} value={jt}>
@@ -652,20 +652,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </div>
 
               {/* Required National ID photo */}
-              <div className="rounded-xl border border-[#E5D7C4] bg-[#F5EFE6]/70 p-3.5 space-y-2.5">
+              <div className="rounded-xl border border-[#DCE7F5] bg-[#F4F9FF]/70 p-3.5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-[#8B5E3C] flex items-center gap-1.5">
-                      <FileImage className="w-4 h-4 text-[#8C6708]" />
+                    <p className="text-xs font-bold text-[#0A2463] flex items-center gap-1.5">
+                      <FileImage className="w-4 h-4 text-[#1D4ED8]" />
                       <span>
                         صورة البطاقة الشخصية <span className="text-red-600">*</span>
                       </span>
                     </p>
-                    <p className="text-[11px] text-[#6E4E34] mt-0.5">
+                    <p className="text-[11px] text-[#6B7A90] mt-0.5">
                       إجبارية لجميع الحسابات — تظهر للإدارة فقط للمراجعة والتوثيق.
                     </p>
                   </div>
-                  <label className="min-h-[36px] px-3 rounded-lg bg-white border border-[#DAC7AE] hover:bg-[#F2E7D8] text-xs font-semibold text-[#8B5E3C] inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
+                  <label className="min-h-[36px] px-3 rounded-lg bg-white border border-[#C5D7EE] hover:bg-[#DBEAFE] text-xs font-semibold text-[#0A2463] inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{nationalIdDoc ? 'تغيير' : 'رفع الصورة'}</span>
                     <input
@@ -683,13 +683,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     <img
                       src={nationalIdDoc.dataUrl}
                       alt="معاينة البطاقة الشخصية"
-                      className="w-20 h-14 object-cover rounded-lg border border-[#E5D7C4] bg-white shrink-0"
+                      className="w-20 h-14 object-cover rounded-lg border border-[#DCE7F5] bg-white shrink-0"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-[#8B5E3C] truncate">
+                      <p className="text-xs font-semibold text-[#0A2463] truncate">
                         {nationalIdDoc.fileName}
                       </p>
-                      <p className="text-[11px] text-[#7D5E44]">
+                      <p className="text-[11px] text-[#6B7A90]">
                         تم تجهيز الصورة للمراجعة ({Math.max(1, Math.round(nationalIdDoc.sizeBytes / 1024))} KB)
                       </p>
                     </div>
@@ -717,7 +717,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="submit"
                 disabled={authLoading || docProcessing}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>
@@ -729,12 +729,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 </span>
               </button>
 
-              <p className="text-center text-xs text-[#6E4E34]">
+              <p className="text-center text-xs text-[#6B7A90]">
                 لديك حساب بالفعل؟{' '}
                 <button
                   type="button"
                   onClick={() => openMode('login')}
-                  className="font-bold text-[#8C6708] hover:underline cursor-pointer"
+                  className="font-bold text-[#1D4ED8] hover:underline cursor-pointer"
                 >
                   تسجيل الدخول
                 </button>
@@ -747,7 +747,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div>
                 <label
                   htmlFor="forsa-reset-email"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   الإيميل المسجل
                 </label>
@@ -760,21 +760,21 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#DAC7AE] focus:border-[#D4A017] focus:outline-none text-sm text-[#3E2A1E] bg-[#F5EFE6]/50 text-left"
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-[#C5D7EE] focus:border-[#2563EB] focus:outline-none text-sm text-[#0A2463] bg-[#F4F9FF]/50 text-left"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full min-h-[48px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[48px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <Mail className="w-4 h-4" />
                 <span>{authLoading ? 'جاري الإرسال...' : 'إرسال رابط إعادة التعيين'}</span>
               </button>
 
               {resetSent && (
-                <div className="rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-xs text-[#6D472B] font-semibold">
+                <div className="rounded-xl bg-[#DBEAFE] border border-[#BFDBFE] p-3 text-xs text-[#1E3A8A] font-semibold">
                   تم إرسال رابط إعادة تعيين كلمة السر إلى بريدك الإلكتروني.
                 </div>
               )}
@@ -783,7 +783,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => openMode('login')}
-                  className="font-bold text-[#8C6708] hover:underline cursor-pointer"
+                  className="font-bold text-[#1D4ED8] hover:underline cursor-pointer"
                 >
                   رجوع إلى تسجيل الدخول
                 </button>
@@ -814,9 +814,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   return (
     <div className="space-y-6 animate-forsa-fade-up">
       {/* Account Hero with Facebook-style Cover Photo & Overlapping Avatar */}
-      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] overflow-hidden">
+      <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] overflow-hidden">
         {/* Cover Banner */}
-        <div className="relative h-40 sm:h-52 w-full bg-gradient-to-l from-[#8B5E3C] via-[#6D472B] to-[#D4A017] overflow-hidden">
+        <div className="relative h-40 sm:h-52 w-full bg-gradient-to-l from-[#0A2463] via-[#1E3A8A] to-[#FF8A00] overflow-hidden">
           {user && userCoverUrl && (
             <img
               src={userCoverUrl}
@@ -836,12 +836,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 openMode('login');
               }
             }}
-            className="absolute bottom-3 left-3 min-h-[38px] px-3.5 rounded-xl bg-white/95 hover:bg-white text-[#8B5E3C] text-xs font-bold inline-flex items-center gap-1.5 shadow-md transition-colors cursor-pointer disabled:opacity-70"
+            className="absolute bottom-3 left-3 min-h-[38px] px-3.5 rounded-xl bg-white/95 hover:bg-white text-[#0A2463] text-xs font-bold inline-flex items-center gap-1.5 shadow-md transition-colors cursor-pointer disabled:opacity-70"
           >
             {coverUploading ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             ) : (
-              <ImagePlus className="w-4 h-4 text-[#8C6708]" />
+              <ImagePlus className="w-4 h-4 text-[#1D4ED8]" />
             )}
             <span>{coverUploading ? 'جاري رفع الغلاف...' : 'تغيير الغلاف'}</span>
           </button>
@@ -877,7 +877,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 }}
                 aria-label="تغيير الصورة الشخصية"
                 title="اضغط لاختيار صورة شخصية من جهازك"
-                className="relative group w-28 h-28 rounded-full border-4 border-white bg-white shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A6D] disabled:opacity-70"
+                className="relative group w-28 h-28 rounded-full border-4 border-white bg-white shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0FA3A3] disabled:opacity-70"
               >
                 {user && userPhotoUrl ? (
                   <UserAvatar
@@ -888,13 +888,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     iconClass="w-11 h-11"
                   />
                 ) : (
-                  <div className="w-full h-full rounded-full overflow-hidden bg-[#F5EFE6] flex items-center justify-center">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-[#F4F9FF] flex items-center justify-center">
                     <ForsaLogo size={104} className="rounded-full" />
                   </div>
                 )}
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-0.5 left-0.5 w-8 h-8 rounded-full bg-[#1F7A6D] border-2 border-white text-white flex items-center justify-center shadow-md group-hover:bg-[#176156] transition-colors"
+                  className="absolute bottom-0.5 left-0.5 w-8 h-8 rounded-full bg-[#0FA3A3] border-2 border-white text-white flex items-center justify-center shadow-md group-hover:bg-[#0B8282] transition-colors"
                 >
                   {avatarUploading ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -914,7 +914,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     openMode('login');
                   }
                 }}
-                className="min-h-[34px] px-3 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                className="min-h-[34px] px-3 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-colors cursor-pointer disabled:opacity-60"
               >
                 <Camera className="w-3.5 h-3.5 shrink-0" />
                 <span>{avatarUploading ? 'جاري الرفع...' : 'تغيير الصورة الشخصية'}</span>
@@ -936,13 +936,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </div>
 
             <div className="min-w-0 sm:pb-1">
-              <h1 className="font-display text-2xl font-extrabold text-[#8B5E3C] truncate">
+              <h1 className="font-display text-2xl font-extrabold text-[#0A2463] truncate">
                 {displayTitle}
               </h1>
-              <p className="text-xs text-[#7D5E44] mt-1 truncate">
+              <p className="text-xs text-[#6B7A90] mt-1 truncate">
                 {user ? (
                   <>
-                    <span dir="ltr" className="inline-block font-semibold text-[#5C3D25]">
+                    <span dir="ltr" className="inline-block font-semibold text-[#0A2463]">
                       {user.email ?? 'حساب بريد إلكتروني'}
                     </span>
                     {accountType
@@ -953,16 +953,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   'سجّل الدخول بالإيميل لتغيير الغلاف والصورة الشخصية وإدارة حسابك'
                 )}
               </p>
-              <p className="text-[11px] text-[#7D5E44] mt-1">
+              <p className="text-[11px] text-[#6B7A90] mt-1">
                 {user
                   ? 'اضغط على الصورة أو الغلاف لاختيار صورة جديدة من موبايلك.'
                   : 'متاح لكل الفئات: صاحب عمل، باحث عن عمل، بائع، مشتري، ومندوب.'}
               </p>
               {user && (
-                <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF4DC] border border-[#EBD38A] text-xs font-bold text-[#8B5E3C]">
-                  <Star className="w-3.5 h-3.5 fill-[#D4A017] text-[#D4A017]" />
+                <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DBEAFE] border border-[#BFDBFE] text-xs font-bold text-[#0A2463]">
+                  <Star className="w-3.5 h-3.5 fill-[#FF8A00] text-[#FF8A00]" />
                   <span className="tabular-nums">{avgUserRating}</span>
-                  <span className="text-[#7D5E44] font-normal">
+                  <span className="text-[#6B7A90] font-normal">
                     ({userRatings.length} تقييم)
                   </span>
                 </div>
@@ -986,7 +986,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => openMode('login')}
-                  className="min-h-[42px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <LogIn className="w-4 h-4" />
                   <span>تسجيل الدخول</span>
@@ -994,7 +994,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => openMode('choose_role')}
-                  className="min-h-[42px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>إنشاء حساب</span>
@@ -1004,7 +1004,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="button"
               onClick={onReplaySplash}
-              className="min-h-[42px] px-4 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#3E2A1E] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[42px] px-4 rounded-xl bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#0A2463] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>شاشة البداية</span>
@@ -1014,11 +1014,11 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       </section>
 
       {/* Role-Specific Quick Actions (moved from HomePage) */}
-      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3.5">
+      <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-base font-bold text-[#8B5E3C]">إجراءات سريعة</h2>
+          <h2 className="font-display text-base font-bold text-[#0A2463]">إجراءات سريعة</h2>
           {user && (
-            <span className="text-xs font-semibold text-[#8C6708]">
+            <span className="text-xs font-semibold text-[#1D4ED8]">
               حسب فئة حسابك: {getAccountTypeLabel(currentSingleType)}
             </span>
           )}
@@ -1029,7 +1029,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('jobs', { jobsSubTab: 'profile' })}
-                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>إكمال ملف الباحث والسيرة الذاتية</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1037,7 +1037,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('jobs', { jobsSubTab: 'browse' })}
-                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>التقديم على وظيفة</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1049,7 +1049,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('jobs', { jobsSubTab: 'post' })}
-                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>نشر وظيفة براتب معلن</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1057,7 +1057,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('jobs', { jobsSubTab: 'browse' })}
-                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>إدارة وظائفي</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1069,7 +1069,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('delivery')}
-                className="min-h-[46px] px-4 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>طلب توصيل بالموتوسيكل</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1077,7 +1077,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('delivery')}
-                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>حالة التوصيل</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1089,7 +1089,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('market', { marketTab: 'add' })}
-                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>نشر منتج للبيع</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1097,7 +1097,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('market', { marketTab: 'products' })}
-                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>إدارة منتجاتي</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1109,7 +1109,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('market', { marketTab: 'seller_posts' })}
-                className="min-h-[46px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>تصفح منشورات البائعين والسوق</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1117,7 +1117,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('delivery')}
-                className="min-h-[46px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                className="min-h-[46px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>طلب توصيل بالموتوسيكل</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -1128,14 +1128,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       </section>
 
       {/* Firebase Connection & Migration Panel */}
-      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
+      <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                 user && cloudConnected !== false
-                  ? 'bg-[#FBF4DC] text-[#8B5E3C]'
-                  : 'bg-[#FBF4DC] text-[#8C6708]'
+                  ? 'bg-[#DBEAFE] text-[#0A2463]'
+                  : 'bg-[#DBEAFE] text-[#1D4ED8]'
               }`}
             >
               {user && cloudConnected !== false ? (
@@ -1145,10 +1145,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               )}
             </div>
             <div>
-              <h2 className="font-display text-base font-bold text-[#8B5E3C]">
+              <h2 className="font-display text-base font-bold text-[#0A2463]">
                 حالة ربط Firebase وقاعدة البيانات
               </h2>
-              <p className="text-xs text-[#6E4E34] mt-0.5 leading-relaxed">
+              <p className="text-xs text-[#6B7A90] mt-0.5 leading-relaxed">
                 {user
                   ? `متصل بـ Cloud Firestore · الوظائف المحمّلة: ${cloudSyncedStats.jobs} · المنتجات المحمّلة: ${cloudSyncedStats.products} · طلبات التوصيل: ${cloudSyncedStats.deliveries}`
                   : 'التطبيق يعمل مباشرة على Firebase Auth وCloud Firestore. سجّل الدخول بالإيميل للوصول إلى بياناتك الخاصة وإضافة المحتوى.'}
@@ -1161,7 +1161,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               type="button"
               disabled={cloudSyncing}
               onClick={onRefreshCloud}
-              className="min-h-[40px] px-3.5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#3E2A1E] text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#0A2463] text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${cloudSyncing ? 'animate-spin' : ''}`} />
               <span>{cloudSyncing ? 'جاري التحديث...' : 'تحديث من السحابة'}</span>
@@ -1191,16 +1191,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         <div className="lg:col-span-7 space-y-6">
           {/* Admin-only access card (shown ONLY to aabdalwahab983@gmail.com) */}
           {isAdminUser && (
-            <section className="bg-white rounded-3xl border border-[#D4A017]/45 shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <section className="bg-white rounded-3xl border border-[#2563EB]/30 shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#8B5E3C] text-white flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[#0A2463] text-white flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#8B5E3C]">
+                  <h2 className="font-display text-base font-bold text-[#0A2463]">
                     لوحة الإدارة — مراجعة المستخدمين
                   </h2>
-                  <p className="text-xs text-[#6E4E34] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#6B7A90] mt-0.5 leading-relaxed">
                     مراجعة صور البطاقة الشخصية للمسجلين الجدد وطلبات تغيير الفئة.
                   </p>
                 </div>
@@ -1208,7 +1208,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenAdminPage}
-                className="min-h-[42px] px-4 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[42px] px-4 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 فتح صفحة الإدارة
               </button>
@@ -1217,20 +1217,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
           {/* Account verification status */}
           {user && (
-            <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
+            <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck
                     className={`w-5 h-5 shrink-0 ${
                       verificationStatus === 'approved'
-                        ? 'text-[#8C6708]'
+                        ? 'text-[#1D4ED8]'
                         : verificationStatus === 'rejected'
                         ? 'text-rose-600'
-                        : 'text-[#8C6708]'
+                        : 'text-[#1D4ED8]'
                     }`}
                   />
                   <div>
-                    <h2 className="font-display text-sm font-bold text-[#8B5E3C]">
+                    <h2 className="font-display text-sm font-bold text-[#0A2463]">
                       حالة توثيق الحساب:{' '}
                       {verificationStatus === 'approved'
                         ? 'تمت الموافقة (موثّق)'
@@ -1250,7 +1250,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       setShowResubmitDocs((v) => !v);
                       setResubmitError('');
                     }}
-                    className="min-h-[38px] px-3.5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-xs font-semibold text-[#8B5E3C] shrink-0 cursor-pointer"
+                    className="min-h-[38px] px-3.5 rounded-xl bg-[#DBEAFE] hover:bg-[#BFDBFE] text-xs font-semibold text-[#0A2463] shrink-0 cursor-pointer"
                   >
                     {showResubmitDocs ? 'إخفاء النموذج' : 'رفع / تحديث المستندات'}
                   </button>
@@ -1258,12 +1258,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </div>
 
               {showResubmitDocs && (
-                <form onSubmit={(e) => void handleResubmitSubmit(e)} className="space-y-3 pt-3 border-t border-[#EFE4D6]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] p-3">
-                    <span className="text-xs font-semibold text-[#8B5E3C]">
+                <form onSubmit={(e) => void handleResubmitSubmit(e)} className="space-y-3 pt-3 border-t border-[#DCE7F5]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] p-3">
+                    <span className="text-xs font-semibold text-[#0A2463]">
                       {resubmitIdDoc ? `البطاقة: ${resubmitIdDoc.fileName}` : 'صورة البطاقة الشخصية (إجباري)'}
                     </span>
-                    <label className="min-h-[34px] px-3 rounded-lg bg-white border border-[#DAC7AE] text-xs font-semibold text-[#8B5E3C] inline-flex items-center gap-1.5 cursor-pointer">
+                    <label className="min-h-[34px] px-3 rounded-lg bg-white border border-[#C5D7EE] text-xs font-semibold text-[#0A2463] inline-flex items-center gap-1.5 cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       <span>اختيار صورة</span>
                       <input
@@ -1284,7 +1284,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="submit"
                     disabled={resubmitting || docProcessing}
-                    className="min-h-[40px] px-5 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                    className="min-h-[40px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
                   >
                     {resubmitting ? 'جاري الإرسال...' : 'إرسال للمراجعة'}
                   </button>
@@ -1294,17 +1294,17 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {/* Locked account category + Support request flow */}
-          <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
+          <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#F2E7D8] text-[#8B5E3C] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#DBEAFE] text-[#0A2463] flex items-center justify-center shrink-0">
                   <Lock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#8B5E3C]">
+                  <h2 className="font-display text-base font-bold text-[#0A2463]">
                     فئة حسابك: {user ? getAccountTypeLabel(currentSingleType) : 'تُختار قبل التسجيل'}
                   </h2>
-                  <p className="text-xs text-[#6E4E34] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#6B7A90] mt-1 leading-relaxed">
                     {user
                       ? 'لا يمكن تغيير الفئة من داخل التطبيق مباشرة. إذا كنت ترغب في تغييرها، أرسل طلباً لفريق الدعم وسيتولى الفريق مراجعته وتحديث حسابك.'
                       : 'عند الضغط على «إنشاء حساب»، ستختار فئتك أولاً (صاحب عمل، باحث عن عمل، بائع، مشتري، أو مندوب توصيل) قبل إكمال البيانات.'}
@@ -1318,7 +1318,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     setShowRoleRequestForm((v) => !v);
                     setRoleRequestError('');
                   }}
-                  className="min-h-[38px] px-3.5 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] border border-[#EBD38A] text-xs font-semibold text-[#8C6708] inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                  className="min-h-[38px] px-3.5 rounded-xl bg-[#DBEAFE] hover:bg-[#BFDBFE] border border-[#BFDBFE] text-xs font-semibold text-[#1D4ED8] inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   <MessageSquarePlus className="w-4 h-4" />
                   <span>{showRoleRequestForm ? 'إخفاء النموذج' : 'طلب تغيير الفئة'}</span>
@@ -1330,10 +1330,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div
                 className={`rounded-xl border p-3 text-xs space-y-1 ${
                   myRoleChangeRequest.status === 'approved'
-                    ? 'bg-[#FBF4DC] border-[#EBD38A] text-[#6D472B]'
+                    ? 'bg-[#DBEAFE] border-[#BFDBFE] text-[#1E3A8A]'
                     : myRoleChangeRequest.status === 'rejected'
                     ? 'bg-rose-50 border-rose-200 text-rose-900'
-                    : 'bg-[#FBF4DC] border-[#EBD38A] text-[#5C4304]'
+                    : 'bg-[#DBEAFE] border-[#BFDBFE] text-[#0A2463]'
                 }`}
               >
                 <p className="font-bold">
@@ -1356,12 +1356,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             {user && showRoleRequestForm && (
               <form
                 onSubmit={(e) => void handleRoleChangeSubmit(e)}
-                className="space-y-3 pt-3 border-t border-[#EFE4D6]"
+                className="space-y-3 pt-3 border-t border-[#DCE7F5]"
               >
                 <div>
                   <label
                     htmlFor="role-change-select"
-                    className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                   >
                     الفئة المطلوب التحويل إليها
                   </label>
@@ -1369,7 +1369,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     id="role-change-select"
                     value={requestedRoleType}
                     onChange={(e) => setRequestedRoleType(e.target.value as SingleAccountType)}
-                    className="w-full min-h-[42px] px-3 rounded-xl border border-[#DAC7AE] bg-[#F5EFE6]/50 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+                    className="w-full min-h-[42px] px-3 rounded-xl border border-[#C5D7EE] bg-[#F4F9FF]/50 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
                   >
                     {ACCOUNT_TYPE_OPTIONS.filter((opt) => opt.value !== currentSingleType).map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -1382,7 +1382,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <div>
                   <label
                     htmlFor="role-change-reason"
-                    className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                   >
                     سبب طلب التغيير (اختياري)
                   </label>
@@ -1393,7 +1393,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     value={roleRequestReason}
                     onChange={(e) => setRoleRequestReason(e.target.value)}
                     placeholder="اكتب باختصار سبب رغبتك في تغيير الفئة..."
-                    className="w-full p-3 rounded-xl border border-[#DAC7AE] bg-[#F5EFE6]/50 text-xs text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+                    className="w-full p-3 rounded-xl border border-[#C5D7EE] bg-[#F4F9FF]/50 text-xs text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
@@ -1404,7 +1404,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="submit"
                   disabled={roleRequestSubmitting}
-                  className="min-h-[42px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                  className="min-h-[42px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
                 >
                   {roleRequestSubmitting ? 'جاري إرسال الطلب...' : 'إرسال الطلب لفريق الدعم'}
                 </button>
@@ -1417,80 +1417,80 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('jobs', { jobsSubTab: 'saved' })}
-              className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer"
+              className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-4 text-center hover:border-[#2563EB] transition-colors cursor-pointer"
             >
-              <span className="block font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums">
+              <span className="block font-display text-2xl font-extrabold text-[#0A2463] tabular-nums">
                 {applicationsCount}
               </span>
-              <span className="text-xs text-[#7D5E44]">طلبات التوظيف</span>
+              <span className="text-xs text-[#6B7A90]">طلبات التوظيف</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('jobs', { jobsSubTab: 'saved' })}
-              className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer"
+              className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-4 text-center hover:border-[#2563EB] transition-colors cursor-pointer"
             >
-              <span className="block font-display text-2xl font-extrabold text-[#8C6708] tabular-nums">
+              <span className="block font-display text-2xl font-extrabold text-[#1D4ED8] tabular-nums">
                 {favoriteJobsCount}
               </span>
-              <span className="text-xs text-[#7D5E44]">الوظائف المحفوظة</span>
+              <span className="text-xs text-[#6B7A90]">الوظائف المحفوظة</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('market')}
-              className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 text-center hover:border-[#D4A017] transition-colors cursor-pointer"
+              className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-4 text-center hover:border-[#2563EB] transition-colors cursor-pointer"
             >
-              <span className="block font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums">
+              <span className="block font-display text-2xl font-extrabold text-[#0A2463] tabular-nums">
                 {orders.length}
               </span>
-              <span className="text-xs text-[#7D5E44]">طلبات السوق</span>
+              <span className="text-xs text-[#6B7A90]">طلبات السوق</span>
             </button>
           </section>
 
           {/* User Ratings & Reviews Section */}
           {user && (
-            <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
+            <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display text-base font-bold text-[#8B5E3C] flex items-center gap-2">
-                  <Star className="w-5 h-5 fill-[#D4A017] text-[#D4A017]" />
+                <h2 className="font-display text-base font-bold text-[#0A2463] flex items-center gap-2">
+                  <Star className="w-5 h-5 fill-[#FF8A00] text-[#FF8A00]" />
                   <span>تقييمات التعاملات في ملفك</span>
                 </h2>
-                <div className="flex items-center gap-1.5 text-xs font-bold bg-[#FBF4DC] px-3 py-1.5 rounded-full text-[#8B5E3C]">
+                <div className="flex items-center gap-1.5 text-xs font-bold bg-[#DBEAFE] px-3 py-1.5 rounded-full text-[#0A2463]">
                   <span className="tabular-nums">{avgUserRating} ★</span>
-                  <span className="text-[#7D5E44] font-normal">
+                  <span className="text-[#6B7A90] font-normal">
                     (عدد التقييمات: <span className="tabular-nums font-bold">{userRatings.length}</span>)
                   </span>
                 </div>
               </div>
 
               {ratingsLoading ? (
-                <p className="text-xs text-[#7D5E44] py-2">جاري تحميل التقييمات...</p>
+                <p className="text-xs text-[#6B7A90] py-2">جاري تحميل التقييمات...</p>
               ) : userRatings.length === 0 ? (
-                <p className="text-xs text-[#7D5E44] py-2">
+                <p className="text-xs text-[#6B7A90] py-2">
                   لا توجد تقييمات مسجلة في حسابك بعد. تظهر هنا تقييمات المشترين والبائعين بعد إتمام التعاملات.
                 </p>
               ) : (
-                <ul className="divide-y divide-[#EFE4D6]">
+                <ul className="divide-y divide-[#DCE7F5]">
                   {userRatings.slice(0, 6).map((rev) => (
                     <li key={rev.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#3E2A1E]">{rev.fromUserName}</span>
+                        <span className="text-xs font-bold text-[#0A2463]">{rev.fromUserName}</span>
                         <div className="flex items-center gap-0.5" dir="ltr">
                           {[1, 2, 3, 4, 5].map((s) => (
                             <Star
                               key={s}
                               className={`w-3.5 h-3.5 ${
                                 s <= rev.rating
-                                  ? 'fill-[#D4A017] text-[#D4A017]'
-                                  : 'fill-transparent text-[#D6C4B0]'
+                                  ? 'fill-[#FF8A00] text-[#FF8A00]'
+                                  : 'fill-transparent text-[#CBD5E1]'
                               }`}
                             />
                           ))}
                         </div>
                       </div>
                       {rev.comment && (
-                        <p className="text-xs text-[#5C3D25] leading-relaxed">{rev.comment}</p>
+                        <p className="text-xs text-[#0A2463] leading-relaxed">{rev.comment}</p>
                       )}
-                      <span className="block text-[10px] text-[#9A7B5F]">{rev.createdAt}</span>
+                      <span className="block text-[10px] text-[#6B7A90]">{rev.createdAt}</span>
                     </li>
                   ))}
                 </ul>
@@ -1500,18 +1500,18 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
           {/* Orders & Transaction Rating */}
           {orders.length > 0 && (
-            <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
-              <h2 className="font-display text-base font-bold text-[#8B5E3C]">
+            <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-3">
+              <h2 className="font-display text-base font-bold text-[#0A2463]">
                 طلبات السوق وتقييم التعامل ({orders.length})
               </h2>
-              <ul className="divide-y divide-[#EFE4D6]">
+              <ul className="divide-y divide-[#DCE7F5]">
                 {orders.slice(0, 5).map((order) => (
                   <li key={order.id} className="py-3 first:pt-0 last:pb-0 flex flex-wrap items-center justify-between gap-2">
                     <div className="space-y-0.5">
-                      <p className="text-xs font-bold text-[#8B5E3C] tabular-nums">
-                        {formatEgp(order.totalEgp)} · <span className="text-[#3E2A1E]">{order.status}</span>
+                      <p className="text-xs font-bold text-[#0A2463] tabular-nums">
+                        {formatEgp(order.totalEgp)} · <span className="text-[#0A2463]">{order.status}</span>
                       </p>
-                      <p className="text-[11px] text-[#7D5E44]">
+                      <p className="text-[11px] text-[#6B7A90]">
                         {order.deliveryCity} · {order.createdAt}
                       </p>
                     </div>
@@ -1524,9 +1524,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setRatingOrderModal(order)}
-                        className="min-h-[32px] px-3 rounded-lg bg-[#FAF6F0] hover:bg-[#F2E7D8] text-[#8B5E3C] border border-[#E5D7C4] text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                        className="min-h-[32px] px-3 rounded-lg bg-[#F4F9FF] hover:bg-[#DBEAFE] text-[#0A2463] border border-[#DCE7F5] text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                       >
-                        <Star className="w-3.5 h-3.5 text-[#D4A017] fill-[#D4A017]" />
+                        <Star className="w-3.5 h-3.5 text-[#FF8A00] fill-[#FF8A00]" />
                         <span>قيّم التعامل</span>
                       </button>
                     )}
@@ -1536,8 +1536,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </section>
           )}
 
-          <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
-            <h2 className="font-display text-base font-bold text-[#8B5E3C]">
+          <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-3">
+            <h2 className="font-display text-base font-bold text-[#0A2463]">
               الدعم والآراء ومشاركة التطبيق
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1545,9 +1545,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenFeedback}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#5C4304] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#0A2463] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
-                  <MessageSquareHeart className="w-4 h-4 text-[#B58710]" />
+                  <MessageSquareHeart className="w-4 h-4 text-[#EA580C]" />
                   <span>آراء واقتراحات</span>
                 </button>
               )}
@@ -1555,7 +1555,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenSupport}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="min-h-[44px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <Headphones className="w-4 h-4" />
                   <span>فريق الدعم</span>
@@ -1565,7 +1565,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={onShareApp}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8B5E3C] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="min-h-[44px] px-4 rounded-xl bg-white border border-[#DCE7F5] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <Share2 className="w-4 h-4" />
                   <span>مشاركة التطبيق</span>
@@ -1574,18 +1574,18 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </div>
           </section>
 
-          <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
-            <div className="flex items-center gap-2 text-[#8B5E3C]">
-              <Shield className="w-5 h-5 text-[#8C6708]" />
+          <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-3">
+            <div className="flex items-center gap-2 text-[#0A2463]">
+              <Shield className="w-5 h-5 text-[#1D4ED8]" />
               <h2 className="font-display text-base font-bold">الخدمات المفعّلة وما يحتاج إعداداً يدوياً</h2>
             </div>
-            <ul className="space-y-2 text-xs text-[#6E4E34] leading-relaxed list-disc pr-5">
+            <ul className="space-y-2 text-xs text-[#6B7A90] leading-relaxed list-disc pr-5">
               <li>تم تفعيل تسجيل الدخول وإنشاء الحساب واستعادة كلمة السر بالإيميل فقط عبر Firebase Email/Password Auth مع ربط Cloud Firestore.</li>
               <li>يتم حفظ الصور الشخصية وصور المنشورات مباشرة في Cloud Firestore بصيغة base64 (بدون الحاجة لـ Firebase Storage)، والفيديوهات تُضاف كروابط (https://).</li>
               <li>يمكن للبائع نشر منشورات بالصور أو رابط الفيديو مع السعر ورقم التواصل لتظهر لجميع المستخدمين.</li>
             </ul>
             {applications.length > 0 && (
-              <p className="text-[11px] text-[#7D5E44] pt-2 border-t border-[#EFE4D6]">
+              <p className="text-[11px] text-[#6B7A90] pt-2 border-t border-[#DCE7F5]">
                 آخر تقديم وظيفي محفوظ في Cloud Firestore: {applications[0].jobTitle}.
               </p>
             )}
@@ -1593,26 +1593,26 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         </div>
 
         {/* Notifications Panel */}
-        <section className="lg:col-span-5 bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
+        <section className="lg:col-span-5 bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-bold text-[#8B5E3C] flex items-center gap-2">
-              <Bell className="w-5 h-5 text-[#8C6708]" />
+            <h2 className="font-display text-lg font-bold text-[#0A2463] flex items-center gap-2">
+              <Bell className="w-5 h-5 text-[#1D4ED8]" />
               <span>الإشعارات</span>
             </h2>
             <button
               type="button"
               onClick={onMarkAllRead}
-              className="text-xs font-semibold text-[#8C6708] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
             >
               تحديد الكل كمقروء
             </button>
           </div>
           {notifications.length === 0 ? (
-            <p className="text-xs text-[#7D5E44] py-4 text-center">
+            <p className="text-xs text-[#6B7A90] py-4 text-center">
               لا توجد إشعارات جديدة في حسابك الآن.
             </p>
           ) : (
-            <ul className="divide-y divide-[#EFE4D6]">
+            <ul className="divide-y divide-[#DCE7F5]">
               {notifications.map((n) => (
                 <li key={n.id} className="py-3 first:pt-0 last:pb-0">
                   <button
@@ -1624,14 +1624,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     className="text-right w-full group cursor-pointer"
                   >
                     <p
-                      className={`text-sm font-semibold group-hover:text-[#8C6708] ${
-                        n.read ? 'text-[#5C3D25]' : 'text-[#8B5E3C]'
+                      className={`text-sm font-semibold group-hover:text-[#1D4ED8] ${
+                        n.read ? 'text-[#0A2463]' : 'text-[#0A2463]'
                       }`}
                     >
                       {n.title}
                     </p>
-                    <p className="text-xs text-[#6E4E34] mt-1 leading-relaxed">{n.body}</p>
-                    <span className="block text-[11px] text-[#9A7B5F] mt-1">{n.time}</span>
+                    <p className="text-xs text-[#6B7A90] mt-1 leading-relaxed">{n.body}</p>
+                    <span className="block text-[11px] text-[#6B7A90] mt-1">{n.time}</span>
                   </button>
                 </li>
               ))}

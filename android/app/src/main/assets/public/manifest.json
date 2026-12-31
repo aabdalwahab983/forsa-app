@@ -9,8 +9,8 @@
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
-  "theme_color": "#F5EFE6",
-  "background_color": "#F5EFE6",
+  "theme_color": "#F4F9FF",
+  "background_color": "#F4F9FF",
   "categories": ["business", "productivity", "shopping"],
   "icons": [
     {

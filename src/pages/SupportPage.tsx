@@ -23,9 +23,9 @@ interface SupportPageProps {
 }
 
 const STATUS_LABELS: Record<SupportMessageRecord['status'], { label: string; cls: string }> = {
-  open: { label: 'تم الإرسال', cls: 'bg-[#FBF4DC] text-[#8C6708]' },
-  replied: { label: 'تم الرد', cls: 'bg-[#FBF4DC] text-[#8B5E3C]' },
-  closed: { label: 'مغلقة', cls: 'bg-[#F2E7D8] text-[#6E4E34]' },
+  open: { label: 'تم الإرسال', cls: 'bg-[#DBEAFE] text-[#1D4ED8]' },
+  replied: { label: 'تم الرد', cls: 'bg-[#DBEAFE] text-[#0A2463]' },
+  closed: { label: 'مغلقة', cls: 'bg-[#DBEAFE] text-[#6B7A90]' },
 };
 
 function buildSupportWhatsAppUrl(name: string, subject: string): string {
@@ -129,22 +129,22 @@ export const SupportPage: React.FC<SupportPageProps> = ({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B5E3C] hover:text-[#8C6708] cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2463] hover:text-[#1D4ED8] cursor-pointer"
       >
         <ArrowRight className="w-4 h-4" />
         <span>رجوع</span>
       </button>
 
-      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 sm:p-6 space-y-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#8B5E3C]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0A2463]">
             <Headphones className="w-4 h-4" />
             <span>مساعدة مباشرة</span>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0A2463]">
             فريق دعم تطبيق فرصة
           </h1>
-          <p className="text-sm text-[#6E4E34] leading-relaxed">
+          <p className="text-sm text-[#6B7A90] leading-relaxed">
             لو واجهتك أي مشكلة أو محتاج مساعدة في حسابك، تواصل معنا مباشرة عبر واتساب أو ابعتلنا رسالة وهنرد عليك.
           </p>
         </div>
@@ -154,28 +154,28 @@ export const SupportPage: React.FC<SupportPageProps> = ({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[46px] px-6 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
+            className="min-h-[46px] px-6 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors"
           >
             <MessageCircle className="w-5 h-5" />
             <span>تواصل مع الدعم عبر واتساب</span>
           </a>
           <a
             href={`mailto:${ADMIN_EMAIL}`}
-            className="min-h-[46px] px-5 rounded-xl bg-[#F2E7D8] hover:bg-[#E7D5BC] text-[#8B5E3C] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+            className="min-h-[46px] px-5 rounded-xl bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#0A2463] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
           >
             <Mail className="w-4 h-4" />
             <span dir="ltr">{ADMIN_EMAIL}</span>
           </a>
         </div>
         {!SUPPORT_WHATSAPP_NUMBER && (
-          <p className="text-xs text-[#7D5E44]">
+          <p className="text-xs text-[#6B7A90]">
             ملاحظة: يمكن لإدارة التطبيق إضافة رقم واتساب الدعم الرسمي في الإعدادات ليفتح المحادثة مباشرة.
           </p>
         )}
       </section>
 
-      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-[#8B5E3C]">
+      <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 sm:p-6 space-y-4">
+        <h2 className="font-display text-lg font-bold text-[#0A2463]">
           إرسال رسالة لفريق الدعم
         </h2>
 
@@ -185,7 +185,7 @@ export const SupportPage: React.FC<SupportPageProps> = ({
               <div>
                 <label
                   htmlFor="support-subject"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   عنوان الرسالة *
                 </label>
@@ -196,13 +196,13 @@ export const SupportPage: React.FC<SupportPageProps> = ({
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="مثال: استفسار عن الحساب أو إعلان"
-                  className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white px-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+                  className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] focus:bg-white px-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
               <div>
                 <label
                   htmlFor="support-phone"
-                  className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                  className="block text-xs font-semibold text-[#0A2463] mb-1.5"
                 >
                   رقم هاتف للتواصل (اختياري)
                 </label>
@@ -214,7 +214,7 @@ export const SupportPage: React.FC<SupportPageProps> = ({
                   onChange={(e) => setContactPhone(e.target.value)}
                   placeholder="01012345678"
                   dir="ltr"
-                  className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white px-3.5 text-sm text-[#3E2A1E] text-right focus:outline-none focus:border-[#D4A017]"
+                  className="w-full min-h-[44px] rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] focus:bg-white px-3.5 text-sm text-[#0A2463] text-right focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
             </div>
@@ -222,7 +222,7 @@ export const SupportPage: React.FC<SupportPageProps> = ({
             <div>
               <label
                 htmlFor="support-message"
-                className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                className="block text-xs font-semibold text-[#0A2463] mb-1.5"
               >
                 تفاصيل الرسالة *
               </label>
@@ -233,7 +233,7 @@ export const SupportPage: React.FC<SupportPageProps> = ({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="اكتب مشكلتك أو طلبك بالتفصيل..."
-                className="w-full rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white p-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+                className="w-full rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] focus:bg-white p-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
               />
             </div>
 
@@ -250,7 +250,7 @@ export const SupportPage: React.FC<SupportPageProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[44px] px-6 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+              className="min-h-[44px] px-6 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
             >
               {submitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -261,14 +261,14 @@ export const SupportPage: React.FC<SupportPageProps> = ({
             </button>
           </form>
         ) : (
-          <div className="rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm text-[#5C3D25]">
+          <div className="rounded-xl bg-[#DBEAFE] border border-[#BFDBFE] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm text-[#0A2463]">
               يمكنك التواصل مباشرة عبر واتساب في الأعلى، أو تسجيل الدخول لإرسال رسالة محفوظة ومتابعتها.
             </p>
             <button
               type="button"
               onClick={onRequireSignIn}
-              className="min-h-[40px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold cursor-pointer shrink-0"
+              className="min-h-[40px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold cursor-pointer shrink-0"
             >
               تسجيل الدخول
             </button>
@@ -278,12 +278,12 @@ export const SupportPage: React.FC<SupportPageProps> = ({
 
       {user && (
         <section className="space-y-3">
-          <h2 className="font-display text-lg font-bold text-[#8B5E3C] px-1">
+          <h2 className="font-display text-lg font-bold text-[#0A2463] px-1">
             رسائلك السابقة ({messages.length})
           </h2>
 
           {loading ? (
-            <div className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 flex items-center justify-center gap-2 text-sm text-[#7D5E44]">
+            <div className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-6 flex items-center justify-center gap-2 text-sm text-[#6B7A90]">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>جاري تحميل رسائلك...</span>
             </div>
@@ -294,22 +294,22 @@ export const SupportPage: React.FC<SupportPageProps> = ({
                 return (
                   <article
                     key={item.id}
-                    className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-2.5"
+                    className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-display text-sm font-bold text-[#8B5E3C]">
+                      <h3 className="font-display text-sm font-bold text-[#0A2463]">
                         {item.subject}
                       </h3>
                       <span className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${st.cls}`}>
                         {st.label}
                       </span>
                     </div>
-                    <p className="text-sm text-[#5C3D25] leading-relaxed whitespace-pre-line break-words">
+                    <p className="text-sm text-[#0A2463] leading-relaxed whitespace-pre-line break-words">
                       {item.message}
                     </p>
-                    <p className="text-xs text-[#7D5E44]">{item.createdAt}</p>
+                    <p className="text-xs text-[#6B7A90]">{item.createdAt}</p>
                     {item.adminReply && (
-                      <div className="mt-2 rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-3 text-xs text-[#6D472B]">
+                      <div className="mt-2 rounded-xl bg-[#DBEAFE] border border-[#BFDBFE] p-3 text-xs text-[#1E3A8A]">
                         <strong className="block mb-1">رد فريق الدعم:</strong>
                         <p className="leading-relaxed whitespace-pre-line">{item.adminReply}</p>
                       </div>
@@ -319,7 +319,7 @@ export const SupportPage: React.FC<SupportPageProps> = ({
               })}
             </div>
           ) : (
-            <div className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-6 text-center text-sm text-[#6E4E34]">
+            <div className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-6 text-center text-sm text-[#6B7A90]">
               لم ترسل أي رسائل لفريق الدعم بعد.
             </div>
           )}

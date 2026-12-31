@@ -53,22 +53,22 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
     <header
       className={`${
         hideOnMobileHome ? 'hidden lg:block' : 'block'
-      } sticky top-0 z-30 h-16 lg:h-[70px] bg-[#FFFBF5]/95 backdrop-blur-md border-b border-[#E5D7C4] shadow-[0_2px_14px_-8px_rgba(139,94,60,0.18)]`}
+      } sticky top-0 z-30 h-16 lg:h-[70px] bg-white/95 backdrop-blur-md border-b border-[#DCE7F5] shadow-[0_2px_14px_-8px_rgba(10,36,99,0.12)]`}
     >
       <div className="max-w-7xl mx-auto h-full px-3.5 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
-        {/* Zone 1 (Right in RTL): Forsa Logo + سوق مصر فرصة */}
+        {/* Zone 1 (Right in RTL): Forsa Logo */}
         <button
           type="button"
           onClick={() => onSelectTab('home')}
-          className="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A6D] rounded-2xl cursor-pointer text-right"
+          className="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] rounded-2xl cursor-pointer text-right"
           aria-label="العودة إلى الرئيسية - Forsa سوق مصر فرصة"
         >
           <ForsaLogo size={38} className="shadow-sm rounded-[11px]" />
           <div className="flex flex-col items-start leading-tight">
-            <span className="font-display text-lg sm:text-xl font-extrabold text-[#8B5E3C] tracking-tight whitespace-nowrap shrink-0">
+            <span className="font-display text-lg sm:text-xl font-extrabold text-[#0A2463] tracking-tight whitespace-nowrap shrink-0">
               Forsa
             </span>
-            <span className="text-[11px] font-bold text-[#1F7A6D] whitespace-nowrap">
+            <span className="text-[11px] font-bold text-[#0FA3A3] whitespace-nowrap">
               فرصة
             </span>
           </div>
@@ -85,8 +85,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 onClick={() => onSelectTab(item.id)}
                 className={`relative py-2 text-[15px] whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-2 ${
                   isActive
-                    ? 'text-[#1F7A6D] font-bold'
-                    : 'text-[#6E4E34] hover:text-[#8B5E3C] font-medium'
+                    ? 'text-[#1D4ED8] font-bold'
+                    : 'text-[#6B7A90] hover:text-[#0A2463] font-medium'
                 }`}
               >
                 {item.id === 'account' && isSignedIn && userPhotoUrl && (
@@ -99,37 +99,37 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 )}
                 <span>{item.label}</span>
                 {isActive && (
-                  <span className="absolute bottom-0 right-0 left-0 h-[3px] rounded-full bg-[#D4A017]" />
+                  <span className="absolute bottom-0 right-0 left-0 h-[3px] rounded-full bg-gradient-to-l from-[#2563EB] to-[#00BFA6]" />
                 )}
               </button>
             );
           })}
         </nav>
 
-        {/* Zone 3 (Left in RTL): "حدد موقعك" Location Pin Button + Bell + Search */}
+        {/* Zone 3 (Left in RTL): Location Pin Button + Bell + Search */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenLocationPicker}
             aria-label="تحديد الموقع من محافظات ومدن مصر"
-            className="min-h-[40px] px-3 rounded-full bg-[#F5EFE6] hover:bg-[#EDE1D0] border border-[#E5D7C4] text-[#3E2A1E] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="min-h-[40px] px-3 rounded-full bg-[#F4F9FF] hover:bg-[#DBEAFE] border border-[#DCE7F5] text-[#0A2463] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
-            <MapPin className="w-4 h-4 text-[#D97706] shrink-0" />
+            <MapPin className="w-4 h-4 text-[#FF8A00] shrink-0" />
             <span className="max-w-[115px] sm:max-w-[160px] truncate">{locationLabel}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#8B5E3C] shrink-0" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#6B7A90] shrink-0" />
           </button>
 
           {/* Notification Bell */}
           <button
             type="button"
             onClick={onOpenNotifications}
-            className="relative min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[#F5EFE6] border border-[#E5D7C4] text-[#3E2A1E] hover:bg-[#EDE1D0] transition-colors cursor-pointer"
+            className="relative min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[#F4F9FF] border border-[#DCE7F5] text-[#0A2463] hover:bg-[#DBEAFE] transition-colors cursor-pointer"
             aria-label={`الإشعارات${unreadNotifications > 0 ? ` (${unreadNotifications} غير مقروءة)` : ''}`}
             title="الإشعارات"
           >
             <Bell className="w-4.5 h-4.5" />
             {unreadNotifications > 0 && (
-              <span className="absolute top-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#E11D48] ring-2 ring-[#FFFBF5]" />
+              <span className="absolute top-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#FF8A00] ring-2 ring-white" />
             )}
           </button>
 
@@ -137,7 +137,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           <button
             type="button"
             onClick={onQuickSearch}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[#1F7A6D] text-white hover:bg-[#176156] transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#00BFA6] text-white hover:opacity-95 shadow-sm transition-opacity cursor-pointer"
             aria-label="البحث السريع"
             title="بحث"
           >

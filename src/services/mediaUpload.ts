@@ -192,7 +192,7 @@ export async function uploadUserCover(
     canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('تعذر معالجة صورة الغلاف.');
-    ctx.fillStyle = '#8B5E3C';
+    ctx.fillStyle = '#0A2463';
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
 

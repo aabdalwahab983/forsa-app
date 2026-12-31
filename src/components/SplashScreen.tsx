@@ -17,7 +17,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#F5EFE6] text-[#3E2A1E] px-6 py-10 sm:py-12 select-none"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#F4F9FF] text-[#0A2463] px-6 py-10 sm:py-12 select-none"
       role="dialog"
       aria-modal="true"
       aria-label="شاشة الترحيب - تطبيق فرصة FORSA"
@@ -25,11 +25,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
       <div className="h-4" />
 
       <div className="flex flex-col items-center text-center animate-forsa-logo-pop w-full max-w-sm">
-        <div className="rounded-[34px] shadow-[0_18px_42px_-14px_rgba(139,94,60,0.38)] overflow-hidden">
+        <div className="rounded-[34px] shadow-[0_18px_42px_-14px_rgba(10,36,99,0.22)] overflow-hidden">
           <ForsaLogo size={148} />
         </div>
 
-        <p className="mt-6 text-base sm:text-lg text-[#5C3D25] leading-relaxed font-semibold max-w-xs">
+        <p className="mt-6 text-base sm:text-lg text-[#0A2463] leading-relaxed font-semibold max-w-xs">
           كل فرص العمل والتسوق والخدمات في مكان واحد
         </p>
 
@@ -38,7 +38,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
           <button
             type="button"
             onClick={() => onDismiss('jobs')}
-            className="min-h-[78px] px-2 py-3 rounded-2xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white flex flex-col items-center justify-center gap-1.5 shadow-[0_6px_16px_-6px_rgba(139,94,60,0.45)] transition-all active:scale-[0.98] cursor-pointer"
+            className="min-h-[82px] px-2 py-3 rounded-2xl bg-gradient-to-br from-[#38BDF8] to-[#1D4ED8] hover:opacity-95 text-white flex flex-col items-center justify-center gap-1.5 shadow-[0_8px_20px_-6px_rgba(29,78,216,0.42)] transition-all active:scale-[0.98] cursor-pointer"
           >
             <Briefcase className="w-5 h-5" />
             <span className="font-display text-sm font-bold">وظائف</span>
@@ -47,7 +47,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
           <button
             type="button"
             onClick={() => onDismiss('market')}
-            className="min-h-[78px] px-2 py-3 rounded-2xl bg-[#D4A017] hover:bg-[#B58710] text-white flex flex-col items-center justify-center gap-1.5 shadow-[0_6px_16px_-6px_rgba(212,160,23,0.45)] transition-all active:scale-[0.98] cursor-pointer"
+            className="min-h-[82px] px-2 py-3 rounded-2xl bg-gradient-to-br from-[#14B8A6] to-[#10B981] hover:opacity-95 text-white flex flex-col items-center justify-center gap-1.5 shadow-[0_8px_20px_-6px_rgba(16,185,129,0.42)] transition-all active:scale-[0.98] cursor-pointer"
           >
             <ShoppingBag className="w-5 h-5" />
             <span className="font-display text-sm font-bold">سوق</span>
@@ -56,9 +56,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
           <button
             type="button"
             onClick={() => onDismiss('delivery')}
-            className="min-h-[78px] px-2 py-3 rounded-2xl bg-white hover:bg-[#FBF4E9] text-[#8B5E3C] border border-[#E5D7C4] flex flex-col items-center justify-center gap-1.5 shadow-[0_4px_14px_-6px_rgba(139,94,60,0.18)] transition-all active:scale-[0.98] cursor-pointer"
+            className="min-h-[82px] px-2 py-3 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] hover:opacity-95 text-white flex flex-col items-center justify-center gap-1.5 shadow-[0_8px_20px_-6px_rgba(109,40,217,0.42)] transition-all active:scale-[0.98] cursor-pointer"
           >
-            <Bike className="w-5 h-5 text-[#1F7A6D]" />
+            <Bike className="w-5 h-5" />
             <span className="font-display text-sm font-bold">خدمات</span>
           </button>
         </div>
@@ -68,12 +68,12 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
         <button
           type="button"
           onClick={() => onDismiss()}
-          className="w-full min-h-[52px] px-6 py-3 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white font-display font-bold text-base flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(31,122,109,0.5)] transition-colors active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] cursor-pointer"
+          className="w-full min-h-[52px] px-6 py-3 rounded-full bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white font-display font-bold text-base flex items-center justify-center gap-2 shadow-[0_10px_24px_-6px_rgba(37,99,235,0.45)] transition-all active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8A00] cursor-pointer"
         >
           <span>ابدأ الآن</span>
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <span className="text-xs text-[#7D5E44]">
+        <span className="text-xs text-[#6B7A90]">
           منصة فرص العمل والسوق والخدمات في مصر
         </span>
       </div>

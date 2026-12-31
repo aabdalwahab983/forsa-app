@@ -17,7 +17,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   sizeClass = 'w-10 h-10',
   roundedClass = 'rounded-full',
   iconClass = 'w-5 h-5',
-  bgClass = 'bg-[#8B5E3C] text-white',
+  bgClass = 'bg-[#0A2463] text-white',
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -33,7 +33,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
         src={safeSrc}
         alt={`صورة ${name}`}
         onError={() => setFailed(true)}
-        className={`${sizeClass} ${roundedClass} object-cover shrink-0 bg-[#E7D5BC]`}
+        className={`${sizeClass} ${roundedClass} object-cover shrink-0 bg-[#BFDBFE]`}
       />
     );
   }

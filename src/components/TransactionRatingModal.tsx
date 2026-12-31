@@ -104,23 +104,23 @@ export const TransactionRatingModal: React.FC<TransactionRatingModalProps> = ({
       aria-labelledby="rating-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-forsa-fade-in"
     >
-      <div className="bg-[#FAF6F0] rounded-3xl border border-[#E5D7C4] shadow-2xl max-w-md w-full p-6 space-y-5 text-right">
+      <div className="bg-[#F4F9FF] rounded-3xl border border-[#DCE7F5] shadow-2xl max-w-md w-full p-6 space-y-5 text-right">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#E5D7C4]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#DCE7F5]">
           <button
             type="button"
             onClick={onClose}
             aria-label="إغلاق النافذة"
-            className="w-9 h-9 rounded-full bg-white border border-[#E5D7C4] flex items-center justify-center text-[#5C3D25] hover:bg-[#F2E7D8] cursor-pointer"
+            className="w-9 h-9 rounded-full bg-white border border-[#DCE7F5] flex items-center justify-center text-[#0A2463] hover:bg-[#DBEAFE] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
           <div>
-            <h2 id="rating-modal-title" className="font-display text-lg font-bold text-[#8B5E3C]">
+            <h2 id="rating-modal-title" className="font-display text-lg font-bold text-[#0A2463]">
               قيّم التعامل
             </h2>
-            <p className="text-xs text-[#6E4E34]">
-              تقييم {ROLE_LABELS[toRole]}: <strong className="text-[#3E2A1E]">{toUserName || 'عضو فرصة'}</strong>
+            <p className="text-xs text-[#6B7A90]">
+              تقييم {ROLE_LABELS[toRole]}: <strong className="text-[#0A2463]">{toUserName || 'عضو فرصة'}</strong>
             </p>
           </div>
         </div>
@@ -141,8 +141,8 @@ export const TransactionRatingModal: React.FC<TransactionRatingModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Star Selector */}
-            <div className="text-center py-2 space-y-2 bg-white rounded-2xl border border-[#E5D7C4] p-4">
-              <span className="text-xs font-semibold text-[#6E4E34] block">درجة التقييم (من 1 إلى 5 نجوم)</span>
+            <div className="text-center py-2 space-y-2 bg-white rounded-2xl border border-[#DCE7F5] p-4">
+              <span className="text-xs font-semibold text-[#6B7A90] block">درجة التقييم (من 1 إلى 5 نجوم)</span>
               <div className="flex items-center justify-center gap-2 pt-1" dir="ltr">
                 {[1, 2, 3, 4, 5].map((starVal) => (
                   <button
@@ -157,21 +157,21 @@ export const TransactionRatingModal: React.FC<TransactionRatingModalProps> = ({
                     <Star
                       className={`w-8 h-8 transition-colors ${
                         starVal <= activeStars
-                          ? 'fill-[#D4A017] text-[#D4A017]'
-                          : 'fill-transparent text-[#D6C4B0]'
+                          ? 'fill-[#FF8A00] text-[#FF8A00]'
+                          : 'fill-transparent text-[#CBD5E1]'
                       }`}
                     />
                   </button>
                 ))}
               </div>
-              <p className="text-xs font-bold text-[#8B5E3C] mt-1 h-5">
+              <p className="text-xs font-bold text-[#0A2463] mt-1 h-5">
                 {RATING_LABELS[activeStars] || ''}
               </p>
             </div>
 
             {/* Comment */}
             <div>
-              <label htmlFor="rating-comment" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+              <label htmlFor="rating-comment" className="block text-xs font-semibold text-[#0A2463] mb-1.5">
                 رأيك في التعامل (اختياري)
               </label>
               <textarea
@@ -181,9 +181,9 @@ export const TransactionRatingModal: React.FC<TransactionRatingModalProps> = ({
                 onChange={(e) => setComment(e.target.value)}
                 maxLength={400}
                 placeholder="اكتب ملاحظاتك عن جودة السلعة، دقة الموعد، أو حسن المعاملة..."
-                className="w-full rounded-xl border border-[#E5D7C4] bg-white p-3 text-xs sm:text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+                className="w-full rounded-xl border border-[#DCE7F5] bg-white p-3 text-xs sm:text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
               />
-              <span className="text-[10px] text-[#7D5E44] block text-left tabular-nums mt-0.5">
+              <span className="text-[10px] text-[#6B7A90] block text-left tabular-nums mt-0.5">
                 {comment.length} / 400
               </span>
             </div>
@@ -194,14 +194,14 @@ export const TransactionRatingModal: React.FC<TransactionRatingModalProps> = ({
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="min-h-[42px] px-4 rounded-xl border border-[#E5D7C4] bg-white text-xs font-semibold text-[#5C3D25] hover:bg-[#F2E7D8] cursor-pointer"
+                className="min-h-[42px] px-4 rounded-xl border border-[#DCE7F5] bg-white text-xs font-semibold text-[#0A2463] hover:bg-[#DBEAFE] cursor-pointer"
               >
                 إلغاء
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[42px] px-6 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-sm transition-colors flex items-center gap-1.5"
+                className="min-h-[42px] px-6 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-sm transition-colors flex items-center gap-1.5"
               >
                 {submitting ? 'جاري الحفظ...' : 'تأكيد التقييم'}
               </button>

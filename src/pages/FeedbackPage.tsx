@@ -117,46 +117,46 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B5E3C] hover:text-[#8C6708] cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2463] hover:text-[#1D4ED8] cursor-pointer"
       >
         <ArrowRight className="w-4 h-4" />
         <span>رجوع</span>
       </button>
 
-      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#8C6708]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#1D4ED8]">
             <MessageSquareHeart className="w-4 h-4" />
             <span>رأيك يفرق معانا</span>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#8B5E3C]">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0A2463]">
             آراء واقتراحات المستخدمين
           </h1>
-          <p className="text-sm text-[#6E4E34]">
+          <p className="text-sm text-[#6B7A90]">
             قيّم تجربتك في تطبيق فرصة وشاركنا أي اقتراح لتطوير التطبيق.
           </p>
         </div>
 
-        <div className="bg-[#F5EFE6] border border-[#E5D7C4] rounded-2xl px-5 py-3 text-center shrink-0">
+        <div className="bg-[#F4F9FF] border border-[#DCE7F5] rounded-2xl px-5 py-3 text-center shrink-0">
           <div className="flex items-center justify-center gap-1.5">
-            <Star className="w-5 h-5 fill-[#D4A017] text-[#D4A017]" />
-            <span className="font-display text-2xl font-extrabold text-[#8B5E3C] tabular-nums">
+            <Star className="w-5 h-5 fill-[#FF8A00] text-[#FF8A00]" />
+            <span className="font-display text-2xl font-extrabold text-[#0A2463] tabular-nums">
               {feedbacks.length > 0 ? averageRating.toFixed(1) : '—'}
             </span>
           </div>
-          <p className="text-xs text-[#7D5E44] mt-0.5 tabular-nums">
+          <p className="text-xs text-[#6B7A90] mt-0.5 tabular-nums">
             من {feedbacks.length} تقييم
           </p>
         </div>
       </section>
 
-      <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 sm:p-6 space-y-5">
-        <h2 className="font-display text-lg font-bold text-[#8B5E3C]">أضف تقييمك أو اقتراحك</h2>
+      <section className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 sm:p-6 space-y-5">
+        <h2 className="font-display text-lg font-bold text-[#0A2463]">أضف تقييمك أو اقتراحك</h2>
 
         {user ? (
           <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
             <div className="space-y-2">
-              <span className="block text-xs font-semibold text-[#5C3D25]">تقييمك للتطبيق</span>
+              <span className="block text-xs font-semibold text-[#0A2463]">تقييمك للتطبيق</span>
               <div className="flex flex-wrap items-center gap-2">
                 <div
                   className="inline-flex items-center gap-1"
@@ -169,26 +169,26 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                       onClick={() => setRating(star)}
                       onMouseEnter={() => setHoveredRating(star)}
                       aria-label={`تقييم ${star} من 5`}
-                      className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center hover:bg-[#FBF4DC] cursor-pointer transition-colors"
+                      className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center hover:bg-[#DBEAFE] cursor-pointer transition-colors"
                     >
                       <Star
                         className={`w-7 h-7 transition-colors ${
                           star <= activeStars
-                            ? 'fill-[#D4A017] text-[#D4A017]'
-                            : 'text-[#D4BDA2]'
+                            ? 'fill-[#FF8A00] text-[#FF8A00]'
+                            : 'text-[#CBD5E1]'
                         }`}
                       />
                     </button>
                   ))}
                 </div>
-                <span className="text-sm font-bold text-[#8B5E3C]">
+                <span className="text-sm font-bold text-[#0A2463]">
                   {RATING_LABELS[activeStars]} ({activeStars}/5)
                 </span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <span className="block text-xs font-semibold text-[#5C3D25]">نوع المشاركة</span>
+              <span className="block text-xs font-semibold text-[#0A2463]">نوع المشاركة</span>
               <div className="flex flex-wrap items-center gap-2">
                 {CATEGORIES.map((cat) => (
                   <button
@@ -197,8 +197,8 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                     onClick={() => setCategory(cat)}
                     className={`min-h-[38px] px-4 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
                       category === cat
-                        ? 'bg-[#8B5E3C] text-white'
-                        : 'bg-[#F2E7D8] text-[#5C3D25] hover:bg-[#E7D5BC]'
+                        ? 'bg-[#0A2463] text-white'
+                        : 'bg-[#DBEAFE] text-[#0A2463] hover:bg-[#BFDBFE]'
                     }`}
                   >
                     {cat}
@@ -210,7 +210,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
             <div>
               <label
                 htmlFor="feedback-message"
-                className="block text-xs font-semibold text-[#5C3D25] mb-1.5"
+                className="block text-xs font-semibold text-[#0A2463] mb-1.5"
               >
                 رأيك أو اقتراحك *
               </label>
@@ -221,7 +221,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="اكتب رأيك بصراحة أو الميزة التي تتمنى إضافتها..."
-                className="w-full rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] focus:bg-white p-3.5 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+                className="w-full rounded-xl border border-[#DCE7F5] bg-[#F4F9FF] focus:bg-white p-3.5 text-sm text-[#0A2463] focus:outline-none focus:border-[#2563EB]"
               />
             </div>
 
@@ -238,7 +238,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[44px] px-6 rounded-xl bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+              className="min-h-[44px] px-6 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
             >
               {submitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -249,14 +249,14 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
             </button>
           </form>
         ) : (
-          <div className="rounded-xl bg-[#FBF4DC] border border-[#EBD38A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm text-[#5C3D25]">
+          <div className="rounded-xl bg-[#DBEAFE] border border-[#BFDBFE] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm text-[#0A2463]">
               سجّل الدخول بحسابك لإرسال رأيك وتقييم التطبيق بالنجوم.
             </p>
             <button
               type="button"
               onClick={onRequireSignIn}
-              className="min-h-[40px] px-5 rounded-xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs font-semibold cursor-pointer shrink-0"
+              className="min-h-[40px] px-5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-semibold cursor-pointer shrink-0"
             >
               تسجيل الدخول
             </button>
@@ -266,23 +266,23 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
 
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-display text-lg font-bold text-[#8B5E3C]">
+          <h2 className="font-display text-lg font-bold text-[#0A2463]">
             أحدث الآراء والتقييمات ({feedbacks.length})
           </h2>
         </div>
 
         {loading ? (
-          <div className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-8 flex items-center justify-center gap-2 text-sm text-[#7D5E44]">
+          <div className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-8 flex items-center justify-center gap-2 text-sm text-[#6B7A90]">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span>جاري تحميل التقييمات...</span>
           </div>
         ) : loadError ? (
-          <div className="bg-[#FBF4DC] border border-[#EBD38A] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 text-sm text-[#5C4304]">
+          <div className="bg-[#DBEAFE] border border-[#BFDBFE] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 text-sm text-[#0A2463]">
             <span>{loadError}</span>
             <button
               type="button"
               onClick={() => void loadList()}
-              className="font-semibold text-[#8B5E3C] hover:underline cursor-pointer"
+              className="font-semibold text-[#0A2463] hover:underline cursor-pointer"
             >
               إعادة المحاولة
             </button>
@@ -292,7 +292,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
             {feedbacks.map((item) => (
               <article
                 key={item.id}
-                className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-2.5"
+                className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-5 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
@@ -303,10 +303,10 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                       iconClass="w-5 h-5"
                     />
                     <div className="min-w-0">
-                      <p className="font-display text-sm font-bold text-[#8B5E3C] truncate">
+                      <p className="font-display text-sm font-bold text-[#0A2463] truncate">
                         {item.authorName}
                       </p>
-                      <p className="text-xs text-[#7D5E44]">
+                      <p className="text-xs text-[#6B7A90]">
                         {item.category} · {item.createdAt}
                       </p>
                     </div>
@@ -317,21 +317,21 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                         key={s}
                         className={`w-4 h-4 ${
                           s <= item.rating
-                            ? 'fill-[#D4A017] text-[#D4A017]'
-                            : 'text-[#EFE4D6]'
+                            ? 'fill-[#FF8A00] text-[#FF8A00]'
+                            : 'text-[#DCE7F5]'
                         }`}
                       />
                     ))}
                   </div>
                 </div>
-                <p className="text-sm text-[#5C3D25] leading-relaxed whitespace-pre-line break-words">
+                <p className="text-sm text-[#0A2463] leading-relaxed whitespace-pre-line break-words">
                   {item.message}
                 </p>
               </article>
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-8 text-center text-sm text-[#6E4E34]">
+          <div className="bg-white rounded-3xl border border-[#DCE7F5] shadow-[0_6px_24px_-10px_rgba(10,36,99,0.12)] p-8 text-center text-sm text-[#6B7A90]">
             لا توجد آراء أو تقييمات بعد. كن أول من يشاركنا رأيه في تطبيق فرصة!
           </div>
         )}

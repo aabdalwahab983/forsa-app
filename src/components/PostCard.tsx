@@ -203,58 +203,50 @@ export const PostCard: React.FC<PostCardProps> = ({
   };
 
   return (
-    <article className="bg-[#1B5E4A] text-white rounded-3xl border-[3px] border-[#74CE98] ring-2 ring-[#BCECD0]/50 shadow-[0_8px_24px_-8px_rgba(27,94,74,0.45)] overflow-hidden">
-      {/* 1. فوق: صورة الناشر + اسمه + الوقت + المكان */}
-      <div className="px-4 sm:px-5 pt-4 pb-3.5 space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <UserAvatar
-              src={post.authorAvatar}
-              name={post.authorName}
-              sizeClass="w-11 h-11 ring-2 ring-[#74CE98]/70"
-              iconClass="w-5 h-5"
-            />
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-[15px] font-bold text-white truncate">
-                  {post.authorName}
-                </span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#F6D365] shrink-0" />
-              </div>
-              <div className="flex items-center gap-1.5 flex-wrap text-xs text-white/80 mt-0.5">
-                <span>{post.postedAt}</span>
-                <span>·</span>
-                <span className="inline-flex items-center gap-0.5 font-medium text-[#FDE68A]">
-                  <MapPin className="w-3 h-3 text-[#F6D365] shrink-0" />
-                  <span>{locationLabel}</span>
-                </span>
-              </div>
+    <article className="-mx-4 sm:mx-0 bg-white text-[#0A2463] rounded-none sm:rounded-2xl border-y sm:border border-[#DCE7F5] sm:shadow-[0_4px_20px_-8px_rgba(10,36,99,0.12)] overflow-hidden">
+      {/* 1. فوق الصورة: صورة الناشر + اسمه + الوقت + المكان */}
+      <div className="px-4 py-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <UserAvatar
+            src={post.authorAvatar}
+            name={post.authorName}
+            sizeClass="w-10 h-10 ring-2 ring-[#2563EB]/25"
+            iconClass="w-5 h-5"
+          />
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="font-display text-sm font-extrabold text-[#0A2463] truncate">
+                {post.authorName}
+              </span>
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+            </div>
+            <div className="flex items-center gap-1.5 flex-wrap text-xs text-[#6B7A90]">
+              <span className="inline-flex items-center gap-0.5 truncate">
+                <MapPin className="w-3 h-3 text-[#FF8A00] shrink-0" />
+                <span>{locationLabel}</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{post.postedAt}</span>
             </div>
           </div>
-
-          {isSellerPost && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#144738] border border-[#D4A017]/50 text-[#FDE68A] text-[11px] font-bold shrink-0">
-              <Store className="w-3.5 h-3.5" />
-              <span>إعلان متجر</span>
-            </span>
-          )}
         </div>
 
-        {/* 2. في النص: كلام المنشور */}
-        {post.content && (
-          <p className="text-[15px] text-white/95 leading-relaxed whitespace-pre-line">
-            {post.content}
-          </p>
+        {isSellerPost && (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#CCFBF1] text-[#0FA3A3] text-[11px] font-bold shrink-0">
+            <Store className="w-3.5 h-3.5" />
+            <span>متجر</span>
+          </span>
         )}
       </div>
 
-      {/* 3. تحت الكلام: صورة كبيرة تملى العرض كله من الحرف للحرف بدون قص، ولو أكتر من صورة تتقلب بالسحب */}
+      {/* 2. الصورة عريضة ومليا عرض الشاشة كلها من الطرف للطرف بدون حواف ولا مسافات على الجناب */}
       {showImage && (
-        <div className="w-full border-y-[3px] border-[#A7F3D0]/60 bg-[#D1FAE5]/55 relative">
+        <div className="w-full bg-[#F4F9FF] relative">
           {postImages.length === 1 ? (
             <img
               src={postImages[0]}
               alt={`صورة منشور ${post.authorName}`}
+              referrerPolicy="no-referrer"
               className="w-full h-auto max-h-[680px] object-contain block"
             />
           ) : (
@@ -270,11 +262,12 @@ export const PostCard: React.FC<PostCardProps> = ({
                   {postImages.map((imgUrl, idx) => (
                     <div
                       key={`${post.id}-slide-${idx}`}
-                      className="w-full shrink-0 snap-center flex items-center justify-center bg-transparent"
+                      className="w-full shrink-0 snap-center flex items-center justify-center bg-[#F4F9FF]"
                     >
                       <img
                         src={imgUrl}
                         alt={`صورة ${idx + 1} من ${postImages.length} لمنشور ${post.authorName}`}
+                        referrerPolicy="no-referrer"
                         draggable={false}
                         className="w-full h-auto max-h-[640px] object-contain block select-none"
                       />
@@ -284,7 +277,7 @@ export const PostCard: React.FC<PostCardProps> = ({
 
                 <div
                   dir="ltr"
-                  className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-xs text-white text-xs font-bold tabular-nums pointer-events-none"
+                  className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0A2463]/70 backdrop-blur-xs text-white text-xs font-bold tabular-nums pointer-events-none"
                 >
                   {activeSlide + 1} / {postImages.length}
                 </div>
@@ -294,7 +287,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                     type="button"
                     onClick={() => scrollToSlide(activeSlide - 1)}
                     aria-label="الصورة السابقة"
-                    className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white absolute left-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
+                    className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#0A2463] shadow-md absolute left-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -305,7 +298,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                     type="button"
                     onClick={() => scrollToSlide(activeSlide + 1)}
                     aria-label="الصورة التالية"
-                    className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
+                    className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#0A2463] shadow-md absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -314,7 +307,7 @@ export const PostCard: React.FC<PostCardProps> = ({
 
               <div
                 dir="ltr"
-                className="flex items-center justify-center gap-1.5 py-2 bg-[#D1FAE5]/45 border-t border-[#A7F3D0]/50"
+                className="flex items-center justify-center gap-1.5 pt-2.5 pb-1 bg-white"
               >
                 {postImages.map((_, idx) => (
                   <button
@@ -323,10 +316,10 @@ export const PostCard: React.FC<PostCardProps> = ({
                     onClick={() => scrollToSlide(idx)}
                     aria-label={`عرض الصورة ${idx + 1}`}
                     aria-current={idx === activeSlide ? 'true' : undefined}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
                       idx === activeSlide
-                        ? 'w-5 bg-[#1B5E4A]'
-                        : 'w-2 bg-[#1B5E4A]/40 hover:bg-[#1B5E4A]/70'
+                        ? 'w-5 bg-[#2563EB]'
+                        : 'w-1.5 bg-[#DCE7F5] hover:bg-[#6B7A90]'
                     }`}
                   />
                 ))}
@@ -338,7 +331,7 @@ export const PostCard: React.FC<PostCardProps> = ({
 
       {isVideoPost && post.mediaUrl && (
         youtubeEmbedUrl ? (
-          <div className="w-full border-y-[3px] border-[#A7F3D0]/60 bg-[#D1FAE5]/55">
+          <div className="w-full bg-[#0A2463]">
             <div className="aspect-video w-full">
               <iframe
                 src={youtubeEmbedUrl}
@@ -351,7 +344,7 @@ export const PostCard: React.FC<PostCardProps> = ({
             </div>
           </div>
         ) : isDirectVideo ? (
-          <div className="w-full border-y-[3px] border-[#A7F3D0]/60 bg-[#D1FAE5]/55">
+          <div className="w-full bg-[#0A2463]">
             <video
               src={post.mediaUrl}
               controls
@@ -361,15 +354,15 @@ export const PostCard: React.FC<PostCardProps> = ({
             />
           </div>
         ) : (
-          <div className="px-5 py-3.5 bg-[#144738] border-y border-white/15">
+          <div className="px-4 py-3 bg-[#F4F9FF] border-y border-[#DCE7F5]">
             <a
               href={post.mediaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#F6D365] hover:underline break-all"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] hover:underline break-all"
             >
               <span>مشاهدة الفيديو</span>
-              <span dir="ltr" className="font-normal text-white/75">
+              <span dir="ltr" className="font-normal text-[#6B7A90]">
                 ({post.mediaUrl})
               </span>
             </a>
@@ -377,18 +370,98 @@ export const PostCard: React.FC<PostCardProps> = ({
         )
       )}
 
+      {/* 3. تحت الصورة: الأزرار (لايك / تعليق / مشاركة / حفظ) */}
+      <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => onToggleLike(post.id)}
+            aria-label="إعجاب"
+            className={`min-h-[38px] inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors ${
+              isLiked ? 'text-rose-500' : 'text-[#0A2463] hover:text-rose-500'
+            }`}
+          >
+            <Heart className={`w-5 h-5 ${isLiked ? 'fill-rose-500 text-rose-500' : ''}`} />
+            <span className="tabular-nums">{post.likes}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleToggleComments}
+            aria-label="التعليقات"
+            className={`min-h-[38px] inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors ${
+              commentsOpen ? 'text-[#2563EB]' : 'text-[#0A2463] hover:text-[#2563EB]'
+            }`}
+          >
+            <MessageSquare className="w-5 h-5" />
+            <span className="tabular-nums">{displayedCommentsCount}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleSharePost}
+            aria-label="مشاركة المنشور"
+            className="min-h-[38px] inline-flex items-center gap-1.5 text-xs font-bold text-[#0A2463] hover:text-[#2563EB] cursor-pointer transition-colors"
+          >
+            <Share2 className="w-5 h-5" />
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggleSave}
+          aria-label={isSaved ? 'إزالة من المحفوظات' : 'حفظ المنشور'}
+          aria-pressed={isSaved}
+          className={`min-h-[38px] inline-flex items-center gap-1 text-xs font-bold cursor-pointer transition-colors ${
+            isSaved ? 'text-[#FF8A00]' : 'text-[#0A2463] hover:text-[#FF8A00]'
+          }`}
+        >
+          <Bookmark className={`w-5 h-5 ${isSaved ? 'fill-[#FF8A00] text-[#FF8A00]' : ''}`} />
+        </button>
+      </div>
+
+      {/* 4. تحت الأزرار: الكلام والتفاصيل */}
+      <div className="px-4 pb-3 space-y-2">
+        {post.content && (
+          <p className="text-[14.5px] text-[#0A2463] leading-relaxed whitespace-pre-line">
+            <span className="font-display font-extrabold ml-1.5">{post.authorName}</span>
+            {post.content}
+          </p>
+        )}
+
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={handleToggleComments}
+            className="text-xs font-medium text-[#6B7A90] hover:text-[#1D4ED8] cursor-pointer"
+          >
+            {displayedCommentsCount > 0
+              ? `عرض كل التعليقات (${displayedCommentsCount})`
+              : 'أضف تعليقاً...'}
+          </button>
+          {post.linkedTab && onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate(post.linkedTab!)}
+              className="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+            >
+              {post.linkedLabel}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* 5. السعر وأزرار التواصل */}
       {(post.priceEgp || safePhone) && (
-        <div className="px-5 py-3.5 bg-[#144738] border-y border-white/15 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 py-3 bg-[#F4F9FF] border-t border-[#DCE7F5] flex flex-wrap items-center justify-between gap-3">
           <div>
             {post.priceEgp ? (
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xs text-white/80">السعر:</span>
-                <strong className="font-display text-lg font-extrabold text-[#F6D365] tabular-nums">
+                <span className="text-xs text-[#6B7A90] font-medium">السعر:</span>
+                <strong className="font-display text-lg font-extrabold text-[#0FA3A3] tabular-nums">
                   {formatEgp(post.priceEgp)}
                 </strong>
               </div>
             ) : (
-              <span className="text-xs text-white/85">تواصل مباشرة مع البائع</span>
+              <span className="text-xs text-[#6B7A90] font-medium">تواصل مباشرة مع البائع</span>
             )}
           </div>
 
@@ -396,7 +469,7 @@ export const PostCard: React.FC<PostCardProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={`tel:${safePhone}`}
-                className="min-h-[38px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-[#DBEAFE]/60 border border-[#DCE7F5] text-[#1D4ED8] text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span dir="ltr">{safePhone}</span>
@@ -405,7 +478,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                 href={toWhatsAppHref(safePhone)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[38px] px-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[38px] px-3.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>واتساب</span>
@@ -415,78 +488,20 @@ export const PostCard: React.FC<PostCardProps> = ({
         </div>
       )}
 
-      <div className="px-4 sm:px-5 py-3 border-t border-white/15 flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-3 sm:gap-4">
-          <button
-            type="button"
-            onClick={() => onToggleLike(post.id)}
-            className={`min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-              isLiked ? 'text-rose-300' : 'text-white/85 hover:text-rose-300'
-            }`}
-          >
-            <Heart className={`w-4 h-4 ${isLiked ? 'fill-rose-400 text-rose-400' : ''}`} />
-            <span className="tabular-nums">{post.likes}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleToggleComments}
-            className={`min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
-              commentsOpen ? 'text-[#F6D365]' : 'text-white/85 hover:text-[#F6D365]'
-            }`}
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span className="tabular-nums">{displayedCommentsCount} تعليق</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleSharePost}
-            className="min-h-[38px] inline-flex items-center gap-1.5 text-xs font-medium text-white/85 hover:text-[#F6D365] cursor-pointer transition-colors"
-            aria-label="مشاركة المنشور"
-          >
-            <Share2 className="w-4 h-4" />
-            <span>مشاركة</span>
-          </button>
-        </div>
-
-        <div className="flex items-center gap-3">
-          {post.linkedTab && onNavigate && (
-            <button
-              type="button"
-              onClick={() => onNavigate(post.linkedTab!)}
-              className="text-xs font-semibold text-[#F6D365] hover:underline cursor-pointer"
-            >
-              {post.linkedLabel}
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={handleToggleSave}
-            aria-label={isSaved ? 'إزالة من المحفوظات' : 'حفظ المنشور'}
-            aria-pressed={isSaved}
-            className={`min-h-[38px] inline-flex items-center gap-1 text-xs font-medium cursor-pointer transition-colors ${
-              isSaved ? 'text-[#F6D365]' : 'text-white/85 hover:text-[#F6D365]'
-            }`}
-          >
-            <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-[#F6D365] text-[#F6D365]' : ''}`} />
-            <span>{isSaved ? 'محفوظ' : 'حفظ'}</span>
-          </button>
-        </div>
-      </div>
-
       {commentsOpen && (
-        <div className="px-5 py-4 bg-[#144738] border-t border-white/15 space-y-3">
+        <div className="px-4 py-4 bg-[#F4F9FF] border-t border-[#DCE7F5] space-y-3">
           {commentsLoading ? (
-            <div className="flex items-center gap-2 text-xs text-white/80 py-1">
-              <Loader2 className="w-4 h-4 animate-spin" />
+            <div className="flex items-center gap-2 text-xs text-[#6B7A90] py-1">
+              <Loader2 className="w-4 h-4 animate-spin text-[#2563EB]" />
               <span>جاري تحميل التعليقات...</span>
             </div>
           ) : commentsError ? (
-            <div className="rounded-xl bg-[#1B5E4A] border border-[#D4A017]/50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#FDE68A]">
+            <div className="rounded-xl bg-white border border-rose-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-700">
               <span>{commentsError}</span>
               <button
                 type="button"
                 onClick={() => void loadComments()}
-                className="font-semibold text-white hover:underline cursor-pointer shrink-0"
+                className="font-bold text-[#1D4ED8] hover:underline cursor-pointer shrink-0"
               >
                 إعادة المحاولة
               </button>
@@ -502,21 +517,21 @@ export const PostCard: React.FC<PostCardProps> = ({
                     iconClass="w-4 h-4"
                   />
                   <div className="flex-1 min-w-0">
-                    <div className="bg-[#1B5E4A] border border-white/15 rounded-3xl px-3.5 py-2">
-                      <p className="text-xs font-bold text-[#F6D365] truncate">
+                    <div className="bg-white border border-[#DCE7F5] rounded-2xl px-3.5 py-2">
+                      <p className="text-xs font-bold text-[#0A2463] truncate">
                         {comment.authorName}
                       </p>
-                      <p className="mt-0.5 text-sm text-white/95 leading-relaxed whitespace-pre-line break-words">
+                      <p className="mt-0.5 text-sm text-[#0A2463]/90 leading-relaxed whitespace-pre-line break-words">
                         {comment.text}
                       </p>
                     </div>
-                    <p className="mt-1 px-2 text-[11px] text-white/65">{comment.createdAt}</p>
+                    <p className="mt-1 px-2 text-[11px] text-[#6B7A90]">{comment.createdAt}</p>
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-white/75 py-1">
+            <p className="text-xs text-[#6B7A90] py-1">
               لا توجد تعليقات بعد. كن أول من يكتب تعليقاً!
             </p>
           )}
@@ -535,13 +550,13 @@ export const PostCard: React.FC<PostCardProps> = ({
                 onChange={(e) => setCommentText(e.target.value)}
                 maxLength={600}
                 placeholder="اكتب تعليقاً..."
-                className="flex-1 min-h-[40px] rounded-xl border border-white/25 bg-[#1B5E4A] px-3.5 text-sm text-white placeholder:text-white/60 focus:outline-none focus:border-[#D4A017]"
+                className="flex-1 min-h-[40px] rounded-xl border border-[#DCE7F5] bg-white px-3.5 text-sm text-[#0A2463] placeholder:text-[#6B7A90] focus:outline-none focus:border-[#2563EB]"
               />
               <button
                 type="submit"
                 disabled={commentSubmitting || !commentText.trim()}
                 aria-label="إرسال التعليق"
-                className="min-h-[40px] px-3.5 rounded-xl bg-[#D4A017] hover:bg-[#C19012] text-[#2A1B10] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors shrink-0"
+                className="min-h-[40px] px-3.5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#00BFA6] hover:opacity-95 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-opacity shrink-0"
               >
                 {commentSubmitting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -555,7 +570,7 @@ export const PostCard: React.FC<PostCardProps> = ({
             <button
               type="button"
               onClick={() => onRequireSignIn?.()}
-              className="w-full min-h-[40px] rounded-xl bg-[#1B5E4A] border border-white/25 hover:border-[#D4A017] text-xs font-semibold text-[#F6D365] cursor-pointer transition-colors"
+              className="w-full min-h-[40px] rounded-xl bg-white border border-[#DCE7F5] hover:border-[#2563EB] text-xs font-bold text-[#1D4ED8] cursor-pointer transition-colors"
             >
               سجّل الدخول لكتابة تعليق
             </button>

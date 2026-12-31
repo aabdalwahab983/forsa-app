@@ -3,34 +3,44 @@
 @theme {
   --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
-  --color-souq-bg: #F5EFE6;
+  --color-forsa-bg: #F4F9FF;
+  --color-forsa-surface: #FFFFFF;
+  --color-forsa-navy: #0A2463;
+  --color-forsa-navy-soft: #1E3A8A;
+  --color-forsa-muted: #6B7A90;
+  --color-forsa-blue: #2563EB;
+  --color-forsa-blue-dark: #1D4ED8;
+  --color-forsa-teal: #00BFA6;
+  --color-forsa-teal-deep: #0FA3A3;
+  --color-forsa-orange: #FF8A00;
+  --color-forsa-border: #DCE7F5;
+  /* Compatibility aliases */
+  --color-souq-bg: #F4F9FF;
   --color-souq-surface: #FFFFFF;
-  --color-souq-cream: #FBF4E9;
-  --color-souq-brown: #8B5E3C;
-  --color-souq-brown-dark: #6D472B;
-  --color-souq-teal: #1F7A6D;
-  --color-souq-teal-dark: #176156;
-  --color-souq-gold: #D4A017;
-  --color-souq-gold-dark: #8C6708;
-  --color-souq-gold-soft: #FBF4DC;
-  --color-souq-orange: #D4A017;
-  --color-souq-orange-dark: #B58710;
-  --color-souq-text: #3E2A1E;
-  --color-souq-text-muted: #705543;
-  --color-souq-border: #E5D7C4;
-  --color-forsa-navy: #8B5E3C;
-  --color-forsa-navy-soft: #6D472B;
-  --color-forsa-sky: #1F7A6D;
-  --color-forsa-sky-deep: #176156;
-  --color-forsa-green: #1F7A6D;
-  --color-forsa-green-deep: #176156;
+  --color-souq-cream: #EFF6FF;
+  --color-souq-brown: #0A2463;
+  --color-souq-brown-dark: #1E3A8A;
+  --color-souq-teal: #0FA3A3;
+  --color-souq-teal-dark: #0D8A8A;
+  --color-souq-gold: #FF8A00;
+  --color-souq-gold-dark: #D97706;
+  --color-souq-gold-soft: #FFF4E5;
+  --color-souq-orange: #FF8A00;
+  --color-souq-orange-dark: #E07800;
+  --color-souq-text: #0A2463;
+  --color-souq-text-muted: #6B7A90;
+  --color-souq-border: #DCE7F5;
+  --color-forsa-sky: #38BDF8;
+  --color-forsa-sky-deep: #1D4ED8;
+  --color-forsa-green: #10B981;
+  --color-forsa-green-deep: #059669;
 }
 
 @layer base {
   html, body {
     overflow-x: clip;
-    background-color: #F5EFE6;
-    color: #3E2A1E;
+    background-color: #F4F9FF;
+    color: #0A2463;
   }
 
   html {
@@ -53,9 +63,18 @@
 
 .souq-card {
   background-color: #FFFFFF;
-  border-radius: 1.5rem;
-  border: 1px solid #E5D7C4;
-  box-shadow: 0 4px 20px -6px rgba(139, 94, 60, 0.14);
+  border-radius: 1.25rem;
+  border: 1px solid #DCE7F5;
+  box-shadow: 0 4px 20px -8px rgba(10, 36, 99, 0.12);
+}
+
+.forsa-gradient-btn {
+  background-image: linear-gradient(135deg, #2563EB 0%, #00BFA6 100%);
+  color: #FFFFFF;
+}
+
+.forsa-gradient-btn:hover {
+  background-image: linear-gradient(135deg, #1D4ED8 0%, #00A99D 100%);
 }
 
 .tabular-nums {
