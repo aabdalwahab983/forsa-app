@@ -39,6 +39,7 @@ import {
   fetchMyLikedPostIdsForPage,
   fetchMyNotifications,
   fetchMyOrders,
+  fetchMyRatedTransactionIds,
   fetchMyRoleChangeRequest,
   fetchOpenDeliveryRequests,
   fetchPostsPage,
@@ -177,6 +178,7 @@ export default function App() {
   const [applications, setApplications] = useState<JobApplication[]>([]);
   const [orders, setOrders] = useState<MarketOrder[]>([]);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const [ratedTransactionIds, setRatedTransactionIds] = useState<string[]>([]);
 
   const showToast = useCallback((text: string, tone: 'success' | 'info' = 'success') => {
     setToast({ id: createId('toast'), text, tone });
@@ -261,11 +263,13 @@ export default function App() {
         fetchMyNotifications(user.uid),
         fetchOpenDeliveryRequests(),
         fetchMyRoleChangeRequest(user.uid),
+        fetchMyRatedTransactionIds(user.uid),
       ]);
 
-      const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes, roleReqRes] = results;
+      const [userDocsRes, favsRes, cartRes, appsRes, ordersRes, notifsRes, deliveriesRes, roleReqRes, ratedIdsRes] = results;
 
       if (roleReqRes.status === 'fulfilled') setMyRoleChangeRequest(roleReqRes.value);
+      if (ratedIdsRes.status === 'fulfilled') setRatedTransactionIds(Array.from(ratedIdsRes.value));
 
       if (userDocsRes.status === 'fulfilled') {
         if (userDocsRes.value.roles) setActiveRoles([userDocsRes.value.roles[0]]);
@@ -352,6 +356,7 @@ export default function App() {
       setOrders([]);
       setNotifications([]);
       setDeliveries([]);
+      setRatedTransactionIds([]);
     }
   }, [authReady, user, loadUserCloudData]);
 
@@ -767,10 +772,12 @@ export default function App() {
           payload.content,
           seekerProfile.fullName || user.displayName || 'مستخدم فرصة',
           authorRole,
-          userCity || seekerProfile.city || 'طور سيناء',
+          payload.city ? `${payload.governorate} · ${payload.city}` : payload.governorate || userCity || seekerProfile.city || 'طور سيناء',
           {
             authorAvatar: userPhotoUrl,
             postType: payload.postType,
+            governorate: payload.governorate,
+            city: payload.city,
             mediaType,
             mediaUrl,
             priceEgp: payload.priceEgp,
@@ -1054,7 +1061,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F5EFE6] text-[#3E2A1E] flex flex-col">
-      {showSplash && <SplashScreen onDismiss={() => setShowSplash(false)} />}
+      {showSplash && (
+        <SplashScreen
+          onDismiss={(tab) => {
+            setShowSplash(false);
+            if (tab) handleNavigate(tab);
+          }}
+        />
+      )}
 
       <AppHeader
         activeTab={activeTab}
@@ -1180,6 +1194,10 @@ export default function App() {
                 onToggleLikePost={handleToggleLikePost}
                 onGoToAccount={() => handleNavigate('account')}
                 onToast={showToast}
+                ratedTransactionIds={ratedTransactionIds}
+                onTransactionRated={(txId) =>
+                  setRatedTransactionIds((prev) => (prev.includes(txId) ? prev : [...prev, txId]))
+                }
               />
             )}
 
@@ -1188,9 +1206,15 @@ export default function App() {
                 deliveries={deliveries}
                 couriers={couriers}
                 currentUserName={seekerProfile.fullName || user?.displayName || ''}
+                currentUser={user}
                 onCreateDelivery={handleCreateDelivery}
                 onAcceptBid={handleAcceptBid}
                 onSubmitBid={handleSubmitBid}
+                onToast={showToast}
+                ratedTransactionIds={ratedTransactionIds}
+                onTransactionRated={(txId) =>
+                  setRatedTransactionIds((prev) => (prev.includes(txId) ? prev : [...prev, txId]))
+                }
               />
             )}
 
@@ -1260,6 +1284,11 @@ export default function App() {
                 onMarkRead={handleMarkRead}
                 onNavigate={(tab, options) => handleNavigate(tab, options)}
                 onReplaySplash={() => setShowSplash(true)}
+                ratedTransactionIds={ratedTransactionIds}
+                onTransactionRated={(txId) =>
+                  setRatedTransactionIds((prev) => (prev.includes(txId) ? prev : [...prev, txId]))
+                }
+                onToast={showToast}
               />
             )}
           </>

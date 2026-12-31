@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import type { User } from 'firebase/auth';
 import { Bike, CheckCircle2, MapPin, Plus, ShieldCheck, Star } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
-import { COURIER_IMAGE } from '../data/constants';
+import { TransactionRatingModal } from '../components/TransactionRatingModal';
+import { COURIER_IMAGE, EGYPT_CITIES_BY_GOVERNORATE, GOVERNORATES, type EgyptGovernorate } from '../data/constants';
 import { createId, formatEgp } from '../lib/format';
 import type { CourierProfile, DeliveryBid, DeliveryRequest } from '../types/forsa';
 
@@ -9,9 +11,13 @@ interface DeliveryPageProps {
   deliveries: DeliveryRequest[];
   couriers: CourierProfile[];
   currentUserName: string;
+  currentUser?: User | null;
   onCreateDelivery: (req: DeliveryRequest) => void;
   onAcceptBid: (deliveryId: string, bidId: string) => void;
   onSubmitBid: (deliveryId: string, bid: DeliveryBid) => void;
+  onToast?: (text: string, tone?: 'success' | 'info') => void;
+  ratedTransactionIds?: string[];
+  onTransactionRated?: (transactionId: string) => void;
 }
 
 type DeliveryTab = 'requests' | 'new' | 'couriers';
@@ -20,13 +26,18 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
   deliveries,
   couriers,
   currentUserName,
+  currentUser = null,
   onCreateDelivery,
   onAcceptBid,
   onSubmitBid,
+  onToast,
+  ratedTransactionIds = [],
+  onTransactionRated,
 }) => {
   const [tab, setTab] = useState<DeliveryTab>('requests');
   const [pickup, setPickup] = useState('');
   const [dropoff, setDropoff] = useState('');
+  const [selectedGovernorate, setSelectedGovernorate] = useState<EgyptGovernorate>('جنوب سيناء');
   const [city, setCity] = useState('طور سيناء');
   const [desc, setDesc] = useState('');
   const [suggestedPrice, setSuggestedPrice] = useState('50');
@@ -34,6 +45,11 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
   const [bidDrafts, setBidDrafts] = useState<Record<string, string>>({});
   const [bidErrors, setBidErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState('');
+  const [ratingDelivery, setRatingDelivery] = useState<{
+    deliveryId: string;
+    courierId: string;
+    courierName: string;
+  } | null>(null);
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,7 +67,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
       customerName: currentUserName || 'عميل فرصة',
       pickupLocation: pickup.trim(),
       dropoffLocation: dropoff.trim(),
-      city: city.trim() || 'طور سيناء',
+      city: `${selectedGovernorate} · ${city.trim() || 'المركز الرئيسي'}`,
       itemDescription: desc.trim(),
       suggestedPriceEgp: Math.round(price),
       cashOnDeliveryAmountEgp: Math.max(0, Math.round(Number(codAmount) || 0)),
@@ -107,12 +123,14 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
             أنشئ طلبك واقترح السعر (مثال: 50 ج.م)، وتصلك عروض مختلفة من المناديب المعتمدين (60 أو 70 أو 100 ج.م) لتختار الأنسب حسب السعر والمسافة والتقييم.
           </p>
         </div>
-        <div className="lg:col-span-5 h-44 lg:h-auto bg-[#F2E7D8] overflow-hidden">
-          <SafeImage
-            src={COURIER_IMAGE}
-            alt="مندوب توصيل موتوسيكل في جنوب سيناء"
-            className="w-full h-full object-cover"
-          />
+        <div className="lg:col-span-5 p-3 lg:p-4 flex items-center">
+          <div className="w-full aspect-[16/10] max-h-56 rounded-[20px] bg-[#F2E7D8] overflow-hidden">
+            <SafeImage
+              src={COURIER_IMAGE}
+              alt="مندوب توصيل موتوسيكل في جنوب سيناء"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
@@ -177,6 +195,27 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                         </span>
                       </div>
                     </div>
+                    {ratedTransactionIds.includes(del.id) ? (
+                      <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>تم تقييم التعامل</span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRatingDelivery({
+                            deliveryId: del.id,
+                            courierId: accepted.courierId || 'courier_demo',
+                            courierName: accepted.courierName,
+                          })
+                        }
+                        className="min-h-[34px] px-3.5 rounded-lg bg-white hover:bg-[#FAF6F0] text-[#8B5E3C] border border-[#E5D7C4] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
+                      >
+                        <Star className="w-3.5 h-3.5 text-[#D4A017] fill-[#D4A017]" />
+                        <span>قيّم التعامل مع المندوب</span>
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <div className="space-y-3 border-t border-[#EFE4D6] pt-4">
@@ -298,14 +337,43 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
               />
             </div>
             <div>
-              <label htmlFor="del-city" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">المدينة</label>
-              <input
+              <label htmlFor="del-gov" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+                المحافظة (من جميع المحافظات) *
+              </label>
+              <select
+                id="del-gov"
+                value={selectedGovernorate}
+                onChange={(e) => {
+                  const g = e.target.value as EgyptGovernorate;
+                  setSelectedGovernorate(g);
+                  const cities = EGYPT_CITIES_BY_GOVERNORATE[g] || [];
+                  setCity(cities[0] || 'المركز الرئيسي');
+                }}
+                className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3 text-sm focus:outline-none focus:border-[#D4A017]"
+              >
+                {GOVERNORATES.map((gov) => (
+                  <option key={gov} value={gov}>
+                    {gov}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="del-city" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
+                المدينة / المركز (اختياري)
+              </label>
+              <select
                 id="del-city"
-                type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3.5 text-sm focus:outline-none focus:border-[#D4A017]"
-              />
+                className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] px-3 text-sm focus:outline-none focus:border-[#D4A017]"
+              >
+                {(EGYPT_CITIES_BY_GOVERNORATE[selectedGovernorate] || [city]).map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label htmlFor="del-price" className="block text-xs font-bold text-[#8B5E3C] mb-1.5">
@@ -387,6 +455,23 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
             </div>
           )}
         </div>
+      )}
+
+      {ratingDelivery && (
+        <TransactionRatingModal
+          isOpen={Boolean(ratingDelivery)}
+          onClose={() => setRatingDelivery(null)}
+          currentUser={currentUser}
+          transactionId={ratingDelivery.deliveryId}
+          transactionType="delivery"
+          toUserId={ratingDelivery.courierId}
+          toUserName={ratingDelivery.courierName}
+          toRole="courier"
+          onSuccess={() => {
+            onTransactionRated?.(ratingDelivery.deliveryId);
+            onToast?.('تم إرسال تقييمك للمندوب بنجاح!', 'success');
+          }}
+        />
       )}
     </div>
   );

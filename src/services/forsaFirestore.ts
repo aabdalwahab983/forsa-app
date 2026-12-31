@@ -42,6 +42,7 @@ import type {
   SocialPost,
   Storefront,
   SupportMessageRecord,
+  UserRatingRecord,
   UserRole,
   VerificationRequestRecord,
   VerificationStatus,
@@ -217,6 +218,8 @@ function mapPostDoc(docSnap: QueryDocumentSnapshot<DocumentData>): FirestorePost
     authorAvatar: d.authorAvatar ? String(d.authorAvatar) : undefined,
     authorRole: String(d.authorRole ?? 'عضو'),
     location: String(d.location ?? 'طور سيناء'),
+    governorate: d.governorate ? String(d.governorate) : undefined,
+    city: d.city ? String(d.city) : undefined,
     content: String(d.content ?? ''),
     postedAt: formatTimestampArabic(d.createdAt),
     likes: Number(d.likesCount ?? 0),
@@ -1057,6 +1060,8 @@ export async function fetchPostsPage(
 export interface CreatePostOptions {
   authorAvatar?: string | null;
   postType?: 'general' | 'seller';
+  governorate?: string;
+  city?: string;
   mediaType?: 'image' | 'video';
   mediaUrl?: string;
   priceEgp?: number;
@@ -1079,7 +1084,11 @@ export async function createFirestorePost(
   }
   const cleanAuthor = safeTrim(authorName || user.displayName || 'مستخدم فرصة', 120);
   const cleanRole = safeTrim(authorRole || 'عضو', 80);
-  const cleanLocation = safeTrim(location || 'طور سيناء', 120);
+  const gov = options?.governorate ? safeTrim(options.governorate, 80) : undefined;
+  const cty = options?.city ? safeTrim(options.city, 80) : undefined;
+  const defaultLoc = safeTrim(location || 'طور سيناء', 120);
+  const cleanLocation = gov ? (cty ? `${gov} · ${cty}` : gov) : defaultLoc;
+
   const postType: 'general' | 'seller' = options?.postType === 'seller' ? 'seller' : 'general';
   const cleanPhone = options?.contactPhone ? safeTrim(options.contactPhone, 25) : undefined;
   const cleanPrice =
@@ -1101,6 +1110,12 @@ export async function createFirestorePost(
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     };
+    if (gov) {
+      payload.governorate = gov;
+    }
+    if (cty) {
+      payload.city = cty;
+    }
     if (options?.authorAvatar) {
       payload.authorAvatar = options.authorAvatar;
     }
@@ -1126,6 +1141,8 @@ export async function createFirestorePost(
       authorAvatar: options?.authorAvatar || undefined,
       authorRole: String(payload.authorRole),
       location: String(payload.location),
+      governorate: gov,
+      city: cty,
       content: cleanContent,
       postedAt: 'الآن',
       likes: 0,
@@ -2162,4 +2179,103 @@ export async function submitSupportMessage(
     handleFirestoreError(err, OperationType.CREATE, `supportMessages/${ref.id}`);
   }
 }
+
+// ---- User Transaction Ratings (Buyer / Seller / Courier) ----
+export async function createUserRating(
+  fromUser: User,
+  data: {
+    transactionId: string;
+    transactionType: 'order' | 'delivery';
+    toUserId: string;
+    toUserName: string;
+    toRole: 'seller' | 'buyer' | 'courier';
+    rating: number;
+    comment?: string;
+  }
+): Promise<UserRatingRecord> {
+  const ratingId = `${data.transactionId}_${fromUser.uid}`;
+  const ref = doc(db, 'userRatings', ratingId);
+  const cleanComment = data.comment ? safeTrim(data.comment, 500) : undefined;
+  const ratingNum = Math.max(1, Math.min(5, Math.round(data.rating)));
+  try {
+    const payload: Record<string, unknown> = {
+      transactionId: safeTrim(data.transactionId, 128),
+      transactionType: data.transactionType,
+      fromUserId: fromUser.uid,
+      fromUserName: safeTrim(fromUser.displayName || 'مستخدم فرصة', 120),
+      toUserId: safeTrim(data.toUserId, 128),
+      toUserName: safeTrim(data.toUserName, 120),
+      toRole: data.toRole,
+      rating: ratingNum,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (cleanComment) {
+      payload.comment = cleanComment;
+    }
+    await setDoc(ref, payload);
+    return {
+      id: ratingId,
+      transactionId: data.transactionId,
+      transactionType: data.transactionType,
+      fromUserId: fromUser.uid,
+      fromUserName: String(payload.fromUserName),
+      toUserId: data.toUserId,
+      toUserName: data.toUserName,
+      toRole: data.toRole,
+      rating: ratingNum,
+      comment: cleanComment,
+      createdAt: 'الآن',
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `userRatings/${ratingId}`);
+  }
+}
+
+export async function fetchUserRatings(userId: string): Promise<UserRatingRecord[]> {
+  try {
+    const q = query(
+      collection(db, 'userRatings'),
+      where('toUserId', '==', userId),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .slice()
+      .sort((a, b) => toMillis(b.data().createdAt) - toMillis(a.data().createdAt))
+      .map((docSnap) => {
+        const d = docSnap.data();
+        return {
+          id: docSnap.id,
+          transactionId: String(d.transactionId ?? ''),
+          transactionType: (d.transactionType ?? 'order') as 'order' | 'delivery',
+          fromUserId: String(d.fromUserId ?? ''),
+          fromUserName: String(d.fromUserName ?? 'عضو فرصة'),
+          toUserId: String(d.toUserId ?? ''),
+          toUserName: String(d.toUserName ?? ''),
+          toRole: (d.toRole ?? 'buyer') as 'seller' | 'buyer' | 'courier',
+          rating: Number(d.rating ?? 5),
+          comment: d.comment ? String(d.comment) : undefined,
+          createdAt: formatTimestampArabic(d.createdAt),
+        };
+      });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'userRatings');
+  }
+}
+
+export async function fetchMyRatedTransactionIds(uid: string): Promise<Set<string>> {
+  try {
+    const q = query(
+      collection(db, 'userRatings'),
+      where('fromUserId', '==', uid),
+      limit(100)
+    );
+    const snap = await getDocs(q);
+    return new Set(snap.docs.map((d) => String(d.data().transactionId ?? '')));
+  } catch {
+    return new Set();
+  }
+}
+
 

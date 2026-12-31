@@ -5,14 +5,18 @@ import {
   Bike,
   Bookmark,
   Briefcase,
+  ChevronDown,
   Headphones,
   MapPin,
+  Megaphone,
   MessageSquareHeart,
+  Plus,
   Search,
   Share2,
   ShoppingBag,
   Star,
   Users,
+  X,
 } from 'lucide-react';
 import damanhourCraftsImg from '../assets/images/damanhour_crafts_1798684746108.jpg';
 import damanhourPotteryImg from '../assets/images/damanhour_pottery_1798684746908.jpg';
@@ -20,7 +24,7 @@ import damanhourTagineImg from '../assets/images/damanhour_tagine_1798684745761.
 import { PostCard } from '../components/PostCard';
 import { SafeImage } from '../components/SafeImage';
 import { SellerPostComposer, type PostSubmitPayload } from '../components/SellerPostComposer';
-import { HERO_TOR_SINAI_IMAGE } from '../data/constants';
+import { ALL_EGYPT_GOVERNORATES_LABEL, GOVERNORATES } from '../data/constants';
 import { formatEgp } from '../lib/format';
 import type {
   AppTab,
@@ -61,13 +65,14 @@ interface HomePageProps {
     options?: {
       search?: string;
       jobsSubTab?: 'browse' | 'post' | 'profile' | 'saved';
+      marketTab?: 'seller_posts' | 'stores' | 'products' | 'cart' | 'add';
       jobId?: string;
       storeId?: string;
     }
   ) => void;
 }
 
-type FeedFilter = 'all' | 'jobs' | 'market' | 'delivery' | 'posts' | 'seller_posts';
+type HomeMainTab = 'market' | 'jobs' | 'community';
 
 const DAMANHOUR_HIGHLIGHTS = [
   {
@@ -92,6 +97,20 @@ const DAMANHOUR_HIGHLIGHTS = [
     alt: 'فخار وأوانٍ خزفية مصرية مصنوعة يدوياً',
   },
 ];
+
+function matchesGovernorate(
+  selectedGov: string,
+  gov?: string,
+  city?: string,
+  location?: string
+): boolean {
+  if (selectedGov === ALL_EGYPT_GOVERNORATES_LABEL) return true;
+  const target = selectedGov.trim();
+  if (gov && gov.trim() === target) return true;
+  if (city && city.includes(target)) return true;
+  if (location && location.includes(target)) return true;
+  return false;
+}
 
 export const HomePage: React.FC<HomePageProps> = ({
   posts,
@@ -120,142 +139,602 @@ export const HomePage: React.FC<HomePageProps> = ({
   onShareApp,
   onNavigate,
 }) => {
+  const [selectedGovernorate, setSelectedGovernorate] = useState<string>(
+    ALL_EGYPT_GOVERNORATES_LABEL
+  );
   const [searchInput, setSearchInput] = useState('');
-  const [feedFilter, setFeedFilter] = useState<FeedFilter>('all');
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [activeHomeTab, setActiveHomeTab] = useState<HomeMainTab>('market');
 
   const likedSet = useMemo(() => new Set(likedPostIds), [likedPostIds]);
   const favJobSet = useMemo(() => new Set(favoriteJobIds), [favoriteJobIds]);
-  const visiblePosts = useMemo(
-    () =>
-      feedFilter === 'seller_posts'
-        ? posts.filter(
-            (p) => p.postType === 'seller' || Boolean(p.priceEgp) || Boolean(p.contactPhone)
-          )
-        : posts,
-    [posts, feedFilter]
-  );
+  const q = searchInput.trim().toLowerCase();
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) => {
+      if (!matchesGovernorate(selectedGovernorate, p.governorate, p.city)) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.storeName.toLowerCase().includes(q) ||
+        p.city.toLowerCase().includes(q) ||
+        p.governorate.toLowerCase().includes(q)
+      );
+    });
+  }, [products, selectedGovernorate, q]);
+
+  const filteredSellerPosts = useMemo(() => {
+    return posts.filter((p) => {
+      const isSellerItem =
+        p.postType === 'seller' || Boolean(p.priceEgp) || Boolean(p.contactPhone);
+      if (!isSellerItem) return false;
+      if (!matchesGovernorate(selectedGovernorate, p.governorate, p.city, p.location)) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        p.content.toLowerCase().includes(q) ||
+        p.authorName.toLowerCase().includes(q) ||
+        p.location.toLowerCase().includes(q)
+      );
+    });
+  }, [posts, selectedGovernorate, q]);
+
+  const filteredJobs = useMemo(() => {
+    return jobs.filter((j) => {
+      if (!matchesGovernorate(selectedGovernorate, j.governorate, j.city)) return false;
+      if (!q) return true;
+      return (
+        j.title.toLowerCase().includes(q) ||
+        j.employerName.toLowerCase().includes(q) ||
+        j.description.toLowerCase().includes(q) ||
+        j.city.toLowerCase().includes(q) ||
+        j.governorate.toLowerCase().includes(q)
+      );
+    });
+  }, [jobs, selectedGovernorate, q]);
+
+  const filteredCommunityPosts = useMemo(() => {
+    return posts.filter((p) => {
+      if (!matchesGovernorate(selectedGovernorate, p.governorate, p.city, p.location)) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        p.content.toLowerCase().includes(q) ||
+        p.authorName.toLowerCase().includes(q) ||
+        p.location.toLowerCase().includes(q)
+      );
+    });
+  }, [posts, selectedGovernorate, q]);
+
+  const filteredDeliveries = useMemo(() => {
+    return deliveries.filter((d) => {
+      if (!matchesGovernorate(selectedGovernorate, undefined, d.city)) return false;
+      if (!q) return true;
+      return (
+        d.itemDescription.toLowerCase().includes(q) ||
+        d.pickupLocation.toLowerCase().includes(q) ||
+        d.dropoffLocation.toLowerCase().includes(q) ||
+        d.city.toLowerCase().includes(q)
+      );
+    });
+  }, [deliveries, selectedGovernorate, q]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!searchInput.trim()) return;
-    onNavigate('jobs', { search: searchInput.trim(), jobsSubTab: 'browse' });
-  };
-
-  const handleFocusCommunity = () => {
-    setFeedFilter('posts');
-    const el = document.getElementById('community-feed');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div className="space-y-7 animate-forsa-fade-up">
-      {/* Main Feed + Desktop Side Rail */}
+    <div className="space-y-5 animate-forsa-fade-up">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 space-y-7">
-          {/* 1. FIRST AT TOP: Community & Seller Posts Feed with Composer & Circular Categories */}
-          <section id="community-feed" className="space-y-5 scroll-mt-20">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <h1 className="font-display text-2xl sm:text-[28px] font-extrabold text-[#8B5E3C] leading-snug">
-                {feedFilter === 'seller_posts' ? 'منشورات وإعلانات البائعين' : 'منشورات وإعلانات المجتمع'}
-              </h1>
+        <div className="lg:col-span-8 space-y-5">
+          {/* 1. TOPMOST: "جميع محافظات مصر" + البحث السريع */}
+          <section
+            aria-label="تصفية المحافظة والبحث السريع"
+            className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-4 sm:p-5"
+          >
+            <form
+              onSubmit={handleSearchSubmit}
+              className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
+            >
+              {/* Governorate Select */}
+              <div className="sm:col-span-5 relative">
+                <label htmlFor="home-governorate-filter" className="sr-only">
+                  اختر المحافظة
+                </label>
+                <MapPin className="w-4 h-4 text-[#1F7A6D] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <select
+                  id="home-governorate-filter"
+                  value={selectedGovernorate}
+                  onChange={(e) => setSelectedGovernorate(e.target.value)}
+                  className="w-full min-h-[46px] appearance-none rounded-2xl border border-[#DAC7AE] bg-[#FAF6F0] pr-10 pl-9 text-sm font-bold text-[#3E2A1E] focus:outline-none focus:border-[#1F7A6D] cursor-pointer"
+                >
+                  <option value={ALL_EGYPT_GOVERNORATES_LABEL}>
+                    {ALL_EGYPT_GOVERNORATES_LABEL}
+                  </option>
+                  {GOVERNORATES.map((gov) => (
+                    <option key={gov} value={gov}>
+                      {gov}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-4 h-4 text-[#8B5E3C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+
+              {/* Quick Search */}
+              <div className="sm:col-span-7 relative flex items-center">
+                <label htmlFor="home-quick-search" className="sr-only">
+                  البحث السريع
+                </label>
+                <Search className="w-4 h-4 text-[#8B5E3C] absolute right-3.5 pointer-events-none" />
+                <input
+                  id="home-quick-search"
+                  type="search"
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  placeholder="البحث السريع: ابحث عن منتج، وظيفة، أو منشور..."
+                  className="w-full min-h-[46px] rounded-2xl border border-[#DAC7AE] bg-[#FAF6F0] pr-10 pl-16 text-sm text-[#3E2A1E] placeholder:text-[#8A6D53] focus:outline-none focus:border-[#1F7A6D]"
+                />
+                {searchInput && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchInput('')}
+                    aria-label="مسح البحث"
+                    className="absolute left-2 min-h-[32px] px-2.5 rounded-xl bg-[#EFE4D6] hover:bg-[#E5D7C4] text-xs font-bold text-[#5C3D25] cursor-pointer"
+                  >
+                    مسح
+                  </button>
+                )}
+              </div>
+            </form>
+
+            {selectedGovernorate !== ALL_EGYPT_GOVERNORATES_LABEL && (
+              <div className="mt-3 pt-2.5 border-t border-[#EFE4D6] flex items-center justify-between gap-2 text-xs">
+                <span className="text-[#5C3D25]">
+                  يتم عرض منشورات ومنتجات ووظائف محافظة:{' '}
+                  <strong className="text-[#1F7A6D] font-bold">{selectedGovernorate}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedGovernorate(ALL_EGYPT_GOVERNORATES_LABEL)}
+                  className="text-[#8B5E3C] font-bold hover:underline cursor-pointer"
+                >
+                  عرض جميع المحافظات
+                </button>
+              </div>
+            )}
+          </section>
+
+          {/* 2. BELOW IT: زر "إضافة منشور / أضف إعلانك" */}
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setComposerOpen((v) => !v)}
+                className="flex-1 min-w-[220px] min-h-[50px] px-5 rounded-2xl bg-[#1F7A6D] hover:bg-[#176156] text-white font-display text-base font-extrabold shadow-[0_6px_18px_-6px_rgba(31,122,109,0.5)] flex items-center justify-center gap-2.5 cursor-pointer transition-colors"
+              >
+                {composerOpen ? (
+                  <>
+                    <X className="w-5 h-5" />
+                    <span>إغلاق صندوق النشر</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-5 h-5" />
+                    <span>إضافة منشور / أضف إعلانك</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('market', { marketTab: 'add' })}
+                className="min-h-[50px] px-4 rounded-2xl bg-[#8B5E3C] hover:bg-[#6D472B] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>أضف منتج</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('jobs', { jobsSubTab: 'post' })}
+                className="min-h-[50px] px-4 rounded-2xl bg-[#D4A017] hover:bg-[#B58710] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <Briefcase className="w-4 h-4" />
+                <span>أضف وظيفة</span>
+              </button>
             </div>
 
-            <SellerPostComposer
-              isSignedIn={isSignedIn}
-              isSeller={isSeller}
-              userPhotoUrl={userPhotoUrl}
-              userName={userName}
-              defaultPhone={userPhone}
-              onSubmitPost={onCreatePost}
-              onRequireSignIn={() => onNavigate('account')}
-            />
+            {composerOpen && (
+              <div className="animate-forsa-fade-up">
+                <SellerPostComposer
+                  isSignedIn={isSignedIn}
+                  isSeller={isSeller}
+                  userPhotoUrl={userPhotoUrl}
+                  userName={userName}
+                  defaultPhone={userPhone}
+                  onSubmitPost={async (payload) => {
+                    const ok = await onCreatePost(payload);
+                    if (ok) setComposerOpen(false);
+                    return ok;
+                  }}
+                  onRequireSignIn={() => onNavigate('account')}
+                />
+              </div>
+            )}
+          </section>
 
-            {/* Circular Category Buttons: وظائف، سوق، توصيل، مجتمع */}
-            <nav aria-label="أقسام السوق السريعة" className="bg-white/75 rounded-3xl border border-[#E5D7C4] p-4 shadow-[0_4px_20px_-8px_rgba(139,94,60,0.12)]">
-              <div className="grid grid-cols-4 gap-3 text-center">
+          {/* 3. BELOW IT: تبويبات: السوق - وظائف - المجتمع */}
+          <nav
+            aria-label="التبويبات الرئيسية"
+            className="grid grid-cols-3 gap-2.5 bg-white rounded-2xl border border-[#E5D7C4] p-2 shadow-[0_4px_16px_-6px_rgba(139,94,60,0.12)]"
+          >
+            {[
+              {
+                id: 'market' as const,
+                label: 'السوق',
+                count: filteredProducts.length + filteredSellerPosts.length,
+                Icon: ShoppingBag,
+              },
+              {
+                id: 'jobs' as const,
+                label: 'وظائف',
+                count: filteredJobs.length,
+                Icon: Briefcase,
+              },
+              {
+                id: 'community' as const,
+                label: 'المجتمع',
+                count: filteredCommunityPosts.length,
+                Icon: Users,
+              },
+            ].map(({ id, label, count, Icon }) => {
+              const active = activeHomeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveHomeTab(id)}
+                  className={`min-h-[46px] px-3 rounded-xl font-display text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-all ${
+                    active
+                      ? 'bg-[#8B5E3C] text-white shadow-sm'
+                      : 'bg-transparent text-[#3E2A1E] hover:bg-[#F5EFE6]'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{label}</span>
+                  <span
+                    className={`text-[11px] font-bold px-2 py-0.5 rounded-full tabular-nums ${
+                      active ? 'bg-white/20 text-white' : 'bg-[#F5EFE6] text-[#8B5E3C]'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* 4. BELOW IT: المنتجات والمنشورات من الأحدث للأقدم */}
+          {activeHomeTab === 'market' && (
+            <section className="space-y-6">
+              {/* Seller Ad Posts */}
+              {filteredSellerPosts.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between px-1">
+                    <h2 className="font-display text-lg font-extrabold text-[#8B5E3C] flex items-center gap-2">
+                      <Megaphone className="w-5 h-5 text-[#D4A017]" />
+                      <span>إعلانات البائعين (من الأحدث للأقدم)</span>
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('market', { marketTab: 'seller_posts' })}
+                      className="text-xs font-bold text-[#1F7A6D] hover:underline cursor-pointer"
+                    >
+                      عرض الكل في السوق
+                    </button>
+                  </div>
+                  <div className="space-y-4">
+                    {filteredSellerPosts.map((post) => (
+                      <PostCard
+                        key={post.id}
+                        post={post}
+                        isLiked={likedSet.has(post.id)}
+                        onToggleLike={onToggleLikePost}
+                        onNavigate={(tab) => onNavigate(tab)}
+                        currentUser={currentUser}
+                        isSignedIn={isSignedIn}
+                        currentUserName={userName}
+                        currentUserAvatar={userPhotoUrl}
+                        onRequireSignIn={() => onNavigate('account')}
+                        onToast={onToast}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Market Products */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#8B5E3C]">
+                    أحدث منتجات السوق
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('market', { marketTab: 'products' })}
+                    className="text-xs sm:text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>كل المنتجات</span>
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {filteredProducts.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {filteredProducts.map((product) => (
+                      <article key={product.id} className="souq-card overflow-hidden flex flex-col">
+                        <div className="p-3 pb-0">
+                          <div className="aspect-[16/10] w-full rounded-[20px] bg-[#FBF4E9] overflow-hidden">
+                            <SafeImage
+                              src={product.image}
+                              alt={product.title}
+                              fallbackIcon={product.fallbackIcon}
+                              fallbackLabel={product.title}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        </div>
+                        <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                          <div>
+                            <div className="flex items-center gap-1.5 text-xs text-[#7D5E44] flex-wrap">
+                              <span className="font-semibold text-[#8B5E3C]">{product.storeName}</span>
+                              <span>·</span>
+                              <span className="inline-flex items-center gap-0.5 font-medium text-[#1F7A6D]">
+                                <MapPin className="w-3 h-3" />
+                                {product.governorate
+                                  ? `${product.governorate}${product.city ? ` · ${product.city}` : ''}`
+                                  : product.city}
+                              </span>
+                            </div>
+                            <h3 className="mt-1 font-display text-lg font-extrabold text-[#3E2A1E]">
+                              {product.title}
+                            </h3>
+                            <p className="mt-1 text-xs text-[#6E4E34] line-clamp-2">
+                              {product.description}
+                            </p>
+                          </div>
+                          <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#EFE4D6]">
+                            <span className="font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums">
+                              {formatEgp(product.priceEgp)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => onAddToCart(product.id)}
+                              className="min-h-[40px] px-4 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold cursor-pointer transition-colors shadow-sm"
+                            >
+                              شراء / للسلة
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="souq-card p-8 text-center text-sm text-[#6E4E34]">
+                    {selectedGovernorate !== ALL_EGYPT_GOVERNORATES_LABEL
+                      ? `لا توجد منتجات أو إعلانات مسجلة في محافظة ${selectedGovernorate} حالياً.`
+                      : 'لا توجد منتجات مطابقة للبحث حالياً.'}
+                  </div>
+                )}
+              </div>
+
+              {/* Discover in Damanhour Section */}
+              {(selectedGovernorate === ALL_EGYPT_GOVERNORATES_LABEL ||
+                selectedGovernorate === 'البحيرة') && (
+                <section className="space-y-4 pt-2">
+                  <div className="flex items-center justify-between px-1">
+                    <div>
+                      <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#8B5E3C]">
+                        اكتشف في دمنهور
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#7D5E44] mt-0.5">
+                        منتجات يدوية وطواجن وفخار من قلب دمنهور بالبحيرة
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('market')}
+                      className="text-xs sm:text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      <span>ادخل السوق</span>
+                      <ArrowLeft className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {DAMANHOUR_HIGHLIGHTS.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => onNavigate('market')}
+                        className="souq-card overflow-hidden text-right flex flex-col group cursor-pointer hover:border-[#D4A017] hover:-translate-y-0.5 transition-all"
+                      >
+                        <div className="p-2.5 pb-0 w-full">
+                          <div className="aspect-[16/10] w-full rounded-[20px] bg-[#FBF4E9] overflow-hidden">
+                            <SafeImage
+                              src={item.image}
+                              alt={item.alt}
+                              fallbackLabel={item.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                        </div>
+                        <div className="p-4 space-y-1 flex-1 flex flex-col justify-between">
+                          <div>
+                            <h3 className="font-display text-base font-extrabold text-[#8B5E3C] group-hover:text-[#6D472B]">
+                              {item.title}
+                            </h3>
+                            <p className="text-xs text-[#6E4E34] leading-snug">{item.subtitle}</p>
+                          </div>
+                          <span className="pt-2 inline-flex items-center gap-1 text-xs font-bold text-[#8C6708]">
+                            <span>تصفح في السوق</span>
+                            <ArrowLeft className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </section>
+          )}
+
+          {activeHomeTab === 'jobs' && (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between px-1">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#8B5E3C]">
+                  أحدث الوظائف المضافة
+                </h2>
                 <button
                   type="button"
                   onClick={() => onNavigate('jobs', { jobsSubTab: 'browse' })}
-                  className="flex flex-col items-center gap-2 group cursor-pointer"
+                  className="text-xs sm:text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <span className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-[#8B5E3C] group-hover:bg-[#6D472B] text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(139,94,60,0.45)] transition-transform group-hover:-translate-y-0.5">
-                    <Briefcase className="w-7 h-7" />
-                  </span>
-                  <span className="font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]">
-                    وظائف
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate('market')}
-                  className="flex flex-col items-center gap-2 group cursor-pointer"
-                >
-                  <span className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-[#D4A017] group-hover:bg-[#B58710] text-white flex items-center justify-center shadow-[0_6px_16px_-4px_rgba(212,160,23,0.45)] transition-transform group-hover:-translate-y-0.5">
-                    <ShoppingBag className="w-7 h-7" />
-                  </span>
-                  <span className="font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]">
-                    سوق
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate('delivery')}
-                  className="flex flex-col items-center gap-2 group cursor-pointer"
-                >
-                  <span className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-[#FBF4E9] group-hover:bg-[#F2E5D3] text-[#8B5E3C] border-2 border-[#D4A017]/60 flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(139,94,60,0.2)] transition-transform group-hover:-translate-y-0.5">
-                    <Bike className="w-7 h-7" />
-                  </span>
-                  <span className="font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]">
-                    توصيل
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleFocusCommunity}
-                  className="flex flex-col items-center gap-2 group cursor-pointer"
-                >
-                  <span className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-white group-hover:bg-[#FBF4E9] text-[#8B5E3C] border-2 border-[#8B5E3C]/35 flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(139,94,60,0.18)] transition-transform group-hover:-translate-y-0.5">
-                    <Users className="w-7 h-7" />
-                  </span>
-                  <span className="font-display text-[15px] font-bold text-[#3E2A1E] group-hover:text-[#8B5E3C]">
-                    مجتمع
-                  </span>
+                  <span>كل الوظائف</span>
+                  <ArrowLeft className="w-4 h-4" />
                 </button>
               </div>
-            </nav>
 
-            {/* Feed Filter Segmented Bar */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {[
-                { id: 'all' as const, label: 'الكل' },
-                { id: 'posts' as const, label: 'منشورات المجتمع' },
-                { id: 'seller_posts' as const, label: 'منشورات البائعين' },
-                { id: 'jobs' as const, label: 'أحدث الوظائف' },
-                { id: 'market' as const, label: 'أحدث المنتجات' },
-                { id: 'delivery' as const, label: 'خدمات التوصيل' },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setFeedFilter(item.id)}
-                  className={`min-h-[42px] px-4 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    feedFilter === item.id
-                      ? 'bg-[#8B5E3C] text-white shadow-[0_4px_12px_-4px_rgba(139,94,60,0.4)]'
-                      : 'bg-white border border-[#E5D7C4] text-[#5C3D25] hover:bg-[#FBF4E9]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+              {filteredJobs.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {filteredJobs.map((job) => (
+                    <article key={job.id} className="souq-card p-5 flex flex-col justify-between gap-3">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-sm text-[#7D5E44] font-medium">
+                            {job.employerName}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onToggleFavoriteJob(job.id)}
+                            aria-label={favJobSet.has(job.id) ? 'إزالة من المفضلة' : 'حفظ الوظيفة'}
+                            className="min-w-[40px] min-h-[40px] -m-1.5 rounded-full flex items-center justify-center text-[#846348] hover:bg-[#FBF4E9] cursor-pointer"
+                          >
+                            <Bookmark
+                              className={`w-4.5 h-4.5 ${
+                                favJobSet.has(job.id) ? 'fill-[#D4A017] text-[#D4A017]' : ''
+                              }`}
+                            />
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })
+                          }
+                          className="mt-1 text-right block font-display text-lg font-extrabold text-[#3E2A1E] hover:text-[#8B5E3C] leading-snug cursor-pointer"
+                        >
+                          {job.title}
+                        </button>
+                        <div className="mt-1.5 flex items-center gap-1.5 flex-wrap text-xs text-[#7D5E44]">
+                          <span className="inline-flex items-center gap-0.5 font-semibold text-[#1F7A6D]">
+                            <MapPin className="w-3.5 h-3.5" />
+                            {job.governorate
+                              ? `${job.governorate}${job.city ? ` · ${job.city}` : ''}`
+                              : job.city}
+                          </span>
+                          <span>·</span>
+                          <span>{job.jobType}</span>
+                          <span>·</span>
+                          <span>{job.postedAt}</span>
+                        </div>
+                      </div>
+                      <div className="pt-3 border-t border-[#EFE4D6] flex items-center justify-between gap-2">
+                        <span className="font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums">
+                          {formatEgp(job.salaryEgp)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })
+                          }
+                          className="min-h-[38px] px-4 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+                        >
+                          قدم الآن
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="souq-card p-8 text-center text-sm text-[#6E4E34]">
+                  {selectedGovernorate !== ALL_EGYPT_GOVERNORATES_LABEL
+                    ? `لا توجد وظائف مسجلة في محافظة ${selectedGovernorate} حالياً.`
+                    : 'لا توجد وظائف مطابقة للبحث حالياً. كن أول من ينشر وظيفة براتب معلن.'}
+                </div>
+              )}
 
-            {(feedFilter === 'all' || feedFilter === 'posts' || feedFilter === 'seller_posts') && (
-              visiblePosts.length > 0 ? (
+              {/* Delivery Requests snippet inside Jobs/Services or below */}
+              {filteredDeliveries.length > 0 && (
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center justify-between px-1">
+                    <h3 className="font-display text-base font-extrabold text-[#8B5E3C] flex items-center gap-1.5">
+                      <Bike className="w-4 h-4 text-[#D4A017]" />
+                      <span>طلبات التوصيل المفتوحة</span>
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('delivery')}
+                      className="text-xs font-bold text-[#1F7A6D] hover:underline cursor-pointer"
+                    >
+                      قسم التوصيل
+                    </button>
+                  </div>
+                  {filteredDeliveries.slice(0, 2).map((del) => (
+                    <article key={del.id} className="souq-card p-4 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7D5E44]">
+                        <span className="inline-flex items-center gap-1 font-medium text-[#1F7A6D]">
+                          <MapPin className="w-3.5 h-3.5" />
+                          {del.city}
+                        </span>
+                        <span className="font-bold text-[#8B5E3C] tabular-nums">
+                          {formatEgp(del.suggestedPriceEgp)}
+                        </span>
+                      </div>
+                      <p className="font-display text-sm font-bold text-[#3E2A1E]">
+                        {del.pickupLocation} ← {del.dropoffLocation}
+                      </p>
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <span className="text-xs text-[#6E4E34] truncate">{del.itemDescription}</span>
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('delivery')}
+                          className="min-h-[34px] px-3.5 rounded-full bg-[#FBF4DC] hover:bg-[#F6E8B8] text-[#8C6708] text-xs font-bold shrink-0 cursor-pointer"
+                        >
+                          تقديم عرض
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {activeHomeTab === 'community' && (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between px-1">
+                <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#8B5E3C]">
+                  منشورات المجتمع (من الأحدث للأقدم)
+                </h2>
+              </div>
+
+              {filteredCommunityPosts.length > 0 ? (
                 <div className="space-y-4">
-                  {visiblePosts.map((post) => (
+                  {filteredCommunityPosts.map((post) => (
                     <PostCard
                       key={post.id}
                       post={post}
@@ -285,292 +764,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="souq-card p-8 text-center text-[15px] text-[#6E4E34]">
-                  {feedFilter === 'seller_posts'
-                    ? 'لا توجد منشورات بائعين بعد. يمكن لأي بائع نشر منتج بصورة أو فيديو مع السعر ورقم التواصل.'
+                <div className="souq-card p-8 text-center text-sm text-[#6E4E34]">
+                  {selectedGovernorate !== ALL_EGYPT_GOVERNORATES_LABEL
+                    ? `لا توجد منشورات مجتمعية في محافظة ${selectedGovernorate} حالياً.`
                     : 'لا توجد منشورات بعد. شارك أول منشور في مجتمع فرصة!'}
                 </div>
-              )
-            )}
-          </section>
-
-          {/* 2. Discover in Damanhour Section (Large artisan photo cards) */}
-          <section className="space-y-4">
-            <div className="flex items-center justify-between px-1">
-              <div>
-                <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#8B5E3C]">
-                  اكتشف في دمنهور
-                </h2>
-                <p className="text-sm text-[#7D5E44] mt-0.5">
-                  روائع الصناعة المصرية الأصيلة: منتجات يدوية وطواجن وفخار
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('market')}
-                className="text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer"
-              >
-                <span>ادخل السوق</span>
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {DAMANHOUR_HIGHLIGHTS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate('market')}
-                  className="souq-card overflow-hidden text-right flex flex-col group cursor-pointer hover:border-[#D4A017] hover:-translate-y-0.5 transition-all"
-                >
-                  <div className="aspect-[4/3] w-full bg-[#FBF4E9] overflow-hidden">
-                    <SafeImage
-                      src={item.image}
-                      alt={item.alt}
-                      fallbackLabel={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-4 space-y-1 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-display text-lg font-extrabold text-[#8B5E3C] group-hover:text-[#6D472B]">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-[#6E4E34] leading-snug">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                    <span className="pt-2 inline-flex items-center gap-1 text-xs font-bold text-[#8C6708]">
-                      <span>تصفح في السوق</span>
-                      <ArrowLeft className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </section>
-
-          {/* 3. BELOW: Latest Jobs, Products & Delivery Requests (newest first) */}
-          {(feedFilter === 'all' || feedFilter === 'jobs') && (
-            <section className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="font-display text-xl font-extrabold text-[#8B5E3C]">أحدث الوظائف المضافة</h2>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('jobs', { jobsSubTab: 'browse' })}
-                  className="text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>عرض الكل</span>
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-              </div>
-              {jobs.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {jobs.slice(0, 2).map((job) => (
-                    <article key={job.id} className="souq-card p-5 flex flex-col justify-between gap-3">
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="text-sm text-[#7D5E44] font-medium">{job.employerName}</span>
-                          <button
-                            type="button"
-                            onClick={() => onToggleFavoriteJob(job.id)}
-                            aria-label={favJobSet.has(job.id) ? 'إزالة من المفضلة' : 'حفظ الوظيفة'}
-                            className="min-w-[40px] min-h-[40px] -m-1.5 rounded-full flex items-center justify-center text-[#846348] hover:bg-[#FBF4E9] cursor-pointer"
-                          >
-                            <Bookmark className={`w-4.5 h-4.5 ${favJobSet.has(job.id) ? 'fill-[#D4A017] text-[#D4A017]' : ''}`} />
-                          </button>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })}
-                          className="mt-1 text-right block font-display text-lg font-extrabold text-[#3E2A1E] hover:text-[#8B5E3C] leading-snug cursor-pointer"
-                        >
-                          {job.title}
-                        </button>
-                        <p className="mt-1 text-sm text-[#7D5E44]">
-                          {job.city} · {job.jobType} · {job.postedAt}
-                        </p>
-                      </div>
-                      <div className="pt-3 border-t border-[#EFE4D6] flex items-center justify-between gap-2">
-                        <span className="font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums">
-                          {formatEgp(job.salaryEgp)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onNavigate('jobs', { jobsSubTab: 'browse', jobId: job.id })}
-                          className="min-h-[38px] px-4 rounded-full bg-[#FBF4E9] hover:bg-[#F2E5D3] text-sm font-bold text-[#8B5E3C] cursor-pointer transition-colors"
-                        >
-                          التفاصيل
-                        </button>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className="souq-card p-6 text-center text-[15px] text-[#6E4E34]">
-                  لا توجد وظائف منشورة حالياً. كن أول من ينشر وظيفة براتب معلن.
-                </div>
               )}
             </section>
           )}
-
-          {(feedFilter === 'all' || feedFilter === 'market') && (
-            <section className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="font-display text-xl font-extrabold text-[#8B5E3C]">أحدث منتجات سوق فرصة</h2>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('market')}
-                  className="text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>تصفح السوق</span>
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-              </div>
-              {products.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {products.slice(0, 2).map((product) => (
-                    <article key={product.id} className="souq-card overflow-hidden flex flex-col">
-                      <div className="aspect-[4/3] bg-[#FBF4E9] overflow-hidden">
-                        <SafeImage
-                          src={product.image}
-                          alt={product.title}
-                          fallbackIcon={product.fallbackIcon}
-                          fallbackLabel={product.title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                        <div>
-                          <p className="text-sm text-[#7D5E44]">
-                            {product.storeName} · {product.city}
-                          </p>
-                          <h3 className="mt-1 font-display text-lg font-extrabold text-[#3E2A1E]">
-                            {product.title}
-                          </h3>
-                        </div>
-                        <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#EFE4D6]">
-                          <span className="font-display text-lg font-extrabold text-[#8B5E3C] tabular-nums">
-                            {formatEgp(product.priceEgp)}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => onAddToCart(product.id)}
-                            className="min-h-[40px] px-4 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold cursor-pointer transition-colors shadow-sm"
-                          >
-                            شراء / للسلة
-                          </button>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className="souq-card p-6 text-center text-[15px] text-[#6E4E34]">
-                  لا توجد منتجات معروضة حالياً. يمكنك إضافة أول منتج من قسم السوق.
-                </div>
-              )}
-            </section>
-          )}
-
-          {(feedFilter === 'all' || feedFilter === 'delivery') && (
-            <section className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="font-display text-xl font-extrabold text-[#8B5E3C]">طلبات التوصيل المفتوحة</h2>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('delivery')}
-                  className="text-sm font-bold text-[#8C6708] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>كل الطلبات</span>
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-              </div>
-              {deliveries.length > 0 ? deliveries.slice(0, 1).map((del) => (
-                <article key={del.id} className="souq-card p-5 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm text-[#7D5E44]">
-                      {del.city} · {del.postedAt}
-                    </span>
-                    <span className="text-sm font-bold text-[#8B5E3C] tabular-nums">
-                      السعر المقترح: {formatEgp(del.suggestedPriceEgp)}
-                    </span>
-                  </div>
-                  <p className="font-display text-lg font-extrabold text-[#3E2A1E]">
-                    {del.pickupLocation} ← {del.dropoffLocation}
-                  </p>
-                  <p className="text-[15px] text-[#5C3D25]">{del.itemDescription}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EFE4D6]">
-                    <div className="text-sm text-[#6E4E34]">
-                      عروض المناديب الحالية:{' '}
-                      <span className="font-bold text-[#8B5E3C] tabular-nums">
-                        {del.bids.length > 0
-                          ? del.bids.map((b) => formatEgp(b.priceEgp)).join(' · ')
-                          : 'في انتظار العروض'}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('delivery')}
-                      className="min-h-[40px] px-4 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold cursor-pointer transition-colors"
-                    >
-                      مقارنة العروض
-                    </button>
-                  </div>
-                </article>
-              )) : (
-                <div className="souq-card p-6 text-center text-[15px] text-[#6E4E34]">
-                  لا توجد طلبات توصيل مفتوحة حالياً. أنشئ طلبك وحدد السعر المقترح.
-                </div>
-              )}
-            </section>
-          )}
-
-          {/* Compact Search Banner below feed */}
-          <section className="relative rounded-3xl overflow-hidden bg-[#6D472B] min-h-[200px] flex items-end shadow-[0_8px_24px_-8px_rgba(139,94,60,0.35)]">
-            <SafeImage
-              src={HERO_TOR_SINAI_IMAGE}
-              alt="كورنيش طور سيناء وجنوب سيناء على البحر الأحمر"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#3E2A1E]/95 via-[#6D472B]/65 to-[#8B5E3C]/25" />
-            <div className="relative z-10 w-full p-5 sm:p-6 flex flex-col gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-sm text-[#FBE6C5] font-medium">
-                  <MapPin className="w-4 h-4 shrink-0" />
-                  <span>دمنهور · طور سيناء · جميع محافظات مصر</span>
-                </div>
-                <p className="font-display text-xl sm:text-2xl font-extrabold text-white">
-                  ابحث بسرعة في فرص العمل أو السوق
-                </p>
-              </div>
-              <form onSubmit={handleSearchSubmit} className="w-full max-w-md">
-                <label htmlFor="home-search" className="sr-only">
-                  ابحث في فرص العمل أو السوق
-                </label>
-                <div className="relative flex items-center">
-                  <Search className="w-4.5 h-4.5 text-[#846348] absolute right-4 pointer-events-none" />
-                  <input
-                    id="home-search"
-                    type="search"
-                    value={searchInput}
-                    onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="ابحث عن وظيفة أو منتج..."
-                    className="w-full min-h-[48px] rounded-full bg-white pr-11 pl-24 text-[15px] text-[#3E2A1E] placeholder:text-[#9A7B5F] focus:outline-none focus:ring-2 focus:ring-[#1F7A6D]"
-                  />
-                  <button
-                    type="submit"
-                    className="absolute left-1.5 min-h-[38px] px-5 rounded-full bg-[#1F7A6D] hover:bg-[#176156] text-white text-sm font-bold cursor-pointer transition-colors"
-                  >
-                    بحث
-                  </button>
-                </div>
-              </form>
-            </div>
-          </section>
         </div>
 
-        {/* Desktop Side Rail (Quick Actions stay exclusively in AccountPage) */}
+        {/* Desktop Side Rail */}
         <aside className="lg:col-span-4 space-y-5">
           <div className="souq-card p-5 space-y-4">
             <div className="flex items-center justify-between">
@@ -595,9 +799,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                       className="w-full py-2.5 flex items-center justify-between gap-3 text-right hover:bg-[#FBF4E9] rounded-xl px-2 -mx-2 transition-colors cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <p className="text-[15px] font-bold text-[#3E2A1E] truncate">{store.name}</p>
+                        <p className="text-[15px] font-bold text-[#3E2A1E] truncate">
+                          {store.name}
+                        </p>
                         <p className="text-xs text-[#7D5E44]">
-                          {store.specialty} · {store.city}
+                          {store.specialty} · {store.governorate || store.city}
                         </p>
                       </div>
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-[#5C3D25] tabular-nums shrink-0">
@@ -617,7 +823,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {(onOpenFeedback || onOpenSupport || onShareApp) && (
             <div className="souq-card p-5 space-y-2.5">
-              <h2 className="font-display text-base font-extrabold text-[#8B5E3C] mb-1">مساعدة ومشاركة</h2>
+              <h2 className="font-display text-base font-extrabold text-[#8B5E3C] mb-1">
+                مساعدة ومشاركة
+              </h2>
               {onOpenFeedback && (
                 <button
                   type="button"
@@ -659,11 +867,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               )}
             </div>
           )}
-
-          <div className="bg-[#EFE4D4] rounded-3xl p-4 text-xs text-[#5C3D25] leading-relaxed border border-[#E2D2BA]">
-            <p className="font-bold text-[#8B5E3C] mb-1">بيانات حية ومباشرة</p>
-            جميع الوظائف والمنتجات والمنشورات وطلبات التوصيل المعروضة هنا تأتي مباشرة من <strong>Firebase Cloud Firestore</strong> بدون أي بيانات تجريبية.
-          </div>
         </aside>
       </div>
     </div>

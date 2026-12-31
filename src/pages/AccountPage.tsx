@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bell,
   Camera,
+  CheckCircle2,
   Cloud,
   CloudOff,
   FileImage,
@@ -22,12 +23,14 @@ import {
   Share2,
   Shield,
   ShieldCheck,
+  Star,
   Trash2,
   Upload,
   UserCheck,
   UserPlus,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import { TransactionRatingModal } from '../components/TransactionRatingModal';
 import { UserAvatar } from '../components/UserAvatar';
 import type { AccountType } from '../contexts/AuthContext';
 import {
@@ -38,6 +41,8 @@ import {
   SOUTH_SINAI_CITY_OPTIONS,
   WORKER_JOB_TYPES,
 } from '../data/constants';
+import { formatEgp } from '../lib/format';
+import { fetchUserRatings } from '../services/forsaFirestore';
 import {
   compressVerificationImage,
   type ProcessedVerificationDoc,
@@ -49,6 +54,7 @@ import type {
   MarketOrder,
   RoleChangeRequestRecord,
   SingleAccountType,
+  UserRatingRecord,
   UserRole,
   VerificationStatus,
 } from '../types/forsa';
@@ -123,6 +129,9 @@ interface AccountPageProps {
     }
   ) => void;
   onReplaySplash: () => void;
+  ratedTransactionIds?: string[];
+  onTransactionRated?: (transactionId: string) => void;
+  onToast?: (text: string, tone?: 'success' | 'info') => void;
 }
 
 export const AccountPage: React.FC<AccountPageProps> = ({
@@ -165,6 +174,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   onMarkRead,
   onNavigate,
   onReplaySplash,
+  ratedTransactionIds = [],
+  onTransactionRated,
+  onToast,
 }) => {
   const [authMode, setAuthMode] = useState<AuthScreenMode>('closed');
   const [nameInput, setNameInput] = useState('');
@@ -186,6 +198,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   const [roleRequestReason, setRoleRequestReason] = useState('');
   const [roleRequestSubmitting, setRoleRequestSubmitting] = useState(false);
   const [roleRequestError, setRoleRequestError] = useState('');
+  const [userRatings, setUserRatings] = useState<UserRatingRecord[]>([]);
+  const [ratingsLoading, setRatingsLoading] = useState(false);
+  const [ratingOrderModal, setRatingOrderModal] = useState<MarketOrder | null>(null);
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
   const coverInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -217,8 +232,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       setAuthMode('closed');
       setPasswordInput('');
       setResetSent(false);
+      setRatingsLoading(true);
+      void fetchUserRatings(user.uid)
+        .then((list) => setUserRatings(list))
+        .catch(() => setUserRatings([]))
+        .finally(() => setRatingsLoading(false));
+    } else {
+      setUserRatings([]);
     }
   }, [user]);
+
+  const avgUserRating =
+    userRatings.length > 0
+      ? (userRatings.reduce((acc, r) => acc + r.rating, 0) / userRatings.length).toFixed(1)
+      : '0.0';
 
   const displayTitle = user ? user.displayName || userName || 'مستخدم فرصة' : 'حسابي في فرصة';
 
@@ -940,6 +967,15 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   ? 'اضغط على الصورة أو الغلاف لاختيار صورة جديدة من موبايلك.'
                   : 'متاح لكل الفئات: صاحب عمل، باحث عن عمل، بائع، مشتري، ومندوب.'}
               </p>
+              {user && (
+                <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF4DC] border border-[#EBD38A] text-xs font-bold text-[#8B5E3C]">
+                  <Star className="w-3.5 h-3.5 fill-[#D4A017] text-[#D4A017]" />
+                  <span className="tabular-nums">{avgUserRating}</span>
+                  <span className="text-[#7D5E44] font-normal">
+                    ({userRatings.length} تقييم)
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -1419,6 +1455,96 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             </button>
           </section>
 
+          {/* User Ratings & Reviews Section */}
+          {user && (
+            <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-base font-bold text-[#8B5E3C] flex items-center gap-2">
+                  <Star className="w-5 h-5 fill-[#D4A017] text-[#D4A017]" />
+                  <span>تقييمات التعاملات في ملفك</span>
+                </h2>
+                <div className="flex items-center gap-1.5 text-xs font-bold bg-[#FBF4DC] px-3 py-1.5 rounded-full text-[#8B5E3C]">
+                  <span className="tabular-nums">{avgUserRating} ★</span>
+                  <span className="text-[#7D5E44] font-normal">
+                    (عدد التقييمات: <span className="tabular-nums font-bold">{userRatings.length}</span>)
+                  </span>
+                </div>
+              </div>
+
+              {ratingsLoading ? (
+                <p className="text-xs text-[#7D5E44] py-2">جاري تحميل التقييمات...</p>
+              ) : userRatings.length === 0 ? (
+                <p className="text-xs text-[#7D5E44] py-2">
+                  لا توجد تقييمات مسجلة في حسابك بعد. تظهر هنا تقييمات المشترين والبائعين بعد إتمام التعاملات.
+                </p>
+              ) : (
+                <ul className="divide-y divide-[#EFE4D6]">
+                  {userRatings.slice(0, 6).map((rev) => (
+                    <li key={rev.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-[#3E2A1E]">{rev.fromUserName}</span>
+                        <div className="flex items-center gap-0.5" dir="ltr">
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <Star
+                              key={s}
+                              className={`w-3.5 h-3.5 ${
+                                s <= rev.rating
+                                  ? 'fill-[#D4A017] text-[#D4A017]'
+                                  : 'fill-transparent text-[#D6C4B0]'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      {rev.comment && (
+                        <p className="text-xs text-[#5C3D25] leading-relaxed">{rev.comment}</p>
+                      )}
+                      <span className="block text-[10px] text-[#9A7B5F]">{rev.createdAt}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
+
+          {/* Orders & Transaction Rating */}
+          {orders.length > 0 && (
+            <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
+              <h2 className="font-display text-base font-bold text-[#8B5E3C]">
+                طلبات السوق وتقييم التعامل ({orders.length})
+              </h2>
+              <ul className="divide-y divide-[#EFE4D6]">
+                {orders.slice(0, 5).map((order) => (
+                  <li key={order.id} className="py-3 first:pt-0 last:pb-0 flex flex-wrap items-center justify-between gap-2">
+                    <div className="space-y-0.5">
+                      <p className="text-xs font-bold text-[#8B5E3C] tabular-nums">
+                        {formatEgp(order.totalEgp)} · <span className="text-[#3E2A1E]">{order.status}</span>
+                      </p>
+                      <p className="text-[11px] text-[#7D5E44]">
+                        {order.deliveryCity} · {order.createdAt}
+                      </p>
+                    </div>
+                    {ratedTransactionIds.includes(order.id) ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>تم التقييم</span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setRatingOrderModal(order)}
+                        className="min-h-[32px] px-3 rounded-lg bg-[#FAF6F0] hover:bg-[#F2E7D8] text-[#8B5E3C] border border-[#E5D7C4] text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <Star className="w-3.5 h-3.5 text-[#D4A017] fill-[#D4A017]" />
+                        <span>قيّم التعامل</span>
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className="bg-white rounded-3xl border border-[#E5D7C4] shadow-[0_4px_20px_-6px_rgba(139,94,60,0.14)] p-5 space-y-3">
             <h2 className="font-display text-base font-bold text-[#8B5E3C]">
               الدعم والآراء ومشاركة التطبيق
@@ -1522,6 +1648,24 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
         </section>
       </div>
+
+      {ratingOrderModal && (
+        <TransactionRatingModal
+          isOpen={Boolean(ratingOrderModal)}
+          onClose={() => setRatingOrderModal(null)}
+          currentUser={user}
+          transactionId={ratingOrderModal.id}
+          transactionType="order"
+          toUserId={user?.uid || 'seller_default'}
+          toUserName="بائع سوق فرصة"
+          toRole="seller"
+          onSuccess={(newRec) => {
+            onTransactionRated?.(ratingOrderModal.id);
+            setUserRatings((prev) => [newRec, ...prev]);
+            onToast?.('تم تسجيل تقييم التعامل بنجاح!', 'success');
+          }}
+        />
+      )}
     </div>
   );
 };

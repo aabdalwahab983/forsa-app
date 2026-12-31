@@ -65,7 +65,11 @@ export const JobCard: React.FC<JobCardProps> = ({
 
         {/* Clean unboxed inline metadata — no pill sandwiches */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#7D5E44]">
-          <span>{job.city} — {job.district}</span>
+          <span className="font-medium text-[#1F7A6D]">
+            {job.governorate ? `${job.governorate} · ` : ''}
+            {job.city}
+            {job.district ? ` — ${job.district}` : ''}
+          </span>
           <span aria-hidden="true">·</span>
           <span>{job.jobType}</span>
           <span aria-hidden="true">·</span>

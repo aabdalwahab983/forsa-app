@@ -265,6 +265,8 @@ service cloud.firestore {
         (!('authorAvatar' in data) || isValidPhotoSrc(data.authorAvatar, 120000)) &&
         isValidString(data.authorRole, 2, 80) &&
         isValidString(data.location, 2, 120) &&
+        (!('governorate' in data) || isValidString(data.governorate, 2, 80)) &&
+        (!('city' in data) || isValidString(data.city, 0, 80)) &&
         isValidString(data.content, 5, 1500) &&
         (!('postType' in data) || data.postType in ['general', 'seller']) &&
         (!('mediaType' in data) || data.mediaType in ['image', 'video']) &&
@@ -399,6 +401,20 @@ service cloud.firestore {
         isValidString(data.message, 5, 1500) &&
         data.status in ['open', 'replied', 'closed'] &&
         (!('adminReply' in data) || isValidString(data.adminReply, 0, 1500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserRating(data) {
+      return isValidString(data.transactionId, 1, 128) &&
+        data.transactionType in ['order', 'delivery'] &&
+        data.fromUserId is string && isValidId(data.fromUserId) &&
+        isValidString(data.fromUserName, 2, 120) &&
+        data.toUserId is string && isValidId(data.toUserId) &&
+        isValidString(data.toUserName, 2, 120) &&
+        data.toRole in ['seller', 'buyer', 'courier'] &&
+        data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+        (!('comment' in data) || isValidString(data.comment, 0, 500)) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -652,7 +668,7 @@ service cloud.firestore {
         incoming().commentsCount == 0 &&
         incoming().status == 'active' &&
         incoming().keys().hasAll(['authorId', 'authorName', 'authorRole', 'location', 'content', 'likesCount', 'commentsCount', 'status', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['authorId', 'authorName', 'authorAvatar', 'authorRole', 'location', 'content', 'postType', 'mediaType', 'mediaUrl', 'priceEgp', 'contactPhone', 'likesCount', 'commentsCount', 'linkedTab', 'linkedLabel', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['authorId', 'authorName', 'authorAvatar', 'authorRole', 'location', 'governorate', 'city', 'content', 'postType', 'mediaType', 'mediaUrl', 'priceEgp', 'contactPhone', 'likesCount', 'commentsCount', 'linkedTab', 'linkedLabel', 'status', 'createdAt', 'updatedAt']) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(postId) &&
@@ -666,7 +682,7 @@ service cloud.firestore {
           (
             existing().status == 'active' &&
             existing().authorId == request.auth.uid &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['content', 'location', 'authorAvatar', 'priceEgp', 'contactPhone', 'status', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly(['content', 'location', 'governorate', 'city', 'authorAvatar', 'priceEgp', 'contactPhone', 'status', 'updatedAt'])
           ) ||
           (
             existing().status == 'active' &&
@@ -1043,6 +1059,23 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time;
       allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    // ---- User Transaction Ratings (Buyer / Seller / Courier) ----
+    match /userRatings/{ratingId} {
+      allow get: if isValidId(ratingId);
+      allow list: if true;
+      allow create: if isValidId(ratingId) &&
+        isVerifiedUser() &&
+        ratingId == incoming().transactionId + '_' + request.auth.uid &&
+        incoming().fromUserId == request.auth.uid &&
+        isValidUserRating(incoming()) &&
+        incoming().keys().hasAll(['transactionId', 'transactionType', 'fromUserId', 'fromUserName', 'toUserId', 'toUserName', 'toRole', 'rating', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['transactionId', 'transactionType', 'fromUserId', 'fromUserName', 'toUserId', 'toUserName', 'toRole', 'rating', 'comment', 'createdAt', 'updatedAt']) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(ratingId) && isAdmin();
     }
   }
 }

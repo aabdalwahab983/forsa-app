@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
-import { GOVERNORATES, JOB_CATEGORIES, SOUTH_SINAI_CITY_OPTIONS } from '../../data/constants';
+import { EGYPT_CITIES_BY_GOVERNORATE, GOVERNORATES, JOB_CATEGORIES, type EgyptGovernorate } from '../../data/constants';
 import { createId } from '../../lib/format';
 import type { JobListing, JobType } from '../../types/forsa';
 
@@ -256,13 +256,19 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
 
         <div>
           <label htmlFor="job-gov" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
-            المحافظة
+            المحافظة (من جميع محافظات مصر) *
           </label>
           <select
             id="job-gov"
             value={governorate}
-            onChange={(e) => setGovernorate(e.target.value)}
-            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017]"
+            onChange={(e) => {
+              const g = e.target.value as EgyptGovernorate;
+              setGovernorate(g);
+              const firstCity = EGYPT_CITIES_BY_GOVERNORATE[g]?.[0] || 'المركز الرئيسي';
+              setCity(firstCity);
+              if (errors.city) setErrors((prev) => ({ ...prev, city: '' }));
+            }}
+            className="w-full min-h-[44px] rounded-xl border border-[#E5D7C4] bg-white px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] cursor-pointer"
           >
             {GOVERNORATES.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -272,7 +278,7 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
 
         <div>
           <label htmlFor="job-city" className="block text-xs font-semibold text-[#5C3D25] mb-1.5">
-            المدينة <span className="text-red-600">*</span>
+            المدينة / المركز <span className="text-red-600">*</span>
           </label>
           <select
             id="job-city"
@@ -281,13 +287,13 @@ export const EmployerPostJobForm: React.FC<EmployerPostJobFormProps> = ({ onCrea
               setCity(e.target.value);
               if (errors.city) setErrors((prev) => ({ ...prev, city: '' }));
             }}
-            className={`w-full min-h-[44px] rounded-xl border px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] ${
+            className={`w-full min-h-[44px] rounded-xl border px-3 text-sm text-[#3E2A1E] focus:outline-none focus:border-[#D4A017] cursor-pointer ${
               errors.city ? 'border-red-400 bg-red-50/40' : 'border-[#E5D7C4] bg-white'
             }`}
           >
-            {SOUTH_SINAI_CITY_OPTIONS.map((cityOpt) => (
-              <option key={cityOpt.value} value={cityOpt.value}>
-                {cityOpt.label}
+            {(EGYPT_CITIES_BY_GOVERNORATE[governorate as EgyptGovernorate] || [city]).map((cityName) => (
+              <option key={cityName} value={cityName}>
+                {cityName}
               </option>
             ))}
           </select>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Image as ImageIcon, Link2, Phone, Video, X } from 'lucide-react';
+import { Image as ImageIcon, Link2, MapPin, Phone, Video, X } from 'lucide-react';
+import { EGYPT_CITIES_BY_GOVERNORATE, GOVERNORATES, type EgyptGovernorate } from '../data/constants';
 import { isSafeVideoUrl } from '../services/mediaUpload';
 import type { SocialPost } from '../types/forsa';
 import { UserAvatar } from './UserAvatar';
@@ -7,6 +8,8 @@ import { UserAvatar } from './UserAvatar';
 export interface PostSubmitPayload {
   content: string;
   postType: 'general' | 'seller';
+  governorate: string;
+  city?: string;
   mediaFile: File | null;
   videoUrl?: string;
   priceEgp?: number;
@@ -36,6 +39,8 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
 }) => {
   const showSellerFields = forceSellerMode || isSeller;
   const [content, setContent] = useState('');
+  const [selectedGovernorate, setSelectedGovernorate] = useState<EgyptGovernorate>('القاهرة');
+  const [selectedCity, setSelectedCity] = useState<string>('مدينة نصر');
   const [priceInput, setPriceInput] = useState('');
   const [phoneInput, setPhoneInput] = useState(defaultPhone);
   const [mediaFile, setMediaFile] = useState<File | null>(null);
@@ -122,6 +127,8 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
       const ok = await onSubmitPost({
         content: cleanContent,
         postType: showSellerFields ? 'seller' : 'general',
+        governorate: selectedGovernorate,
+        city: selectedCity.trim() || undefined,
         mediaFile: cleanVideoUrl ? null : mediaFile,
         videoUrl: cleanVideoUrl || undefined,
         priceEgp,
@@ -173,6 +180,46 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
           />
         </div>
       </div>
+
+      {isSignedIn && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label className="block text-[11px] font-bold text-[#8B5E3C] mb-1 flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-[#1F7A6D]" />
+              <span>المحافظة (إجباري من جميع محافظات مصر) *</span>
+            </label>
+            <select
+              value={selectedGovernorate}
+              onChange={(e) => {
+                const g = e.target.value as EgyptGovernorate;
+                setSelectedGovernorate(g);
+                const firstCity = EGYPT_CITIES_BY_GOVERNORATE[g]?.[0] || '';
+                setSelectedCity(firstCity);
+              }}
+              className="w-full min-h-[42px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:outline-none focus:border-[#D4A017] cursor-pointer"
+            >
+              {GOVERNORATES.map((g) => (
+                <option key={g} value={g}>{g}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold text-[#8B5E3C] mb-1">
+              المدينة / المركز (اختياري)
+            </label>
+            <select
+              value={selectedCity}
+              onChange={(e) => setSelectedCity(e.target.value)}
+              className="w-full min-h-[42px] rounded-xl border border-[#E5D7C4] bg-[#F5EFE6] px-3 text-sm text-[#3E2A1E] focus:bg-white focus:outline-none focus:border-[#D4A017] cursor-pointer"
+            >
+              <option value="">(الكل / بدون تحديد مركز)</option>
+              {(EGYPT_CITIES_BY_GOVERNORATE[selectedGovernorate] || []).map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      )}
 
       {showSellerFields && isSignedIn && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -242,11 +289,11 @@ export const SellerPostComposer: React.FC<SellerPostComposerProps> = ({
       )}
 
       {previewUrl && mediaFile && (
-        <div className="relative rounded-xl overflow-hidden border border-[#E5D7C4] bg-slate-950/5">
+        <div className="relative rounded-[20px] overflow-hidden border border-[#E5D7C4] bg-[#F2E7D8] aspect-[16/10] max-h-80 w-full">
           <img
             src={previewUrl}
             alt="معاينة الصورة"
-            className="w-full max-h-72 object-contain bg-[#F2E7D8]"
+            className="w-full h-full object-cover"
           />
           <button
             type="button"

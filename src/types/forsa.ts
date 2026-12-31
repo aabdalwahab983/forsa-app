@@ -200,6 +200,8 @@ export interface SocialPost {
   authorAvatar?: string;
   authorRole: string;
   location: string;
+  governorate?: string;
+  city?: string;
   content: string;
   postedAt: string;
   likes: number;
@@ -212,6 +214,20 @@ export interface SocialPost {
   contactPhone?: string;
   linkedTab?: AppTab;
   linkedLabel?: string;
+}
+
+export interface UserRatingRecord {
+  id: string;
+  transactionId: string;
+  transactionType: 'order' | 'delivery';
+  fromUserId: string;
+  fromUserName: string;
+  toUserId: string;
+  toUserName: string;
+  toRole: 'seller' | 'buyer' | 'courier';
+  rating: number;
+  comment?: string;
+  createdAt: string;
 }
 
 export interface PostComment {

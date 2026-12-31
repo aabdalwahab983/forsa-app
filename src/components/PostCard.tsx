@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Heart,
   Loader2,
+  MapPin,
   MessageCircle,
   MessageSquare,
   Phone,
@@ -138,9 +139,16 @@ export const PostCard: React.FC<PostCardProps> = ({
                 </span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#8C6708] shrink-0" />
               </div>
-              <p className="text-xs text-[#7D5E44] truncate">
-                {post.authorRole} · {post.location} · {post.postedAt}
-              </p>
+              <div className="flex items-center gap-1.5 flex-wrap text-xs text-[#7D5E44] mt-0.5">
+                <span>{post.authorRole}</span>
+                <span>·</span>
+                <span className="inline-flex items-center gap-0.5 font-medium text-[#8B5E3C]">
+                  <MapPin className="w-3 h-3 text-[#1F7A6D]" />
+                  {post.governorate ? `${post.governorate}${post.city ? ` · ${post.city}` : ''}` : post.location}
+                </span>
+                <span>·</span>
+                <span>{post.postedAt}</span>
+              </div>
             </div>
           </div>
 
@@ -156,36 +164,42 @@ export const PostCard: React.FC<PostCardProps> = ({
       </div>
 
       {showImage && post.mediaUrl && (
-        <div className="bg-[#F2E7D8] border-y border-[#EFE4D6]">
-          <img
-            src={post.mediaUrl}
-            alt={`صورة منشور ${post.authorName}`}
-            className="w-full max-h-[460px] object-contain mx-auto"
-          />
+        <div className="px-4 pb-3">
+          <div className="w-full aspect-[16/10] max-h-[380px] rounded-[20px] overflow-hidden bg-[#F2E7D8]">
+            <img
+              src={post.mediaUrl}
+              alt={`صورة منشور ${post.authorName}`}
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       )}
 
       {showVideo && post.mediaUrl && (
         youtubeEmbedUrl ? (
-          <div className="bg-black border-y border-[#E5D7C4] aspect-video w-full">
-            <iframe
-              src={youtubeEmbedUrl}
-              title={`فيديو منشور ${post.authorName}`}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full border-0"
-            />
+          <div className="px-4 pb-3">
+            <div className="bg-black rounded-[20px] overflow-hidden aspect-video w-full">
+              <iframe
+                src={youtubeEmbedUrl}
+                title={`فيديو منشور ${post.authorName}`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            </div>
           </div>
         ) : isDirectVideo ? (
-          <div className="bg-black border-y border-[#E5D7C4]">
-            <video
-              src={post.mediaUrl}
-              controls
-              playsInline
-              preload="metadata"
-              className="w-full max-h-[460px] mx-auto"
-            />
+          <div className="px-4 pb-3">
+            <div className="bg-black rounded-[20px] overflow-hidden aspect-[16/10] max-h-[380px] w-full">
+              <video
+                src={post.mediaUrl}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         ) : (
           <div className="px-5 py-3.5 bg-[#FBF4DC] border-y border-[#F0D8B8]">
